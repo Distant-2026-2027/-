@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Английский язык, 6 класс — Здоровый образ жизни: режим дня, фитнес, сбалансированное питание</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Arial,sans-serif;background:#eef7ea;color:#1d3a24;line-height:1.55;font-size:16px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#1e6b3a,#4caf50);color:#fff;border-radius:14px;padding:22px 24px;margin-bottom:14px}
+header h1{font-size:25px;margin-bottom:6px}
+.meta{font-size:13px;opacity:.93}
+.badge{display:inline-block;background:#ffd54f;color:#1e6b3a;font-weight:700;border-radius:20px;padding:4px 14px;font-size:13px;margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{border:none;background:#d4e8d2;color:#1e6b3a;padding:8px 13px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:600}
+.tab.on{background:#1e6b3a;color:#fff}
+.panel{display:none;background:#fff;border-radius:12px;padding:20px 22px;box-shadow:0 2px 8px rgba(30,107,58,.1)}
+.panel.on{display:block}
+.panel h2{color:#1e6b3a;font-size:20px;margin-bottom:10px}
+.panel h3{color:#2e7d4f;font-size:16px;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+th,td{border:1px solid #c8dfd0;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#e6f2e8;color:#1e6b3a}
+.card{background:#f5faf6;border:2px solid #d2e6d4;border-radius:11px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.word{font-weight:700;color:#1e6b3a;font-size:18px}
+.snd{background:#ffd54f;border:none;border-radius:7px;padding:3px 10px;cursor:pointer;font-size:15px;margin-left:8px}
+.tr{display:none;color:#2e7d4f;margin-top:5px;font-size:14px}
+.hint{background:#fff7d6;border-left:4px solid #e0a800;padding:9px 13px;border-radius:0 9px 9px 0;margin:10px 0;font-size:14px}
+.dline{background:#f5faf6;border:2px solid #d2e6d4;border-radius:10px;padding:9px 13px;margin:6px 0;cursor:pointer;font-size:15px}
+.speaker{font-weight:700;color:#b35c00}
+.emo{font-size:24px;margin-right:6px}
+.model{background:#f5faf6;border:2px solid #9dc4a5;border-radius:12px;padding:13px 15px;margin:11px 0}
+.model h3{margin:0 0 4px}
+.say{background:#ffd54f;border:none;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:14px;font-weight:700;color:#1e6b3a;margin-top:6px}
+.fact{background:#e6f2e8;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:14px;color:#1e6b3a}
+.quiz{margin:9px 0}
+.qbtn{display:block;width:100%;text-align:left;background:#f5faf6;border:2px solid #c8dfd0;border-radius:9px;padding:8px 12px;margin:5px 0;cursor:pointer;font-size:15px}
+.qbtn.ok{background:#d9f2d9;border-color:#4caf50}
+.qbtn.bad{background:#fde0dc;border-color:#e57373}
+.tile{display:inline-block;background:#e6f2e8;border:2px solid #9dc4a5;border-radius:9px;padding:9px 12px;margin:4px;cursor:pointer;font-size:15px;font-weight:700;min-width:110px;text-align:center}
+.tile.sel{background:#ffd54f;border-color:#d09500}
+.tile.done{background:#d9f2d9;border-color:#4caf50;cursor:default;opacity:.8}
+.gap{width:160px;border:1px solid #9dc4a5;border-radius:7px;padding:5px 8px;font-size:14px;margin:4px}
+.check{background:#1e6b3a;color:#fff;border:none;border-radius:9px;padding:9px 18px;cursor:pointer;font-size:15px;font-weight:700;margin-top:8px}
+.mark{font-weight:700;margin-left:6px}
+.msg{color:#2e7d32;font-weight:700;margin-top:8px;font-size:15px}
+ul{margin:6px 0 6px 22px}
+li{margin:4px 0}
+.small{font-size:13px;color:#547a63}
+.bank{background:#fff7d6;border:1px dashed #d0a600;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:15px;font-weight:600}
+.sortrow{background:#f5faf6;border:2px solid #d2e6d4;border-radius:10px;padding:8px 12px;margin:6px 0;font-size:15px;font-weight:600}
+.smallbtn{background:#e6f2e8;border:2px solid #9dc4a5;border-radius:8px;padding:5px 11px;cursor:pointer;font-size:14px;margin-right:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>🥦 Английский язык • 6 класс</h1>
+<div style="font-size:20px;font-weight:600">Здоровый образ жизни: режим труда и отдыха, фитнес, сбалансированное питание</div>
+<div class="meta">Spotlight 6 • Module 4 «Day after day» • Module 8 «Rules and regulations» • пирамида питания (стр. 93) • ФГОС ООО и ФРП • урок-обобщение</div>
+<div class="badge">⏱ 40 минут • обобщение темы</div>
+</header>
+
+<div class="tabs">
+<button class="tab on" data-p="p1">Цели и задачи</button>
+<button class="tab" data-p="p2">Ход урока</button>
+<button class="tab" data-p="p3">Разминка</button>
+<button class="tab" data-p="p4">Новые слова</button>
+<button class="tab" data-p="p5">Игра: пары</button>
+<button class="tab" data-p="p6">Режим дня</button>
+<button class="tab" data-p="p7">Здоровое питание</button>
+<button class="tab" data-p="p8">Правила здоровья</button>
+<button class="tab" data-p="p9">Диалог: у врача</button>
+<button class="tab" data-p="p10">Говорение</button>
+<button class="tab" data-p="p11">Итоги</button>
+</div>
+
+<div class="panel on" id="p1">
+<h2>Цели и задачи урока</h2>
+<h3>Цель</h3>
+<p>Обобщить материал Modules 4 и 8: научиться рассказывать о режиме дня и здоровых привычках, объяснять правила здорового образа жизни и выбирать полезную еду.</p>
+<h3>Задачи</h3>
+<ul>
+<li><b>Обучающие:</b> повторить лексику «Распорядок дня» и «Еда»; закрепить Present Simple и наречия частотности; отработать модальные глаголы must/mustn't/can/can't и have to в правилах здоровья.</li>
+<li><b>Развивающие:</b> развивать умения диалогической речи, языковой догадки и классификации.</li>
+<li><b>Воспитательные:</b> формировать ценностное отношение к здоровому образу жизни — режиму труда и отдыха, спорту и правильному питанию.</li>
+</ul>
+<h3>Планируемые результаты</h3>
+<table>
+<tr><th>Предметные</th><th>Метапредметные</th><th>Личностные</th></tr>
+<tr><td>Рассказывает о своём режиме дня с наречиями частотности; классифицирует полезную и вредную еду; формулирует правила здоровья с must/mustn't/can</td><td>Сравнивает свой день с образцом, распределяет продукты по группам, проверяет себя</td><td>Понимает ценность здоровья и режима дня, выбирает полезные привычки</td></tr>
+</table>
+<p class="small"><b>Оборудование:</b> компьютер/телефон с браузером, проектор (по возможности), учебник Spotlight 6 (Modules 4 и 8, стр. 93).</p>
+</div>
+
+<div class="panel" id="p2">
+<h2>Ход урока</h2>
+<table>
+<tr><th>Этап</th><th>Время</th><th>Деятельность учителя</th><th>Деятельность учеников</th></tr>
+<tr><td>Организационный момент</td><td>2 мин</td><td>Приветствует, объявляет тему и план</td><td>Приветствуют, включаются в работу</td></tr>
+<tr><td>Речевая разминка</td><td>3 мин</td><td>Задаёт вопросы по вкладке «Разминка»</td><td>Отвечают цепочкой с опорами</td></tr>
+<tr><td>Повторение лексики</td><td>6 мин</td><td>Открывает вкладку «Новые слова»</td><td>Слушают, повторяют хором и индивидуально</td></tr>
+<tr><td>Лексическая игра</td><td>5 мин</td><td>Организует игру «Пары»</td><td>Играют индивидуально или в парах</td></tr>
+<tr><td>Режим дня (Module 4)</td><td>7 мин</td><td>Разбирает наречия частотности, читает образец</td><td>Читают текст, вставляют наречия, проверяют</td></tr>
+<tr><td>Здоровое питание (стр. 93)</td><td>6 мин</td><td>Разбирает пирамиду питания, организует игру «Полезно или вредно»</td><td>Распределяют продукты, объясняют выбор</td></tr>
+<tr><td>Правила здоровья (Module 8)</td><td>5 мин</td><td>Разбирает must/mustn't/can, have to</td><td>Вставляют модальные глаголы, проверяют</td></tr>
+<tr><td>Диалог у врача</td><td>4 мин</td><td>Читает диалог по ролям</td><td>Читают по ролям, проходят викторину</td></tr>
+<tr><td>Рефлексия и домашнее задание</td><td>2 мин</td><td>Проводит рефлексию, объясняет домашку</td><td>Оценивают работу, записывают задание</td></tr>
+</table>
+<p class="small"><b>Если урок 45 минут:</b> добавьте физкультминутку (We are running, we are jumping, we are skipping…) и мини-проект «Постер здоровой тарелки» из вкладки «Говорение».</p>
+</div>
+
+<div class="panel" id="p3">
+<h2>Разминка — 4 вопроса цепочкой</h2>
+<p class="small">Нажмите на вопрос — откроется перевод и опора. Отвечайте по цепочке.</p>
+<div class="dline"><span class="emo">⏰</span>1. What time do you usually get up?<div class="tr">Во сколько ты обычно встаёшь? (Опора: I usually get up at 7 o'clock.)</div></div>
+<div class="dline"><span class="emo">🥣</span>2. What do you have for breakfast?<div class="tr">Что ты ешь на завтрак? (Опора: I usually have porridge and tea. Sometimes I eat an apple.)</div></div>
+<div class="dline"><span class="emo">⚽</span>3. Do you play sports? How often?<div class="tr">Ты занимаешься спортом? Как часто? (Опора: Yes, I do. I often play football after school.)</div></div>
+<div class="dline"><span class="emo">🌙</span>4. What time do you go to bed?<div class="tr">Во сколько ты ложишься спать? (Опора: I always go to bed at 10 o'clock.)</div></div>
+</div>
+
+<div class="panel" id="p4">
+<h2>Новые слова — 12 карточек со звучкой</h2>
+<p class="small">Нажмите кнопку 🔊 — слово прозвучит дважды. Нажмите на карточку — откроются перевод и пример.</p>
+<div id="words"></div>
+<div class="hint">💡 Полезные словосочетания: eat healthy food — есть здоровую еду; drink water — пить воду; do morning exercises — делать утреннюю зарядку; spend time outdoors — проводить время на улице; get enough sleep — высыпаться.</div>
+</div>
+
+<div class="panel" id="p5">
+<h2>Игра: собери пары</h2>
+<p class="small">Откройте две плитки: слово и его перевод. Совпали — станут зелёными. Все 8 пар — победа!</p>
+<div id="game"></div>
+<div class="msg" id="gmsg"></div>
+<button class="check" id="grestart">Начать заново</button>
+</div>
+
+<div class="panel" id="p6">
+<h2>Режим дня — Module 4 «Day after day»</h2>
+<p class="small">Нажмите на строку — откроется перевод.</p>
+<table>
+<tr><th>Наречие</th><th>Как часто?</th><th>Пример</th></tr>
+<tr class="dline"><td>always</td><td>100% — всегда</td><td>I always have breakfast.<div class="tr">Я всегда завтракаю.</div></td></tr>
+<tr class="dline"><td>usually</td><td>90% — обычно</td><td>I usually get up at 7 o'clock.<div class="tr">Обычно я встаю в 7 часов.</div></td></tr>
+<tr class="dline"><td>often</td><td>70% — часто</td><td>I often ride my bike.<div class="tr">Я часто катаюсь на велосипеде.</div></td></tr>
+<tr class="dline"><td>sometimes</td><td>40% — иногда</td><td>I sometimes eat an apple.<div class="tr">Иногда я ем яблоко.</div></td></tr>
+<tr class="dline"><td>rarely</td><td>10% — редко</td><td>I rarely watch TV for a long time.<div class="tr">Я редко долго смотрю телевизор.</div></td></tr>
+<tr class="dline"><td>never</td><td>0% — никогда</td><td>I never play games late at night.<div class="tr">Я никогда не играю допоздна.</div></td></tr>
+</table>
+<div class="model">
+<h3>Мой здоровый день — My Healthy Day</h3>
+<div class="desc">My name is Anya and I try to live a healthy life. I always wake up at 7 o'clock and do morning exercises. I usually have porridge and fruit for breakfast — it gives me energy for school. At breaks I sometimes eat an apple and drink juice. After school I often ride my bike in the park. I rarely watch TV for a long time and I never play computer games late at night. I go to bed at 10 o'clock because children must get enough sleep.</div>
+<button class="say">🔊 Listen</button>
+<div class="fact">💡 <span style="font-weight:400">Меня зовут Аня, и я стараюсь жить здоровой жизнью. Я всегда просыпаюсь в 7 часов и делаю утреннюю зарядку. Обычно я ем кашу и фрукты на завтрак — это даёт мне энергию для школы. На переменах я иногда ем яблоко и пью сок. После школы я часто катаюсь на велосипеде в парке. Я редко долго смотрю телевизор и никогда не играю в компьютер допоздна. Я ложусь спать в 10 часов, потому что дети должны высыпаться.</span></div>
+</div>
+<h3>Вставь наречие частотности</h3>
+<div class="bank">Слова для вставки: always • usually • sometimes • often • rarely • never</div>
+<div id="gaps"></div>
+<button class="check" id="gapcheck">Проверить</button>
+<div class="msg" id="gapmsg"></div>
+<div class="hint">💡 Памятка: наречия частотности стоят перед смысловым глаголом (I always eat fruit), но после глагола be (I am always happy). Present Simple — то, что мы делаем каждый день: I wake up, she wakes up (после he/she/it добавляем -s).</div>
+</div>
+
+<div class="panel" id="p7">
+<h2>Здоровое питание — пирамида (стр. 93)</h2>
+<p class="small">Нажмите на строку — откроется перевод. Что даёт нам каждая группа продуктов?</p>
+<table>
+<tr><th>Группа продуктов</th><th>Что даёт</th></tr>
+<tr class="dline"><td>Grains: bread, porridge, rice</td><td>energy for the day — энергия на день<div class="tr">Злаки: хлеб, каша, рис — дают энергию.</div></td></tr>
+<tr class="dline"><td>Fruit and vegetables</td><td>vitamins A, C, E and potassium — витамины и калий<div class="tr">Фрукты и овощи дают витамины А, С, Е и калий.</div></td></tr>
+<tr class="dline"><td>Dairy products: milk, cheese, yoghurt</td><td>calcium — strong bones and teeth<div class="tr">Молочные продукты дают кальций — крепкие кости и зубы.</div></td></tr>
+<tr class="dline"><td>Meat, fish, eggs, beans</td><td>protein — strong muscles<div class="tr">Мясо, рыба, яйца и бобы дают белок — крепкие мышцы.</div></td></tr>
+<tr class="dline"><td>Sweets and fizzy drinks</td><td>only sometimes! — только иногда!<div class="tr">Сладости и газировка — только иногда, это junk food!</div></td></tr>
+</table>
+<div class="fact">💡 Мotto: Eat well, feel good, look great! Питайся хорошо — чувствуй себя хорошо — выгляди отлично. Воду пьём 6–8 стаканов в день, фрукты и овощи — пять порций в день!</div>
+<h3>Игра: полезно или вредно?</h3>
+<p class="small">Посмотрите на продукт и выберите: это healthy или junk food? Проверка мгновенная!</p>
+<div id="sort"></div>
+<button class="check" id="sortcheck">Проверить</button>
+<div class="msg" id="sortmsg"></div>
+</div>
+
+<div class="panel" id="p8">
+<h2>Правила здоровья — Module 8 «Rules and regulations»</h2>
+<p class="small">Нажмите на строку — откроется перевод.</p>
+<table>
+<tr><th>Модальный глагол</th><th>Значение</th><th>Пример</th></tr>
+<tr class="dline"><td>must</td><td>обязанность — нужно, обязателен<div class="tr">Ты должен мыть руки перед едой.</div></td><td>You must wash your hands before meals.</td></tr>
+<tr class="dline"><td>mustn't</td><td>строгий запрет — нельзя<div class="tr">Нельзя есть слишком много сахара.</div></td><td>You mustn't eat too much sugar.</td></tr>
+<tr class="dline"><td>can</td><td>разрешение — можно<div class="tr">Можно кататься на велосипеде после школы.</div></td><td>You can ride your bike after school.</td></tr>
+<tr class="dline"><td>can't</td><td>отказ разрешения<div class="tr">Нельзя сидеть допоздна в школьные дни.</div></td><td>You can't stay up late on school days.</td></tr>
+<tr class="dline"><td>have to</td><td>вынужден, приходится<div class="tr">Мне приходится рано вставать в школьные дни.</div></td><td>I have to get up early on school days.</td></tr>
+<tr class="dline"><td>don't have to</td><td>нет необходимости<div class="tr">В выходные мне не нужно рано вставать.</div></td><td>At weekends I don't have to get up early.</td></tr>
+</table>
+<h3>Вставь модальный глагол</h3>
+<div class="bank">Слова для вставки: must • mustn't • can • can't • have to • don't have to</div>
+<div id="gaps2"></div>
+<button class="check" id="gapcheck2">Проверить</button>
+<div class="msg" id="gapmsg2"></div>
+<div class="hint">💡 Памятка: must — строгое правило, mustn't — строгий запрет, can — разрешение, can't — запрет разрешения, have to — приходится, don't have to — нет нужды. Так устроены правила дома, в школе и даже в палаточном лагере!</div>
+</div>
+
+<div class="panel" id="p9">
+<h2>Диалог: у врача</h2>
+<p class="small">Нажмите на реплику — откроется перевод. Потом читайте по ролям!</p>
+<div id="dialogue"></div>
+<h3>Вопросы к диалогу</h3>
+<div id="speak"></div>
+<p class="small"><b>Ролевая игра:</b> один из вас — врач, второй — ученик. Врач спрашивает о режиме дня и еде, ученик отвечает и спрашивает совета. Потом поменяйтесь ролями!</p>
+<h3>Викторина по диалогу</h3>
+<div id="quiz"></div>
+<div class="msg" id="qmsg"></div>
+</div>
+
+<div class="panel" id="p10">
+<h2>Говорение — работа в парах</h2>
+<p class="small">Спросите друг друга по очереди. Нажмите на вопрос — откроется перевод.</p>
+<div id="speakq"></div>
+<h3>Мини-проект: «Постер здоровой тарелки»</h3>
+<p class="small">Нарисуйте «здоровую тарелку» на листе: половина — fruit and vegetables, четверть — grains, четверть — protein. Подпишите по-английски и добавьте два правила с must/mustn't. Презентуйте классу!</p>
+<h3>Опоры для рассказа</h3>
+<div class="dline">In the morning I always… / usually…<div class="tr">Утром я всегда… / обычно…</div></div>
+<div class="dline">For breakfast I have… because it gives me energy.<div class="tr">На завтрак я ем…, потому что это даёт мне энергию.</div></div>
+<div class="dline">You must eat fruit and vegetables every day.<div class="tr">Нужно есть фрукты и овощи каждый день.</div></div>
+<div class="dline">You mustn't eat too many sweets and crisps.<div class="tr">Нельзя есть слишком много сладостей и чипсов.</div></div>
+</div>
+
+<div class="panel" id="p11">
+<h2>Итоги урока</h2>
+<h3>Теперь я могу…</h3>
+<ul>
+<li> ⏰ рассказывать о режиме дня с наречиями частотности (always, usually, never…);</li>
+<li> 🍎 выбирать полезную еду и объяснять, что даёт каждая группа продуктов;</li>
+<li> 📏 формулировать правила здоровья с must, mustn't, can;</li>
+<li> 🗣 говорить о здоровье в диалоге с врачом.</li>
+</ul>
+<h3>Рефлексия: здоровый человечек</h3>
+<p class="small">Нажми на кружок: зелёный — всё понятно, жёлтый — не всё понятно, красный — нужна помощь.</p>
+<div>
+<button class="check" id="r1">🟩 Всё понятно!</button>
+<button class="check" id="r2">🟨 Не всё понятно</button>
+<button class="check" id="r3">🟥 Нужна помощь</button>
+</div>
+<div class="msg" id="rmsg"></div>
+<h3>Домашнее задание</h3>
+<p>📝 Напиши «My healthy day» (60–80 слов): расскажи о своём дне с 4 наречиями частотности и добавь 5 правил здоровья с must / mustn't / can.</p>
+<p>⭐ Звёздочка: составь меню здорового дня для всей семьи (завтрак, обед, ужин) и объясни, почему оно сбалансированное — 3–4 предложения на английском ⭐</p>
+<p class="small">Молодцы! Eat well, feel good, look great! 👏</p>
+</div>
+
+</div>
+<script>
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});
+document.querySelectorAll(".panel").forEach(function(x){x.classList.remove("on")});
+t.classList.add("on");document.getElementById(t.dataset.p).classList.add("on");});});
+
+document.querySelectorAll(".dline").forEach(function(d){d.addEventListener("click",function(){
+var tr=d.querySelector(".tr");if(tr){tr.style.display=tr.style.display==="block"?"none":"block";}});});
+
+function say(w){var u=new SpeechSynthesisUtterance(w);u.lang="en-GB";u.rate=0.9;
+speechSynthesis.speak(u);setTimeout(function(){speechSynthesis.speak(u);},1700);}
+
+var WORDS=[["healthy","здоровый","Eat healthy food every day."],
+["unhealthy","нездоровый","Chips and cola are unhealthy."],
+["keep fit","держать себя в форме","I do sports to keep fit."],
+["balanced diet","сбалансированное питание","A balanced diet is good for you."],
+["junk food","вредная еда","Don't eat too much junk food."],
+["vitamins","витамины","Fruit is full of vitamins."],
+["energy","энергия","Breakfast gives you energy."],
+["exercise","упражнение, зарядка","Do morning exercises."],
+["routine","режим","My daily routine is simple."],
+["avoid","избегать","Avoid fizzy drinks."],
+["energetic","энергичный","After sport we feel energetic."],
+["get enough sleep","высыпаться","Children must get enough sleep."]];
+var wbox=document.getElementById("words");
+WORDS.forEach(function(w){var c=document.createElement("div");c.className="card";
+c.innerHTML="<span class=\"word\">"+w[0]+"</span><button class=\"snd\">🔊</button><div class=\"tr\"><b>"+w[1]+"</b><br><i>"+w[2]+"</i></div>";
+c.querySelector(".snd").addEventListener("click",function(e){e.stopPropagation();say(w[0]);});
+c.addEventListener("click",function(){var tr=c.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+wbox.appendChild(c);});
+
+var PAIRS=[["healthy","здоровый"],["junk food","вредная еда"],["vitamins","витамины"],["energy","энергия"],["exercise","упражнение"],["avoid","избегать"],["routine","режим"],["balanced diet","сбалансированное питание"]];
+var gEl=document.getElementById("game"),gmsg=document.getElementById("gmsg"),first=null,lock=false,matched=0;
+function buildGame(){gEl.innerHTML="";gmsg.textContent="";first=null;lock=false;matched=0;
+var tiles=[];PAIRS.forEach(function(p,i){tiles.push({t:p[0],id:i});tiles.push({t:p[1],id:i});});
+tiles.sort(function(){return Math.random()-0.5;});
+tiles.forEach(function(tl){var b=document.createElement("div");b.className="tile";b.textContent=tl.t;b.dataset.id=tl.id;
+b.addEventListener("click",function(){pick(b);});gEl.appendChild(b);});}
+function pick(b){if(lock||b.classList.contains("done")||b===first)return;
+b.classList.add("sel");
+if(!first){first=b;return;}
+if(first.dataset.id===b.dataset.id&&first.textContent!==b.textContent){
+first.classList.remove("sel");first.classList.add("done");b.classList.add("done");matched++;first=null;
+if(matched===PAIRS.length){gmsg.textContent="🎉 Отлично! Все 8 пар собраны! Great job!";}
+}else{lock=true;var f=first;first=null;setTimeout(function(){f.classList.remove("sel");b.classList.remove("sel");lock=false;},700);}}
+buildGame();
+document.getElementById("grestart").addEventListener("click",buildGame);
+
+var GAPS=[["I ___ wake up at 7 o'clock.","always"],
+["I ___ have porridge for breakfast.","usually"],
+["I ___ eat an apple at breaks.","sometimes"],
+["After school I ___ ride my bike in the park.","often"],
+["I ___ watch TV for a long time.","rarely"],
+["I ___ play computer games late at night.","never"]];
+var gapbox=document.getElementById("gaps");
+GAPS.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox.appendChild(row);});
+document.getElementById("gapcheck").addEventListener("click",function(){
+var ok=0;var inputs=gapbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg").textContent="Правильно: "+ok+" из "+GAPS.length+(ok===GAPS.length?" — превосходно! 🎉":"");});
+
+var SORT=[["apple 🍎","h"],["cola 🥤","j"],["carrots 🥕","h"],["sweets 🍬","j"],["milk 🥛","h"],["crisps 🍟","j"],["porridge 🥣","h"],["pizza 🍕","j"]];
+var sortbox=document.getElementById("sort");
+SORT.forEach(function(s){var row=document.createElement("div");row.className="sortrow";row.dataset.a=s[1];
+row.innerHTML="<b>"+s[0]+"</b> — <button class=\"smallbtn\" data-v=\"h\">🍎 Полезно</button><button class=\"smallbtn\" data-v=\"j\">🍔 Вредно</button> <span class=\"mark\"></span>";
+row.querySelectorAll(".smallbtn").forEach(function(b){b.addEventListener("click",function(){
+if(row.dataset.done)return;row.dataset.done="1";var m=row.querySelector(".mark");
+if(b.dataset.v===row.dataset.a){m.textContent="✓";m.style.color="#2e7d32";}
+else{m.textContent="✗";m.style.color="#c62828";}});});
+sortbox.appendChild(row);});
+document.getElementById("sortcheck").addEventListener("click",function(){
+var ok=0;var marks=sortbox.querySelectorAll(".mark");
+marks.forEach(function(m){if(m.textContent==="✓")ok++;});
+document.getElementById("sortmsg").textContent="Правильных ответов: "+ok+" из "+SORT.length+(ok===SORT.length?" — ты настоящий знаток здоровой еды! 🎉":"");});
+
+var GAPS2=[["You ___ wash your hands before meals.","must"],
+["You ___ eat too much sugar and junk food.","mustn't"],
+["You ___ play sports and games in the park.","can"],
+["You ___ drink fizzy drinks every day.","can't"],
+["I ___ get up early on school days.","have to"],
+["At weekends I ___ get up early — I can sleep more!","don't have to"]];
+var gapbox2=document.getElementById("gaps2");
+GAPS2.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox2.appendChild(row);});
+document.getElementById("gapcheck2").addEventListener("click",function(){
+var ok=0;var inputs=gapbox2.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg2").textContent="Правильно: "+ok+" из "+GAPS2.length+(ok===GAPS2.length?" — превосходно! 🎉":"");});
+
+var DLG=[["Doctor","Good morning! How can I help you?","Доброе утро! Чем могу помочь?"],
+["Pupil","Good morning, doctor. I often feel tired. What can I do?","Доброе утро, доктор. Я часто чувствую усталость. Что мне делать?"],
+["Doctor","Tell me about your day. What time do you get up?","Расскажи о своём дне. Во сколько ты встаёшь?"],
+["Pupil","I get up at seven o'clock and go to school.","Я встаю в семь часов и иду в школу."],
+["Doctor","Do you have breakfast every day?","Ты завтракаешь каждый день?"],
+["Pupil","Yes, I usually have porridge and tea.","Да, обычно я ем кашу и пью чай."],
+["Doctor","Good! Do you eat fruit and vegetables?","Хорошо! Ты ешь фрукты и овощи?"],
+["Pupil","Sometimes, but I love sweets and chips.","Иногда, но я люблю сладости и чипсы."],
+["Doctor","You must eat more fruit and you mustn't eat too many sweets.","Тебе нужно есть больше фруктов, и нельзя есть слишком много сладостей."],
+["Pupil","OK. What about sport?","Хорошо. А как насчёт спорта?"],
+["Doctor","You can ride your bike or play football every day. Exercise gives you energy!","Можешь кататься на велосипеде или играть в футбол каждый день. Зарядка даёт энергию!"],
+["Pupil","Thank you, doctor. I will follow your advice!","Спасибо, доктор. Я буду следовать вашему совету!"],
+["Doctor","And remember: go to bed early and get enough sleep.","И помни: ложись спать рано и высыпайся."]];
+var dbox=document.getElementById("dialogue");
+DLG.forEach(function(l){var d=document.createElement("div");d.className="dline";
+d.innerHTML="<span class=\"speaker\">"+l[0]+":</span> "+l[1]+"<div class=\"tr\">"+l[2]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+dbox.appendChild(d);});
+
+var SPEAK=["1. Why does the pupil visit the doctor?","2. What time does he get up?","3. What does he usually have for breakfast?","4. What does he love to eat?","5. What must he remember?"];
+var TRS=["Почему ученик пришёл к врачу?","Во сколько он встаёт?","Что он обычно ест на завтрак?","Что он любит есть?","Что он должен помнить?"];
+var spbox=document.getElementById("speak");
+SPEAK.forEach(function(s,i){var d=document.createElement("div");d.className="dline";d.innerHTML=s+"<div class=\"tr\">"+TRS[i]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+spbox.appendChild(d);});
+
+var QUIZ=[["Why does the pupil visit the doctor?","He often feels tired","He wants to play football","He has a birthday party"],
+["What does he usually have for breakfast?","porridge and tea","sweets and chips","cola and pizza"],
+["What does he love?","sweets and chips","fruit and vegetables","porridge and fish"],
+["What must he eat more of?","fruit","chips","crisps"],
+["What must he remember?","to go to bed early and get enough sleep","to watch TV all night","to drink cola every day"]];
+var qbox=document.getElementById("quiz"),qScore=0,qDone=0;
+QUIZ.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";qDone++;
+if(o===right){b.classList.add("ok");qScore++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(qDone===QUIZ.length){document.getElementById("qmsg").textContent="Результат: "+qScore+" из 5. "+(qScore===5?"Превосходно! Excellent!":"Хорошая работа, перечитай диалог ещё раз!");}
+});div.appendChild(b);});qbox.appendChild(div);});
+
+var SPQ=["1. Do you live a healthy life? Why?","2. What is your daily routine on school days?","3. What healthy food do you eat every day?","4. What junk food must you avoid?","5. What sports can you do after school?"];
+var SPTR=["Ты живёшь здоровой жизнью? Почему?","Каков твой режим дня в школьные дни?","Какую полезную еду ты ешь каждый день?","Какую вредную еду тебе нужно избегать?","Каким спортом ты можешь заниматься после школы?"];
+var sqbox=document.getElementById("speakq");
+SPQ.forEach(function(s,i){var d=document.createElement("div");d.className="dline";d.innerHTML=s+"<div class=\"tr\">"+SPTR[i]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+sqbox.appendChild(d);});
+
+document.querySelectorAll(".model .say").forEach(function(b){b.addEventListener("click",function(){
+var md=b.closest(".model");var d=md.querySelector(".desc").textContent;say(d);});});
+
+var msgs=["Ты настоящий чемпион здоровья! 🥦","Ещё чуть-чуть — и здоровый образ жизни покорён! 🥦","Спроси учителя — и всё получится! 🥦"];
+document.getElementById("r1").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[0];});
+document.getElementById("r2").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[1];});
+document.getElementById("r3").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[2];});
+</script>
+</body>
+</html>
