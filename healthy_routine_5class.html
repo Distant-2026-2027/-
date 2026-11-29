@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Английский язык, 5 класс — Здоровый образ жизни: мой распорядок дня</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Arial,sans-serif;background:#fdf6ec;color:#3d2c1e;line-height:1.55;font-size:16px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;border-radius:16px;padding:22px 24px;margin-bottom:14px;box-shadow:0 3px 10px rgba(230,126,34,.25)}
+header h1{font-size:25px;margin-bottom:6px}
+.meta{font-size:13px;opacity:.95}
+.badge{display:inline-block;background:#fff7d6;color:#b35c00;font-weight:700;border-radius:20px;padding:4px 14px;font-size:13px;margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{border:none;background:#fbe3c3;color:#a05a12;padding:8px 13px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:600}
+.tab.on{background:#e67e22;color:#fff}
+.panel{display:none;background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 2px 8px rgba(230,126,34,.12)}
+.panel.on{display:block}
+.panel h2{color:#c86a15;font-size:20px;margin-bottom:10px}
+.panel h3{color:#a05a12;font-size:16px;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+th,td{border:1px solid #efd9bd;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#fdf0dd;color:#a05a12}
+.card{background:#fdf9f2;border:2px solid #f3ddc0;border-radius:11px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.word{font-weight:700;color:#c86a15;font-size:18px}
+.snd{background:#ffd54f;border:none;border-radius:7px;padding:3px 10px;cursor:pointer;font-size:15px;margin-left:8px}
+.tr{display:none;color:#a05a12;margin-top:5px;font-size:14px}
+.hint{background:#fff7d6;border-left:4px solid #e0a800;padding:9px 13px;border-radius:0 9px 9px 0;margin:10px 0;font-size:14px}
+.dline{background:#fdf9f2;border:2px solid #f3ddc0;border-radius:10px;padding:9px 13px;margin:6px 0;cursor:pointer;font-size:15px}
+.speaker{font-weight:700;color:#2e86c1}
+.emo{font-size:24px;margin-right:6px}
+.model{background:#fdf9f2;border:2px solid #f0b26a;border-radius:12px;padding:13px 15px;margin:11px 0}
+.model h3{margin:0 0 4px}
+.say{background:#ffd54f;border:none;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:14px;font-weight:700;color:#a05a12;margin-top:6px}
+.fact{background:#fef3e0;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:14px;color:#a05a12}
+.quiz{margin:9px 0}
+.qbtn{display:block;width:100%;text-align:left;background:#fdf9f2;border:2px solid #efd9bd;border-radius:9px;padding:8px 12px;margin:5px 0;cursor:pointer;font-size:15px}
+.qbtn.ok{background:#d9f2d9;border-color:#4caf50}
+.qbtn.bad{background:#fde0dc;border-color:#e57373}
+.tile{display:inline-block;background:#fdf0dd;border:2px solid #f0b26a;border-radius:9px;padding:9px 12px;margin:4px;cursor:pointer;font-size:15px;font-weight:700;min-width:110px;text-align:center}
+.tile.sel{background:#ffd54f;border-color:#d09500}
+.tile.done{background:#d9f2d9;border-color:#4caf50;cursor:default;opacity:.8}
+.gap{width:150px;border:1px solid #f0b26a;border-radius:7px;padding:5px 8px;font-size:14px;margin:4px}
+.check{background:#e67e22;color:#fff;border:none;border-radius:9px;padding:9px 18px;cursor:pointer;font-size:15px;font-weight:700;margin-top:8px}
+.mark{font-weight:700;margin-left:6px}
+.msg{color:#2e7d32;font-weight:700;margin-top:8px;font-size:15px}
+ul{margin:6px 0 6px 22px}
+li{margin:4px 0}
+.small{font-size:13px;color:#8a6d4e}
+.bank{background:#fff7d6;border:1px dashed #d0a600;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:15px;font-weight:600}
+.clock{display:inline-block;background:#fdf0dd;border:2px solid #f0b26a;border-radius:12px;padding:10px 14px;margin:5px;text-align:center;min-width:150px;cursor:pointer}
+.clock .t{font-size:20px;font-weight:700;color:#c86a15}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>⏰ Английский язык • 5 класс</h1>
+<div style="font-size:20px;font-weight:600">Здоровый образ жизни: мой распорядок дня</div>
+<div class="meta">Spotlight 5 • Module 6 «Round the clock» • 6a «Wake up!», 6b «At work», 6c «Weekends» • ФГОС ООО и ФРП • урок-обобщение</div>
+<div class="badge">⏱ 40 минут • повторяем и обобщаем</div>
+</header>
+
+<div class="tabs">
+<button class="tab on" data-p="p1">Цели и задачи</button>
+<button class="tab" data-p="p2">Ход урока</button>
+<button class="tab" data-p="p3">Разминка</button>
+<button class="tab" data-p="p4">Новые слова</button>
+<button class="tab" data-p="p5">Игра: пары</button>
+<button class="tab" data-p="p6">Который час?</button>
+<button class="tab" data-p="p7">Мой день</button>
+<button class="tab" data-p="p8">Здоровые правила</button>
+<button class="tab" data-p="p9">Диалог: выходной Лизы</button>
+<button class="tab" data-p="p10">Итоги</button>
+</div>
+
+<div class="panel on" id="p1">
+<h2>Цели и задачи урока</h2>
+<h3>Цель</h3>
+<p>Обобщить материал Module 6: научиться рассказывать о своём распорядке дня, называть время по-английски и объяснять, какие привычки полезны для здоровья.</p>
+<h3>Задачи</h3>
+<ul>
+<li><b>Обучающие:</b> повторить лексику «Распорядок дня»; закрепить время (o&#39;clock, half past, quarter past, quarter to) и предлоги at/in; отработать Present Simple, наречия частотности и Present Continuous для действий «сейчас».</li>
+<li><b>Развивающие:</b> развивать умения диалогической речи, аудирования и языковой догадки.</li>
+<li><b>Воспитательные:</b> формировать ценностное отношение к здоровью: правильный режим дня, завтрак, спорт и достаточный сон.</li>
+</ul>
+<h3>Планируемые результаты</h3>
+<table>
+<tr><th>Предметные</th><th>Метапредметные</th><th>Личностные</th></tr>
+<tr><td>Называет время по-английски; рассказывает о распорядке дня с наречиями частотности и предлогами at/in; различает Present Simple и Present Continuous</td><td>Сравнивает свой день с образцом, проверяет себя по ключам, строит вопросы о времени</td><td>Понимает ценность режима дня и здоровых привычек, бережёт своё здоровье</td></tr>
+</table>
+<p class="small"><b>Оборудование:</b> компьютер/телефон с браузером, проектор (по возможности), учебник Spotlight 5 (Module 6, стр. 74–83).</p>
+</div>
+
+<div class="panel" id="p2">
+<h2>Ход урока</h2>
+<table>
+<tr><th>Этап</th><th>Время</th><th>Деятельность учителя</th><th>Деятельность учеников</th></tr>
+<tr><td>Организационный момент</td><td>2 мин</td><td>Приветствует, объявляет тему и план</td><td>Приветствуют, включаются в работу</td></tr>
+<tr><td>Речевая разминка</td><td>3 мин</td><td>Задаёт вопросы по вкладке «Разминка»</td><td>Отвечают цепочкой с опорами</td></tr>
+<tr><td>Повторение лексики</td><td>6 мин</td><td>Открывает вкладку «Новые слова»</td><td>Слушают, повторяют хором и индивидуально</td></tr>
+<tr><td>Лексическая игра</td><td>5 мин</td><td>Организует игру «Пары»</td><td>Играют индивидуально или в парах</td></tr>
+<tr><td>Время и предлоги (6a)</td><td>8 мин</td><td>Разбирает часы, o&#39;clock/half past/quarter, предлоги at и in</td><td>Называют время, вставляют предлоги</td></tr>
+<tr><td>Мой день (Present Simple)</td><td>7 мин</td><td>Читает образец, разбирает наречия частотности</td><td>Вставляют слова, составляют свой день</td></tr>
+<tr><td>Что сейчас? (6b)</td><td>4 мин</td><td>Разбирает Present Continuous</td><td>Выбирают время, проверяют</td></tr>
+<tr><td>Диалог и ролевая игра</td><td>3 мин</td><td>Читает диалог по ролям</td><td>Читают по ролям, проходят викторину</td></tr>
+<tr><td>Рефлексия и домашнее задание</td><td>2 мин</td><td>Проводит рефлексию, объясняет домашку</td><td>Оценивают работу, записывают задание</td></tr>
+</table>
+<p class="small"><b>Если урок 45 минут:</b> добавьте ролевую игру «Интервью с героем» (как в упр. 5, стр. 77 — интервью с Ларой Крофт) из вкладки «Диалог».</p>
+</div>
+
+<div class="panel" id="p3">
+<h2>Разминка — 4 вопроса цепочкой</h2>
+<p class="small">Нажмите на вопрос — откроется перевод и опора. Отвечайте по цепочке.</p>
+<div class="dline"><span class="emo">⏰</span>1. What time do you get up in the morning?<div class="tr">Во сколько ты встаёшь утром? (Опора: I get up at 7 o&#39;clock.)</div></div>
+<div class="dline"><span class="emo">🥣</span>2. What do you have for breakfast?<div class="tr">Что ты ешь на завтрак? (Опора: I have porridge and a cup of tea.)</div></div>
+<div class="dline"><span class="emo">🚶</span>3. How do you go to school?<div class="tr">Как ты добираешься в школу? (Опора: I walk to school. I often go jogging in the morning.)</div></div>
+<div class="dline"><span class="emo">🌙</span>4. What time do you go to bed?<div class="tr">Во сколько ты ложишься спать? (Опора: I usually go to bed at 10 o&#39;clock.)</div></div>
+</div>
+
+<div class="panel" id="p4">
+<h2>Новые слова — 12 карточек со звучкой</h2>
+<p class="small">Нажмите кнопку 🔊 — слово прозвучит дважды. Нажмите на карточку — откроются перевод и пример.</p>
+<div id="words"></div>
+<div class="hint">💡 Лексика модуля: get up — вставать; have breakfast — завтракать; go jogging — идти на пробежку; have lunch — обедать; do the shopping — делать покупки; do homework — делать домашнюю работу; eat dinner — ужинать; go to bed — идти спать. Полезные привычки: do morning exercises — делать зарядку; get enough sleep — высыпаться; spend time outdoors — гулять на улице.</div>
+</div>
+
+<div class="panel" id="p5">
+<h2>Игра: собери пары</h2>
+<p class="small">Откройте две плитки: слово и его перевод. Совпали — станут зелёными. Все 8 пар — победа!</p>
+<div id="game"></div>
+<div class="msg" id="gmsg"></div>
+<button class="check" id="grestart">Начать заново</button>
+</div>
+
+<div class="panel" id="p6">
+<h2>Который час? — время и предлоги (6a)</h2>
+<p class="small">Нажмите на карточку с часами — откроется ответ и перевод.</p>
+<div id="clocks"></div>
+<table>
+<tr><th>Как сказать</th><th>Пример</th></tr>
+<tr class="dline"><td>o&#39;clock — ровно</td><td>It&#39;s 7 o&#39;clock.<div class="tr">7 часов ровно.</div></td></tr>
+<tr class="dline"><td>quarter past — четверть после</td><td>It&#39;s a quarter past 6.<div class="tr">Четверть седьмого (6:15).</div></td></tr>
+<tr class="dline"><td>half past — половина после</td><td>It&#39;s half past 5.<div class="tr">Половина шестого (5:30).</div></td></tr>
+<tr class="dline"><td>quarter to — без четверти</td><td>It&#39;s a quarter to 4.<div class="tr">Без четверти четыре (3:45).</div></td></tr>
+</table>
+<h3>Предлоги времени: at и in</h3>
+<table>
+<tr><th>Предлог</th><th>Когда</th><th>Пример</th></tr>
+<tr class="dline"><td>at</td><td>с точным временем и at night</td><td>at 7 o&#39;clock · at midnight<div class="tr">в 7 часов · в полночь</div></td></tr>
+<tr class="dline"><td>in</td><td>с частями дня</td><td>in the morning · in the afternoon · in the evening<div class="tr">утром · днём · вечером</div></td></tr>
+</table>
+<div class="bank">Слова для вставки: at • in • at • in • at • in</div>
+<div id="gaps"></div>
+<button class="check" id="gapcheck">Проверить</button>
+<div class="msg" id="gapmsg"></div>
+<div class="hint">💡 Как спросить время: Excuse me, what&#39;s the time, please? — Извините, который час? Have you got the time, please? — Не подскажете, который час?</div>
+</div>
+
+<div class="panel" id="p7">
+<h2>Мой день — Present Simple и наречия</h2>
+<div class="model">
+<h3>Распорядок дня Лары Крофт (упр. 4–5, стр. 77)</h3>
+<div class="desc">Lara Croft always gets up at 7 o&#39;clock and gets dressed. She goes jogging and works out in the gym. She has a big breakfast at about a quarter to nine. Then she sometimes goes shopping with her friends or works on her computer. In the afternoon she usually eats lunch at about quarter past one. Her father often visits her. In the evening she usually practises kickboxing, has dinner and then she relaxes. She reads a good book or goes to bed.</div>
+<button class="say">🔊 Listen</button>
+<div class="fact">💡 Лара Крофт — сильная женщина-археолог из известной игры. Её день: подъём в 7:00, пробежка и тренажёрный зал, большой завтрак в 8:45, обед в 13:15, вечером — кикбоксинг, ужин и книга. Спорт каждый день — вот секрет её энергии!</div>
+</div>
+<h3>Наречия частотности</h3>
+<table>
+<tr><th>Наречие</th><th>Как часто?</th><th>Пример</th></tr>
+<tr class="dline"><td>always</td><td>всегда</td><td>I always make my bed.<div class="tr">Я всегда застилаю кровать.</div></td></tr>
+<tr class="dline"><td>usually</td><td>обычно</td><td>I usually have breakfast at 8.<div class="tr">Обычно я завтракаю в 8.</div></td></tr>
+<tr class="dline"><td>often</td><td>часто</td><td>I often play with my friends.<div class="tr">Я часто играю с друзьями.</div></td></tr>
+<tr class="dline"><td>sometimes</td><td>иногда</td><td>I sometimes watch TV.<div class="tr">Иногда я смотрю телевизор.</div></td></tr>
+<tr class="dline"><td>never</td><td>никогда</td><td>I never go to bed late.<div class="tr">Я никогда не ложусь поздно.</div></td></tr>
+</table>
+<div class="bank">Слова для вставки: gets up • at • in • usually • sometimes • never</div>
+<div id="gaps2"></div>
+<button class="check" id="gapcheck2">Проверить</button>
+<div class="msg" id="gapmsg2"></div>
+<div class="hint">💡 Памятка: Present Simple — то, что мы делаем каждый день (I get up, he gets up — после he/she/it добавляем -s). Наречие частотности стоит перед глаголом: I usually walk. Предлог at — с временем, in — с частями дня. А Present Continuous — то, что происходит сейчас (I am doing my homework now).</div>
+</div>
+
+<div class="panel" id="p8">
+<h2>Что сейчас? Present Simple или Continuous (6b)</h2>
+<p class="small">Выберите правильную форму в каждом предложении.</p>
+<div id="gq"></div>
+<button class="check" id="gcheck">Проверить</button>
+<div class="msg" id="gmsg2"></div>
+<h3>Здоровые привычки — правила дня</h3>
+<div id="health"></div>
+<button class="check" id="hcheck">Проверить</button>
+<div class="msg" id="hmsg"></div>
+<div class="hint">💡 Памятка: Present Simple — каждый день (She works out in the gym). Present Continuous — прямо сейчас (Look! She is running). Signal words: now, Look!, at the moment — это Present Continuous!</div>
+</div>
+
+<div class="panel" id="p9">
+<h2>Диалог: выходной Лизы (6c)</h2>
+<p class="small">Нажмите на реплику — откроется перевод. Потом читайте по ролям!</p>
+<div id="dialogue"></div>
+<p class="small"><b>Ролевая игра «Интервью»:</b> один из вас — звезда (как Лара Крофт), второй — журналист. Журналист задаёт 5 вопросов о дне звезды, звезда отвечает со временем и наречиями. Потом поменяйтесь ролями!</p>
+<h3>Вопросы интервью</h3>
+<div id="speak"></div>
+<h3>Викторина по диалогу</h3>
+<div id="quiz"></div>
+<div class="msg" id="qmsg"></div>
+</div>
+
+<div class="panel" id="p10">
+<h2>Итоги урока</h2>
+<h3>Теперь я могу…</h3>
+<ul>
+<li> ⏰ сказать и спросить время по-английски (It&#39;s half past 5);</li>
+<li> 📅 рассказать о своём распорядке дня с предлогами at и in;</li>
+<li> 🔁 употреблять наречия частотности: always, usually, often, sometimes, never;</li>
+<li> 💪 объяснять, какие привычки полезны для здоровья.</li>
+</ul>
+<h3>Рефлексия: солнце дня</h3>
+<p class="small">Нажми на кружок: зелёный — всё понятно, жёлтый — не всё понятно, красный — нужна помощь.</p>
+<div>
+<button class="check" id="r1">🟩 Всё понятно!</button>
+<button class="check" id="r2">🟨 Не всё понятно</button>
+<button class="check" id="r3">🟥 Нужна помощь</button>
+</div>
+<div class="msg" id="rmsg"></div>
+<h3>Домашнее задание</h3>
+<p>📝 Напиши «My day» (60 слов): расскажи о своём распорядке дня — используй наречия частотности, предлоги at и in и укажи части дня (in the morning, in the afternoon, in the evening).</p>
+<p>⭐ Звёздочка: сделай «солнечные часы» — проект из учебника (упр. 3, стр. 83): прочитай инструкцию What you need и How to make it, сделай часы дома и напиши на английском, что нужно для проекта ⭐</p>
+<p class="small">Молодцы! Excellent job today! 👏</p>
+</div>
+
+</div>
+<script>
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});
+document.querySelectorAll(".panel").forEach(function(x){x.classList.remove("on")});
+t.classList.add("on");document.getElementById(t.dataset.p).classList.add("on");});});
+
+document.querySelectorAll(".dline").forEach(function(d){d.addEventListener("click",function(){
+var tr=d.querySelector(".tr");if(tr){tr.style.display=tr.style.display==="block"?"none":"block";}});});
+
+function say(w){var u=new SpeechSynthesisUtterance(w);u.lang="en-GB";u.rate=0.9;
+speechSynthesis.speak(u);setTimeout(function(){speechSynthesis.speak(u);},1700);}
+
+var WORDS=[["get up","вставать","I get up at 7 o&#39;clock."],
+["have breakfast","завтракать","I have breakfast in the kitchen."],
+["go jogging","идти на пробежку","She goes jogging every morning."],
+["go to school","идти в школу","We go to school at half past 8."],
+["have lunch","обедать","I usually have lunch at 1 o&#39;clock."],
+["do homework","делать домашнюю работу","I do my homework in the afternoon."],
+["do the shopping","делать покупки","We do the shopping at weekends."],
+["eat dinner","ужинать","We eat dinner at 7 o&#39;clock."],
+["go to bed","идти спать","Children must go to bed early."],
+["wake up","просыпаться","I wake up at 7 o&#39;clock in the morning."],
+["brush my teeth","чистить зубы","I brush my teeth every morning."],
+["get dressed","одеваться","She gets dressed and goes jogging."]];
+var wbox=document.getElementById("words");
+WORDS.forEach(function(w){var c=document.createElement("div");c.className="card";
+c.innerHTML="<span class=\"word\">"+w[0]+"</span><button class=\"snd\">🔊</button><div class=\"tr\"><b>"+w[1]+"</b><br><i>"+w[2]+"</i></div>";
+c.querySelector(".snd").addEventListener("click",function(e){e.stopPropagation();say(w[0]);});
+c.addEventListener("click",function(){var tr=c.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+wbox.appendChild(c);});
+
+var PAIRS=[["get up","вставать"],["have breakfast","завтракать"],["have lunch","обедать"],["go to bed","идти спать"],["wake up","просыпаться"],["do homework","делать уроки"],["get dressed","одеваться"],["always","всегда"]];
+var gEl=document.getElementById("game"),gmsg=document.getElementById("gmsg"),first=null,lock=false,matched=0;
+function buildGame(){gEl.innerHTML="";gmsg.textContent="";first=null;lock=false;matched=0;
+var tiles=[];PAIRS.forEach(function(p,i){tiles.push({t:p[0],id:i});tiles.push({t:p[1],id:i});});
+tiles.sort(function(){return Math.random()-0.5;});
+tiles.forEach(function(tl){var b=document.createElement("div");b.className="tile";b.textContent=tl.t;b.dataset.id=tl.id;
+b.addEventListener("click",function(){pick(b);});gEl.appendChild(b);});}
+function pick(b){if(lock||b.classList.contains("done")||b===first)return;
+b.classList.add("sel");
+if(!first){first=b;return;}
+if(first.dataset.id===b.dataset.id&&first.textContent!==b.textContent){
+first.classList.remove("sel");first.classList.add("done");b.classList.add("done");matched++;first=null;
+if(matched===PAIRS.length){gmsg.textContent="🎉 Отлично! Все 8 пар собраны! Great job!";}
+}else{lock=true;var f=first;first=null;setTimeout(function(){f.classList.remove("sel");b.classList.remove("sel");lock=false;},700);}}
+buildGame();
+document.getElementById("grestart").addEventListener("click",buildGame);
+
+var CLOCKS=[["It&#39;s 3 o&#39;clock","3 часа ровно"],["It&#39;s a quarter past 6","четверть седьмого (6:15)"],["It&#39;s half past 5","половина шестого (5:30)"],["It&#39;s a quarter to 4","без четверти четыре (3:45)"],["It&#39;s half past 9","половина десятого (9:30)"],["It&#39;s a quarter to 7","без четверти семь (6:45)"]];
+var cbox=document.getElementById("clocks");
+CLOCKS.forEach(function(c){var el=document.createElement("div");el.className="clock";
+el.innerHTML="<div class=\"t\">🕐 "+c[0]+"</div><div class=\"tr\">"+c[1]+"</div>";
+el.addEventListener("click",function(){var tr=el.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+cbox.appendChild(el);});
+
+var GAPS=[["I get up ___ 7 o&#39;clock.","at"],
+["___ the morning I have breakfast.","In"],
+["We go to school ___ half past 8.","at"],
+["___ the afternoon I do my homework.","In"],
+["Lara practises kickboxing ___ 6 o&#39;clock.","at"],
+["I read a book ___ the evening.","in"]];
+var gapbox=document.getElementById("gaps");
+GAPS.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" style=\"width:80px\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox.appendChild(row);});
+document.getElementById("gapcheck").addEventListener("click",function(){
+var ok=0;var inputs=gapbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a.toLowerCase()){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg").textContent="Правильно: "+ok+" из "+GAPS.length+(ok===GAPS.length?" — превосходно! 🎉":"");});
+
+var GAPS2=[["Lara ___ at 7 o&#39;clock and gets dressed.","gets up"],
+["She has breakfast ___ a quarter to nine.","at"],
+["___ the afternoon she usually eats lunch.","In"],
+["She ___ goes shopping with her friends.","sometimes"],
+["She ___ practises kickboxing in the evening.","usually"],
+["She ___ goes to bed late — she reads a book first.","never"]];
+var gapbox2=document.getElementById("gaps2");
+GAPS2.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox2.appendChild(row);});
+document.getElementById("gapcheck2").addEventListener("click",function(){
+var ok=0;var inputs=gapbox2.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a.toLowerCase()){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg2").textContent="Правильно: "+ok+" из "+GAPS2.length+(ok===GAPS2.length?" — превосходно! 🎉":"");});
+
+var GQ=[["Look! Lara ___ the gym now.",["is working out","works out"],"is working out"],
+["Every morning she ___ jogging.",["goes","is going"],"goes"],
+["We ___ breakfast at the moment.",["are having","have"],"are having"],
+["My sister ___ to bed at 10 o&#39;clock every day.",["goes","is going"],"goes"],
+["The children ___ computer games now.",["are playing","play"],"are playing"],
+["I usually ___ my homework in the afternoon.",["do","am doing"],"do"]];
+var gqbox=document.getElementById("gq");
+GQ.forEach(function(g,ix){var div=document.createElement("div");div.className="q";
+div.innerHTML=(ix+1)+". "+g[0]+"<br>";
+var s=document.createElement("select");s.className="gap";s.dataset.a=g[2];
+s.innerHTML="<option value=\"\">— выберите —</option>"+g[1].map(function(o){return "<option>"+o+"</option>";}).join("");
+div.appendChild(s);gqbox.appendChild(div);});
+document.getElementById("gcheck").addEventListener("click",function(){
+var ok=0;var sels=gqbox.querySelectorAll("select");
+sels.forEach(function(s){if(s.value===s.dataset.a){ok++;s.style.borderColor="#4caf50";}else{s.style.borderColor="#c62828";}});
+document.getElementById("gmsg2").textContent="Правильно: "+ok+" из "+GQ.length+(ok===GQ.length?" — превосходно! 🎉":"");});
+
+var HEALTH=[["You ___ eat breakfast every morning — it gives you energy!","must"],
+["You ___ eat too many sweets and crisps.","mustn&#39;t"],
+["You ___ go jogging or walk to school — exercise is good for you.","can"],
+["You ___ go to bed very late on school days.","mustn&#39;t"],
+["You ___ wash your hands before meals.","must"],
+["At weekends you ___ get up early — you can sleep more!","don&#39;t have to"]];
+var hbox=document.getElementById("health");
+HEALTH.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+hbox.appendChild(row);});
+document.getElementById("hcheck").addEventListener("click",function(){
+var ok=0;var inputs=hbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+var v=i.value.trim().toLowerCase().replace("'","");var a=i.dataset.a.replace("'","");
+if(v===a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("hmsg").textContent="Правильно: "+ok+" из "+HEALTH.length+(ok===HEALTH.length?" — ты настоящий чемпион здоровья! 🎉":"");});
+
+var DLG=[["Kate","Hi, Liza! What time do you wake up at the weekend?","Привет, Лиза! Во сколько ты просыпаешься в выходные?"],
+["Liza","I usually wake up at 9 o&#39;clock. I never wake up early on Sundays!","Обычно я просыпаюсь в 9. По воскресеньям я никогда не встаю рано!"],
+["Kate","Lucky you! What do you do then?","Везение! А что ты делаешь потом?"],
+["Liza","I have breakfast with my family. We eat pancakes and drink tea.","Я завтракаю с семьёй. Мы едим блины и пьём чай."],
+["Kate","Do you do any sports?","Ты занимаешься спортом?"],
+["Liza","Yes! In the afternoon I go jogging in the park with my dad.","Да! Днём я бегаю в парке с папой."],
+["Kate","What time is your lunch?","Во сколько у тебя обед?"],
+["Liza","At about half past 1. Then I do my homework.","Около половины второго. Потом я делаю уроки."],
+["Kate","Do you watch TV in the evening?","Ты смотришь телевизор вечером?"],
+["Liza","Sometimes. But I always read a book before I go to bed.","Иногда. Но я всегда читаю книгу перед сном."],
+["Kate","You are a very healthy girl!","Ты очень здоровая девочка!"],
+["Liza","Thank you! A healthy day makes me happy!","Спасибо! Здоровый день делает меня счастливой!"]];
+var dbox=document.getElementById("dialogue");
+DLG.forEach(function(l){var d=document.createElement("div");d.className="dline";
+d.innerHTML="<span class=\"speaker\">"+l[0]+":</span> "+l[1]+"<div class=\"tr\">"+l[2]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+dbox.appendChild(d);});
+
+var SPEAK=["1. What time do you get up?","2. What do you do in the morning?","3. What time do you have lunch?","4. Do you do any sports?","5. What do you do in the evening?"];
+var TRS=["Во сколько ты встаёшь?","Что ты делаешь утром?","Во сколько у тебя обед?","Ты занимаешься спортом?","Что ты делаешь вечером?"];
+var spbox=document.getElementById("speak");
+SPEAK.forEach(function(s,i){var d=document.createElement("div");d.className="dline";d.innerHTML=s+"<div class=\"tr\">"+TRS[i]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+spbox.appendChild(d);});
+
+var QUIZ=[["What time does Liza usually wake up at the weekend?","at 9 o&#39;clock","at 7 o&#39;clock","at half past 8"],
+["What do they eat for breakfast?","pancakes and tea","porridge and juice","sweets and cola"],
+["When does Liza go jogging?","in the afternoon","in the morning","at night"],
+["What time is her lunch?","at about half past 1","at a quarter to 9","at 10 o&#39;clock"],
+["What does Liza always do before bed?","she reads a book","she watches TV","she plays games"]];
+var qbox=document.getElementById("quiz"),qScore=0,qDone=0;
+QUIZ.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";qDone++;
+if(o===right){b.classList.add("ok");qScore++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(qDone===QUIZ.length){document.getElementById("qmsg").textContent="Результат: "+qScore+" из 5. "+(qScore===5?"Превосходно! Excellent!":"Хорошая работа, перечитай диалог ещё раз!");}
+});div.appendChild(b);});qbox.appendChild(div);});
+
+document.querySelectorAll(".model .say").forEach(function(b){b.addEventListener("click",function(){
+var md=b.closest(".model");var d=md.querySelector(".desc").textContent;say(d);});});
+
+var msgs=["Ты настоящий чемпион здорового дня! ⏰","Ещё чуть-чуть — и твой день будет идеально здоровым! ⏰","Спроси учителя — и всё получится! ⏰"];
+document.getElementById("r1").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[0];});
+document.getElementById("r2").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[1];});
+document.getElementById("r3").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[2];});
+</script>
+</body>
+</html>
