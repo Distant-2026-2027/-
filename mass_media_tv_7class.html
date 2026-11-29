@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Английский язык, 7 класс — Средства массовой информации: телевидение</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Arial,sans-serif;background:#eef1f8;color:#20243a;line-height:1.55;font-size:16px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#1a2a5e,#3949ab 60%,#5c6bc0);color:#fff;border-radius:14px;padding:22px 24px;margin-bottom:14px}
+header h1{font-size:25px;margin-bottom:6px}
+.meta{font-size:13px;opacity:.93}
+.badge{display:inline-block;background:#ffd54f;color:#1a2a5e;font-weight:700;border-radius:20px;padding:4px 14px;font-size:13px;margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{border:none;background:#d9def0;color:#1a2a5e;padding:8px 13px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:600}
+.tab.on{background:#1a2a5e;color:#fff}
+.panel{display:none;background:#fff;border-radius:12px;padding:20px 22px;box-shadow:0 2px 8px rgba(26,42,94,.1)}
+.panel.on{display:block}
+.panel h2{color:#1a2a5e;font-size:20px;margin-bottom:10px}
+.panel h3{color:#3949ab;font-size:16px;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+th,td{border:1px solid #ccd2e8;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#e8ebf6;color:#1a2a5e}
+.card{background:#f7f8fc;border:2px solid #d9def0;border-radius:11px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.word{font-weight:700;color:#1a2a5e;font-size:18px}
+.snd{background:#ffd54f;border:none;border-radius:7px;padding:3px 10px;cursor:pointer;font-size:15px;margin-left:8px}
+.tr{display:none;color:#3949ab;margin-top:5px;font-size:14px}
+.hint{background:#fff7d6;border-left:4px solid #e0a800;padding:9px 13px;border-radius:0 9px 9px 0;margin:10px 0;font-size:14px}
+.dline{background:#f7f8fc;border:2px solid #d9def0;border-radius:10px;padding:9px 13px;margin:6px 0;cursor:pointer;font-size:15px}
+.speaker{font-weight:700;color:#c2185b}
+.emo{font-size:24px;margin-right:6px}
+.quiz{margin:9px 0}
+.qbtn{display:block;width:100%;text-align:left;background:#f7f8fc;border:2px solid #ccd2e8;border-radius:9px;padding:8px 12px;margin:5px 0;cursor:pointer;font-size:15px}
+.qbtn.ok{background:#d9f2d9;border-color:#4caf50}
+.qbtn.bad{background:#fde0dc;border-color:#e57373}
+.tile{display:inline-block;background:#e8ebf6;border:2px solid #9fa8da;border-radius:9px;padding:9px 12px;margin:4px;cursor:pointer;font-size:15px;font-weight:700;min-width:110px;text-align:center}
+.tile.sel{background:#ffd54f;border-color:#d09500}
+.tile.done{background:#d9f2d9;border-color:#4caf50;cursor:default;opacity:.8}
+.gap{width:160px;border:1px solid #9fa8da;border-radius:7px;padding:5px 8px;font-size:14px;margin:4px}
+.check{background:#1a2a5e;color:#fff;border:none;border-radius:9px;padding:9px 18px;cursor:pointer;font-size:15px;font-weight:700;margin-top:8px}
+.mark{font-weight:700;margin-left:6px}
+.msg{color:#2e7d32;font-weight:700;margin-top:8px;font-size:15px}
+ul{margin:6px 0 6px 22px}
+li{margin:4px 0}
+.small{font-size:13px;color:#5a6480}
+.bank{background:#fff7d6;border:1px dashed #d0a600;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:15px;font-weight:600}
+.screen{background:#1a2a5e;color:#fff;border-radius:12px;padding:14px 16px;margin:11px 0;box-shadow:inset 0 0 30px rgba(0,0,0,.35)}
+.screen h3{color:#ffd54f;margin:0 0 6px}
+.screen .say{background:#ffd54f;border:none;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:14px;font-weight:700;color:#1a2a5e;margin-top:8px}
+.pron{display:inline-block;background:#e8ebf6;border:2px solid #9fa8da;border-radius:10px;padding:8px 12px;margin:4px;font-size:15px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>📺 Английский язык • 7 класс</h1>
+<div style="font-size:20px;font-weight:600">Средства массовой информации: телевидение</div>
+<div class="meta">Spotlight 7 • Module 4 «In the news» • English in Use 4 «Deciding what to watch» (стр. 42) • ФГОС ООО и ФРП</div>
+<div class="badge">⏱ 40 минут</div>
+</header>
+
+<div class="tabs">
+<button class="tab on" data-p="p1">Цели и задачи</button>
+<button class="tab" data-p="p2">Ход урока</button>
+<button class="tab" data-p="p3">Разминка</button>
+<button class="tab" data-p="p4">Новые слова</button>
+<button class="tab" data-p="p5">Игра: пары</button>
+<button class="tab" data-p="p6">Мир СМИ</button>
+<button class="tab" data-p="p7">Deciding what to watch</button>
+<button class="tab" data-p="p8">Грамматика</button>
+<button class="tab" data-p="p9">Ролевая игра</button>
+<button class="tab" data-p="p10">Итоги</button>
+</div>
+
+<div class="panel on" id="p1">
+<h2>Цели и задачи урока</h2>
+<h3>Цель</h3>
+<p>Научиться говорить о телевизионных передачах на английском языке: называть жанры программ, выбирать, что посмотреть, и давать рекомендации.</p>
+<h3>Задачи</h3>
+<ul>
+<li><b>Обучающие:</b> ввести лексику «СМИ и телепередачи»; отработать фразы выбора программ (What&#39;s on tonight?, I&#39;d rather watch…); закрепить Past Continuous и словообразование с -able, -ible, -ent.</li>
+<li><b>Развивающие:</b> развивать умения диалогической речи (диалог-обмен мнениями), языковой догадки и фонематического слуха.</li>
+<li><b>Воспитательные:</b> формировать информационную культуру, уважение к разным вкусам и толерантность.</li>
+</ul>
+<h3>Планируемые результаты</h3>
+<table>
+<tr><th>Предметные</th><th>Метапредметные</th><th>Личностные</th></tr>
+<tr><td>Называет жанры телепередач; ведёт диалог-обмен мнениями о выборе программ; употребляет Past Continuous и прилагательные с -able/-ible/-ent</td><td>Сравнивает вкусы, аргументирует выбор, работает в паре</td><td>Развивает информационную культуру, толерантность к разным вкусам</td></tr>
+</table>
+<p class="small"><b>Оборудование:</b> компьютер/телефон с браузером, проектор (по возможности), учебник Spotlight 7 (стр. 36–42).</p>
+</div>
+
+<div class="panel" id="p2">
+<h2>Ход урока</h2>
+<table>
+<tr><th>Этап</th><th>Время</th><th>Деятельность учителя</th><th>Деятельность учеников</th></tr>
+<tr><td>Организационный момент</td><td>2 мин</td><td>Приветствует, объявляет тему и план</td><td>Приветствуют, включаются в работу</td></tr>
+<tr><td>Речевая разминка</td><td>3 мин</td><td>Задаёт вопросы по вкладке «Разминка»</td><td>Отвечают цепочкой с опорами</td></tr>
+<tr><td>Введение новой лексики</td><td>7 мин</td><td>Открывает вкладку «Новые слова», слушает произношение</td><td>Слушают, повторяют хором и индивидуально</td></tr>
+<tr><td>Лексическая игра</td><td>5 мин</td><td>Организует игру «Пары»</td><td>Играют индивидуально или в парах</td></tr>
+<tr><td>Мир СМИ</td><td>6 мин</td><td>Разбирает жанры программ, организует угадывание</td><td>Читают описания, угадывают жанры</td></tr>
+<tr><td>English in Use 4</td><td>7 мин</td><td>Читает диалог «Выбираем, что посмотреть», отрабатывает фразы</td><td>Читают по ролям, отрабатывают фразы</td></tr>
+<tr><td>Грамматика: Past Continuous</td><td>5 мин</td><td>Разбирает таблицу, ведёт задания</td><td>Вставляют глаголы, проверяют</td></tr>
+<tr><td>Ролевая игра</td><td>3 мин</td><td>Организует «Что посмотреть вечером»</td><td>Составляют диалоги в парах</td></tr>
+<tr><td>Рефлексия и домашнее задание</td><td>2 мин</td><td>Проводит рефлексию, объясняет домашку</td><td>Оценивают работу, записывают задание</td></tr>
+</table>
+<p class="small"><b>Если урок 45 минут:</b> добавьте фонетическую зарядку из English in Use 4 — звуки /e/, /æ/, /eə/ (fairy, fare, dairy, care, carry, cat, tell, pet) и опрос «Какой канал любит твой класс?»</p>
+</div>
+
+<div class="panel" id="p3">
+<h2>Разминка — 4 вопроса цепочкой</h2>
+<p class="small">Нажмите на вопрос — откроется перевод и опора. Отвечайте по цепочке.</p>
+<div class="dline"><span class="emo">📺</span>1. Do you watch TV every day?<div class="tr">Ты смотришь телевизор каждый день? (Опора: Yes, I do. I usually watch TV in the evening for an hour.)</div></div>
+<div class="dline"><span class="emo">🎬</span>2. What TV programmes do you like?<div class="tr">Какие передачи ты любишь? (Опора: I like documentaries and chat shows because they are interesting.)</div></div>
+<div class="dline"><span class="emo">📱</span>3. Where do you get the news from?<div class="tr">Откуда ты узнаёшь новости? (Опора: I read news on the internet. Radio provides us with news and weather reports.)</div></div>
+<div class="dline"><span class="emo">👨‍👩‍👧</span>4. What do you usually watch with your family?<div class="tr">Что вы обычно смотрите с семьёй? (Опора: We usually watch the news and documentaries together.)</div></div>
+</div>
+
+<div class="panel" id="p4">
+<h2>Новые слова — 12 карточек со звучкой</h2>
+<p class="small">Нажмите кнопку 🔊 — слово прозвучит дважды. Нажмите на карточку — откроются перевод и пример.</p>
+<div id="words"></div>
+<div class="hint">💡 Полезные словосочетания: local / national / international news — местные / национальные / международные новости; interesting articles — интересные статьи; fashion and beauty advice — советы о моде и красоте; turn on / switch channels — включать / переключать каналы.</div>
+</div>
+
+<div class="panel" id="p5">
+<h2>Игра: собери пары</h2>
+<p class="small">Откройте две плитки: слово и его перевод. Совпали — станут зелёными. Все 8 пар — победа!</p>
+<div id="game"></div>
+<div class="msg" id="gmsg"></div>
+<button class="check" id="grestart">Начать заново</button>
+</div>
+
+<div class="panel" id="p6">
+<h2>Мир СМИ — лексика Module 4</h2>
+<p class="small">Что мы можем узнать из разных средств массовой информации? Нажмите на строку — откроется перевод.</p>
+<table>
+<tr><th>Что в СМИ</th><th>Где встречается</th></tr>
+<tr class="dline"><td>local, national and international news</td><td>газеты, радио, телевидение<div class="tr">Местные, национальные и международные новости</div></td></tr>
+<tr class="dline"><td>weather reports / weather forecast</td><td>новости, радио, газеты<div class="tr">Сводки погоды и прогноз</div></td></tr>
+<tr class="dline"><td>interviews with famous people</td><td>газеты, журналы, ток-шоу<div class="tr">Интервью со знаменитостями</div></td></tr>
+<tr class="dline"><td>daily horoscopes</td><td>газеты, журналы<div class="tr">Ежедневные гороскопы</div></td></tr>
+<tr class="dline"><td>advertisements</td><td>везде: ТВ, радио, улицы<div class="tr">Реклама</div></td></tr>
+<tr class="dline"><td>celebrity gossip</td><td>журналы, ток-шоу<div class="tr">Сплетни о звёздах</div></td></tr>
+<tr class="dline"><td>fashion and beauty advice</td><td>журналы<div class="tr">Советы о моде и красоте</div></td></tr>
+<tr class="dline"><td>cartoon strips</td><td>газеты, телевидение<div class="tr">Мультфильмы, комиксы</div></td></tr>
+</table>
+<h3>Угадай жанр передачи</h3>
+<div id="guess"></div>
+<button class="check" id="gucheck">Проверить</button>
+<div class="msg" id="gumsg"></div>
+<div class="hint">💡 Газеты также печатают comic strips — весёлые комиксы. Классика модуля: Word soon gets around — земля слухами полнится!</div>
+</div>
+
+<div class="panel" id="p7">
+<h2>English in Use 4: Deciding what to watch (стр. 42)</h2>
+<p class="small">Вечер, вы с семьёй у телевизора. Как выбрать передачу? Нажмите на реплику — откроется перевод!</p>
+<div class="screen">
+<h3>📺 Вечер у телевизора</h3>
+<div id="dialogue"></div>
+<button class="say" id="dsay">🔊 Listen to the dialogue</button>
+</div>
+<h3>Фразы выбора — включаем в речь</h3>
+<div id="phrases"></div>
+<div class="hint">💡 Таков механизм: сперва — What&#39;s on tonight? (Что сегодня в эфире?), затем — Let&#39;s check the TV guide (Посмотрим телепрограмму). Не хочется смотреть — I don&#39;t feel like watching… Хочется иначе — I&#39;d rather watch… Предложение — How about…? Согласие — Sounds good!</div>
+<h3>Словообразование: -able, -ible, -ent</h3>
+<div id="wf"></div>
+<button class="check" id="wfcheck">Проверить</button>
+<div class="msg" id="wfmsg"></div>
+<h3>Произношение: /e/ — /æ/ — /eə/</h3>
+<div id="pronbox"></div>
+</div>
+
+<div class="panel" id="p8">
+<h2>Грамматика: Past Continuous</h2>
+<p class="small">Нажмите на строку — откроется перевод.</p>
+<table>
+<tr><th>Случай</th><th>Пример</th></tr>
+<tr class="dline"><td>действие в процессе в определённый момент прошлого</td><td>He was watching TV at 6 o&#39;clock yesterday.<div class="tr">Он смотрел телевизор в 6 часов вчера.</div></td></tr>
+<tr class="dline"><td>действие прервано коротким действием</td><td>While I was watching TV, the bell rang.<div class="tr">Пока я смотрел телевизор, позвонили в дверь.</div></td></tr>
+<tr class="dline"><td>два параллельных действия</td><td>While Dad was cooking, Mum was reading the paper.<div class="tr">Пока папа готовил, мама читала газету.</div></td></tr>
+<tr class="dline"><td>фоновые события повествования</td><td>The sun was shining. People were walking in the park.<div class="tr">Светило солнце. Люди гуляли в парке.</div></td></tr>
+</table>
+<div class="bank">Глаголы для вставки: was watching · was doing · were playing · rang · were talking · was reading</div>
+<div id="gaps"></div>
+<button class="check" id="gapcheck">Проверить</button>
+<div class="msg" id="gapmsg"></div>
+<div class="hint">💡 Памятка: was/were + Ving. Слова-маркеры: while, as + Past Continuous; when + Past Simple; all day, at 5 o&#39;clock yesterday. Специальный вопрос: What were you doing at 8 pm yesterday? А Past Simple — короткое завершённое действие: The phone rang.</div>
+</div>
+
+<div class="panel" id="p9">
+<h2>Ролевая игра: выбор ТВ-программы</h2>
+<p class="small">Составьте диалог по плану, используя фразы из вкладки «Deciding what to watch».</p>
+<div id="speak"></div>
+<div class="hint">💡 Пример начала: — What&#39;s on tonight? — Let&#39;s check the TV guide. — There&#39;s a documentary about the Arctic at half past seven. — I&#39;d rather watch the chat show with famous people. — How about both — documentary first, chat show after? — Sounds good! И т. д.</div>
+<h3>Викторина по диалогу</h3>
+<div id="quiz"></div>
+<div class="msg" id="qmsg"></div>
+</div>
+
+<div class="panel" id="p10">
+<h2>Итоги урока</h2>
+<h3>Теперь я могу…</h3>
+<ul>
+<li> 📺 называть жанры телепередач и виды СМИ;</li>
+<li> 🗣 вести диалог-обмен мнениями о выборе программ;</li>
+<li> ⏱ рассказывать, что я делал вчера вечером, в Past Continuous;</li>
+<li> ✨ образовывать прилагательные с -able, -ible, -ent.</li>
+</ul>
+<h3>Рефлексия: экран настроен?</h3>
+<p class="small">Нажми на кружок: зелёный — всё понятно, жёлтый — не всё понятно, красный — нужна помощь.</p>
+<div>
+<button class="check" id="r1">🟩 Всё понятно!</button>
+<button class="check" id="r2">🟨 Не всё понятно</button>
+<button class="check" id="r3">🟥 Нужна помощь</button>
+</div>
+<div class="msg" id="rmsg"></div>
+<h3>Домашнее задание</h3>
+<p>📝 Опиши вчерашний вечер в твоей семье (50–70 слов) в Past Continuous: кто что делал в 7, 8 и 9 часов вечера — а когда позвонил телефон, прервав действие (When the phone rang, Dad was watching…).</p>
+<p>⭐ Звёздочка: составь свою ТВ-программу на вечер — 5 передач с жанрами и временем на английском (chat show, documentary, cartoon…), как настоящий TV guide ⭐</p>
+<p class="small">Молодцы! Excellent job today! 👏</p>
+</div>
+
+</div>
+<script>
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});
+document.querySelectorAll(".panel").forEach(function(x){x.classList.remove("on")});
+t.classList.add("on");document.getElementById(t.dataset.p).classList.add("on");});});
+
+document.querySelectorAll(".dline").forEach(function(d){d.addEventListener("click",function(){
+var tr=d.querySelector(".tr");if(tr){tr.style.display=tr.style.display==="block"?"none":"block";}});});
+
+function say(w){var u=new SpeechSynthesisUtterance(w);u.lang="en-GB";u.rate=0.88;
+speechSynthesis.speak(u);setTimeout(function(){speechSynthesis.speak(u);},1700);}
+
+var WORDS=[["news","новости","Radio provides us with the latest news."],
+["chat show","ток-шоу","I like chat shows with famous people."],
+["documentary","документальный фильм","We watched a documentary about wildlife."],
+["cartoon strip","мультфильм, комикс","I read cartoon strips in the newspaper."],
+["weather report","сводка погоды","I always read the weather reports."],
+["advertisement","реклама","There are too many advertisements on TV."],
+["celebrity gossip","сплетни о звёздах","My sister reads celebrity gossip in magazines."],
+["TV guide","телепрограмма","Let&#39;s check the TV guide."],
+["interview","интервью","The singer gave an interview yesterday."],
+["channel","канал","How many channels do you get?"],
+["horoscope","гороскоп","She reads her daily horoscope first."],
+["programme","передача","What&#39;s your favourite TV programme?"]];
+var wbox=document.getElementById("words");
+WORDS.forEach(function(w){var c=document.createElement("div");c.className="card";
+c.innerHTML="<span class=\"word\">"+w[0]+"</span><button class=\"snd\">🔊</button><div class=\"tr\"><b>"+w[1]+"</b><br><i>"+w[2]+"</i></div>";
+c.querySelector(".snd").addEventListener("click",function(e){e.stopPropagation();say(w[0]);});
+c.addEventListener("click",function(){var tr=c.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+wbox.appendChild(c);});
+
+var PAIRS=[["news","новости"],["chat show","ток-шоу"],["documentary","документальный фильм"],["weather report","прогноз погоды"],["advertisement","реклама"],["TV guide","телепрограмма"],["celebrity gossip","сплетни о звёздах"],["channel","канал"]];
+var gEl=document.getElementById("game"),gmsg=document.getElementById("gmsg"),first=null,lock=false,matched=0;
+function buildGame(){gEl.innerHTML="";gmsg.textContent="";first=null;lock=false;matched=0;
+var tiles=[];PAIRS.forEach(function(p,i){tiles.push({t:p[0],id:i});tiles.push({t:p[1],id:i});});
+tiles.sort(function(){return Math.random()-0.5;});
+tiles.forEach(function(tl){var b=document.createElement("div");b.className="tile";b.textContent=tl.t;b.dataset.id=tl.id;
+b.addEventListener("click",function(){pick(b);});gEl.appendChild(b);});}
+function pick(b){if(lock||b.classList.contains("done")||b===first)return;
+b.classList.add("sel");
+if(!first){first=b;return;}
+if(first.dataset.id===b.dataset.id&&first.textContent!==b.textContent){
+first.classList.remove("sel");first.classList.add("done");b.classList.add("done");matched++;first=null;
+if(matched===PAIRS.length){gmsg.textContent="🎉 Отлично! Все 8 пар собраны! Great job!";}
+}else{lock=true;var f=first;first=null;setTimeout(function(){f.classList.remove("sel");b.classList.remove("sel");lock=false;},700);}}
+buildGame();
+document.getElementById("grestart").addEventListener("click",buildGame);
+
+var GUESS=[["Famous people talk about their life and answer questions.","chat show"],
+["A programme about animals, history or nature with real facts.","documentary"],
+["A funny animated programme for children.","cartoon strip"],
+["This tells you if it will rain or be sunny tomorrow.","weather report"],
+["An advertisement or a text about famous people&#39;s private life.","celebrity gossip"],
+["A list of all the programmes with times for the day.","TV guide"]];
+var gubox=document.getElementById("guess");
+GUESS.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","")+" <input class=\"gap\" data-a=\""+g[1]+"\"> <span class=\"mark\"></span>";
+gubox.appendChild(row);});
+document.getElementById("gucheck").addEventListener("click",function(){
+var ok=0;var inputs=gubox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gumsg").textContent="Правильно: "+ok+" из "+GUESS.length+(ok===GUESS.length?" — вы настоящие телезнатоки! 🎉":"");});
+
+var DLG=[["Mum","What&#39;s on TV tonight? Let&#39;s check the TV guide.","Что сегодня по телевизору? Посмотрим телепрограмму."],
+["Tim","There&#39;s an interesting wildlife documentary on Channel 3 at half past seven.","На третьем канале в полвосьмого — интересный документальный фильм о живой природе."],
+["Mum","Sounds good! But I&#39;d rather watch the chat show with the famous singer.","Звучит хорошо! Но я бы предпочла ток-шоу со знаменитым певцом."],
+["Tim","I don&#39;t feel like watching that. How about the new police drama?","Мне не хочется это смотреть. Как насчёт нового детективного сериала?"],
+["Mum","The police drama is on at nine o&#39;clock, after the documentary.","Детектив идёт в девять, после документального фильма."],
+["Tim","Great! Then let&#39;s watch the documentary first and the drama later.","Отлично! Тогда сначала посмотрим документальный фильм, а потом детектив."],
+["Mum","Deal! But first, dinner is ready.","Договорились! Но сначала — ужин готов."],
+["Tim","Mum! Don&#39;t miss the weather report after the news!","Мам! Не пропусти сводку погоды после новостей!"]];
+var dbox=document.getElementById("dialogue");
+DLG.forEach(function(l){var d=document.createElement("div");d.className="dline";
+d.innerHTML="<span class=\"speaker\">"+l[0]+":</span> "+l[1]+"<div class=\"tr\">"+l[2]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+dbox.appendChild(d);});
+var dtext=DLG.map(function(l){return l[0]+" says: "+l[1];}).join(" ");
+document.getElementById("dsay").addEventListener("click",function(){say(dtext);});
+
+var PH=[["What&#39;s on tonight?","Что сегодня в эфире?"],
+["Let&#39;s check the TV guide.","Посмотрим телепрограмму."],
+["What time is … on?","Во сколько идёт …?"],
+["I&#39;d rather watch …","Я бы предпочла посмотреть …"],
+["I don&#39;t feel like watching …","Мне не хочется смотреть …"],
+["How about …?","Как насчёт …?"],
+["Sounds good!","Звучит хорошо!"],
+["Let&#39;s watch … together.","Давай посмотрим … вместе."]];
+var phbox=document.getElementById("phrases");
+PH.forEach(function(p){var d=document.createElement("div");d.className="dline";d.innerHTML="<b>"+p[0]+"</b><div class=\"tr\">"+p[1]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+phbox.appendChild(d);});
+
+var WF=[["Watching TV with my family is very ___ (ENJOY).","enjoyable"],
+["We&#39;ve saved a ___ amount of money (CONSIDER).","considerable"],
+["The twins are very ___ from each other (DIFFER).","different"],
+["Grandma was always ___ on watching the news (INSIST).","insistent"],
+["It is ___ to spend hours in front of the screen (SENSE).","sensible"],
+["The documentary was totally ___ (BELIEVE).","believable"]];
+var wfbox=document.getElementById("wf");
+WF.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+wfbox.appendChild(row);});
+document.getElementById("wfcheck").addEventListener("click",function(){
+var ok=0;var inputs=wfbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("wfmsg").textContent="Правильно: "+ok+" из "+WF.length+(ok===WF.length?" — превосходно! 🎉":"");});
+
+var PR=[["/e/","tell, pet, tent, ferry"],["/æ/","cat, trap, carry"],["/eə/","fairy, fare, dairy, care"]];
+var prbox=document.getElementById("pronbox");
+PR.forEach(function(p){var d=document.createElement("div");d.className="pron";d.innerHTML="<b>"+p[0]+"</b> — "+p[1];
+d.addEventListener("click",function(){say(p[0]+" "+p[1]);});
+prbox.appendChild(d);});
+var prhint=document.createElement("p");prhint.className="small";prhint.textContent="Нажмите на карточку — звуки прозвучат. Прочитайте слова вслух!";
+prbox.appendChild(prhint);
+
+var GAPS=[["While I ___ TV, the bell rang.","was watching"],
+["What ___ you ___ at 8 pm yesterday?","was doing"],
+["The children ___ football while their mother was reading.","were playing"],
+["Tom was sending e-mails when the phone ___.","rang"],
+["My parents ___ about the news while Dad was cooking.","were talking"],
+["While Ann was watching the film, her sister ___ a magazine.","was reading"]];
+var gapbox=document.getElementById("gaps");
+GAPS.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" style=\"width:130px\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox.appendChild(row);});
+document.getElementById("gapcheck").addEventListener("click",function(){
+var ok=0;var inputs=gapbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg").textContent="Правильно: "+ok+" из "+GAPS.length+(ok===GAPS.length?" — превосходно! 🎉":"");});
+
+var SPEAK=["1. What&#39;s on TV tonight?","2. What time is the documentary on?","3. What would you rather watch?","4. What don&#39;t you feel like watching?","5. What do you usually watch with your family?"];
+var TRS=["Что сегодня в эфире?","Во сколько идёт документальный фильм?","Что бы ты предпочёл посмотреть?","Что тебе не хочется смотреть?","Что вы обычно смотрите с семьёй?"];
+var spbox=document.getElementById("speak");
+SPEAK.forEach(function(s,i){var d=document.createElement("div");d.className="dline";d.innerHTML=s+"<div class=\"tr\">"+TRS[i]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+spbox.appendChild(d);});
+
+var QUIZ=[["What time is the wildlife documentary on?","at half past seven","at nine o&#39;clock","at six o&#39;clock"],
+["What does Mum prefer to watch?","the chat show with the famous singer","the wildlife documentary","the police drama"],
+["What does Tim not feel like watching?","the chat show","the documentary","the weather report"],
+["When is the police drama on?","at nine o&#39;clock","at half past seven","at midnight"],
+["What is ready before the TV?","dinner","breakfast","an interview"]];
+var qbox=document.getElementById("quiz"),qScore=0,qDone=0;
+QUIZ.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";qDone++;
+if(o===right){b.classList.add("ok");qScore++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(qDone===QUIZ.length){document.getElementById("qmsg").textContent="Результат: "+qScore+" из 5. "+(qScore===5?"Превосходно! Excellent!":"Хорошая работа, перечитай диалог ещё раз!");}
+});div.appendChild(b);});qbox.appendChild(div);});
+
+var msgs=["Ты настоящий телекритик! 📺","Ещё чуть-чуть — и эфир покорён! 📺","Спроси учителя — и всё получится! 📺"];
+document.getElementById("r1").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[0];});
+document.getElementById("r2").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[1];});
+document.getElementById("r3").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[2];});
+</script>
+</body>
+</html>
