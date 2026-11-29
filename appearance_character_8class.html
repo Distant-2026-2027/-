@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Английский язык, 8 класс — Внешность и характер: описываем литературного персонажа</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Arial,sans-serif;background:#fbf1ec;color:#3a2a26;line-height:1.55;font-size:16px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#b23a48,#e07a5f);color:#fff;border-radius:14px;padding:22px 24px;margin-bottom:14px}
+header h1{font-size:25px;margin-bottom:6px}
+.meta{font-size:13px;opacity:.93}
+.badge{display:inline-block;background:#ffe0b2;color:#8a3541;font-weight:700;border-radius:20px;padding:4px 14px;font-size:13px;margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{border:none;background:#f3d5c8;color:#8a3541;padding:8px 13px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:600}
+.tab.on{background:#b23a48;color:#fff}
+.panel{display:none;background:#fff;border-radius:12px;padding:20px 22px;box-shadow:0 2px 8px rgba(178,58,72,.1)}
+.panel.on{display:block}
+.panel h2{color:#b23a48;font-size:20px;margin-bottom:10px}
+.panel h3{color:#c2571a;font-size:16px;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+th,td{border:1px solid #e8d3c8;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#f9ebe4;color:#8a3541}
+.card{background:#fdf7f3;border:2px solid #ecd8cb;border-radius:11px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.word{font-weight:700;color:#b23a48;font-size:18px}
+.snd{background:#ffd54f;border:none;border-radius:7px;padding:3px 10px;cursor:pointer;font-size:15px;margin-left:8px}
+.tr{display:none;color:#c2571a;margin-top:5px;font-size:14px}
+.hint{background:#fff7d6;border-left:4px solid #e0a800;padding:9px 13px;border-radius:0 9px 9px 0;margin:10px 0;font-size:14px}
+.dline{background:#fdf7f3;border:2px solid #ecd8cb;border-radius:10px;padding:9px 13px;margin:6px 0;cursor:pointer;font-size:15px}
+.speaker{font-weight:700;color:#2e6e8e}
+.emo{font-size:24px;margin-right:6px}
+.quiz{margin:9px 0}
+.qbtn{display:block;width:100%;text-align:left;background:#fdf7f3;border:2px solid #e8d3c8;border-radius:9px;padding:8px 12px;margin:5px 0;cursor:pointer;font-size:15px}
+.qbtn.ok{background:#d9f2d9;border-color:#4caf50}
+.qbtn.bad{background:#fde0dc;border-color:#e57373}
+.tile{display:inline-block;background:#f9ebe4;border:2px solid #dfab96;border-radius:9px;padding:9px 12px;margin:4px;cursor:pointer;font-size:15px;font-weight:700;min-width:110px;text-align:center}
+.tile.sel{background:#ffd54f;border-color:#d09500}
+.tile.done{background:#d9f2d9;border-color:#4caf50;cursor:default;opacity:.8}
+.gap{width:160px;border:1px solid #dfab96;border-radius:7px;padding:5px 8px;font-size:14px;margin:4px}
+.check{background:#b23a48;color:#fff;border:none;border-radius:9px;padding:9px 18px;cursor:pointer;font-size:15px;font-weight:700;margin-top:8px}
+.mark{font-weight:700;margin-left:6px}
+.msg{color:#2e7d32;font-weight:700;margin-top:8px;font-size:15px}
+ul{margin:6px 0 6px 22px}
+li{margin:4px 0}
+.small{font-size:13px;color:#8a6a5e}
+.bank{background:#fff7d6;border:1px dashed #d0a600;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:15px;font-weight:600}
+.hero{background:#fdf7f3;border:2px solid #dfab96;border-radius:12px;padding:13px 15px;margin:11px 0}
+.hero h3{margin:0 0 4px}
+.say{background:#ffd54f;border:none;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:14px;font-weight:700;color:#8a3541;margin-top:6px}
+.fact{background:#f9ebe4;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:14px;color:#8a3541}
+.quote{background:#f9ebe4;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px;font-style:italic;color:#8a3541}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>📖 Английский язык • 8 класс</h1>
+<div style="font-size:20px;font-weight:600">Внешность и характер: описываем литературного персонажа</div>
+<div class="meta">Spotlight 8 • Module 4 «Be Yourself» • юнит 4a «Reading &amp; Vocabulary: Do you feel at home in your body?» (стр. 58–59) • ФГОС ООО и ФРП</div>
+<div class="badge">⏱ 40 минут</div>
+</header>
+
+<div class="tabs">
+<button class="tab on" data-p="p1">Цели и задачи</button>
+<button class="tab" data-p="p2">Ход урока</button>
+<button class="tab" data-p="p3">Разминка</button>
+<button class="tab" data-p="p4">Новые слова</button>
+<button class="tab" data-p="p5">Игра: пары</button>
+<button class="tab" data-p="p6">Внешность</button>
+<button class="tab" data-p="p7">Характер</button>
+<button class="tab" data-p="p8">Описываем персонажей</button>
+<button class="tab" data-p="p9">Ролевая игра: Guess who!</button>
+<button class="tab" data-p="p10">Итоги</button>
+</div>
+
+<div class="panel on" id="p1">
+<h2>Цели и задачи урока</h2>
+<h3>Цель</h3>
+<p>Научиться описывать внешность и характер человека — в том числе литературного персонажа — на английском языке.</p>
+<h3>Задачи</h3>
+<ul>
+<li><b>Обучающие:</b> ввести лексику внешности юнита 4a (curly, frizzy, crooked, pointed, protruding, bushy, spotty, slim, overweight); ввести прилагательные характера (kind, brave, clever, bossy, loyal…); отработать структуру описания He is… / He has got… / What does he look like? / What is he like?</li>
+<li><b>Развивающие:</b> развивать умения говорения-описания, языковой догадки и умение выделять главное (Study Skills).</li>
+<li><b>Воспитательные:</b> формировать здоровое самоотношение и позитивное восприятие внешности, уважение к непохожести других.</li>
+</ul>
+<h3>Планируемые результаты</h3>
+<table>
+<tr><th>Предметные</th><th>Метапредметные</th><th>Личностные</th></tr>
+<tr><td>Описывает внешность словами 4a; называет черты характера; составляет описание персонажа по плану; различает вопросы What does he look like? и What is he like?</td><td>Выделяет лишнее слово, сравнивает образец и своё описание, работает в паре</td><td>Принимает свою внешность, ценит внутренние качества, уважает отличия других</td></tr>
+</table>
+<p class="small"><b>Оборудование:</b> компьютер/телефон с браузером, проектор (по возможности), учебник Spotlight 8 (стр. 58–59).</p>
+<div class="quote">«Be yourself; everyone else is already taken.» — Oscar Wilde. «Будь собой; все остальные роли уже заняты». — Оскар Уайльд</div>
+</div>
+
+<div class="panel" id="p2">
+<h2>Ход урока</h2>
+<table>
+<tr><th>Этап</th><th>Время</th><th>Деятельность учителя</th><th>Деятельность учеников</th></tr>
+<tr><td>Организационный момент</td><td>2 мин</td><td>Приветствует, объявляет тему и план</td><td>Приветствуют, включаются в работу</td></tr>
+<tr><td>Речевая разминка</td><td>3 мин</td><td>Задаёт вопросы по вкладке «Разминка»</td><td>Отвечают цепочкой с опорами</td></tr>
+<tr><td>Введение новой лексики</td><td>7 мин</td><td>Открывает вкладку «Новые слова», слушает произношение</td><td>Слушают, повторяют хором и индивидуально</td></tr>
+<tr><td>Лексическая игра</td><td>5 мин</td><td>Организует игру «Пары»</td><td>Играют индивидуально или в парах</td></tr>
+<tr><td>Внешность (4a)</td><td>7 мин</td><td>Разбирает таблицу «build, ears, nose, hair, eyebrows», ведёт задание odd word out (упр. 4)</td><td>Выбирают лишнее слово, проверяют</td></tr>
+<tr><td>Характер</td><td>5 мин</td><td>Разбирает прилагательные характера</td><td>Вставляют слова, проверяют</td></tr>
+<tr><td>Персонажи книг</td><td>6 мин</td><td>Читает описания героев, слушает озвучку</td><td>Угадывают героев по описанию</td></tr>
+<tr><td>Ролевая игра Guess who!</td><td>3 мин</td><td>Читает диалог по ролям, организует игру</td><td>Читают по ролям, описывают и угадывают</td></tr>
+<tr><td>Рефлексия и домашнее задание</td><td>2 мин</td><td>Проводит рефлексию, объясняет домашку</td><td>Оценивают работу, записывают задание</td></tr>
+</table>
+<p class="small"><b>Если урок 45 минут:</b> добавьте чтение статьи Do you feel at home in your body? (стр. 58) с рубрикой Study Skills — выделение главной мысли абзаца и подбор заголовков (Adverts, Believe in Yourself, Don&#39;t Compare, It Can&#39;t Be Me, Growing up).</p>
+</div>
+
+<div class="panel" id="p3">
+<h2>Разминка — 4 вопроса цепочкой</h2>
+<p class="small">Нажмите на вопрос — откроется перевод и опора. Отвечайте по цепочке.</p>
+<div class="dline"><span class="emo">🪞</span>1. What do you look like?<div class="tr">Как ты выглядишь? (Опора: I am slim. I have got straight dark hair and brown eyes.)</div></div>
+<div class="dline"><span class="emo">😄</span>2. What are you like?<div class="tr">Каков ты по характеру? (Опора: I am friendly and hard-working, but sometimes I am impatient.)</div></div>
+<div class="dline"><span class="emo">📚</span>3. Who is your favourite book character?<div class="tr">Кто твой любимый литературный герой? (Опора: My favourite character is… He is brave and clever.)</div></div>
+<div class="dline"><span class="emo">💭</span>4. Is it important to be like famous people?<div class="tr">Важно ли быть похожим на знаменитостей? (Опора: No, it isn&#39;t. It is better to be yourself.)</div></div>
+</div>
+
+<div class="panel" id="p4">
+<h2>Новые слова — 12 карточек со звучкой</h2>
+<p class="small">Нажмите кнопку 🔊 — слово прозвучит дважды. Нажмите на карточку — откроются перевод и пример.</p>
+<div id="words"></div>
+<div class="hint">💡 Лексика текста 4a (стр. 58): draw attention to — привлекать внимание к; fit an image — соответствовать образу; remarks — замечания; affect — влиять; vanity — тщеславие; mature — зрелый; obsessed — одержимый; unrealistic — нереалистичный. Девиз модуля: Be yourself — everyone else is taken!</div>
+</div>
+
+<div class="panel" id="p5">
+<h2>Игра: собери пары</h2>
+<p class="small">Откройте две плитки: слово и его перевод. Совпали — станут зелёными. Все 8 пар — победа!</p>
+<div id="game"></div>
+<div class="msg" id="gmsg"></div>
+<button class="check" id="grestart">Начать заново</button>
+</div>
+
+<div class="panel" id="p6">
+<h2>Внешность — лексика 4a (стр. 58)</h2>
+<p class="small">Нажмите на строку — откроется перевод.</p>
+<table>
+<tr><th>Признак</th><th>Варианты</th></tr>
+<tr class="dline"><td>Build — телосложение</td><td>slim · thin · overweight · well-built<div class="tr">стройный · худой · с избыточным весом · крепкий, коренастый</div></td></tr>
+<tr class="dline"><td>Ears — уши</td><td>small · protruding · pointed<div class="tr">маленькие · торчащие · заострённые</div></td></tr>
+<tr class="dline"><td>Nose — нос</td><td>straight · crooked · pointed<div class="tr">прямой · с горбинкой · заострённый</div></td></tr>
+<tr class="dline"><td>Hair — волосы</td><td>straight · curly · frizzy · short · thick<div class="tr">прямые · вьющиеся · курчавые · короткие · густые</div></td></tr>
+<tr class="dline"><td>Eyebrows — брови</td><td>thick · thin · bushy<div class="tr">густые · тонкие · кустистые, лохматые</div></td></tr>
+<tr class="dline"><td>Кожа и прочее</td><td>spotty skin · a pimple · freckles · glasses<div class="tr">прыщавая кожа · прыщик · веснушки · очки</div></td></tr>
+</table>
+<h3>Odd word out — выбери лишнее (упр. 4, стр. 58)</h3>
+<div id="odd"></div>
+<button class="check" id="oddcheck">Проверить</button>
+<div class="msg" id="oddmsg"></div>
+<h3>Собери описание героя</h3>
+<div class="bank">Слова для вставки: curly · crooked · bushy · slim · protruding · pointed</div>
+<div id="gaps"></div>
+<button class="check" id="gapcheck">Проверить</button>
+<div class="msg" id="gapmsg"></div>
+<div class="hint">💡 Памятка: слова внешности — это прилагательные, они стоят перед существительным: frizzy hair, pointed nose, protruding ears. Порядок описания: рост → телосложение → волосы → лицо → особые приметы.</div>
+</div>
+
+<div class="panel" id="p7">
+<h2>Характер — какой он?</h2>
+<p class="small">Нажмите на строку — откроется перевод. Различайте два вопроса: <b>What does he look like?</b> — как выглядит (внешность) и <b>What is he like?</b> — каков он (характер).</p>
+<table>
+<tr><th>Черта характера</th><th>Пример</th></tr>
+<tr class="dline"><td>kind — добрый; friendly — дружелюбный</td><td>My granny is very kind.<div class="tr">Моя бабушка очень добрая.</div></td></tr>
+<tr class="dline"><td>brave — смелый; loyal — верный</td><td>Harry Potter is brave and loyal to his friends.<div class="tr">Гарри Поттер смел и верен друзьям.</div></td></tr>
+<tr class="dline"><td>clever — умный; curious — любопытный</td><td>Alice is very curious.<div class="tr">Алиса очень любопытная.</div></td></tr>
+<tr class="dline"><td>bossy — командир; stubborn — упрямый</td><td>My little brother is bossy.<div class="tr">Мой младший брат — командир.</div></td></tr>
+<tr class="dline"><td>naughty — шкодливый; honest — честный</td><td>Tom Sawyer is naughty but honest.<div class="tr">Том Сойер шкодливый, но честный.</div></td></tr>
+<tr class="dline"><td>generous — щедрый; patient — терпеливый</td><td>Good friends are patient and generous.<div class="tr">Хорошие друзья терпеливы и щедры.</div></td></tr>
+</table>
+<div class="bank">Слова для вставки: brave · clever · bossy · loyal · naughty · kind</div>
+<div id="gaps2"></div>
+<button class="check" id="gapcheck2">Проверить</button>
+<div class="msg" id="gapmsg2"></div>
+<div class="hint">💡 Памятка: черты характера — тоже прилагательные: He is brave. She is curious. Слово bossy образовано от boss (начальник) — так говорят о тех, кто всё время командует. Нейтрально спрашиваем: What is he like? — Каков он?</div>
+</div>
+
+<div class="panel" id="p8">
+<h2>Описываем персонажей книг</h2>
+<p class="small">Нажмите 🔊 Listen — описание прозвучит дважды. Прочитайте описание и угадайте героя — впишите имя!</p>
+
+<div class="hero">
+<h3>1. The famous detective</h3>
+<div class="desc">He is tall and thin. He has a pointed nose and bushy eyebrows. He often wears a long coat and a hat. He is very clever and observant — he notices what others do not see. He plays the violin and lives in Baker Street in London.</div>
+<button class="say">🔊 Listen</button>
+<div class="fact">Кто это? <input class="gap" data-a="sherlock holmes"> <span class="mark"></span></div>
+</div>
+
+<div class="hero">
+<h3>2. The boy with glasses</h3>
+<div class="desc">He is short and thin, with dark straight hair and green eyes. He wears round glasses and has a scar on his forehead. He is brave, honest and loyal to his friends. He studies at a school of magic and plays Quidditch.</div>
+<button class="say">🔊 Listen</button>
+<div class="fact">Кто это? <input class="gap" data-a="harry potter"> <span class="mark"></span></div>
+</div>
+
+<div class="hero">
+<h3>3. The girl with frizzy hair</h3>
+<div class="desc">She has got long frizzy red hair in two plaits and freckles on her nose. She is strong — she can lift a horse! She is funny, generous and a little bossy: she does everything in her own way. She lives in a small Swedish town.</div>
+<button class="say">🔊 Listen</button>
+<div class="fact">Кто это? <input class="gap" data-a="pippi"> <span class="mark"></span></div>
+</div>
+
+<div class="hero">
+<h3>4. The curious girl</h3>
+<div class="desc">She is a young girl with straight fair hair. She wears a blue dress and a white apron. She is polite, but very curious — she follows a white rabbit down a rabbit hole and gets into a magic land.</div>
+<button class="say">🔊 Listen</button>
+<div class="fact">Кто это? <input class="gap" data-a="alice"> <span class="mark"></span></div>
+</div>
+
+<div class="msg" id="hmsg"></div>
+<button class="check" id="hcheck">Проверить ответы</button>
+
+<h3>Модель: описание по учебнику (упр. 4, стр. 58)</h3>
+<div class="hero">
+<div class="desc">Father Frost is tall and slim. His nose is straight. He has long curly hair. He has bushy eyebrows and a long, thick beard.</div>
+<button class="say">🔊 Listen</button>
+<div class="fact">💡 Дед Мороз высокий и стройный, нос прямой, длинные вьющиеся волосы, кустистые брови и длинная густая борода. Так выглядит готовый пример из учебника — а теперь ваш герой!</div>
+</div>
+</div>
+
+<div class="panel" id="p9">
+<h2>Ролевая игра: Guess who!</h2>
+<p class="small">Нажмите на реплику — откроется перевод. Потом играйте в парах!</p>
+<div id="dialogue"></div>
+<h3>Фразы описания и угадывания</h3>
+<div id="phrases"></div>
+<p class="small"><b>Игра в парах:</b> один загадывает персонажа книги, фильма или мультфильма, второй задаёт вопросы What does he look like? What is he like? и угадывает. Три попытки — потом поменяйтесь ролями!</p>
+<h3>Викторина по диалогу</h3>
+<div id="quiz"></div>
+<div class="msg" id="qmsg"></div>
+</div>
+
+<div class="panel" id="p10">
+<h2>Итоги урока</h2>
+<h3>Теперь я могу…</h3>
+<ul>
+<li> 🪞 описывать внешность словами 4a: curly, frizzy, crooked, pointed, protruding, bushy…;</li>
+<li> 😊 называть черты характера: kind, brave, clever, bossy, loyal…;</li>
+<li> 📚 составлять описание литературного персонажа по плану;</li>
+<li> 💬 различать What does he look like? и What is he like?</li>
+</ul>
+<h3>Рефлексия: я — это я</h3>
+<p class="small">Нажми на кружок: зелёный — всё понятно, жёлтый — не всё понятно, красный — нужна помощь.</p>
+<div>
+<button class="check" id="r1">🟩 Всё понятно!</button>
+<button class="check" id="r2">🟨 Не всё понятно</button>
+<button class="check" id="r3">🟥 Нужна помощь</button>
+</div>
+<div class="msg" id="rmsg"></div>
+<h3>Домашнее задание</h3>
+<p>📝 Напиши описание любимого литературного персонажа (60–80 слов) по плану: кто это → внешность (не менее 4 слов 4a) → характер (не менее 3 черт) → почему он тебе нравится.</p>
+<p>⭐ Звёздочка: придумай и опиши своего героя — нарисуй его портрет и подпиши по-английски 5 черт внешности и 3 черты характера, как настоящий писатель ⭐</p>
+<p class="small">Молодцы! Be yourself — everyone else is taken! 👏</p>
+</div>
+
+</div>
+<script>
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});
+document.querySelectorAll(".panel").forEach(function(x){x.classList.remove("on")});
+t.classList.add("on");document.getElementById(t.dataset.p).classList.add("on");});});
+
+document.querySelectorAll(".dline").forEach(function(d){d.addEventListener("click",function(){
+var tr=d.querySelector(".tr");if(tr){tr.style.display=tr.style.display==="block"?"none":"block";}});});
+
+function say(w){var u=new SpeechSynthesisUtterance(w);u.lang="en-GB";u.rate=0.88;
+speechSynthesis.speak(u);setTimeout(function(){speechSynthesis.speak(u);},1700);}
+
+var WORDS=[["curly","вьющийся","She has got curly hair."],
+["straight","прямой","His hair is straight."],
+["frizzy","курчавый","Pippi has frizzy red hair."],
+["crooked","кривой, с горбинкой","The witch has a crooked nose."],
+["pointed","заострённый","The elf has pointed ears."],
+["protruding","торчащий","He has protruding ears."],
+["bushy","кустистый, лохматый","Grandpa has bushy eyebrows."],
+["spotty","прыщавый","Teenagers often have spotty skin."],
+["slim","стройный","She is slim and fit."],
+["overweight","с избыточным весом","He is a bit overweight."],
+["self-esteem","самооценка","A healthy self-esteem is important."],
+["confidence","уверенность","Believe in yourself — confidence grows!"]];
+var wbox=document.getElementById("words");
+WORDS.forEach(function(w){var c=document.createElement("div");c.className="card";
+c.innerHTML="<span class=\"word\">"+w[0]+"</span><button class=\"snd\">🔊</button><div class=\"tr\"><b>"+w[1]+"</b><br><i>"+w[2]+"</i></div>";
+c.querySelector(".snd").addEventListener("click",function(e){e.stopPropagation();say(w[0]);});
+c.addEventListener("click",function(){var tr=c.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+wbox.appendChild(c);});
+
+var PAIRS=[["curly","вьющийся"],["crooked","кривой"],["bushy","кустистый"],["slim","стройный"],["overweight","полный"],["pointed","заострённый"],["spotty","прыщавый"],["confidence","уверенность"]];
+var gEl=document.getElementById("game"),gmsg=document.getElementById("gmsg"),first=null,lock=false,matched=0;
+function buildGame(){gEl.innerHTML="";gmsg.textContent="";first=null;lock=false;matched=0;
+var tiles=[];PAIRS.forEach(function(p,i){tiles.push({t:p[0],id:i});tiles.push({t:p[1],id:i});});
+tiles.sort(function(){return Math.random()-0.5;});
+tiles.forEach(function(tl){var b=document.createElement("div");b.className="tile";b.textContent=tl.t;b.dataset.id=tl.id;
+b.addEventListener("click",function(){pick(b);});gEl.appendChild(b);});}
+function pick(b){if(lock||b.classList.contains("done")||b===first)return;
+b.classList.add("sel");
+if(!first){first=b;return;}
+if(first.dataset.id===b.dataset.id&&first.textContent!==b.textContent){
+first.classList.remove("sel");first.classList.add("done");b.classList.add("done");matched++;first=null;
+if(matched===PAIRS.length){gmsg.textContent="🎉 Отлично! Все 8 пар собраны! Great job!";}
+}else{lock=true;var f=first;first=null;setTimeout(function(){f.classList.remove("sel");b.classList.remove("sel");lock=false;},700);}}
+buildGame();
+document.getElementById("grestart").addEventListener("click",buildGame);
+
+var ODD=[["Ears: small · protruding · pointed · spotty","spotty"],
+["Nose: straight · curly · crooked · pointed","curly"],
+["Hair: frizzy · curly · round · straight","round"],
+["Build: slim · wide · overweight · thin","wide"],
+["Eyebrows: thick · thin · bushy · short","short"]];
+var oddbox=document.getElementById("odd");
+ODD.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0]+" — лишнее: <input class=\"gap\" style=\"width:120px\" data-a=\""+g[1]+"\"> <span class=\"mark\"></span>";
+oddbox.appendChild(row);});
+document.getElementById("oddcheck").addEventListener("click",function(){
+var ok=0;var inputs=oddbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("oddmsg").textContent="Правильно: "+ok+" из "+ODD.length+(ok===ODD.length?" — как в учебнике! 🎉":"");});
+
+var GAPS=[["She has got long ___ hair.","curly"],
+["The old sailor has a ___ nose.","crooked"],
+["Santa has ___ eyebrows and a thick beard.","bushy"],
+["The model is tall and ___.","slim"],
+["The cartoon mouse has ___ ears.","protruding"],
+["The fox has a ___ nose.","pointed"]];
+var gapbox=document.getElementById("gaps");
+GAPS.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox.appendChild(row);});
+document.getElementById("gapcheck").addEventListener("click",function(){
+var ok=0;var inputs=gapbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg").textContent="Правильно: "+ok+" из "+GAPS.length+(ok===GAPS.length?" — превосходно! 🎉":"");});
+
+var GAPS2=[["Harry Potter is ___ — he is not afraid of anyone.","brave"],
+["Sherlock Holmes is very ___ — he solves the most difficult cases.","clever"],
+["My little sister is ___ — she always tells everyone what to do.","bossy"],
+["A true friend is ___ to you in good and bad times.","loyal"],
+["Tom Sawyer is ___ — he plays jokes on everyone.","naughty"],
+["Our teacher is ___ and always helps us.","kind"]];
+var gapbox2=document.getElementById("gaps2");
+GAPS2.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox2.appendChild(row);});
+document.getElementById("gapcheck2").addEventListener("click",function(){
+var ok=0;var inputs=gapbox2.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg2").textContent="Правильно: "+ok+" из "+GAPS2.length+(ok===GAPS2.length?" — превосходно! 🎉":"");});
+
+var HEROS=document.querySelectorAll(".hero .fact input");
+document.getElementById("hcheck").addEventListener("click",function(){
+var ok=0;
+HEROS.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase().startsWith(i.dataset.a)){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("hmsg").textContent="Угадано героев: "+ok+" из 4."+(ok===4?" Вы настоящие книголюбы! 🎉":" Подсказки в названиях блоков!");});
+HEROS.forEach(function(i){i.parentElement.querySelector(".mark").textContent="?";i.parentElement.querySelector(".mark").style.color="#c2571a";});
+
+document.querySelectorAll(".hero .say").forEach(function(b){b.addEventListener("click",function(){
+var h=b.closest(".hero");var d=h.querySelector(".desc").textContent;say(d);});});
+
+var DLG=[["Anna","Mark, our teacher asked us to describe a literary character. Who shall we choose?","Марк, учительница попросила нас описать литературного персонажа. Кого выберем?"],
+["Mark","I don&#39;t know many characters. Help me!","Я не знаю многих героев. Помоги мне!"],
+["Anna","Let&#39;s describe Harry Potter. Do you know him?","Давай опишем Гарри Поттера. Ты его знаешь?"],
+["Mark","Only a little. What does he look like?","Только немного. Как он выглядит?"],
+["Anna","He is short and thin, with dark straight hair. He wears round glasses.","Он невысокий и худой, с тёмными прямыми волосами. Носит круглые очки."],
+["Mark","And what is he like?","А каков он по характеру?"],
+["Anna","He is brave, honest and loyal to his friends. He never gives up.","Он смелый, честный и верный друзьям. Он никогда не сдаётся."],
+["Mark","Cool! And what can he do?","Здорово! А что он умеет?"],
+["Anna","He can do magic! He studies at a school of magic.","Он умеет колдовать! Он учится в школе магии."],
+["Mark","Great. And why do you like him?","Отлично. А почему он тебе нравится?"],
+["Anna","Because he is just an ordinary boy, but he does extraordinary things.","Потому что он обычный мальчишка, а делает необыкновенные вещи."],
+["Mark","I see! Now I can describe him in my own words.","Понял! Теперь я могу описать его своими словами."]];
+var dbox=document.getElementById("dialogue");
+DLG.forEach(function(l){var d=document.createElement("div");d.className="dline";
+d.innerHTML="<span class=\"speaker\">"+l[0]+":</span> "+l[1]+"<div class=\"tr\">"+l[2]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+dbox.appendChild(d);});
+
+var PH=[["Who is your favourite character?","Кто твой любимый герой?"],
+["What does he look like?","Как он выглядит?"],
+["What is he like?","Каков он по характеру?"],
+["He has got… / He is…","У него есть… / Он…"],
+["He wears…","Он носит…"],
+["Guess who!","Угадай кто!"],
+["Is it…?","Это…?"],
+["Yes, that&#39;s right! / No, try again!","Да, верно! / Нет, попробуй ещё!"]];
+var phbox=document.getElementById("phrases");
+PH.forEach(function(p){var d=document.createElement("div");d.className="dline";d.innerHTML="<b>"+p[0]+"</b><div class=\"tr\">"+p[1]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+phbox.appendChild(d);});
+
+var QUIZ=[["What does Harry Potter look like?","short and thin, with dark straight hair","tall and thin, with a pointed nose","strong, with frizzy red hair"],
+["What is Harry Potter like?","brave, honest and loyal","bossy and stubborn","naughty and lazy"],
+["What can Harry Potter do?","magic","the violin","nothing special"],
+["Why does Anna like him?","he is an ordinary boy who does extraordinary things","he is rich and famous","he never goes to school"],
+["Where does the famous detective live?","in Baker Street in London","in a school of magic","in a small Swedish town"]];
+var qbox=document.getElementById("quiz"),qScore=0,qDone=0;
+QUIZ.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";qDone++;
+if(o===right){b.classList.add("ok");qScore++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(qDone===QUIZ.length){document.getElementById("qmsg").textContent="Результат: "+qScore+" из 5. "+(qScore===5?"Превосходно! Excellent!":"Хорошая работа, перечитай диалог ещё раз!");}
+});div.appendChild(b);});qbox.appendChild(div);});
+
+var msgs=["Ты настоящий мастер описаний! 📖","Ещё чуть-чуть — и герои книг расскажут о себе сами! 📖","Спроси учителя — и описание получится! 📖"];
+document.getElementById("r1").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[0];});
+document.getElementById("r2").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[1];});
+document.getElementById("r3").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[2];});
+</script>
+</body>
+</html>
