@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Английский язык, 10 класс — Роль иностранного языка в планах на будущее</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Arial,sans-serif;background:#eef0f6;color:#22263c;line-height:1.55;font-size:16px}
+.wrap{max-width:920px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#1a1f4e,#3b4a9b 70%,#6c7fd8);color:#fff;border-radius:14px;padding:22px 24px;margin-bottom:14px}
+header h1{font-size:25px;margin-bottom:6px}
+.meta{font-size:13px;opacity:.93}
+.badge{display:inline-block;background:#ffd54f;color:#1a1f4e;font-weight:700;border-radius:20px;padding:4px 14px;font-size:13px;margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{border:none;background:#d3d7ec;color:#1a1f4e;padding:8px 13px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:600}
+.tab.on{background:#1a1f4e;color:#fff}
+.panel{display:none;background:#fff;border-radius:12px;padding:20px 22px;box-shadow:0 2px 8px rgba(26,31,78,.1)}
+.panel.on{display:block}
+.panel h2{color:#1a1f4e;font-size:20px;margin-bottom:10px}
+.panel h3{color:#3b4a9b;font-size:16px;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+th,td{border:1px solid #ccd1e6;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#e9ebf6;color:#1a1f4e}
+.card{background:#f8f9fc;border:2px solid #d8dcef;border-radius:11px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.word{font-weight:700;color:#1a1f4e;font-size:18px}
+.snd{background:#ffd54f;border:none;border-radius:7px;padding:3px 10px;cursor:pointer;font-size:15px;margin-left:8px}
+.tr{display:none;color:#3b4a9b;margin-top:5px;font-size:14px}
+.hint{background:#fff7d6;border-left:4px solid #e0a800;padding:9px 13px;border-radius:0 9px 9px 0;margin:10px 0;font-size:14px}
+.dline{background:#f8f9fc;border:2px solid #d8dcef;border-radius:10px;padding:9px 13px;margin:6px 0;cursor:pointer;font-size:15px}
+.speaker{font-weight:700;color:#b35c00}
+.emo{font-size:24px;margin-right:6px}
+.quiz{margin:9px 0}
+.qbtn{display:block;width:100%;text-align:left;background:#f8f9fc;border:2px solid #ccd1e6;border-radius:9px;padding:8px 12px;margin:5px 0;cursor:pointer;font-size:15px}
+.qbtn.ok{background:#d9f2d9;border-color:#4caf50}
+.qbtn.bad{background:#fde0dc;border-color:#e57373}
+.tile{display:inline-block;background:#e9ebf6;border:2px solid #99a4d6;border-radius:9px;padding:9px 12px;margin:4px;cursor:pointer;font-size:15px;font-weight:700;min-width:110px;text-align:center}
+.tile.sel{background:#ffd54f;border-color:#d09500}
+.tile.done{background:#d9f2d9;border-color:#4caf50;cursor:default;opacity:.8}
+.gap{width:160px;border:1px solid #99a4d6;border-radius:7px;padding:5px 8px;font-size:14px;margin:4px}
+.check{background:#1a1f4e;color:#fff;border:none;border-radius:9px;padding:9px 18px;cursor:pointer;font-size:15px;font-weight:700;margin-top:8px}
+.mark{font-weight:700;margin-left:6px}
+.msg{color:#2e7d32;font-weight:700;margin-top:8px;font-size:15px}
+ul{margin:6px 0 6px 22px}
+li{margin:4px 0}
+.small{font-size:13px;color:#5a6184}
+.bank{background:#fff7d6;border:1px dashed #d0a600;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:15px;font-weight:600}
+.model{background:#f8f9fc;border:2px solid #99a4d6;border-radius:12px;padding:13px 15px;margin:11px 0}
+.model h3{margin:0 0 4px}
+.say{background:#ffd54f;border:none;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:14px;font-weight:700;color:#1a1f4e;margin-top:6px}
+.fact{background:#e9ebf6;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:14px;color:#1a1f4e}
+.quote{background:#e9ebf6;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px;font-style:italic;color:#1a1f4e}
+.benefit{background:#f8f9fc;border:2px solid #99a4d6;border-radius:10px;padding:10px 13px;margin:6px 0;font-size:15px}
+.plan{background:#f8f9fc;border:2px dashed #99a4d6;border-radius:10px;padding:11px 13px;margin:10px 0;font-size:14px}
+textarea{width:100%;min-height:170px;border:2px solid #ccd1e6;border-radius:10px;padding:10px 12px;font-size:15px;font-family:Segoe UI,Arial,sans-serif;resize:vertical}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>🎓 Английский язык • 10 класс</h1>
+<div style="font-size:20px;font-weight:600">Роль иностранного языка в планах на будущее</div>
+<div class="meta">Spotlight 10 • Module 3 «School Days &amp; Work» • Culture Corner 3 «American High Schools» (стр. 57) • грамматика 3c: Future Tenses • ФГОС СОО и ФРП</div>
+<div class="badge">⏱ 40 минут • уровень B2</div>
+</header>
+
+<div class="tabs">
+<button class="tab on" data-p="p1">Цели и задачи</button>
+<button class="tab" data-p="p2">Ход урока</button>
+<button class="tab" data-p="p3">Разминка</button>
+<button class="tab" data-p="p4">Новые слова</button>
+<button class="tab" data-p="p5">Игра: пары</button>
+<button class="tab" data-p="p6">American High Schools</button>
+<button class="tab" data-p="p7">Future Tenses</button>
+<button class="tab" data-p="p8">Язык и будущее</button>
+<button class="tab" data-p="p9">Ролевая игра: обмен</button>
+<button class="tab" data-p="p10">Итоги</button>
+</div>
+
+<div class="panel on" id="p1">
+<h2>Цели и задачи урока</h2>
+<h3>Цель</h3>
+<p>Научиться говорить о роли иностранного языка в учебе и карьере: обсуждать возможности образования за рубежом, рассказывать о планах на будущее в разных формах будущего времени.</p>
+<h3>Задачи</h3>
+<ul>
+<li><b>Обучающие:</b> ввести лексику образования и карьеры (apply for, qualification, overseas, exchange programme, fluency, broaden your horizons); познакомить с системой образования США по Culture Corner 3; закрепить Future Simple, be going to, Future Continuous и Future Perfect.</li>
+<li><b>Развивающие:</b> развивать умения говорения (аргументированный монолог о планах), чтения с полным пониманием и языковой догадки.</li>
+<li><b>Воспитательные:</b> формировать мотивацию к изучению языков, осознанный выбор профессии и ценность межкультурного общения.</li>
+</ul>
+<h3>Планируемые результаты</h3>
+<table>
+<tr><th>Предметные</th><th>Метапредметные</th><th>Личностные</th></tr>
+<tr><td>Рассказывает о системе образования США; называет выгоды владения языком; строит планы с Future Simple, be going to, Future Continuous и Future Perfect; пишет эссе-мнение</td><td>Сравнивает образовательные системы, аргументирует выбор, формулирует личные цели</td><td>Осознаёт роль иностранного языка в образовании и карьере, мотивируется к его изучению</td></tr>
+</table>
+<p class="small"><b>Оборудование:</b> компьютер/телефон с браузером, проектор (по возможности), учебник Spotlight 10 (стр. 57, 3c).</p>
+<div class="quote">«The limits of my language mean the limits of my world.» — Ludwig Wittgenstein. «Границы моего языка — это границы моего мира». — Людвиг Витгенштейн</div>
+</div>
+
+<div class="panel" id="p2">
+<h2>Ход урока</h2>
+<table>
+<tr><th>Этап</th><th>Время</th><th>Деятельность учителя</th><th>Деятельность учеников</th></tr>
+<tr><td>Организационный момент</td><td>2 мин</td><td>Приветствует, объявляет тему и план</td><td>Приветствуют, включаются в работу</td></tr>
+<tr><td>Речевая разминка</td><td>3 мин</td><td>Задаёт вопросы по вкладке «Разминка»</td><td>Отвечают цепочкой с опорами</td></tr>
+<tr><td>Введение новой лексики</td><td>7 мин</td><td>Открывает вкладку «Новые слова», слушает произношение</td><td>Слушают, повторяют хором и индивидуально</td></tr>
+<tr><td>Лексическая игра</td><td>5 мин</td><td>Организует игру «Пары»</td><td>Играют индивидуально или в парах</td></tr>
+<tr><td>American High Schools (стр. 57)</td><td>8 мин</td><td>Читает текст с озвучкой, разбирает систему образования США</td><td>Читают, отвечают на вопросы, викторина</td></tr>
+<tr><td>Future Tenses (3c)</td><td>6 мин</td><td>Разбирает таблицу четырёх форм будущего</td><td>Выбирают форму, проверяют</td></tr>
+<tr><td>Язык и будущее</td><td>5 мин</td><td>Организует обсуждение «Зачем мне иностранный язык?»</td><td>Соотносят выгоды, пишут мини-цель</td></tr>
+<tr><td>Ролевая игра: собеседование на обмен</td><td>2 мин</td><td>Читает диалог по ролям</td><td>Читают по ролям, составляют диалоги</td></tr>
+<tr><td>Рефлексия и домашнее задание</td><td>2 мин</td><td>Проводит рефлексию, объясняет домашку</td><td>Оценивают работу, записывают задание</td></tr>
+</table>
+<p class="small"><b>Если урок 45 минут:</b> добавьте сравнение систем образования России и США по таблице из Culture Corner 3 (диаграмма: возраст, ступени, оценки) и обсуждение «Where will you study in ten years?»</p>
+</div>
+
+<div class="panel" id="p3">
+<h2>Разминка — 4 вопроса цепочкой</h2>
+<p class="small">Нажмите на вопрос — откроется перевод и опора. Отвечайте по цепочке.</p>
+<div class="dline"><span class="emo">🌐</span>1. Why are you learning English?<div class="tr">Зачем ты учишь английский? (Опора: I learn English because it opens doors to education and jobs all over the world.)</div></div>
+<div class="dline"><span class="emo">🛫</span>2. Would you like to study abroad?<div class="tr">Хотел бы ты учиться за рубежом? (Опора: Yes, I would. I&#39;m going to apply for an exchange programme.)</div></div>
+<div class="dline"><span class="emo">💼</span>3. What job do you want to do in the future?<div class="tr">Кем ты хочешь работать в будущем? (Опора: In the future I&#39;m going to be an engineer / a doctor, and English will help me.)</div></div>
+<div class="dline"><span class="emo">⏳</span>4. What will you have done by the time you finish school?<div class="tr">Что ты успеешь сделать к концу школы? (Опора: By the time I finish school, I will have taken several exams in English.)</div></div>
+</div>
+
+<div class="panel" id="p4">
+<h2>Новые слова — 12 карточек со звучкой</h2>
+<p class="small">Нажмите кнопку 🔊 — слово прозвучит дважды. Нажмите на карточку — откроются перевод и пример.</p>
+<div id="words"></div>
+<div class="hint">💡 Полезные словосочетания модуля: apply for a job — подавать заявку на работу; meet the requirements — соответствовать требованиям; take part in an exchange — участвовать в обмене; speak a foreign language fluently — свободно говорить на иностранном языке; a competitive advantage — конкурентное преимущество.</div>
+</div>
+
+<div class="panel" id="p5">
+<h2>Игра: собери пары</h2>
+<p class="small">Откройте две плитки: слово и его перевод. Совпали — станут зелёными. Все 8 пар — победа!</p>
+<div id="game"></div>
+<div class="msg" id="gmsg"></div>
+<button class="check" id="grestart">Начать заново</button>
+</div>
+
+<div class="panel" id="p6">
+<h2>Culture Corner 3: American High Schools (стр. 57)</h2>
+<p class="small">Нажмите 🔊 Listen — текст прозвучит дважды. Нажмите на строку таблицы — откроется перевод.</p>
+<div class="model">
+<h3>American High Schools (по тексту учебника)</h3>
+<div class="desc">Education in the USA is compulsory until the age of 16. American children start school at five, but there is no real studying then — it is more like kindergarten. The school year begins in September and finishes in June, and it is divided into semesters. Students attend elementary school for six years, then junior high school for two, and then four years of senior high school. Each grade is given a different name: ninth graders are freshmen, tenth graders are sophomores, eleventh graders are juniors, and twelfth graders are seniors. High schools have a varied curriculum: besides academic subjects, students can study computers, music and drama. What makes American high schools special is their extracurricular activities: students take part in sports teams, the school newspaper, clubs and community work. These activities look good on university applications — and this is where English, the language of the international classroom, opens the next door.</div>
+<button class="say">🔊 Listen</button>
+<div class="fact">💡 Учёба в США обязательна до 16 лет. Школьный год — с сентября по июнь, два семестра. Старшая школа — 9–12 классы, у каждого своё имя: freshman, sophomore, junior, senior. Кроме предметов — компьютер, музыка, драма и множество внеклассных занятий, которые украшают заявления в университеты. А английский — язык международного класса и путь к учёбе по обмену.</div>
+</div>
+<table>
+<tr><th>США</th><th>Значение</th><th>Россия — сравните!</th></tr>
+<tr class="dline"><td>grade</td><td>класс (ступень школы)<div class="tr">a tenth grader — десятиклассник</div></td><td>формально «класс», но по-английски это именно ступень</td></tr>
+<tr class="dline"><td>semester</td><td>семестр, полугодие<div class="tr">two semesters a year</div></td><td>учебная четверть или семестр в вузе</td></tr>
+<tr class="dline"><td>curriculum</td><td>учебная программа<div class="tr">a varied curriculum — разнообразная программа</div></td><td>учебный план</td></tr>
+<tr class="dline"><td>extracurricular activities</td><td>внеклассные занятия<div class="tr">sports teams, school newspaper, clubs</div></td><td>кружки, секции, олимпиады</td></tr>
+<tr class="dline"><td>freshman / sophomore / junior / senior</td><td>9-й, 10-й, 11-й, 12-й классы<div class="tr">у каждого свой «клич»!</div></td><td>просто номер класса</td></tr>
+</table>
+<h3>Проверь себя: вопросы по тексту</h3>
+<div id="quiz"></div>
+<div class="msg" id="qmsg"></div>
+</div>
+
+<div class="panel" id="p7">
+<h2>Future Tenses: говорим о планах (3c)</h2>
+<p class="small">Нажмите на строку — откроется перевод. Четыре формы — четыре оттенка будущего!</p>
+<table>
+<tr><th>Форма</th><th>Когда</th><th>Пример</th></tr>
+<tr class="dline"><td>Future Simple: will + V</td><td>решение в момент речи, предсказание, обещание<div class="tr">не план, а спонтанное «буду!»</div></td><td>Don&#39;t worry — I will help you with your application.<div class="tr">Не волнуйся — я помогу тебе с заявкой.</div></td></tr>
+<tr class="dline"><td>be going to + V</td><td>заранее составленный план, намерение<div class="tr">решил давно — иду делать</div></td><td>I&#39;m going to study English at university.<div class="tr">Я собираюсь изучать английский в университете.</div></td></tr>
+<tr class="dline"><td>Future Continuous: will be + Ving</td><td>действие будет в процессе в момент будущего<div class="tr">в 10 утра я уже буду делать</div></td><td>This time next year I will be studying in America.<div class="tr">В это же время в следующем году я буду учиться в Америке.</div></td></tr>
+<tr class="dline"><td>Future Perfect: will have + V3</td><td>действие завершится к определённому моменту<div class="tr">к концу срока уже сделаю</div></td><td>By June I will have finished all my exams.<div class="tr">К июню я закончу все экзамены.</div></td></tr>
+</table>
+<div class="bank">Формы для вставки: will help · am going to apply · will be studying · will have passed · are leaving · will get</div>
+<div id="gaps"></div>
+<button class="check" id="gapcheck">Проверить</button>
+<div class="msg" id="gapmsg"></div>
+<div class="hint">💡 Памятка: план — be going to; идея в момент речи — will; процесс в будущем — will be + Ving (this time next year); результат к сроку — will have + V3 (by June, by the end of school). Ловушка: в придаточных времени (when, if, by the time, as soon as) будущее время не ставится — только Present: I will call you when I arrive.</div>
+</div>
+
+<div class="panel" id="p8">
+<h2>Язык и будущее: зачем мне иностранный язык?</h2>
+<p class="small">Нажмите на строку — откроется перевод.</p>
+<table>
+<tr><th>Выгода</th><th>Как это работает</th></tr>
+<tr class="dline"><td>Education abroad — образование за рубежом<div class="tr">universities, exchange programmes, scholarships</div></td><td>Английский открывает программы обмена и гранты: без языка заявление не примут.</td></tr>
+<tr class="dline"><td>Better job opportunities — больше возможностей в работе<div class="tr">employers value language skills</div></td><td>Работодатели ценят языковые навыки: свободный английский — конкурентное преимущество.</td></tr>
+<tr class="dline"><td>Travel and communication — путешествия и общение<div class="tr">meet people from all over the world</div></td><td>Язык снимает границы: можно общаться с людьми из любой страны.</td></tr>
+<tr class="dline"><td>Access to information — доступ к информации<div class="tr">books, websites, courses</div></td><td>Больше половины информации в интернете — на английском.</td></tr>
+<tr class="dline"><td>Broaden your horizons — расширить кругозор<div class="tr">think in another language, see the world differently</div></td><td>Язык учит думать иначе и понимать другие культуры.</td></tr>
+</table>
+<h3>Аргументируй: соотнеси начало и конец фразы</h3>
+<div class="bank">Окончания: and apply for an exchange programme. · because employers value language skills. · when you travel abroad. · to meet people from all over the world.</div>
+<div id="match"></div>
+<button class="check" id="mcheck">Проверить</button>
+<div class="msg" id="mmsg"></div>
+<h3>Моя цель на языке будущего</h3>
+<div class="plan"><b>Шаблон мини-цели (50–60 слов):</b><br>
+1. In ten years I&#39;m going to… (профессия/цена)<br>
+2. To achieve this, I will have… (что успею: exams, courses — Future Perfect)<br>
+3. This time next year I will be… (что буду делать — Future Continuous)<br>
+4. English will help me because… (1–2 выгоды из таблицы)</div>
+<p><textarea id="goal" placeholder="Write your plan here…"></textarea></p>
+<p><button class="check" id="gcount">📊 Посчитать слова</button></p>
+<div class="msg" id="gmsg2"></div>
+</div>
+
+<div class="panel" id="p9">
+<h2>Ролевая игра: собеседование на программу обмена</h2>
+<p class="small">Нажмите на реплику — откроется перевод. Потом играйте в парах!</p>
+<div id="dialogue"></div>
+<h3>Фразы собеседования и планов</h3>
+<div id="phrases"></div>
+<p class="small"><b>Ролевая игра в парах:</b> один — координатор обменной программы, второй — ученик, который хочет провести семестр в американской школе. Обсудите: зачем язык, какие планы, что успеете к лету. Потом поменяйтесь ролями!</p>
+<div class="hint">💡 В американской школе не забудьте: sophomore = 10-й класс, GPA — средний балл, extracurricular activities — кружки и секции. Расскажите о них координатору!</div>
+</div>
+
+<div class="panel" id="p10">
+<h2>Итоги урока</h2>
+<h3>Теперь я могу…</h3>
+<ul>
+<li> 🎓 рассказать об American High Schools словами Culture Corner 3;</li>
+<li> 💼 объяснить, зачем мне иностранный язык: образование, карьера, общение;</li>
+<li> ⏳ говорить о планах в четырёх формах будущего: will, be going to, Future Continuous, Future Perfect;</li>
+<li> 🗣 пройти собеседование на обменную программу.</li>
+</ul>
+<h3>Рефлексия: мой путь к цели</h3>
+<p class="small">Нажми на кружок: зелёный — всё понятно, жёлтый — не всё понятно, красный — нужна помощь.</p>
+<div>
+<button class="check" id="r1">🟩 Всё понятно!</button>
+<button class="check" id="r2">🟨 Не всё понятно</button>
+<button class="check" id="r3">🟥 Нужна помощь</button>
+</div>
+<div class="msg" id="rmsg"></div>
+<h3>Домашнее задание</h3>
+<p>📝 Напиши эссе-мнение «The role of a foreign language in my future» (140–180 слов) по плану: введение с цитатой Витгенштейна → 2 аргумента из таблицы «Язык и будущее» → твои планы (не менее 2 форм будущего времени: will have, will be + Ving, be going to) → вывод.</p>
+<p>⭐ Звёздочка: составь «roadmap» своего языкового развития на 3 года — 5 шагов на английском с формами будущего (By 2029 I will have…) и одной целью — обменная программа, международный экзамен, вуз ⭐</p>
+<p class="small">Молодцы! Every language opens a new door! 👏</p>
+</div>
+
+</div>
+<script>
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});
+document.querySelectorAll(".panel").forEach(function(x){x.classList.remove("on")});
+t.classList.add("on");document.getElementById(t.dataset.p).classList.add("on");});});
+
+document.querySelectorAll(".dline").forEach(function(d){d.addEventListener("click",function(){
+var tr=d.querySelector(".tr");if(tr){tr.style.display=tr.style.display==="block"?"none":"block";}});});
+
+function say(w){var u=new SpeechSynthesisUtterance(w);u.lang="en-GB";u.rate=0.9;
+speechSynthesis.speak(u);setTimeout(function(){speechSynthesis.speak(u);},1700);}
+
+var WORDS=[["apply for","подавать заявку на","I&#39;m going to apply for an exchange programme."],
+["qualification","квалификация, образование","This job requires a university qualification."],
+["overseas","за рубежом","She wants to study overseas next year."],
+["exchange programme","программа обмена","He spent a semester on an exchange programme."],
+["fluently","свободно, бегло","She speaks three languages fluently."],
+["employer","работодатель","Employers value language skills."],
+["broaden your horizons","расширять кругозор","Learning languages broadens your horizons."],
+["opportunity","возможность","This is a great opportunity for me."],
+["semester","семестр, полугодие","The school year is divided into semesters."],
+["curriculum","учебная программа","American high schools have a varied curriculum."],
+["extracurricular activities","внеклассные занятия","Extracurricular activities look good on applications."],
+["compulsory","обязательный","Education is compulsory until the age of 16."]];
+var wbox=document.getElementById("words");
+WORDS.forEach(function(w){var c=document.createElement("div");c.className="card";
+c.innerHTML="<span class=\"word\">"+w[0]+"</span><button class=\"snd\">🔊</button><div class=\"tr\"><b>"+w[1]+"</b><br><i>"+w[2]+"</i></div>";
+c.querySelector(".snd").addEventListener("click",function(e){e.stopPropagation();say(w[0]);});
+c.addEventListener("click",function(){var tr=c.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+wbox.appendChild(c);});
+
+var PAIRS=[["apply for","подавать заявку"],["overseas","за рубежом"],["fluently","свободно"],["employer","работодатель"],["semester","семестр"],["curriculum","учебная программа"],["compulsory","обязательный"],["opportunity","возможность"]];
+var gEl=document.getElementById("game"),gmsg=document.getElementById("gmsg"),first=null,lock=false,matched=0;
+function buildGame(){gEl.innerHTML="";gmsg.textContent="";first=null;lock=false;matched=0;
+var tiles=[];PAIRS.forEach(function(p,i){tiles.push({t:p[0],id:i});tiles.push({t:p[1],id:i});});
+tiles.sort(function(){return Math.random()-0.5;});
+tiles.forEach(function(tl){var b=document.createElement("div");b.className="tile";b.textContent=tl.t;b.dataset.id=tl.id;
+b.addEventListener("click",function(){pick(b);});gEl.appendChild(b);});}
+function pick(b){if(lock||b.classList.contains("done")||b===first)return;
+b.classList.add("sel");
+if(!first){first=b;return;}
+if(first.dataset.id===b.dataset.id&&first.textContent!==b.textContent){
+first.classList.remove("sel");first.classList.add("done");b.classList.add("done");matched++;first=null;
+if(matched===PAIRS.length){gmsg.textContent="🎉 Отлично! Все 8 пар собраны! Great job!";}
+}else{lock=true;var f=first;first=null;setTimeout(function(){f.classList.remove("sel");b.classList.remove("sel");lock=false;},700);}}
+buildGame();
+document.getElementById("grestart").addEventListener("click",buildGame);
+
+var QUIZ=[["Until what age is education compulsory in the USA?","16","18","14"],
+["How is the American school year divided?","into semesters","into three terms named after seasons","into four quarters"],
+["What are tenth graders called?","sophomores","freshmen","seniors"],
+["What makes American high schools special?","extracurricular activities","no exams at all","long holidays"],
+["Why are extracurricular activities important?","they look good on university applications","they are a punishment","they replace lessons"]];
+var qbox=document.getElementById("quiz"),qScore=0,qDone=0;
+QUIZ.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";qDone++;
+if(o===right){b.classList.add("ok");qScore++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(qDone===QUIZ.length){document.getElementById("qmsg").textContent="Результат: "+qScore+" из 5. "+(qScore===5?"Превосходно! Excellent!":"Хорошая работа, перечитай текст ещё раз!");}
+});div.appendChild(b);});qbox.appendChild(div);});
+
+document.querySelectorAll(".model .say").forEach(function(b){b.addEventListener("click",function(){
+var md=b.closest(".model");var d=md.querySelector(".desc").textContent;say(d);});});
+
+var GAPS=[["Don&#39;t worry — I ___ you with your application.","will help"],
+["I ___ apply for the exchange programme — I decided last month.","am going to"],
+["This time next year I ___ in America.","will be studying"],
+["By June I ___ all my exams.","will have passed"],
+["We ___ for London tomorrow at 10 a.m.","are leaving"],
+["When I arrive, I ___ you a text message.","will get"]];
+var gapbox=document.getElementById("gaps");
+GAPS.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox.appendChild(row);});
+document.getElementById("gapcheck").addEventListener("click",function(){
+var ok=0;var inputs=gapbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg").textContent="Правильно: "+ok+" из "+GAPS.length+(ok===GAPS.length?" — превосходно! 🎉":"");});
+
+var MATCH=[["I speak English fluently, so I&#39;m going to apply for an exchange programme","and apply for an exchange programme."],
+["Language skills are a competitive advantage","because employers value language skills."],
+["You will feel more confident","when you travel abroad."],
+["Join the international club","to meet people from all over the world."]];
+var mbox=document.getElementById("match");
+MATCH.forEach(function(m,ix){var row=document.createElement("div");
+row.innerHTML="<b>"+(ix+1)+".</b> "+m[0]+" — <input class=\"gap\" style=\"width:300px\" data-a=\""+m[1]+"\"> <span class=\"mark\"></span>";
+mbox.appendChild(row);});
+document.getElementById("mcheck").addEventListener("click",function(){
+var ok=0;var inputs=mbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a.toLowerCase()){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("mmsg").textContent="Правильно: "+ok+" из "+MATCH.length+(ok===MATCH.length?" — аргументы как у юриста! 🎉":"");});
+
+function lw(t){return t.trim().split(/\s+/).filter(Boolean).length;}
+document.getElementById("gcount").addEventListener("click",function(){
+var n=lw(document.getElementById("goal").value);
+document.getElementById("gmsg2").textContent="Слов: "+n+". Норма — 50–60."+(n<50?" Добавьте будущую цель с Future Perfect!":n>60?" Сократите повтор.":" Объём в норме! Проверьте: 4 формы будущего и 2 выгоды языка.");});
+
+var DLG=[["Coordinator","Good morning! Welcome to the interview for our exchange programme. Tell me about yourself.","Доброе утро! Добро пожаловать на собеседование обменной программы. Расскажите о себе."],
+["Maria","Thank you! My name is Maria, I&#39;m a sophomore — that is, I&#39;m in the tenth grade.","Спасибо! Меня зовут Мария, я sophomore — то есть учусь в десятом классе."],
+["Coordinator","Impressive vocabulary! Why do you want to spend a semester in an American high school?","Впечатляющая лексика! Почему вы хотите провести семестр в американской старшей школе?"],
+["Maria","Because I&#39;m going to study international relations at university, and I need to speak English fluently.","Потому что я собираюсь изучать международные отношения в университете, а мне нужно свободно говорить по-английски."],
+["Coordinator","And what are your extracurricular activities?","А какие у вас внеклассные занятия?"],
+["Maria","I take part in the school newspaper and the volunteer club — I know they look good on applications.","Я участвую в школьной газете и клубе волонтёров — я знаю, это украшает заявления."],
+["Coordinator","It does! What will you have achieved by the end of the semester?","И это правда! Чего вы успеете достичь к концу семестра?"],
+["Maria","By the end of the semester I will have passed two international exams and I will have written five articles in English.","К концу семестра я сдам два международных экзамена и напишу пять статей на английском."],
+["Coordinator","And this time next year?","А в это же время в следующем году?"],
+["Maria","This time next year I will be studying at university — hopefully, with a recommendation letter from your programme!","В это же время в следующем году я буду учиться в университете — надеюсь, с рекомендательным письмом от вашей программы!"],
+["Coordinator","Your goals are clear and your future forms are perfect. Welcome aboard!","Ваши цели ясны, а формы будущего безупречны. Добро пожаловать на борт!"],
+["Maria","Thank you so much! This is a great opportunity!","Большое спасибо! Это отличная возможность!"]];
+var dbox=document.getElementById("dialogue");
+DLG.forEach(function(l){var d=document.createElement("div");d.className="dline";
+d.innerHTML="<span class=\"speaker\">"+l[0]+":</span> "+l[1]+"<div class=\"tr\">"+l[2]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+dbox.appendChild(d);});
+var dtext=DLG.map(function(l){return l[0]+" says: "+l[1];}).join(" ");
+var sayBtn=document.createElement("button");sayBtn.className="say";sayBtn.textContent="🔊 Listen";
+sayBtn.addEventListener("click",function(){say(dtext);});
+dbox.parentElement.insertBefore(sayBtn,dbox);
+
+var PH=[["I&#39;m going to study…","Я собираюсь изучать…"],
+["By the end of the semester I will have…","К концу семестра я успею…"],
+["This time next year I will be…","В это же время в следующем году я буду…"],
+["English will help me because…","Английский поможет мне, потому что…"],
+["My biggest goal is…","Моя главная цель —…"],
+["Why do you want to take part?","Почему вы хотите участвовать?"],
+["What are your extracurricular activities?","Какие у вас внеклассные занятия?"],
+["Welcome aboard!","Добро пожаловать!"]];
+var phbox=document.getElementById("phrases");
+PH.forEach(function(p){var d=document.createElement("div");d.className="dline";d.innerHTML="<b>"+p[0]+"</b><div class=\"tr\">"+p[1]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+phbox.appendChild(d);});
+
+var msgs=["Ты — гражданин мирового класса! 🎓","Ещё чуть-чуть — и двери мира откроются! 🎓","Спроси учителя — и всё получится! 🎓"];
+document.getElementById("r1").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[0];});
+document.getElementById("r2").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[1];});
+document.getElementById("r3").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[2];});
+</script>
+</body>
+</html>
