@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Английский язык, 11 класс — Экстремальные виды спорта</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Arial,sans-serif;background:#252a3d;color:#e8e6ef;line-height:1.55;font-size:16px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#c0392b,#e67e22 60%,#f1c40f);color:#2c2416;border-radius:16px;padding:22px 24px;margin-bottom:14px}
+header h1{font-size:25px;margin-bottom:6px}
+.meta{font-size:13px;color:#4a3a20}
+.badge{display:inline-block;background:#fff7d6;color:#a05a12;font-weight:700;border-radius:20px;padding:4px 14px;font-size:13px;margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{border:none;background:#3a4157;color:#e8e6ef;padding:8px 13px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:600}
+.tab.on{background:#e67e22;color:#fff}
+.panel{display:none;background:#fff;color:#333;border-radius:14px;padding:20px 22px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.panel.on{display:block}
+.panel h2{color:#c0392b;font-size:20px;margin-bottom:10px}
+.panel h3{color:#c0392b;font-size:16px;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+th,td{border:1px solid #e8cfc4;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#fdeee6;color:#c0392b}
+.card{background:#fdf9f6;border:2px solid #f0dccf;border-radius:11px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.word{font-weight:700;color:#c0392b;font-size:18px}
+.snd{background:#ffd54f;border:none;border-radius:7px;padding:3px 10px;cursor:pointer;font-size:15px;margin-left:8px}
+.tr{display:none;color:#a05a12;margin-top:5px;font-size:14px}
+.hint{background:#fff7d6;border-left:4px solid #e0a800;padding:9px 13px;border-radius:0 9px 9px 0;margin:10px 0;font-size:14px}
+.dline{background:#fdf9f6;border:2px solid #f0dccf;border-radius:10px;padding:9px 13px;margin:6px 0;cursor:pointer;font-size:15px}
+.speaker{font-weight:700;color:#2e6e8e}
+.emo{font-size:24px;margin-right:6px}
+.quiz{margin:9px 0}
+.qbtn{display:block;width:100%;text-align:left;background:#fdf9f6;border:2px solid #e8cfc4;border-radius:9px;padding:8px 12px;margin:5px 0;cursor:pointer;font-size:15px}
+.qbtn.ok{background:#d9f2d9;border-color:#4caf50}
+.qbtn.bad{background:#fde0dc;border-color:#e57373}
+.tile{display:inline-block;background:#fdeee6;border:2px solid #e0a17c;border-radius:9px;padding:9px 12px;margin:4px;cursor:pointer;font-size:15px;font-weight:700;min-width:110px;text-align:center;color:#c0392b}
+.tile.sel{background:#ffd54f;border-color:#d09500}
+.tile.done{background:#d9f2d9;border-color:#4caf50;cursor:default;opacity:.8}
+.gap{width:160px;border:1px solid #e0a17c;border-radius:7px;padding:5px 8px;font-size:14px;margin:4px}
+.check{background:#c0392b;color:#fff;border:none;border-radius:9px;padding:9px 18px;cursor:pointer;font-size:15px;font-weight:700;margin-top:8px}
+.mark{font-weight:700;margin-left:6px}
+.msg{color:#2e7d32;font-weight:700;margin-top:8px;font-size:15px}
+ul{margin:6px 0 6px 22px}
+li{margin:4px 0}
+.small{font-size:13px;color:#7a6a5e}
+.bank{background:#fff7d6;border:1px dashed #d0a600;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:15px;font-weight:600}
+.model{background:#fdf9f6;border:2px solid #e0a17c;border-radius:12px;padding:13px 15px;margin:11px 0}
+.model h3{margin:0 0 4px}
+.say{background:#ffd54f;border:none;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:14px;font-weight:700;color:#a05a12;margin-top:6px}
+.fact{background:#fdeee6;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:14px;color:#a05a12}
+.quote{background:#fdeee6;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px;font-style:italic;color:#a05a12}
+.sit{background:#fff4e0;border:2px solid #e8c880;border-radius:10px;padding:9px 13px;margin:6px 0;font-size:15px}
+.teacher{margin-top:16px;padding-top:12px;border-top:2px solid #e8cfc4;font-size:14px;color:#555;text-align:center}
+.plan{background:#fdf9f6;border:2px dashed #e0a17c;border-radius:10px;padding:11px 13px;margin:10px 0;font-size:14px}
+textarea{width:100%;min-height:150px;border:2px solid #e8cfc4;border-radius:10px;padding:10px 12px;font-size:15px;font-family:Segoe UI,Arial,sans-serif;resize:vertical}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>🧗 Английский язык • 11 класс</h1>
+<div style="font-size:20px;font-weight:600">Экстремальные виды спорта: адреналин, риск и здравый смысл</div>
+<div class="meta">Spotlight 11 • Module 4 • юнит 4a • грамматика: used to / would, Present Perfect Continuous • ФГОС СОО и ФРП</div>
+<div class="badge">⏱ 40 минут • уровень B2</div>
+</header>
+
+<div class="tabs">
+<button class="tab on" data-p="p1">Цели и задачи</button>
+<button class="tab" data-p="p2">Ход урока</button>
+<button class="tab" data-p="p3">Разминка</button>
+<button class="tab" data-p="p4">Новые слова</button>
+<button class="tab" data-p="p5">Игра: пары</button>
+<button class="tab" data-p="p6">Текст 4a</button>
+<button class="tab" data-p="p7">Грамматика</button>
+<button class="tab" data-p="p8">За и против</button>
+<button class="tab" data-p="p9">Ролевая игра: подкаст</button>
+<button class="tab" data-p="p10">Итоги</button>
+</div>
+
+<div class="panel on" id="p1">
+<h2>Цели и задачи урока</h2>
+<h3>Цель</h3>
+<p>Научиться говорить об экстремальных видах спорта: называть их, обсуждать мотивы и риски, аргументировать «за» и «против» и рассказывать о своём спортивном опыте.</p>
+<h3>Задачи</h3>
+<ul>
+<li><b>Обучающие:</b> ввести лексику юнита 4a (adrenaline, thrill, bungee jumping, rock climbing, paragliding, safety gear, overcome fear); отработать used to / would для прошлых привычек и Present Perfect Continuous для опыта с продолжительностью.</li>
+<li><b>Развивающие:</b> развивать умения аргументированной речи (дискуссия «за и против»), чтения с полным пониманием и аудирования.</li>
+<li><b>Воспитательные:</b> формировать взвешенное отношение к риску: смелость — это не безрассудство, а тренировка, экипировка и холодная голова.</li>
+</ul>
+<h3>Планируемые результаты</h3>
+<table>
+<tr><th>Предметные</th><th>Метапредметные</th><th>Личностные</th></tr>
+<tr><td>Называет экстремальные виды спорта и экипировку; говорит о прошлом опыте (used to / would) и длительном опыте (Present Perfect Continuous); строит аргументы «за и против»; пишет эссе-мнение</td><td>Сравнивает аргументы, оценивает риски, вырабатывает собственную позицию</td><td>Соотносит риск и безопасность, ценит смелость и здравый смысл</td></tr>
+</table>
+<p class="small"><b>Оборудование:</b> компьютер/телефон с браузером, проектор (по возможности), учебник Spotlight 11 (юнит 4a).</p>
+<div class="quote">«Courage is not the absence of fear, but the triumph over it.» — Nelson Mandela. «Смелость — это не отсутствие страха, а победа над ним». — Нельсон Мандела</div>
+<div class="teacher">Учитель английского языка Марина Сергеевна К.<br>ГБОУ ХО «Подо-Калиновская школа Алешкинского района»</div>
+</div>
+
+<div class="panel" id="p2">
+<h2>Ход урока</h2>
+<table>
+<tr><th>Этап</th><th>Время</th><th>Деятельность учителя</th><th>Деятельность учеников</th></tr>
+<tr><td>Организационный момент</td><td>2 мин</td><td>Приветствует, объявляет тему и план</td><td>Приветствуют, включаются в работу</td></tr>
+<tr><td>Речевая разминка</td><td>3 мин</td><td>Задаёт вопросы по вкладке «Разминка»</td><td>Отвечают цепочкой с опорами</td></tr>
+<tr><td>Введение новой лексики</td><td>7 мин</td><td>Открывает вкладку «Новые слова», слушает произношение</td><td>Слушают, повторяют хором и индивидуально</td></tr>
+<tr><td>Лексическая игра</td><td>5 мин</td><td>Организует игру «Пары»</td><td>Играют индивидуально или в парах</td></tr>
+<tr><td>Текст 4a: мир экстремального спорта</td><td>7 мин</td><td>Читает текст с озвучкой, разбирает лексику и факты</td><td>Читают, отвечают на вопросы, викторина</td></tr>
+<tr><td>Грамматика: used to / would, Present Perfect Continuous</td><td>7 мин</td><td>Разбирает таблицы, ведёт задания</td><td>Вставляют формы, проверяют</td></tr>
+<tr><td>За и против</td><td>5 мин</td><td>Организует дискуссию по таблице аргументов</td><td>Соотносят аргументы, высказывают позицию</td></tr>
+<tr><td>Ролевая игра: подкаст</td><td>2 мин</td><td>Читает интервью по ролям</td><td>Читают по ролям, составляют диалоги</td></tr>
+<tr><td>Рефлексия и домашнее задание</td><td>2 мин</td><td>Проводит рефлексию, объясняет домашку</td><td>Оценивают работу, записывают задание</td></tr>
+</table>
+<p class="small"><b>Если урок 45 минут:</b> добавьте мини-дебаты в командах «Extreme sports — for teenagers or not?» (по 2 аргумента на сторону из вкладки «За и против») или подберите 3 факта о российских экстремальных видах спорта (сноуборд на Кавказе, каякинг, сапсёрфинг).</p>
+</div>
+
+<div class="panel" id="p3">
+<h2>Разминка — 4 вопроса цепочкой</h2>
+<p class="small">Нажмите на вопрос — откроется перевод и опора. Отвечайте по цепочке.</p>
+<div class="dline"><span class="emo">🧗</span>1. Do you like extreme sports? Which ones?<div class="tr">Тебе нравятся экстремальные виды спорта? Какие? (Опора: I like snowboarding and rock climbing. I find them exciting.)</div></div>
+<div class="dline"><span class="emo">😱</span>2. Are you brave or cautious?<div class="tr">Ты смелый или осторожный? (Опора: I am rather cautious — I think about safety first.)</div></div>
+<div class="dline"><span class="emo">⏱</span>3. How long have you been doing your favourite sport?<div class="tr">Сколько времени ты уже занимаешься любимым спортом? (Опора: I have been swimming since I was seven.)</div></div>
+<div class="dline"><span class="emo">🎲</span>4. What did you use to be afraid of?<div class="tr">Чего ты раньше боялся? (Опора: I used to be afraid of heights, but now I am not.)</div></div>
+</div>
+
+<div class="panel" id="p4">
+<h2>Новые слова — 12 карточек со звучкой</h2>
+<p class="small">Нажмите кнопку 🔊 — слово прозвучит дважды. Нажмите на карточку — откроются перевод и пример.</p>
+<div id="words"></div>
+<div class="hint">💡 Полезные словосочетания юнита 4a: take up a sport — начать заниматься спортом; push yourself to the limit — доводить себя до предела; safety rules — правила безопасности; wear a helmet — надевать шлем; qualified instructor — квалифицированный инструктор; a life-changing experience — опыт, меняющий жизнь.</div>
+</div>
+
+<div class="panel" id="p5">
+<h2>Игра: собери пары</h2>
+<p class="small">Откройте две плитки: слово и его перевод. Совпали — станут зелёными. Все 8 пар — победа!</p>
+<div id="game"></div>
+<div class="msg" id="gmsg"></div>
+<button class="check" id="grestart">Начать заново</button>
+</div>
+
+<div class="panel" id="p6">
+<h2>Текст 4a: в мире экстремального спорта</h2>
+<p class="small">Нажмите 🔊 Listen — текст прозвучит дважды. Нажмите на строку таблицы — откроется перевод.</p>
+<div class="model">
+<h3>Heart-pumping activities</h3>
+<div class="desc">Maxim Sokolov is nineteen, and he has been climbing mountains since he was ten. Every weekend he goes rock climbing with his local club: he puts on his helmet and safety gear, checks the rope twice and starts the climb. &#39;When I am halfway up the rock, my heart is pounding, but my mind is absolutely clear,&#39; he says. Maxim started climbing because of his grandfather, who used to be a mountain rescuer and would tell him amazing stories about the mountains. Today Maxim teaches beginners: before any climb they must take lessons from qualified instructors and learn the safety rules. &#39;Extreme sport is not about being crazy,&#39; he explains. &#39;It is about knowing your limits, preparing properly and pushing yourself just a little further every time. That feeling of achievement is worth every drop of sweat.&#39; His biggest dream? Paragliding over the mountains next year — but only after a full training course!</div>
+<button class="say">🔊 Listen</button>
+<div class="fact">💡 Максиму Соколову девятнадцать лет, и он занимается скалолазанием с десяти лет. Каждые выходные он лазает в скальном клубе: шлем, страховка, дважды проверенная верёвка. В скалолазание его привёл дедушка — бывший горный спасатель. Теперь Максим учит новичков: сначала уроки у инструктора и правила безопасности. Экстремальный спорт — это не безрассудство, а знание своих границ и маленький шаг вперёд каждый раз.</div>
+</div>
+<h3>Проверь себя: вопросы по тексту</h3>
+<div id="quiz"></div>
+<div class="msg" id="qmsg"></div>
+<h3>Вставь слово по смыслу</h3>
+<div class="bank">Слова для вставки: adrenaline · thrill · safety gear · overcome · qualified · push yourself · achievement · challenging</div>
+<div id="gaps"></div>
+<button class="check" id="gapcheck">Проверить</button>
+<div class="msg" id="gapmsg"></div>
+</div>
+
+<div class="panel" id="p7">
+<h2>Грамматика: прошлые привычки и длительный опыт</h2>
+<p class="small">Нажмите на строку — откроется перевод.</p>
+<table>
+<tr><th>Конструкция</th><th>Когда</th><th>Пример</th></tr>
+<tr class="dline"><td>used to + V</td><td>привычка в прошлом, которой больше нет<div class="tr">раньше делал — теперь нет</div></td><td>I used to be afraid of heights.<div class="tr">Раньше я боялся высоты.</div></td></tr>
+<tr class="dline"><td>would + V</td><td>повторяющиеся действия в прошлом<div class="tr">с глаголами действия, не с состояниями</div></td><td>His grandfather would tell him stories.<div class="tr">Дедушка рассказывал ему истории.</div></td></tr>
+<tr class="dline"><td>didn&#39;t use to + V</td><td>в прошлом этого не делали<div class="tr">а теперь — совсем другое дело</div></td><td>He didn&#39;t use to climb mountains.<div class="tr">Раньше он не лазал по горам.</div></td></tr>
+<tr class="dline"><td>Present Perfect Continuous: have/has been + Ving</td><td>действие началось в прошлом и продолжается<div class="tr">since — с какого момента, for — как долго</div></td><td>He has been climbing since he was ten.<div class="tr">Он лазает с десяти лет.</div></td></tr>
+<tr class="dline"><td>How long have you been…?</td><td>вопрос о длительности опыта<div class="tr">не «когда», а «как долго»</div></td><td>How long have you been training?<div class="tr">Как долго ты тренируешься?</div></td></tr>
+</table>
+<div class="bank">Формы для вставки: used to · would · have been doing · since · didn&#39;t use to · has been climbing</div>
+<div id="gaps2"></div>
+<button class="check" id="gapcheck2">Проверить</button>
+<div class="msg" id="gapmsg2"></div>
+<div class="hint">💡 Памятка: used to / would — только про прошлое, действие уже не происходит (с would нельзя ставить глаголы состояния: be, know, like). Present Perfect Continuous — мост из прошлого в настоящее: How long have you been playing football? — I have been playing for five years. Ловушка: I used to be afraid — не «use to»! В отрицании и вопросе — did… use to: Did you use to skate?</div>
+</div>
+
+<div class="panel" id="p8">
+<h2>За и против: экстремальный спорт</h2>
+<p class="small">Нажмите на строку — откроется перевод. Готовый материал для экзаменационного эссе-мнения!</p>
+<table>
+<tr><th>Аргументы ЗА</th><th>Аргументы ПРОТИВ</th></tr>
+<tr class="dline"><td>Overcome your fears — победить свои страхи<div class="tr">укрепляет уверенность в себе</div></td><td>Life-threatening injuries — риск серьёзных травм<div class="tr">одна ошибка стоит слишком дорого</div></td></tr>
+<tr class="dline"><td>Learn to know your limits — узнать свои возможности<div class="tr">учит дисциплине и подготовке</div></td><td>Expensive equipment — дорогое оборудование и страховка<div class="tr">не каждый школьник себе это позволил бы</div></td></tr>
+<tr class="dline"><td>Unforgettable experience — незабываемые впечатления<div class="tr">природа с высоты, команда, история</div></td><td>Dependence on adrenaline — зависимость от адреналина<div class="tr">всё сложнее радоваться обычной жизни</div></td></tr>
+<tr class="dline"><td>Train with qualified instructors — тренировки с инструкторами<div class="tr">правильная подготовка снижает риск</div></td><td>Better on the ground — многие травмы получают новички без подготовки<div class="tr">начинают с видео из интернета вместо тренера</div></td></tr>
+</table>
+<h3>Собери аргумент</h3>
+<div class="bank">Окончания: because it teaches us to overcome our fears. · but one mistake can cost too much. · as long as you train with qualified instructors. · because pushing your limits makes you stronger.</div>
+<div id="match"></div>
+<button class="check" id="mcheck">Проверить</button>
+<div class="msg" id="mmsg"></div>
+<div class="hint">💡 Формула экзамена: «Мнение + 2 аргумента + пример + вывод». Например: In my opinion, teenagers should try extreme sports, as long as they follow the safety rules. Firstly, it teaches us to overcome our fears. Secondly, it helps us know our limits. However, safety must always come first.</div>
+</div>
+
+<div class="panel" id="p9">
+<h2>Ролевая игра: интервью для спортивного подкаста</h2>
+<p class="small">Нажмите 🔊 Listen — интервью прозвучит дважды. Нажмите на реплику — откроется перевод. Потом играйте в парах!</p>
+<div id="dialogue"></div>
+<h3>Фразы интервью и опыта</h3>
+<div id="phrases"></div>
+<p class="small"><b>Ролевая игра в парах:</b> один — ведущий подкаста об экстремальных видах спорта, второй — гость: скалолаз, сноубордист или прыгун с парашютом. Спросите про опыт (How long have you been…?), про страх (What did you use to be afraid of?) и про безопасность. Потом поменяйтесь ролями!</p>
+<div class="hint">💡 В интервью не забудьте: used to — про прошлый страх, Present Perfect Continuous — про стаж, and safety first! — главное правило подкаста.</div>
+</div>
+
+<div class="panel" id="p10">
+<h2>Итоги урока</h2>
+<h3>Теперь я могу…</h3>
+<ul>
+<li> 🧗 называть экстремальные виды спорта и экипировку по-английски;</li>
+<li> ⏱ рассказывать о стаже: I have been climbing since I was ten;</li>
+<li> 🕰 говорить о прошлых привычках: I used to be afraid of heights / My dad would take me hiking;</li>
+<li> ⚖️ аргументировать «за и против» с готовой формулой для эссе.</li>
+</ul>
+<h3>Рефлексия: мой уровень адреналина</h3>
+<p class="small">Нажми на кружок: зелёный — всё понятно, жёлтый — не всё понятно, красный — нужна помощь.</p>
+<div>
+<button class="check" id="r1">🟩 Всё понятно!</button>
+<button class="check" id="r2">🟨 Не всё понятно</button>
+<button class="check" id="r3">🟥 Нужна помощь</button>
+</div>
+<div class="msg" id="rmsg"></div>
+<h3>Домашнее задание</h3>
+<p>📝 Напиши эссе-мнение «Should teenagers try extreme sports?» (140–180 слов): мнение → 2 аргумента из таблицы «За и против» → 1 предложение с used to / would и 1 с Present Perfect Continuous → вывод с советом про безопасность.</p>
+<p>⭐ Звёздочка: возьми интервью у кого-нибудь, кто занимается спортом (родители, тренер, одноклассник) — 6–8 вопросов на английском и ответы (4–5 предложений), хотя бы один вопрос с How long have you been…? ⭐</p>
+<p class="small">Молодцы! Courage is not the absence of fear! 👏</p>
+</div>
+
+</div>
+<script>
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});
+document.querySelectorAll(".panel").forEach(function(x){x.classList.remove("on")});
+t.classList.add("on");document.getElementById(t.dataset.p).classList.add("on");});});
+
+document.querySelectorAll(".dline").forEach(function(d){d.addEventListener("click",function(){
+var tr=d.querySelector(".tr");if(tr){tr.style.display=tr.style.display==="block"?"none":"block";}});});
+
+function say(w){var u=new SpeechSynthesisUtterance(w);u.lang="en-GB";u.rate=0.9;
+speechSynthesis.speak(u);setTimeout(function(){speechSynthesis.speak(u);},1700);}
+
+var WORDS=[["adrenaline","адреналин","Extreme sports give you an adrenaline rush."],
+["thrill","острые ощущения","The thrill of speed attracts many young people."],
+["bungee jumping","прыжок с верёвкой (тарзанка)","Bungee jumping is my dream!"],
+["rock climbing","скалолазание","He goes rock climbing every weekend."],
+["paragliding","полёты на параплане","She wants to try paragliding in the mountains."],
+["helmet","шлем","Always wear a helmet when you ride!"],
+["safety gear","экипировка для безопасности","Check your safety gear before the climb."],
+["overcome fear","преодолеть страх","Extreme sport helps you overcome fear."],
+["challenge","вызов, испытание","The mountain is a real challenge."],
+["life-threatening","угрожающий жизни","Climbing without gear is life-threatening."],
+["qualified instructor","квалифицированный инструктор","Learn from a qualified instructor first."],
+["achievement","достижение","That feeling of achievement is worth every drop of sweat."]];
+var wbox=document.getElementById("words");
+WORDS.forEach(function(w){var c=document.createElement("div");c.className="card";
+c.innerHTML="<span class=\"word\">"+w[0]+"</span><button class=\"snd\">🔊</button><div class=\"tr\"><b>"+w[1]+"</b><br><i>"+w[2]+"</i></div>";
+c.querySelector(".snd").addEventListener("click",function(e){e.stopPropagation();say(w[0]);});
+c.addEventListener("click",function(){var tr=c.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+wbox.appendChild(c);});
+
+var PAIRS=[["adrenaline","адреналин"],["thrill","острые ощущения"],["bungee jumping","прыжок с верёвкой"],["helmet","шлем"],["safety gear","экипировка"],["overcome fear","преодолеть страх"],["challenge","вызов"],["achievement","достижение"]];
+var gEl=document.getElementById("game"),gmsg=document.getElementById("gmsg"),first=null,lock=false,matched=0;
+function buildGame(){gEl.innerHTML="";gmsg.textContent="";first=null;lock=false;matched=0;
+var tiles=[];PAIRS.forEach(function(p,i){tiles.push({t:p[0],id:i});tiles.push({t:p[1],id:i});});
+tiles.sort(function(){return Math.random()-0.5;});
+tiles.forEach(function(tl){var b=document.createElement("div");b.className="tile";b.textContent=tl.t;b.dataset.id=tl.id;
+b.addEventListener("click",function(){pick(b);});gEl.appendChild(b);});}
+function pick(b){if(lock||b.classList.contains("done")||b===first)return;
+b.classList.add("sel");
+if(!first){first=b;return;}
+if(first.dataset.id===b.dataset.id&&first.textContent!==b.textContent){
+first.classList.remove("sel");first.classList.add("done");b.classList.add("done");matched++;first=null;
+if(matched===PAIRS.length){gmsg.textContent="🎉 Отлично! Все 8 пар собраны! Great job!";}
+}else{lock=true;var f=first;first=null;setTimeout(function(){f.classList.remove("sel");b.classList.remove("sel");lock=false;},700);}}
+buildGame();
+document.getElementById("grestart").addEventListener("click",buildGame);
+
+var QUIZ=[["How long has Maxim been climbing?","since he was ten","for two years","since last month"],
+["Who inspired him to climb?","his grandfather","his PE teacher","his best friend"],
+["What does Maxim check twice?","the rope","his phone","his lunch"],
+["What does he say extreme sport is about?","knowing your limits and preparing properly","being crazy and fast","spending a lot of money"],
+["What is his dream?","paragliding over the mountains","climbing in America","opening a gym"]];
+var qbox=document.getElementById("quiz"),qScore=0,qDone=0;
+QUIZ.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";qDone++;
+if(o===right){b.classList.add("ok");qScore++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(qDone===QUIZ.length){document.getElementById("qmsg").textContent="Результат: "+qScore+" из 5. "+(qScore===5?"Превосходно! Excellent!":"Хорошая работа, перечитай текст ещё раз!");}
+});div.appendChild(b);});qbox.appendChild(div);});
+
+document.querySelectorAll(".model .say").forEach(function(b){b.addEventListener("click",function(){
+var md=b.closest(".model");var d=md.querySelector(".desc").textContent;say(d);});});
+
+var GAPS=[["Extreme sports give people a real ___ rush.","adrenaline"],
+["Rock climbing is a ___ but rewarding challenge.","challenging"],
+["Before every climb, check your ___ gear.","safety"],
+["Bungee jumping helps people ___ their fear of heights.","overcome"],
+["Learn from a ___ instructor, not from videos.","qualified"],
+["Push yourself to the limit — but know your limits!",""],
+["Climbing without a rope is life-___.","threatening"],
+["The feeling of ___ makes all the effort worth it.","achievement"]];
+var gapbox=document.getElementById("gaps");
+GAPS.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox.appendChild(row);});
+document.getElementById("gapcheck").addEventListener("click",function(){
+var ok=0;var inputs=gapbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg").textContent="Правильно: "+ok+" из "+GAPS.length+(ok===GAPS.length?" — превосходно! 🎉":"");});
+
+var GAPS2=[["I ___ be afraid of heights — now I love climbing.","used to"],
+["His grandfather ___ tell him stories about the mountains.","would"],
+["How long ___ you been training?","have"],
+["She ___ been snowboarding for five years.","has"],
+["I ___ use to skate — I started only last year.","didn&#39;t"],
+["They have been doing karate ___ they were six.","since"]];
+var gapbox2=document.getElementById("gaps2");
+GAPS2.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox2.appendChild(row);});
+document.getElementById("gapcheck2").addEventListener("click",function(){
+var ok=0;var inputs=gapbox2.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg2").textContent="Правильно: "+ok+" из "+GAPS2.length+(ok===GAPS2.length?" — превосходно! 🎉":"");});
+
+var MATCH=[["I think teenagers should try extreme sports","because it teaches us to overcome our fears."],
+["Extrem sports look exciting,","but one mistake can cost too much."],
+["You can push your limits safely,","as long as you train with qualified instructors."],
+["Don&#39;t be afraid of challenges,","because pushing your limits makes you stronger."]];
+var mbox=document.getElementById("match");
+MATCH.forEach(function(m,ix){var row=document.createElement("div");
+row.innerHTML="<b>"+(ix+1)+".</b> "+m[0]+" — <input class=\"gap\" style=\"width:290px\" data-a=\""+m[1]+"\"> <span class=\"mark\"></span>";
+mbox.appendChild(row);});
+document.getElementById("mcheck").addEventListener("click",function(){
+var ok=0;var inputs=mbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a.toLowerCase()){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("mmsg").textContent="Правильно: "+ok+" из "+MATCH.length+(ok===MATCH.length?" — аргументы как у чемпиона! 🎉":"");});
+
+var DLG=[["Host","Welcome to our sports podcast! Today&#39;s guest is Maxim, a nineteen-year-old climber. Maxim, welcome!","Добро пожаловать в наш спортивный подкаст! Сегодня у нас в гостях Максим, девятнадцатилетний скалолаз. Максим, привет!"],
+["Maxim","Hi! Thanks for having me.","Привет! Спасибо за приглашение."],
+["Host","How long have you been climbing?","Как долго ты занимаешься скалолазанием?"],
+["Maxim","I have been climbing since I was ten — almost ten years now!","Я занимаюсь скалолазанием с десяти лет — уже почти десять лет!"],
+["Host","Wow! Were you always brave?","Ух ты! Ты всегда был смелым?"],
+["Maxim","Not at all! I used to be afraid of heights. But my grandfather would tell me stories about the mountains, and little by little the fear turned into passion.","Совсем нет! Раньше я боялся высоты. Но дедушка рассказывал мне истории о горах, и постепенно страх превратился в страсть."],
+["Host","Is it dangerous?","Это опасно?"],
+["Maxim","Any sport is dangerous without preparation. We always wear helmets and safety gear, check the rope twice and learn from qualified instructors.","Любой спорт опасен без подготовки. Мы всегда в шлемах и страховке, дважды проверяем верёвку и учимся у квалифицированных инструкторов."],
+["Host","What is the best thing about climbing?","Что самое классное в скалолазании?"],
+["Maxim","That feeling of achievement! When you reach the top, you know you have overcome yourself — and that is priceless.","Чувство достижения! Когда добираешься до вершины, понимаешь, что преодолел себя — и это бесценно."],
+["Host","Any plans for the future?","Планы на будущее?"],
+["Maxim","Paragliding over the mountains next year — but only after a full training course. Safety first, always!","Полёты на параплане над горами в следующем году — но только после полного курса подготовки. Безопасность прежде всего!"]];
+var dbox=document.getElementById("dialogue");
+DLG.forEach(function(l){var d=document.createElement("div");d.className="dline";
+d.innerHTML="<span class=\"speaker\">"+l[0]+":</span> "+l[1]+"<div class=\"tr\">"+l[2]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+dbox.appendChild(d);});
+var dtext=DLG.map(function(l){return l[0]+" says: "+l[1];}).join(" ");
+var sayBtn=document.createElement("button");sayBtn.className="say";sayBtn.textContent="🔊 Listen";
+sayBtn.addEventListener("click",function(){say(dtext);});
+dbox.parentElement.insertBefore(sayBtn,dbox);
+
+var PH=[["How long have you been…?","Как долго ты занимаешься…?"],
+["I have been… since / for…","Я занимаюсь… с / в течение…"],
+["What did you use to be afraid of?","Чего ты раньше боялся?"],
+["I used to be afraid of…","Раньше я боялся…"],
+["Is it dangerous?","Это опасно?"],
+["Safety first!","Безопасность прежде всего!"],
+["What is the best thing about…?","Что самое классное в…?"],
+["That feeling of achievement is priceless!","Чувство достижения бесценно!"]];
+var phbox=document.getElementById("phrases");
+PH.forEach(function(p){var d=document.createElement("div");d.className="dline";d.innerHTML="<b>"+p[0]+"</b><div class=\"tr\">"+p[1]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+phbox.appendChild(d);});
+
+var msgs=["Ты покорил эту вершину! 🧗","Ещё чуть-чуть — и вершина твоя! 🧗","Спроси учителя — и всё получится! 🧗"];
+document.getElementById("r1").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[0];});
+document.getElementById("r2").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[1];});
+document.getElementById("r3").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[2];});
+</script>
+</body>
+</html>
