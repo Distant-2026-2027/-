@@ -1,1 +1,8 @@
-<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/9ef5f354-afca-46db-8da9-5fb60e0169ff" />
+Шапка: «АНГЛИЙСКИЙ ЯЗЫК • 9 КЛАСС», заголовок «Взаимоотношения в семье и с друзьями. Конфликты и их разрешение: помогаем вместе»;
+Привязка к УМК: Spotlight 9 • Module 6 «Town & Community» • юнит 6a «Lending a Helping Hand» (стр. 90–91) • ФГОС и ФРП;
+Бейдж «40 минут • урок-обобщение»;
+Чипы с составом: цели и план урока, 12 слов со звучкой, игра «Собери пары», текст: приют для животных, Passive Voice, диалог-примирение, итоги и домашка;
+Карточка «Lending a Helping Hand»: раскрытая ладонь с сердцем, подпись «help out • shelter • rescue» и рассказ о волонтёре Ричарде Эвансе;
+Карточка «Диалог-примирение»: реплики-облачка «I'm really sorry!» и «We are good now!» — ссора Кейт и Тима, 5 шагов к миру;
+Жёлтый ряд грамматики модуля: must be fed • can be adopted • should be checked • mustn't be left;
+Живой цитатой-плашкой внизу: «Volunteering is fun and rewarding» — волонтёрство — это весело и приносит радость!
