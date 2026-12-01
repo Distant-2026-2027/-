@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Английский язык, 8 класс — Досуг и увлечения подростка: мир моды</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Arial,sans-serif;background:#fbf1ec;color:#3a2a26;line-height:1.55;font-size:16px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#b23a48,#e07a5f);color:#fff;border-radius:14px;padding:22px 24px;margin-bottom:14px}
+header h1{font-size:25px;margin-bottom:6px}
+.meta{font-size:13px;opacity:.93}
+.badge{display:inline-block;background:#ffe0b2;color:#8a3541;font-weight:700;border-radius:20px;padding:4px 14px;font-size:13px;margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{border:none;background:#f3d5c8;color:#8a3541;padding:8px 13px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:600}
+.tab.on{background:#b23a48;color:#fff}
+.panel{display:none;background:#fff;border-radius:12px;padding:20px 22px;box-shadow:0 2px 8px rgba(178,58,72,.1)}
+.panel.on{display:block}
+.panel h2{color:#b23a48;font-size:20px;margin-bottom:10px}
+.panel h3{color:#c2571a;font-size:16px;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+th,td{border:1px solid #e8d3c8;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#f9ebe4;color:#8a3541}
+.card{background:#fdf7f3;border:2px solid #ecd8cb;border-radius:11px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.word{font-weight:700;color:#b23a48;font-size:18px}
+.snd{background:#ffd54f;border:none;border-radius:7px;padding:3px 10px;cursor:pointer;font-size:15px;margin-left:8px}
+.tr{display:none;color:#c2571a;margin-top:5px;font-size:14px}
+.hint{background:#fff7d6;border-left:4px solid #e0a800;padding:9px 13px;border-radius:0 9px 9px 0;margin:10px 0;font-size:14px}
+.dline{background:#fdf7f3;border:2px solid #ecd8cb;border-radius:10px;padding:9px 13px;margin:6px 0;cursor:pointer;font-size:15px}
+.speaker{font-weight:700;color:#2e6e8e}
+.emo{font-size:24px;margin-right:6px}
+.quiz{margin:9px 0}
+.qbtn{display:block;width:100%;text-align:left;background:#fdf7f3;border:2px solid #e8d3c8;border-radius:9px;padding:8px 12px;margin:5px 0;cursor:pointer;font-size:15px}
+.qbtn.ok{background:#d9f2d9;border-color:#4caf50}
+.qbtn.bad{background:#fde0dc;border-color:#e57373}
+.tile{display:inline-block;background:#f9ebe4;border:2px solid #dfab96;border-radius:9px;padding:9px 12px;margin:4px;cursor:pointer;font-size:15px;font-weight:700;min-width:110px;text-align:center}
+.tile.sel{background:#ffd54f;border-color:#d09500}
+.tile.done{background:#d9f2d9;border-color:#4caf50;cursor:default;opacity:.8}
+.gap{width:160px;border:1px solid #dfab96;border-radius:7px;padding:5px 8px;font-size:14px;margin:4px}
+.check{background:#b23a48;color:#fff;border:none;border-radius:9px;padding:9px 18px;cursor:pointer;font-size:15px;font-weight:700;margin-top:8px}
+.mark{font-weight:700;margin-left:6px}
+.msg{color:#2e7d32;font-weight:700;margin-top:8px;font-size:15px}
+ul{margin:6px 0 6px 22px}
+li{margin:4px 0}
+.small{font-size:13px;color:#8a6a5e}
+.bank{background:#fff7d6;border:1px dashed #d0a600;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:15px;font-weight:600}
+.look{background:#fdf7f3;border:2px solid #dfab96;border-radius:12px;padding:13px 15px;margin:11px 0}
+.look h3{margin:0 0 4px}
+.say{background:#ffd54f;border:none;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:14px;font-weight:700;color:#8a3541;margin-top:6px}
+.fact{background:#f9ebe4;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:14px;color:#8a3541}
+.quote{background:#f9ebe4;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px;font-style:italic;color:#8a3541}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>👗 Английский язык • 8 класс</h1>
+<div style="font-size:20px;font-weight:600">Досуг и увлечения современного подростка: мир моды</div>
+<div class="meta">Spotlight 8 • Module 4 «Be Yourself» • юнит 4b «Clothes &amp; Fashion» (стр. 60–61) • ФГОС ООО и ФРП</div>
+<div class="badge">⏱ 40 минут</div>
+</header>
+
+<div class="tabs">
+<button class="tab on" data-p="p1">Цели и задачи</button>
+<button class="tab" data-p="p2">Ход урока</button>
+<button class="tab" data-p="p3">Разминка</button>
+<button class="tab" data-p="p4">Новые слова</button>
+<button class="tab" data-p="p5">Игра: пары</button>
+<button class="tab" data-p="p6">Материалы и узоры</button>
+<button class="tab" data-p="p7">Фит, сюит, матч</button>
+<button class="tab" data-p="p8">Мой стиль</button>
+<button class="tab" data-p="p9">Ролевая игра: шопинг</button>
+<button class="tab" data-p="p10">Итоги</button>
+</div>
+
+<div class="panel on" id="p1">
+<h2>Цели и задачи урока</h2>
+<h3>Цель</h3>
+<p>Научиться говорить об увлечении модой: описывать одежду, её материалы и стили, выбирать то, что тебе идёт, и вести диалог в магазине одежды.</p>
+<h3>Задачи</h3>
+<ul>
+<li><b>Обучающие:</b> ввести лексику 4b — материалы (silk, cotton, wool, linen, leather), узоры (floral, striped, checked, plain, polka-dot), стили (baggy, tight-fitting, loose-fitting, casual, smart, scruffy); отработать глаголы fit/suit/match/go with и фразы What kind of clothes do you like to wear? / What do you think of…?</li>
+<li><b>Развивающие:</b> развивать умения диалогической речи, описания одежды и языковой догадки.</li>
+<li><b>Воспитательные:</b> формировать собственный стиль вместо слепой моды, уважение к выбору других, умеренность в покупках.</li>
+</ul>
+<h3>Планируемые результаты</h3>
+<table>
+<tr><th>Предметные</th><th>Метапредметные</th><th>Личностные</th></tr>
+<tr><td>Описывает одежду словами 4b (материал, узор, стиль); различает fit/suit/match/go with; ведёт диалог в магазине и диалог-обмен мнениями о моде</td><td>Классифицирует одежду по признакам, сравнивает мнения, проверяет себя</td><td>Осознаёт, что стиль — часть «Be yourself», а не слепое следование моде; бережливость</td></tr>
+</table>
+<p class="small"><b>Оборудование:</b> компьютер/телефон с браузером, проектор (по возможности), учебник Spotlight 8 (стр. 60–61).</p>
+<div class="quote">«Fashion is about dressing according to what&#39;s fashionable. Style is more about being yourself.» — Oscar de la Renta. «Мода — это одеваться по трендам. Стиль — это быть собой». — Оскар де ла Рента</div>
+</div>
+
+<div class="panel" id="p2">
+<h2>Ход урока</h2>
+<table>
+<tr><th>Этап</th><th>Время</th><th>Деятельность учителя</th><th>Деятельность учеников</th></tr>
+<tr><td>Организационный момент</td><td>2 мин</td><td>Приветствует, объявляет тему и план</td><td>Приветствуют, включаются в работу</td></tr>
+<tr><td>Речевая разминка</td><td>3 мин</td><td>Задаёт вопросы по вкладке «Разминка»</td><td>Отвечают цепочкой с опорами</td></tr>
+<tr><td>Введение новой лексики</td><td>7 мин</td><td>Открывает вкладку «Новые слова», слушает произношение</td><td>Слушают, повторяют хором и индивидуально</td></tr>
+<tr><td>Лексическая игра</td><td>5 мин</td><td>Организует игру «Пары»</td><td>Играют индивидуально или в парах</td></tr>
+<tr><td>Материалы и узоры (4b)</td><td>7 мин</td><td>Разбирает таблицу, ведёт задание «Что на нём надето?»</td><td>Описывают одежду по образцу упр. 2 стр. 60</td></tr>
+<tr><td>Фит, сюит, матч</td><td>5 мин</td><td>Разбирает различие fit/suit/match/go with</td><td>Вставляют глаголы, проверяют</td></tr>
+<tr><td>Мой стиль</td><td>5 мин</td><td>Читает образцы описаний, организует обсуждение</td><td>Читают, выбирают свой стиль, викторина</td></tr>
+<tr><td>Ролевая игра: шопинг</td><td>4 мин</td><td>Читает диалог по ролям, организует игру</td><td>Читают по ролям, составляют диалоги</td></tr>
+<tr><td>Рефлексия и домашнее задание</td><td>2 мин</td><td>Проводит рефлексию, объясняет домашку</td><td>Оценивают работу, записывают задание</td></tr>
+</table>
+<p class="small"><b>Если урок 45 минут:</b> добавьте аудирование юнита 4b (стр. 60): прослушайте диалоги о вкусах в одежде и выполните упр. 4–5 учебника, затем мини-опрос класса «Какой стиль у вашего класса?»</p>
+</div>
+
+<div class="panel" id="p3">
+<h2>Разминка — 4 вопроса цепочкой</h2>
+<p class="small">Нажмите на вопрос — откроется перевод и опора. Отвечайте по цепочке.</p>
+<div class="dline"><span class="emo">👕</span>1. What kind of clothes do you like to wear?<div class="tr">Какую одежду ты любишь носить? (Опора: I like casual clothes — jeans, trainers and a plain T-shirt.)</div></div>
+<div class="dline"><span class="emo">🛍️</span>2. What do you and your friends do in your free time?<div class="tr">Что вы с друзьями делаете в свободное время? (Опора: We go shopping, play sport and watch videos about fashion.)</div></div>
+<div class="dline"><span class="emo">🧥</span>3. Is fashion important for teenagers?<div class="tr">Важна ли мода для подростков? (Опора: Yes, it is. Teenagers want to look good and be like their friends.)</div></div>
+<div class="dline"><span class="emo">🎨</span>4. Do you prefer smart or casual style?<div class="tr">Ты предпочитаешь нарядный или повседневный стиль? (Опора: I prefer casual style because it is comfortable.)</div></div>
+</div>
+
+<div class="panel" id="p4">
+<h2>Новые слова — 12 карточек со звучкой</h2>
+<p class="small">Нажмите кнопку 🔊 — слово прозвучит дважды. Нажмите на карточку — откроются перевод и пример.</p>
+<div id="words"></div>
+<div class="hint">💡 Полезные словосочетания 4b: be in fashion — быть в моде; be out of fashion — выйти из моды; everyday clothes — повседневная одежда; a striped top — полосатый лонгслив; a checked shirt — клетчатая рубашка; a floral dress — платье в цветочек; try on — примерять; look great/ridiculous — выглядеть отлично/нелепо.</div>
+</div>
+
+<div class="panel" id="p5">
+<h2>Игра: собери пары</h2>
+<p class="small">Откройте две плитки: слово и его перевод. Совпали — станут зелёными. Все 8 пар — победа!</p>
+<div id="game"></div>
+<div class="msg" id="gmsg"></div>
+<button class="check" id="grestart">Начать заново</button>
+</div>
+
+<div class="panel" id="p6">
+<h2>Материалы, узоры и стили (4b, стр. 60)</h2>
+<p class="small">Нажмите на строку — откроется перевод.</p>
+<table>
+<tr><th>Группа</th><th>Слова</th></tr>
+<tr class="dline"><td>Materials — материалы</td><td>silk · cotton · wool · linen · leather · velvet · nylon<div class="tr">шёлк · хлопок · шерсть · лён · кожа · бархат · нейлон</div></td></tr>
+<tr class="dline"><td>Patterns — узоры</td><td>plain · striped · checked · polka-dot · floral · patterned<div class="tr">однотонный · в полоску · в клетку · в горошек · в цветочек · с узором</div></td></tr>
+<tr class="dline"><td>Fit — посадка</td><td>baggy · tight-fitting · loose-fitting<div class="tr">мешковатый · облегающий · свободный</div></td></tr>
+<tr class="dline"><td>Style — стиль</td><td>casual · smart · elegant · sporty · scruffy<div class="tr">повседневный · нарядный · элегантный · спортивный · неряшливый</div></td></tr>
+<tr class="dline"><td>Оценка — как выглядит</td><td>trendy · classy · fashionable · modern · ridiculous · awful · old-fashioned · weird<div class="tr">трендовый · шикарный · модный · современный · нелепый · ужасный · старомодный · странный</div></td></tr>
+</table>
+<h3>Что на нём надето? (по упр. 2, стр. 60)</h3>
+<div class="bank">Слова для вставки: striped · plain · checked · baggy · cotton · scruffy · elegant · polka-dot</div>
+<div id="gaps"></div>
+<button class="check" id="gapcheck">Проверить</button>
+<div class="msg" id="gapmsg"></div>
+<div class="hint">💡 Образец упр. 2: The man is wearing a baggy suit and a hat. He is wearing black socks and sandals. I think he looks ridiculous! — Человек в мешковатом костюме и шляпе, в чёрных носках и сандалиях — выглядит нелепо! А как вы думаете: What do you think of these people&#39;s clothes?</div>
+</div>
+
+<div class="panel" id="p7">
+<h2>Fit, suit, match, go with — как сказать правильно</h2>
+<p class="small">Нажмите на строку — откроется перевод.</p>
+<table>
+<tr><th>Глагол</th><th>Значение</th><th>Пример</th></tr>
+<tr class="dline"><td>fit</td><td>подходить по размеру<div class="tr">эта куртка мне мала</div></td><td>This jacket doesn&#39;t fit me.</td></tr>
+<tr class="dline"><td>suit</td><td>идти к лицу, подходить человеку<div class="tr">синий цвет тебе к лицу</div></td><td>Blue really suits you.</td></tr>
+<tr class="dline"><td>match</td><td>сочетаться по цвету или узору<div class="tr">шарф сочетается с перчатками</div></td><td>Your scarf matches your gloves.</td></tr>
+<tr class="dline"><td>go with</td><td>гармонировать с чем-то<div class="tr">эти кроссовки не сочетаются с костюмом</div></td><td>These trainers don&#39;t go with that suit.</td></tr>
+<tr class="dline"><td>try on</td><td>примерять<div class="tr">примерь это платье</div></td><td>Try on this dress!</td></tr>
+<tr class="dline"><td>wear</td><td>носить, быть в чём-то<div class="tr">она всегда носит джинсы</div></td><td>She always wears jeans.</td></tr>
+</table>
+<div class="bank">Глаголы для вставки: fits · suits · matches · go with · try on · wear</div>
+<div id="gaps2"></div>
+<button class="check" id="gapcheck2">Проверить</button>
+<div class="msg" id="gapmsg2"></div>
+<div class="hint">💡 Памятка: fit — про размер (it fits — сидит по размеру), suit — про цвет и фасон (it suits you — тебе идёт), match и go with — про сочетание вещей друг с другом. Например: This T-shirt fits me, the colour suits me and it matches my jeans — perfect!</div>
+</div>
+
+<div class="panel" id="p8">
+<h2>Мой стиль: досуг и увлечения</h2>
+<p class="small">Нажмите 🔊 Listen — описание прозвучит дважды. Прочитайте три портрета и скажите, чей стиль ближе вам!</p>
+
+<div class="look">
+<h3>1. The sporty one 🏀</h3>
+<div class="desc">Dima loves sport. He usually wears loose-fitting clothes: a plain T-shirt, baggy shorts and trainers. His favourite hoody is dark blue with white stripes. It fits him perfectly. He thinks smart suits look ridiculous on him — he feels comfortable only in casual style.</div>
+<button class="say">🔊 Listen</button>
+<div class="fact">💡 Дима любит спорт: свободные вещи — однотонная футболка, мешковатые шорты, кроссовки и любимое худи с белыми полосками. Он считает, что нарядные костюмы ему не идут — ему комфортно только в повседневном стиле.</div>
+</div>
+
+<div class="look">
+<h3>2. The trendy one 💅</h3>
+<div class="desc">Alina follows fashion and watches videos about the latest trends. Today she is wearing a floral midi dress, a checked jacket and white trainers. The colours match perfectly. She says: this dress really suits me! She never wears scruffy clothes — she always looks classy.</div>
+<button class="say">🔊 Listen</button>
+<div class="fact">💡 Алина следит за модой: платье в цветочек, клетчатая куртка, белые кроссовки — цвета сочетаются идеально. Неряшливую одежду не носит — всегда выглядит шикарно.</div>
+</div>
+
+<div class="look">
+<h3>3. The creative one 🎨</h3>
+<div class="desc">Artem is an artist, so his style is unusual. He wears a polka-dot shirt under an old-fashioned corduroy jacket. Some people think his clothes look weird, but he doesn&#39;t care — he wants to be himself! His friends think his style is cool and creative.</div>
+<button class="say">🔊 Listen</button>
+<div class="fact">💡 Артём — художник, его стиль необычный: рубашка в горошек под старомодной вельветовой курткой. Кому-то это кажется странным, но он хочет быть собой — и друзья считают его стиль классным.</div>
+</div>
+
+<h3>Викторина: чей это стиль?</h3>
+<div id="quiz"></div>
+<div class="msg" id="qmsg"></div>
+</div>
+
+<div class="panel" id="p9">
+<h2>Ролевая игра: в магазине одежды</h2>
+<p class="small">Нажмите на реплику — откроется перевод. Потом играйте в парах!</p>
+<div id="dialogue"></div>
+<h3>Фразы покупателя и продавца</h3>
+<div id="phrases"></div>
+<p class="small"><b>Ролевая игра в парах:</b> один — продавец, второй — покупатель, который выбирает одежду для выпускного или для прогулки. Покупатель: Can I try this on? Does it suit me? Продавец советует. Потом поменяйтесь ролями!</p>
+<div class="hint">💡 Диалог-обмен мнениями (что обсудить): What do you think of school uniforms? — I think it is practical, but… / Agree or disagree: Fashion is more important than comfort. / Teenagers spend too much money on clothes.</div>
+</div>
+
+<div class="panel" id="p10">
+<h2>Итоги урока</h2>
+<h3>Теперь я могу…</h3>
+<ul>
+<li> 👕 описывать одежду: материал, узор, посадку и стиль (a checked cotton shirt, baggy jeans…);</li>
+<li> 🪡 различать fit (по размеру), suit (идёт к лицу), match и go with (сочетаются);</li>
+<li> 💬 говорить о вкусах: What do you think of…? — I think it looks trendy / ridiculous;</li>
+<li> 🛍️ вести диалог в магазине одежды: Can I try this on? — The fitting room is over there.</li>
+</ul>
+<h3>Рефлексия: мой стиль</h3>
+<p class="small">Нажми на кружок: зелёный — всё понятно, жёлтый — не всё понятно, красный — нужна помощь.</p>
+<div>
+<button class="check" id="r1">🟩 Всё понятно!</button>
+<button class="check" id="r2">🟨 Не всё понятно</button>
+<button class="check" id="r3">🟥 Нужна помощь</button>
+</div>
+<div class="msg" id="rmsg"></div>
+<h3>Домашнее задание</h3>
+<p>📝 Опиши любимый образ на выходной (60–80 слов): что ты носишь, из какого материала, какого цвета и узора, почему это тебе подходит (fit/suit/go with) и что ты делаешь в этом образе на досуге.</p>
+<p>⭐ Звёздочка: напиши короткий комментарий для школьного блога о моде — «Be yourself, not the fashion»: 5–6 предложений о том, почему собственный стиль важнее моды ⭐</p>
+<p class="small">Молодцы! Style is about being yourself! 👏</p>
+</div>
+
+</div>
+<script>
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});
+document.querySelectorAll(".panel").forEach(function(x){x.classList.remove("on")});
+t.classList.add("on");document.getElementById(t.dataset.p).classList.add("on");});});
+
+document.querySelectorAll(".dline").forEach(function(d){d.addEventListener("click",function(){
+var tr=d.querySelector(".tr");if(tr){tr.style.display=tr.style.display==="block"?"none":"block";}});});
+
+function say(w){var u=new SpeechSynthesisUtterance(w);u.lang="en-GB";u.rate=0.88;
+speechSynthesis.speak(u);setTimeout(function(){speechSynthesis.speak(u);},1700);}
+
+var WORDS=[["striped","в полоску","He wears a striped top."],
+["checked","в клетку","Dad wears a checked shirt."],
+["plain","однотонный","I like plain T-shirts."],
+["polka-dot","в горошек","She wears a polka-dot dress."],
+["floral","в цветочек","Mum&#39;s floral dress is beautiful."],
+["baggy","мешковатый","Baggy jeans are in fashion."],
+["tight-fitting","облегающий","Tight-fitting jeans are uncomfortable."],
+["loose-fitting","свободный","He wears loose-fitting clothes."],
+["casual","повседневный","Casual clothes are comfortable."],
+["smart","нарядный, шикарный","You look smart today!"],
+["scruffy","неряшливый","He looks scruffy today."],
+["trendy","модный, трендовый","That hoody is very trendy."]];
+var wbox=document.getElementById("words");
+WORDS.forEach(function(w){var c=document.createElement("div");c.className="card";
+c.innerHTML="<span class=\"word\">"+w[0]+"</span><button class=\"snd\">🔊</button><div class=\"tr\"><b>"+w[1]+"</b><br><i>"+w[2]+"</i></div>";
+c.querySelector(".snd").addEventListener("click",function(e){e.stopPropagation();say(w[0]);});
+c.addEventListener("click",function(){var tr=c.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+wbox.appendChild(c);});
+
+var PAIRS=[["striped","в полоску"],["checked","в клетку"],["plain","однотонный"],["polka-dot","в горошек"],["baggy","мешковатый"],["casual","повседневный"],["scruffy","неряшливый"],["trendy","модный"]];
+var gEl=document.getElementById("game"),gmsg=document.getElementById("gmsg"),first=null,lock=false,matched=0;
+function buildGame(){gEl.innerHTML="";gmsg.textContent="";first=null;lock=false;matched=0;
+var tiles=[];PAIRS.forEach(function(p,i){tiles.push({t:p[0],id:i});tiles.push({t:p[1],id:i});});
+tiles.sort(function(){return Math.random()-0.5;});
+tiles.forEach(function(tl){var b=document.createElement("div");b.className="tile";b.textContent=tl.t;b.dataset.id=tl.id;
+b.addEventListener("click",function(){pick(b);});gEl.appendChild(b);});}
+function pick(b){if(lock||b.classList.contains("done")||b===first)return;
+b.classList.add("sel");
+if(!first){first=b;return;}
+if(first.dataset.id===b.dataset.id&&first.textContent!==b.textContent){
+first.classList.remove("sel");first.classList.add("done");b.classList.add("done");matched++;first=null;
+if(matched===PAIRS.length){gmsg.textContent="🎉 Отлично! Все 8 пар собраны! Great job!";}
+}else{lock=true;var f=first;first=null;setTimeout(function(){f.classList.remove("sel");b.classList.remove("sel");lock=false;},700);}}
+buildGame();
+document.getElementById("grestart").addEventListener("click",buildGame);
+
+var GAPS=[["The man is wearing a ___ suit and a hat.","baggy"],
+["I like a ___ T-shirt with no pictures.","plain"],
+["My shirt is ___ — blue and white squares.","checked"],
+["This hoody is made of soft ___.","cotton"],
+["He never irons his clothes — he looks ___.","scruffy"],
+["She looks ___ in that long dress.","elegant"],
+["Her dress is ___ — small red circles on white.","polka-dot"],
+["I love that ___ T-shirt with white lines.","striped"]];
+var gapbox=document.getElementById("gaps");
+GAPS.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox.appendChild(row);});
+document.getElementById("gapcheck").addEventListener("click",function(){
+var ok=0;var inputs=gapbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg").textContent="Правильно: "+ok+" из "+GAPS.length+(ok===GAPS.length?" — превосходно! 🎉":"");});
+
+var GAPS2=[["This jacket doesn&#39;t ___ me — it is too small.","fit"],
+["Blue really ___ you — you should wear it more often.","suits"],
+["Your scarf ___ your gloves — the same colour.","matches"],
+["These trainers don&#39;t ___ with that suit.","go"],
+["You should ___ on this dress before you buy it.","try"],
+["She always ___ jeans and trainers.","wears"]];
+var gapbox2=document.getElementById("gaps2");
+GAPS2.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox2.appendChild(row);});
+document.getElementById("gapcheck2").addEventListener("click",function(){
+var ok=0;var inputs=gapbox2.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg2").textContent="Правильно: "+ok+" из "+GAPS2.length+(ok===GAPS2.length?" — превосходно! 🎉":"");});
+
+document.querySelectorAll(".look .say").forEach(function(b){b.addEventListener("click",function(){
+var h=b.closest(".look");var d=h.querySelector(".desc").textContent;say(d);});});
+
+var QUIZ=[["What does Dima usually wear?","loose-fitting casual clothes","tight-fitting suits","polka-dot dresses"],
+["What does Dima think about smart suits?","they look ridiculous on him","they suit him perfectly","they are too cheap"],
+["What is Alina wearing today?","a floral midi dress and a checked jacket","a plain T-shirt and shorts","an old-fashioned jacket"],
+["What does Alina never wear?","scruffy clothes","classy clothes","white trainers"],
+["What does Artem think about his unusual style?","he wants to be himself","he wants to follow fashion","he wants to look scruffy"]];
+var qbox=document.getElementById("quiz"),qScore=0,qDone=0;
+QUIZ.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";qDone++;
+if(o===right){b.classList.add("ok");qScore++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(qDone===QUIZ.length){document.getElementById("qmsg").textContent="Результат: "+qScore+" из 5. "+(qScore===5?"Превосходно! Excellent!":"Хорошая работа, перечитай портреты ещё раз!");}
+});div.appendChild(b);});qbox.appendChild(div);});
+
+var DLG=[["Assistant","Good afternoon! Can I help you?","Добрый день! Могу вам помочь?"],
+["Kate","Yes, please. I&#39;m looking for a dress for the school party.","Да, пожалуйста. Я ищу платье для школьной вечеринки."],
+["Assistant","What about this floral one? It is very fashionable this season.","Как насчёт этого платья в цветочек? Оно очень модное в этом сезоне."],
+["Kate","It&#39;s nice. Can I try it on?","Красивое. Можно примерить?"],
+["Assistant","Of course! The fitting room is over there.","Конечно! Примерочная вон там."],
+["Kate","It fits me, but the colour doesn&#39;t really suit me. Have you got it in blue?","Оно по размеру, но цвет мне не очень идёт. Есть синее?"],
+["Assistant","Yes, here you are. Blue suits everybody!","Да, вот. Синий цвет идёт всем!"],
+["Kate","Perfect! And does this checked jacket go with the dress?","Отлично! А эта клетчатая куртка сочетается с платьем?"],
+["Assistant","Yes, they match perfectly. You look very smart!","Да, они отлично сочетаются. Вы выглядите очень шикарно!"],
+["Kate","Thank you! I&#39;ll take both the dress and the jacket.","Спасибо! Я возьму и платье, и куртку."],
+["Assistant","Great choice! Is that all?","Отличный выбор! Это всё?"],
+["Kate","Yes, thank you very much!","Да, большое спасибо!"]];
+var dbox=document.getElementById("dialogue");
+DLG.forEach(function(l){var d=document.createElement("div");d.className="dline";
+d.innerHTML="<span class=\"speaker\">"+l[0]+":</span> "+l[1]+"<div class=\"tr\">"+l[2]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+dbox.appendChild(d);});
+
+var PH=[["I&#39;m looking for…","Я ищу…"],
+["Can I try it on?","Можно примерить?"],
+["The fitting room is over there.","Примерочная вон там."],
+["Does it fit me?","Оно мне по размеру?"],
+["Does it suit me?","Оно мне идёт?"],
+["It matches / goes with…","Это сочетается с…"],
+["Have you got it in blue?","Есть синее?"],
+["I&#39;ll take it.","Я возьму это."],
+["How much is it?","Сколько это стоит?"]];
+var phbox=document.getElementById("phrases");
+PH.forEach(function(p){var d=document.createElement("div");d.className="dline";d.innerHTML="<b>"+p[0]+"</b><div class=\"tr\">"+p[1]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+phbox.appendChild(d);});
+
+var msgs=["Ты настоящий стилист! 👗","Ещё чуть-чуть — и твой стиль покорит всех! 👗","Спроси учителя — и стиль сложится! 👗"];
+document.getElementById("r1").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[0];});
+document.getElementById("r2").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[1];});
+document.getElementById("r3").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[2];});
+</script>
+</body>
+</html>
