@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Английский язык, 6 класс — Контроль: здоровый образ жизни</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Arial,sans-serif;background:#eef7ea;color:#1d3a24;line-height:1.55;font-size:16px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#1e6b3a,#4caf50);color:#fff;border-radius:14px;padding:22px 24px;margin-bottom:14px}
+header h1{font-size:25px;margin-bottom:6px}
+.meta{font-size:13px;opacity:.93}
+.badge{display:inline-block;background:#ffd54f;color:#1e6b3a;font-weight:700;border-radius:20px;padding:4px 14px;font-size:13px;margin-top:8px}
+.timer{margin-top:10px;font-size:18px;font-weight:700;background:rgba(255,255,255,.15);display:inline-block;padding:5px 16px;border-radius:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{border:none;background:#d4e8d2;color:#1e6b3a;padding:8px 13px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:600}
+.tab.on{background:#1e6b3a;color:#fff}
+.panel{display:none;background:#fff;border-radius:12px;padding:20px 22px;box-shadow:0 2px 8px rgba(30,107,58,.1)}
+.panel.on{display:block}
+.panel h2{color:#1e6b3a;font-size:20px;margin-bottom:10px}
+.panel h3{color:#2e7d4f;font-size:16px;margin:14px 0 6px}
+.q{margin:12px 0;padding:10px 12px;background:#f5faf6;border:2px solid #d2e6d4;border-radius:10px}
+.q b{color:#1e6b3a}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+th,td{border:1px solid #c8dfd0;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#e6f2e8;color:#1e6b3a}
+.qbtn{display:block;width:100%;text-align:left;background:#fff;border:2px solid #c8dfd0;border-radius:9px;padding:8px 12px;margin:5px 0;cursor:pointer;font-size:15px}
+.qbtn.sel{background:#fff7d6;border-color:#e0a800}
+.qbtn.ok{background:#d9f2d9;border-color:#4caf50}
+.qbtn.bad{background:#fde0dc;border-color:#e57373}
+.gap{width:170px;border:1px solid #9dc4a5;border-radius:7px;padding:5px 8px;font-size:14px;margin:4px}
+.check{background:#1e6b3a;color:#fff;border:none;border-radius:9px;padding:9px 18px;cursor:pointer;font-size:15px;font-weight:700;margin-top:8px}
+.mark{font-weight:700;margin-left:6px}
+.msg{color:#2e7d32;font-weight:700;margin-top:8px;font-size:15px}
+.small{font-size:13px;color:#547a63}
+.bank{background:#fff7d6;border:1px dashed #d0a600;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:15px;font-weight:600}
+.hint{background:#fff7d6;border-left:4px solid #e0a800;padding:9px 13px;border-radius:0 9px 9px 0;margin:10px 0;font-size:14px}
+.model{background:#f5faf6;border:2px solid #9dc4a5;border-radius:12px;padding:13px 15px;margin:11px 0}
+.say{background:#ffd54f;border:none;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:14px;font-weight:700;color:#1e6b3a;margin-top:6px}
+.tf{display:inline-block;margin-right:10px}
+.tf button{background:#fff;border:2px solid #9dc4a5;border-radius:8px;padding:5px 14px;cursor:pointer;font-size:14px;font-weight:700;margin-right:4px}
+.tf button.on{background:#ffd54f;border-color:#d09500}
+textarea{width:100%;min-height:150px;border:2px solid #c4ddce;border-radius:10px;padding:10px 12px;font-size:15px;font-family:Segoe UI,Arial,sans-serif;resize:vertical}
+.result{background:#e6f2e8;border:2px solid #1e6b3a;border-radius:12px;padding:16px 18px;margin-top:12px;font-size:16px}
+.result .big{font-size:28px;font-weight:800;color:#1e6b3a}
+.wcheck{background:#f5faf6;border:2px solid #d2e6d4;border-radius:10px;padding:9px 13px;margin:6px 0;font-size:14px}
+ul{margin:6px 0 6px 22px}
+li{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>📝 Английский язык • 6 класс</h1>
+<div style="font-size:20px;font-weight:600">Контроль: здоровый образ жизни — режим дня, фитнес, сбалансированное питание</div>
+<div class="meta">Spotlight 6 • Module 4 «Day after day» • Module 8 «Rules and regulations» • пирамида питания (стр. 93) • ФГОС ООО и ФРП</div>
+<div class="badge">⏱ 40 минут • 27 баллов авто + 5 баллов письмо</div>
+<div class="timer" id="timer">⏱ 40:00</div>
+</header>
+
+<div class="tabs">
+<button class="tab on" data-p="p0">Инструкция</button>
+<button class="tab" data-p="p1">1. Лексика</button>
+<button class="tab" data-p="p2">2. Грамматика</button>
+<button class="tab" data-p="p3">3. Чтение</button>
+<button class="tab" data-p="p4">4. Письмо</button>
+<button class="tab" data-p="p5">Результат</button>
+</div>
+
+<div class="panel on" id="p0">
+<h2>Инструкция к контрольной работе</h2>
+<ul>
+<li>Работа состоит из 4 частей: лексика (10 баллов), грамматика (12 баллов), чтение (5 баллов), письмо (5 баллов — проверяет учитель).</li>
+<li>На работу отведено 40 минут — таймер в шапке работает сразу.</li>
+<li>Секция «Результат» покажет автоматический балл и отметку — но учитель добавит баллы за письмо и объявит итог.</li>
+<li>Не списываем: словарём и уроком пользоваться нельзя. Удачи!</li>
+</ul>
+<div class="hint">💡 Критерии оценивания: 90% и выше — «5», 70–89% — «4», 50–69% — «3», ниже 50% — «2».</div>
+</div>
+
+<div class="panel" id="p1">
+<h2>Часть 1. Лексика — 10 вопросов (10 баллов)</h2>
+<p class="small">Выберите правильный перевод слова или словосочетание по смыслу.</p>
+<div id="lex"></div>
+<button class="check" id="lexcheck">Проверить часть 1</button>
+<div class="msg" id="lexmsg"></div>
+</div>
+
+<div class="panel" id="p2">
+<h2>Часть 2. Грамматика — 12 заданий (12 баллов)</h2>
+<h3>A. Present Simple и наречия частотности (6 заданий)</h3>
+<p class="small">Вставьте наречие или правильную форму глагола.</p>
+<div class="bank">Слова для вставки: always · never · usually · wakes up · sometimes · brushes</div>
+<div id="gr1"></div>
+<h3>B. Правила здоровья: must, mustn&#39;t, can, have to (6 заданий)</h3>
+<div class="bank">Слова для вставки: must · mustn&#39;t · can · have to · don&#39;t have to · must</div>
+<div id="gr2"></div>
+<button class="check" id="grcheck">Проверить часть 2</button>
+<div class="msg" id="grmsg"></div>
+</div>
+
+<div class="panel" id="p3">
+<h2>Часть 3. Чтение — 5 заданий (5 баллов)</h2>
+<p>Прочитайте текст. Отметьте True (правда) или False (неправда).</p>
+<div class="model">
+<div id="readtext">My name is Anna and I try to live a healthy life. I always wake up at 7 o&#39;clock on school days and do morning exercises. I usually have porridge and fruit for breakfast — it gives me energy for school. At breaks I sometimes eat an apple and drink juice, but I never drink cola or eat chips. After school I often ride my bike in the park or play volleyball with my friends. In the evening I do my homework and help my mum. I must go to bed at 10 o&#39;clock because children have to get enough sleep. I don&#39;t have to get up early at the weekend, so on Sundays I sleep until 9 o&#39;clock!</div>
+<button class="say" id="rsay">🔊 Listen</button>
+</div>
+<div id="read"></div>
+<button class="check" id="rcheck">Проверить часть 3</button>
+<div class="msg" id="rmsg"></div>
+</div>
+
+<div class="panel" id="p4">
+<h2>Часть 4. Письмо — до 5 баллов (проверяет учитель)</h2>
+<p>Напишите «My healthy day» (60–70 слов): расскажите о своём распорядке дня, используйте <b>не менее 3 наречий частотности</b> и <b>не менее 3 правил</b> с must / mustn&#39;t / have to. Упомяните еду и фитнес!</p>
+<p><textarea id="essay" placeholder="Write your text here…"></textarea></p>
+<p><button class="check" id="ecount">📊 Посчитать слова</button></p>
+<div class="msg" id="emsg"></div>
+<div class="hint">💡 Проверь перед сдачей: есть ли 3 наречия (always, usually, never…)? Есть ли 3 правила (must, mustn&#39;t, have to)? Есть ли время в 3-м лице (she wakes up)? Текст — 60–70 слов.</div>
+<h3>Как учитель проверяет письмо</h3>
+<div class="wcheck">✅ Решение коммуникативной задачи (тема, объём 60–70 слов) — до 1 балла</div>
+<div class="wcheck">✅ Организация текста: начало, середина, конец — до 1 балла</div>
+<div class="wcheck">✅ Лексика по теме (режим, еда, спорт) — до 1 балла</div>
+<div class="wcheck">✅ Грамматика (Present Simple, наречия, must/have to) — до 1 балла</div>
+<div class="wcheck">✅ Орфография и пунктуация — до 1 балла</div>
+</div>
+
+<div class="panel" id="p5">
+<h2>Результат</h2>
+<div class="result" id="final"></div>
+<button class="check" id="fcheck">Показать итог</button>
+<div class="msg" id="fmsg"></div>
+</div>
+
+</div>
+<script>
+var tleft=2400,timerOn=false,timerEl=document.getElementById("timer");
+function fmt(s){var m=Math.floor(s/60),r=s%60;return (m<10?"0":"")+m+":"+(r<10?"0":"")+r;}
+timerEl.addEventListener("click",function(){timerOn=!timerOn;});
+setInterval(function(){if(timerOn&&tleft>0){tleft--;timerEl.textContent="⏱ "+fmt(tleft);
+if(tleft===300){timerEl.style.background="rgba(229,115,115,.5)";}
+if(tleft===0){timerOn=false;timerEl.textContent="⏱ Время вышло!";}}},1000);
+
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});
+document.querySelectorAll(".panel").forEach(function(x){x.classList.remove("on")});
+t.classList.add("on");document.getElementById(t.dataset.p).classList.add("on");});});
+
+function say(w){var u=new SpeechSynthesisUtterance(w);u.lang="en-GB";u.rate=0.9;
+speechSynthesis.speak(u);setTimeout(function(){speechSynthesis.speak(u);},1700);}
+document.getElementById("rsay").addEventListener("click",function(){say(document.getElementById("readtext").textContent);});
+
+var scores={lex:0,gr:0,read:0};
+
+var LEX=[["healthy —",["здоровый","шумный","голодный"]],
+["junk food —",["вредная еда","здоровая еда","горячая еда"]],
+["balanced diet —",["сбалансированное питание","быстрое питание","вкусный обед"]],
+["to keep fit —",["держать себя в форме","убегать из формы","чистить зубы"]],
+["vitamins —",["витамины","вакуумы","каштаны"]],
+["energy —",["энергия","энерджайзер","время"]],
+["to have breakfast —",["завтракать","ужинать","обедать"]],
+["to do morning exercises —",["делать утреннюю зарядку","делать уроки","утром ходить в школу"]],
+["to get enough sleep —",["высыпаться","спать в классе","постелить кровать"]],
+["to spend time outdoors —",["проводить время на улице","тратить деньги на улице","выйти из дома"]]];
+var lexbox=document.getElementById("lex");
+LEX.forEach(function(q,ix){var div=document.createElement("div");div.className="q";div.dataset.ok=q[1][0];
+div.innerHTML="<b>"+(ix+1)+".</b> "+q[0];
+q[1].forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;
+div.querySelectorAll(".qbtn").forEach(function(x){x.classList.remove("sel");});
+b.classList.add("sel");div.dataset.sel=o;});
+div.appendChild(b);});lexbox.appendChild(div);});
+document.getElementById("lexcheck").addEventListener("click",function(){
+var ok=0;var qs=lexbox.querySelectorAll(".q");
+qs.forEach(function(div){
+div.querySelectorAll(".qbtn").forEach(function(b){
+if(b.textContent===div.dataset.ok&&b.classList.contains("sel")){b.classList.add("ok");}
+else if(b.classList.contains("sel")){b.classList.add("bad");}
+if(b.textContent===div.dataset.ok)b.classList.add("ok");});
+if(div.dataset.sel===div.dataset.ok)ok++;div.dataset.done="1";});
+scores.lex=ok;
+document.getElementById("lexmsg").textContent="Часть 1: "+ok+" из 10."+(ok===10?" Превосходно! 🎉":"");});
+
+var GR1=[["I ___ wake up at 7 o&#39;clock — every day!","always"],
+["She ___ up at half past 6.","wakes"],
+["I ___ eat sweets before breakfast.","never"],
+["We ___ go jogging after school.","usually"],
+["I ___ eat an apple at breaks.","sometimes"],
+["He ___ his teeth twice a day.","brushes"]];
+var GR2=[["You ___ wash your hands before meals.","must"],
+["You ___ eat too much junk food.","mustn&#39;t"],
+["You ___ play sports in the park.","can"],
+["I ___ get up early on school days.","have to"],
+["At the weekend I ___ get up early.","don&#39;t have to"],
+["We ___ drink water every day — it is good for us.","must"]];
+function buildGaps(id,arr,w){var box=document.getElementById(id);
+arr.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" style=\"width:"+(w||170)+"px\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+box.appendChild(row);});}
+buildGaps("gr1",GR1,130);buildGaps("gr2",GR2,150);
+document.getElementById("grcheck").addEventListener("click",function(){
+var ok=0;
+[document.getElementById("gr1"),document.getElementById("gr2")].forEach(function(box){
+box.querySelectorAll("input").forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});});
+scores.gr=ok;
+document.getElementById("grmsg").textContent="Часть 2: "+ok+" из 12."+(ok===12?" Превосходно! 🎉":"");});
+
+var READ=[["Anna always wakes up at 7 o&#39;clock on school days.",true],
+["She has porridge and fruit for breakfast.",true],
+["She sometimes drinks cola and eats chips.",false],
+["She often rides her bike or plays volleyball after school.",true],
+["At the weekend she has to get up early.",false]];
+var rbox=document.getElementById("read");
+READ.forEach(function(q,ix){var div=document.createElement("div");div.className="q";div.dataset.ok=q[1]?"T":"F";
+div.innerHTML="<b>"+(ix+1)+".</b> "+q[0]+"<br><span class=\"tf\"><button data-v=\"T\">True</button><button data-v=\"F\">False</button></span>";
+div.querySelectorAll("button").forEach(function(b){b.addEventListener("click",function(){
+if(div.dataset.done)return;
+div.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
+b.classList.add("on");div.dataset.sel=b.dataset.v;});});
+rbox.appendChild(div);});
+document.getElementById("rcheck").addEventListener("click",function(){
+var ok=0;rbox.querySelectorAll(".q").forEach(function(div){
+if(div.dataset.sel===div.dataset.ok)ok++;div.dataset.done="1";});
+scores.read=ok;
+document.getElementById("rmsg").textContent="Часть 3: "+ok+" из 5."+(ok===5?" Превосходно! 🎉":"");});
+
+function lw(t){return t.trim().split(/\s+/).filter(Boolean).length;}
+document.getElementById("ecount").addEventListener("click",function(){
+var n=lw(document.getElementById("essay").value);
+document.getElementById("emsg").textContent="Слов: "+n+(n<60?" — мало, напишите ещё!":n>80?" — многовато, сократите!":" — объём в норме!");});
+
+document.getElementById("fcheck").addEventListener("click",function(){
+var auto=scores.lex+scores.gr+scores.read;
+var pct=Math.round(auto/27*100);
+var mark=pct>=90?"5 (отлично)":pct>=70?"4 (хорошо)":pct>=50?"3 (удовлетворительно)":"2 (нужно повторить тему)";
+var f=document.getElementById("final");
+f.innerHTML="<div class=\"big\">"+auto+" / 27 баллов</div>"+
+"<b>Часть 1. Лексика:</b> "+scores.lex+" из 10<br>"+
+"<b>Часть 2. Грамматика:</b> "+scores.gr+" из 12<br>"+
+"<b>Часть 3. Чтение:</b> "+scores.read+" из 5<br>"+
+"<b>Часть 4. Письмо:</b> до 5 баллов — проверит учитель (см. чек-лист во вкладке «Письмо»)<br><br>"+
+"<b>Предварительная отметка:</b> "+mark+" ("+pct+"%)<br><i>Окончательную отметку объявит учитель после проверки письма.</i>";
+say("You have got "+auto+" points out of twenty-seven. "+(pct>=70?"Great job!":"Keep practising!"));});
+</script>
+</body>
+</html>
