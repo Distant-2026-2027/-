@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Английский язык, 5 класс — Здоровый образ жизни: спорт и активный отдых</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Arial,sans-serif;background:#fdf6ec;color:#3d2c1e;line-height:1.55;font-size:16px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff;border-radius:16px;padding:22px 24px;margin-bottom:14px;box-shadow:0 3px 10px rgba(230,126,34,.25)}
+header h1{font-size:25px;margin-bottom:6px}
+.meta{font-size:13px;opacity:.95}
+.badge{display:inline-block;background:#fff7d6;color:#b35c00;font-weight:700;border-radius:20px;padding:4px 14px;font-size:13px;margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{border:none;background:#fbe3c3;color:#a05a12;padding:8px 13px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:600}
+.tab.on{background:#e67e22;color:#fff}
+.panel{display:none;background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 2px 8px rgba(230,126,34,.12)}
+.panel.on{display:block}
+.panel h2{color:#c86a15;font-size:20px;margin-bottom:10px}
+.panel h3{color:#a05a12;font-size:16px;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+th,td{border:1px solid #efd9bd;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#fdf0dd;color:#a05a12}
+.card{background:#fdf9f2;border:2px solid #f3ddc0;border-radius:11px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.word{font-weight:700;color:#c86a15;font-size:18px}
+.snd{background:#ffd54f;border:none;border-radius:7px;padding:3px 10px;cursor:pointer;font-size:15px;margin-left:8px}
+.tr{display:none;color:#a05a12;margin-top:5px;font-size:14px}
+.hint{background:#fff7d6;border-left:4px solid #e0a800;padding:9px 13px;border-radius:0 9px 9px 0;margin:10px 0;font-size:14px}
+.dline{background:#fdf9f2;border:2px solid #f3ddc0;border-radius:10px;padding:9px 13px;margin:6px 0;cursor:pointer;font-size:15px}
+.speaker{font-weight:700;color:#2e86c1}
+.emo{font-size:24px;margin-right:6px}
+.quiz{margin:9px 0}
+.qbtn{display:block;width:100%;text-align:left;background:#fdf9f2;border:2px solid #efd9bd;border-radius:9px;padding:8px 12px;margin:5px 0;cursor:pointer;font-size:15px}
+.qbtn.ok{background:#d9f2d9;border-color:#4caf50}
+.qbtn.bad{background:#fde0dc;border-color:#e57373}
+.tile{display:inline-block;background:#fdf0dd;border:2px solid #f0b26a;border-radius:9px;padding:9px 12px;margin:4px;cursor:pointer;font-size:15px;font-weight:700;min-width:110px;text-align:center}
+.tile.sel{background:#ffd54f;border-color:#d09500}
+.tile.done{background:#d9f2d9;border-color:#4caf50;cursor:default;opacity:.8}
+.gap{width:160px;border:1px solid #f0b26a;border-radius:7px;padding:5px 8px;font-size:14px;margin:4px}
+.check{background:#e67e22;color:#fff;border:none;border-radius:9px;padding:9px 18px;cursor:pointer;font-size:15px;font-weight:700;margin-top:8px}
+.mark{font-weight:700;margin-left:6px}
+.msg{color:#2e7d32;font-weight:700;margin-top:8px;font-size:15px}
+ul{margin:6px 0 6px 22px}
+li{margin:4px 0}
+.small{font-size:13px;color:#8a6d4e}
+.bank{background:#fff7d6;border:1px dashed #d0a600;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:15px;font-weight:600}
+.model{background:#fdf9f2;border:2px solid #f0b26a;border-radius:12px;padding:13px 15px;margin:11px 0}
+.model h3{margin:0 0 4px}
+.say{background:#ffd54f;border:none;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:14px;font-weight:700;color:#a05a12;margin-top:6px}
+.fact{background:#fef3e0;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:14px;color:#a05a12}
+.quote{background:#fef3e0;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px;font-style:italic;color:#a05a12}
+.box2{display:inline-block;background:#fdf9f2;border:2px solid #f0b26a;border-radius:12px;padding:10px 14px;margin:5px;min-width:260px;vertical-align:top}
+.box2 h3{margin:0 0 6px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>⚽ Английский язык • 5 класс</h1>
+<div style="font-size:20px;font-weight:600">Здоровый образ жизни: спорт и активный отдых</div>
+<div class="meta">Spotlight 5 • Module 6 «Round the clock» • 6c «Weekends» + лексика активного отдыха модуля • ФГОС ООО и ФРП</div>
+<div class="badge">⏱ 40 минут • урок-практикум</div>
+</header>
+
+<div class="tabs">
+<button class="tab on" data-p="p1">Цели и задачи</button>
+<button class="tab" data-p="p2">Ход урока</button>
+<button class="tab" data-p="p3">Разминка</button>
+<button class="tab" data-p="p4">Новые слова</button>
+<button class="tab" data-p="p5">Игра: пары</button>
+<button class="tab" data-p="p6">Go, play или ride?</button>
+<button class="tab" data-p="p7">Что происходит сейчас?</button>
+<button class="tab" data-p="p8">Приглашение друга</button>
+<button class="tab" data-p="p9">Ролевая игра</button>
+<button class="tab" data-p="p10">Итоги</button>
+</div>
+
+<div class="panel on" id="p1">
+<h2>Цели и задачи урока</h2>
+<h3>Цель</h3>
+<p>Научиться говорить о спорте и активном отдыхе на английском языке: называть занятия, приглашать друга и рассказывать, что происходит прямо сейчас.</p>
+<h3>Задачи</h3>
+<ul>
+<li><b>Обучающие:</b> ввести лексику спорта и активного отдыха (go swimming, go cycling, play football, ride a bike, have a picnic…); отработать правила go + -ing и play + вид спорта; закрепить Present Continuous для действий «сейчас» и наречия частотности.</li>
+<li><b>Развивающие:</b> развивать умения диалогической речи (приглашение и ответ), аудирования и языковой догадки.</li>
+<li><b>Воспитательные:</b> формировать привычку активного отдыха: спорт, прогулки, игры на свежем воздухе — вместо экрана.</li>
+</ul>
+<h3>Планируемые результаты</h3>
+<table>
+<tr><th>Предметные</th><th>Метапредметные</th><th>Личностные</th></tr>
+<tr><td>Называет виды спорта и активного отдыха; различает go + -ing, play + sport, ride a bike; строит приглашение и ответ на него; употребляет Present Continuous</td><td>Распределяет занятия по колонкам, сравнивает свой день с другом, проверяет себя по ключам</td><td>Понимает пользу спорта и прогулок, выбирает активный отдых</td></tr>
+</table>
+<p class="small"><b>Оборудование:</b> компьютер/телефон с браузером, проектор (по возможности), учебник Spotlight 5 (стр. 77–83).</p>
+<div class="quote">«Прыгай, бегай, играй — тело скажет спасибо!» — а по-английски это звучит так: Move your body, feel your best!</div>
+</div>
+
+<div class="panel" id="p2">
+<h2>Ход урока</h2>
+<table>
+<tr><th>Этап</th><th>Время</th><th>Деятельность учителя</th><th>Деятельность учеников</th></tr>
+<tr><td>Организационный момент</td><td>2 мин</td><td>Приветствует, объявляет тему и план</td><td>Приветствуют, включаются в работу</td></tr>
+<tr><td>Речевая разминка</td><td>3 мин</td><td>Задаёт вопросы по вкладке «Разминка»</td><td>Отвечают цепочкой с опорами</td></tr>
+<tr><td>Введение новой лексики</td><td>7 мин</td><td>Открывает вкладку «Новые слова», слушает произношение</td><td>Слушают, повторяют хором и индивидуально</td></tr>
+<tr><td>Лексическая игра</td><td>5 мин</td><td>Организует игру «Пары»</td><td>Играют индивидуально или в парах</td></tr>
+<tr><td>Go, play или ride?</td><td>8 мин</td><td>Разбирает правило go + -ing и play + sport, ведёт сортировку</td><td>Распределяют занятия по колонкам</td></tr>
+<tr><td>Что происходит сейчас? (Present Continuous)</td><td>6 мин</td><td>Разбирает таблицу, ведёт задания</td><td>Выбирают форму, проверяют</td></tr>
+<tr><td>Приглашение друга</td><td>5 мин</td><td>Читает диалог по ролям</td><td>Читают по ролям, проходят викторину</td></tr>
+<tr><td>Ролевая игра</td><td>2 мин</td><td>Организует «Пригласи друга на спорт»</td><td>Составляют диалоги в парах</td></tr>
+<tr><td>Рефлексия и домашнее задание</td><td>2 мин</td><td>Проводит рефлексию, объясняет домашку</td><td>Оценивают работу, записывают задание</td></tr>
+</table>
+<p class="small"><b>Если урок 45 минут:</b> добавьте задание «Хорошая или плохая погода?» — распределите занятия на уличные и домашние (ride a bike, go skateboarding — на улице; read a book, watch a DVD — дома) и игру «Движение по команде»: учитель называет действие, класс показывает.</p>
+</div>
+
+<div class="panel" id="p3">
+<h2>Разминка — 4 вопроса цепочкой</h2>
+<p class="small">Нажмите на вопрос — откроется перевод и опора. Отвечайте по цепочке.</p>
+<div class="dline"><span class="emo">⚽</span>1. What sports do you like?<div class="tr">Какой спорт ты любишь? (Опора: I like football and swimming. I often play football with my friends.)</div></div>
+<div class="dline"><span class="emo">🚴</span>2. What do you do at the weekend?<div class="tr">Что ты делаешь в выходные? (Опора: At the weekend I ride my bike in the park.)</div></div>
+<div class="dline"><span class="emo">🏃</span>3. How often do you exercise?<div class="tr">Как часто ты занимаешься спортом? (Опора: I usually exercise three times a week. I sometimes go jogging with my dad.)</div></div>
+<div class="dline"><span class="emo">🎮</span>4. Do you watch TV or play outside in your free time?<div class="tr">В свободное время ты смотришь телевизор или играешь на улице? (Опора: I usually play outside. I sometimes watch TV.)</div></div>
+</div>
+
+<div class="panel" id="p4">
+<h2>Новые слова — 12 карточек со звучкой</h2>
+<p class="small">Нажмите кнопку 🔊 — слово прозвучит дважды. Нажмите на карточку — откроются перевод и пример.</p>
+<div id="words"></div>
+<div class="hint">💡 Лексика модуля: ride a bike — кататься на велосипеде; play hide-and-seek — играть в прятки; go skateboarding — кататься на скейте; walk in the park — гулять в парке. Полезные фразы: be good at — уметь, хорошо разбираться (I am good at swimming); exercise — заниматься спортом; keep fit — держать форму.</div>
+</div>
+
+<div class="panel" id="p5">
+<h2>Игра: собери пары</h2>
+<p class="small">Откройте две плитки: слово и его перевод. Совпали — станут зелёными. Все 8 пар — победа!</p>
+<div id="game"></div>
+<div class="msg" id="gmsg"></div>
+<button class="check" id="grestart">Начать заново</button>
+</div>
+
+<div class="panel" id="p6">
+<h2>Go, play или ride? — как говорить о спорте</h2>
+<p class="small">Нажмите на строку — откроется перевод.</p>
+<table>
+<tr><th>Правило</th><th>Как работает</th><th>Примеры</th></tr>
+<tr class="dline"><td>go + -ing</td><td>виды активности с окончанием -ing<div class="tr">глагол идёт сам, без артиклей</div></td><td>go swimming · go cycling · go jogging · go skateboarding · go dancing</td></tr>
+<tr class="dline"><td>play + вид спорта</td><td>игры с мячом и команды<div class="tr">после play идёт существительное</div></td><td>play football · play tennis · play basketball · play volleyball · play hockey</td></tr>
+<tr class="dline"><td>ride + транспорт</td><td>то, на чём катаемся<div class="tr">велосипед, самокат, лошадь</div></td><td>ride a bike · ride a scooter · ride a horse</td></tr>
+<tr class="dline"><td>have / do</td><td>остальные занятия<div class="tr">пикник, зарядка, прятки</div></td><td>have a picnic · do morning exercises · play hide-and-seek</td></tr>
+</table>
+<h3>Разложи по корзинам</h3>
+<p class="small">Впишите слово go, play или ride к каждому занятию.</p>
+<div class="bank">Ответы — только эти три слова: go · play · ride</div>
+<div id="gaps"></div>
+<button class="check" id="gapcheck">Проверить</button>
+<div class="msg" id="gapmsg"></div>
+<h3>Хорошая или плохая погода?</h3>
+<p class="small">Распределите занятия: впишите U (улица) или H (дом).</p>
+<div id="sort"></div>
+<button class="check" id="sortcheck">Проверить</button>
+<div class="msg" id="sortmsg"></div>
+<div class="hint">💡 Памятка: go swimming — «идти плавать», go + -ing — про движение к активности. play football — играть в футбол. ride a bike — кататься на велосипеде. А have a picnic — устроить пикник. Запомнили? Проверяем!</div>
+</div>
+
+<div class="panel" id="p7">
+<h2>Что происходит сейчас? Present Continuous</h2>
+<p class="small">Нажмите на строку — откроется перевод.</p>
+<table>
+<tr><th>Случай</th><th>Пример</th></tr>
+<tr class="dline"><td>действие происходит сейчас</td><td>I am playing football now.<div class="tr">Я играю в футбол сейчас.</div></td></tr>
+<tr class="dline"><td>он, она, оно — is</td><td>She is riding her bike in the park.<div class="tr">Она катается на велосипеде в парке.</div></td></tr>
+<tr class="dline"><td>мы, вы, они — are</td><td>We are having a picnic today.<div class="tr">Мы сегодня на пикнике.</div></td></tr>
+<tr class="dline"><td>Look! Listen! — сигнал Present Continuous</td><td>Look! The children are playing hide-and-seek.<div class="tr">Смотри! Дети играют в прятки.</div></td></tr>
+</table>
+<div class="bank">Слова для вставки: am playing · is riding · are having · are playing · is swimming · are going</div>
+<div id="gaps2"></div>
+<button class="check" id="gapcheck2">Проверить</button>
+<div class="msg" id="gapmsg2"></div>
+<div class="hint">💡 Памятка: am / is / are + глагол с -ing. Сигналы: now, Look!, Listen! — значит, действие происходит сейчас. А Present Simple (I play football every Sunday) — про то, что делаем обычно. Не путайте!</div>
+<h3>Мой активный день</h3>
+<div class="model">
+<h3>Распорядок Ивана</h3>
+<div class="desc">I am Ivan. On Monday I usually go swimming after school. On Tuesday I play football with my friends. On Wednesday I ride my bike in the park. On Thursday I go jogging with my dad. On Friday I play basketball. At the weekend we have a picnic with my family! I am never lazy — an active day makes me happy!</div>
+<button class="say">🔊 Listen</button>
+<div class="fact">💡 Иван в понедельник плавает, во вторник играет в футбол, в среду катается на велосипеде, в четверг бегает с папой, в пятницу играет в баскетбол, а в выходные — пикник с семьёй! Он никогда не ленится — активный день делает его счастливым.</div>
+</div>
+</div>
+
+<div class="panel" id="p8">
+<h2>Приглашение друга на активный отдых</h2>
+<p class="small">Нажмите на реплику — откроется перевод. Потом читайте по ролям!</p>
+<div id="dialogue"></div>
+<h3>Фразы приглашения и ответа</h3>
+<div id="phrases"></div>
+<h3>Викторина по диалогу</h3>
+<div id="quiz"></div>
+<div class="msg" id="qmsg"></div>
+</div>
+
+<div class="panel" id="p9">
+<h2>Ролевая игра: приглашаем на спорт</h2>
+<p class="small">Ситуации для пар — выберите одну и разыграйте диалог:</p>
+<div class="sit">🎭 <b>Ситуация 1.</b> Пригласите друга на велопрогулку в парке в субботу. Друг сначала занят, потом соглашается.</div>
+<div class="sit">🎭 <b>Ситуация 2.</b> Пригласите друга на футбол. Друг боится проиграть — убедите его, что важна игра, а не счёт!</div>
+<div class="sit">🎭 <b>Ситуация 3.</b> Семейный пикник: объясните бабушке по телефону, что вы делаете сейчас (We are having a picnic in the park!).</div>
+<div class="sit">🎭 <b>Ситуация 4.</b> Новая девочка в классе любит плавать. Пригласите её в бассейн и узнайте, чем она ещё увлекается.</div>
+<div class="hint">💡 Успешный диалог: приглашение → уточнение времени → согласие или вопрос → договорённость → happy ending!</div>
+</div>
+
+<div class="panel" id="p10">
+<h2>Итоги урока</h2>
+<h3>Теперь я могу…</h3>
+<ul>
+<li> ⚽ называть виды спорта и активного отдыха по-английски;</li>
+<li> 🔀 различать go + -ing, play + sport и ride a bike;</li>
+<li> 🏃 рассказывать, что происходит сейчас, в Present Continuous;</li>
+<li> 🤝 приглашать друга на занятия спортом и отвечать на приглашение.</li>
+</ul>
+<h3>Рефлексия: мой спортивный кубок</h3>
+<p class="small">Нажми на кружок: зелёный — всё понятно, жёлтый — не всё понятно, красный — нужна помощь.</p>
+<div>
+<button class="check" id="r1">🟩 Всё понятно!</button>
+<button class="check" id="r2">🟨 Не всё понятно</button>
+<button class="check" id="r3">🟥 Нужна помощь</button>
+</div>
+<div class="msg" id="rmsg"></div>
+<h3>Домашнее задание</h3>
+<p>📝 Напиши «My active weekend» (60 слов): расскажи, чем ты занимаешься в выходные — используй не менее 3 фраз go/play/ride и 1 предложение в Present Continuous (в субботу, например, что ты сейчас делаешь).</p>
+<p>⭐ Звёздочка: нарисуй плакат «Move your body!» — 5 видов спорта с подписями на английском и одной фразой-призывом: Let&#39;s go… / Let&#39;s play… ⭐</p>
+<p class="small">Молодцы! Move your body, feel your best! 👏</p>
+</div>
+
+</div>
+<script>
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});
+document.querySelectorAll(".panel").forEach(function(x){x.classList.remove("on")});
+t.classList.add("on");document.getElementById(t.dataset.p).classList.add("on");});});
+
+document.querySelectorAll(".dline").forEach(function(d){d.addEventListener("click",function(){
+var tr=d.querySelector(".tr");if(tr){tr.style.display=tr.style.display==="block"?"none":"block";}});});
+
+function say(w){var u=new SpeechSynthesisUtterance(w);u.lang="en-GB";u.rate=0.9;
+speechSynthesis.speak(u);setTimeout(function(){speechSynthesis.speak(u);},1700);}
+
+var WORDS=[["go swimming","плавать, ходить в бассейн","I go swimming on Mondays."],
+["go cycling","кататься на велосипеде","We go cycling in the park."],
+["go skateboarding","кататься на скейте","Tom goes skateboarding after school."],
+["go jogging","совершать пробежку","My dad goes jogging every morning."],
+["ride a bike","кататься на велосипеде","I can ride a bike very fast!"],
+["play football","играть в футбол","We play football at the weekend."],
+["play tennis","играть в теннис","She plays tennis on Fridays."],
+["play basketball","играть в баскетбол","They play basketball after lessons."],
+["have a picnic","устроить пикник","We have a picnic in summer."],
+["walk in the park","гулять в парке","My family walks in the park on Sundays."],
+["play hide-and-seek","играть в прятки","Children love playing hide-and-seek."],
+["keep fit","держать себя в форме","Exercise helps you keep fit!"]];
+var wbox=document.getElementById("words");
+WORDS.forEach(function(w){var c=document.createElement("div");c.className="card";
+c.innerHTML="<span class=\"word\">"+w[0]+"</span><button class=\"snd\">🔊</button><div class=\"tr\"><b>"+w[1]+"</b><br><i>"+w[2]+"</i></div>";
+c.querySelector(".snd").addEventListener("click",function(e){e.stopPropagation();say(w[0]);});
+c.addEventListener("click",function(){var tr=c.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+wbox.appendChild(c);});
+
+var PAIRS=[["go swimming","плавать"],["ride a bike","кататься на велосипеде"],["play football","играть в футбол"],["have a picnic","устроить пикник"],["go jogging","совершать пробежку"],["play tennis","играть в теннис"],["go skateboarding","кататься на скейте"],["keep fit","держать форму"]];
+var gEl=document.getElementById("game"),gmsg=document.getElementById("gmsg"),first=null,lock=false,matched=0;
+function buildGame(){gEl.innerHTML="";gmsg.textContent="";first=null;lock=false;matched=0;
+var tiles=[];PAIRS.forEach(function(p,i){tiles.push({t:p[0],id:i});tiles.push({t:p[1],id:i});});
+tiles.sort(function(){return Math.random()-0.5;});
+tiles.forEach(function(tl){var b=document.createElement("div");b.className="tile";b.textContent=tl.t;b.dataset.id=tl.id;
+b.addEventListener("click",function(){pick(b);});gEl.appendChild(b);});}
+function pick(b){if(lock||b.classList.contains("done")||b===first)return;
+b.classList.add("sel");
+if(!first){first=b;return;}
+if(first.dataset.id===b.dataset.id&&first.textContent!==b.textContent){
+first.classList.remove("sel");first.classList.add("done");b.classList.add("done");matched++;first=null;
+if(matched===PAIRS.length){gmsg.textContent="🎉 Отлично! Все 8 пар собраны! Great job!";}
+}else{lock=true;var f=first;first=null;setTimeout(function(){f.classList.remove("sel");b.classList.remove("sel");lock=false;},700);}}
+buildGame();
+document.getElementById("grestart").addEventListener("click",buildGame);
+
+var GAPS=[["Let&#39;s ___ swimming in the pool!","go"],
+["I ___ football with my friends.","play"],
+["She can ___ a bike very fast.","ride"],
+["We ___ cycling every Sunday.","go"],
+["They ___ basketball after lessons.","play"],
+["My grandpa ___ a horse in the village!","rides"],
+["Do you want to ___ tennis?","play"],
+["Let&#39;s ___ skateboarding in the park!","go"]];
+var gapbox=document.getElementById("gaps");
+GAPS.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" style=\"width:90px\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox.appendChild(row);});
+document.getElementById("gapcheck").addEventListener("click",function(){
+var ok=0;var inputs=gapbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg").textContent="Правильно: "+ok+" из "+GAPS.length+(ok===GAPS.length?" — превосходно! 🎉":"");});
+
+var SORT=[["ride a bike","U"],["read a book","H"],["go skateboarding","U"],["watch a DVD","H"],["walk in the park","U"],["play computer games","H"],["go jogging","U"],["play hide-and-seek","U"]];
+var sortbox=document.getElementById("sort");
+SORT.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0]+" — <input class=\"gap\" style=\"width:60px\" data-a=\""+g[1]+"\"> (U — улица, H — дом) <span class=\"mark\"></span>";
+sortbox.appendChild(row);});
+document.getElementById("sortcheck").addEventListener("click",function(){
+var ok=0;var inputs=sortbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toUpperCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("sortmsg").textContent="Правильно: "+ok+" из "+SORT.length+(ok===SORT.length?" — отличная погодная разведка! 🎉":"");});
+
+var GAPS2=[["I ___ football now.","am playing"],
+["She ___ her bike in the park now.","is riding"],
+["We ___ a picnic today.","are having"],
+["Look! The children ___ hide-and-seek.","are playing"],
+["The boy ___ in the pool at the moment.","is swimming"],
+["They ___ cycling in the park now.","are going"]];
+var gapbox2=document.getElementById("gaps2");
+GAPS2.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox2.appendChild(row);});
+document.getElementById("gapcheck2").addEventListener("click",function(){
+var ok=0;var inputs=gapbox2.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg2").textContent="Правильно: "+ok+" из "+GAPS2.length+(ok===GAPS2.length?" — превосходно! 🎉":"");});
+
+document.querySelectorAll(".model .say").forEach(function(b){b.addEventListener("click",function(){
+var md=b.closest(".model");var d=md.querySelector(".desc").textContent;say(d);});});
+
+var DLG=[["Anna","Hi, Max! What are you doing?","Привет, Макс! Что ты делаешь?"],
+["Max","I am watching TV. Why?","Я смотрю телевизор. А что?"],
+["Anna","Come on! It is sunny today. Let&#39;s go cycling in the park!","Да ладно! Сегодня солнечно. Давай кататься на велосипедах в парке!"],
+["Max","Hmm… I don&#39;t know. I am a bit tired.","Хм… не знаю. Я немного устал."],
+["Anna","But exercise helps you keep fit! And the park is beautiful today.","Но спорт помогает держать форму! А парк сегодня прекрасный."],
+["Max","OK, you win! What time?","Ладно, ты победила! Во сколько?"],
+["Anna","At 12 o&#39;clock. And after that we can play hide-and-seek with Masha.","В 12 часов. А после этого можем играть в прятки с Машей."],
+["Max","Great! Let&#39;s have a picnic too — I&#39;ll take sandwiches.","Отлично! Давай ещё устроим пикник — я возьму бутерброды."],
+["Anna","Perfect! I&#39;ll bring juice and apples.","Отлично! Я принесу сок и яблоки."],
+["Max","Deal! See you at 12!","Договорились! До встречи в 12!"],
+["Anna","See you! An active day is a happy day!","До встречи! Активный день — счастливый день!"]];
+var dbox=document.getElementById("dialogue");
+DLG.forEach(function(l){var d=document.createElement("div");d.className="dline";
+d.innerHTML="<span class=\"speaker\">"+l[0]+":</span> "+l[1]+"<div class=\"tr\">"+l[2]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+dbox.appendChild(d);});
+
+var PH=[["What are you doing?","Что ты делаешь?"],
+["Let&#39;s go… / Let&#39;s play…","Давай пойдём… / Давай поиграем в…"],
+["Do you want to play…?","Хочешь поиграть в…?"],
+["I am a bit tired.","Я немного устал."],
+["What time?","Во сколько?"],
+["At 12 o&#39;clock.","В 12 часов."],
+["Deal!","Договорились!"],
+["See you at…","До встречи в…"],
+["An active day is a happy day!","Активный день — счастливый день!"]];
+var phbox=document.getElementById("phrases");
+PH.forEach(function(p){var d=document.createElement("div");d.className="dline";d.innerHTML="<b>"+p[0]+"</b><div class=\"tr\">"+p[1]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+phbox.appendChild(d);});
+
+var QUIZ=[["What is Max doing at the beginning?","he is watching TV","he is playing football","he is sleeping"],
+["What does Anna invite him to do?","go cycling in the park","go swimming in the pool","play computer games"],
+["Why does Anna say exercise is good?","it helps you keep fit","it is very easy","it is only for summer"],
+["What time do they meet?","at 12 o&#39;clock","at 7 o&#39;clock","at half past 3"],
+["What will Max bring for the picnic?","sandwiches","juice and apples","a ball and rackets"]];
+var qbox=document.getElementById("quiz"),qScore=0,qDone=0;
+QUIZ.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";qDone++;
+if(o===right){b.classList.add("ok");qScore++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(qDone===QUIZ.length){document.getElementById("qmsg").textContent="Результат: "+qScore+" из 5. "+(qScore===5?"Превосходно! Excellent!":"Хорошая работа, перечитай диалог ещё раз!");}
+});div.appendChild(b);});qbox.appendChild(div);});
+
+var msgs=["Ты спортивный чемпион! ⚽","Ещё чуть-чуть — и кубок твой! ⚽","Спроси учителя — и всё получится! ⚽"];
+document.getElementById("r1").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[0];});
+document.getElementById("r2").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[1];});
+document.getElementById("r3").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[2];});
+</script>
+</body>
+</html>
