@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Английский язык, 4 класс — Моя любимая еда. Правила поведения за столом</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Arial,sans-serif;background:#fdf4e3;color:#4a3319;line-height:1.55;font-size:17px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#e67e22,#f39c12 60%,#f7c04a);color:#fff;border-radius:16px;padding:22px 24px;margin-bottom:14px;box-shadow:0 3px 10px rgba(230,126,34,.25)}
+header h1{font-size:25px;margin-bottom:6px}
+.meta{font-size:13px;opacity:.95}
+.badge{display:inline-block;background:#fff7d6;color:#b35c00;font-weight:700;border-radius:20px;padding:4px 14px;font-size:13px;margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{border:none;background:#fbe3c3;color:#a05a12;padding:8px 13px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:600}
+.tab.on{background:#e67e22;color:#fff}
+.panel{display:none;background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 2px 8px rgba(230,126,34,.12)}
+.panel.on{display:block}
+.panel h2{color:#c86a15;font-size:20px;margin-bottom:10px}
+.panel h3{color:#a05a12;font-size:16px;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}
+th,td{border:1px solid #efd9bd;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#fdf0dd;color:#a05a12}
+.card{background:#fdf9f2;border:2px solid #f3ddc0;border-radius:11px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.word{font-weight:700;color:#c86a15;font-size:18px}
+.snd{background:#ffd54f;border:none;border-radius:7px;padding:3px 10px;cursor:pointer;font-size:15px;margin-left:8px}
+.tr{display:none;color:#a05a12;margin-top:5px;font-size:14px}
+.hint{background:#fff7d6;border-left:4px solid #e0a800;padding:9px 13px;border-radius:0 9px 9px 0;margin:10px 0;font-size:14px}
+.dline{background:#fdf9f2;border:2px solid #f3ddc0;border-radius:10px;padding:9px 13px;margin:6px 0;cursor:pointer;font-size:16px}
+.speaker{font-weight:700;color:#2e86c1}
+.emo{font-size:24px;margin-right:6px}
+.quiz{margin:9px 0}
+.qbtn{display:block;width:100%;text-align:left;background:#fdf9f2;border:2px solid #efd9bd;border-radius:9px;padding:8px 12px;margin:5px 0;cursor:pointer;font-size:15px}
+.qbtn.ok{background:#d9f2d9;border-color:#4caf50}
+.qbtn.bad{background:#fde0dc;border-color:#e57373}
+.tile{display:inline-block;background:#fdf0dd;border:2px solid #f0b26a;border-radius:9px;padding:9px 12px;margin:4px;cursor:pointer;font-size:15px;font-weight:700;min-width:110px;text-align:center;color:#c86a15}
+.tile.sel{background:#ffd54f;border-color:#d09500}
+.tile.done{background:#d9f2d9;border-color:#4caf50;cursor:default;opacity:.8}
+.gap{width:160px;border:1px solid #f0b26a;border-radius:7px;padding:5px 8px;font-size:15px;margin:4px}
+.check{background:#e67e22;color:#fff;border:none;border-radius:9px;padding:9px 18px;cursor:pointer;font-size:15px;font-weight:700;margin-top:8px}
+.mark{font-weight:700;margin-left:6px}
+.msg{color:#2e7d32;font-weight:700;margin-top:8px;font-size:15px}
+ul{margin:6px 0 6px 22px}
+li{margin:4px 0}
+.small{font-size:13px;color:#8a6d4e}
+.bank{background:#fff7d6;border:1px dashed #d0a600;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:15px;font-weight:600}
+.model{background:#fdf9f2;border:2px solid #f0b26a;border-radius:12px;padding:13px 15px;margin:11px 0}
+.model h3{margin:0 0 4px}
+.say{background:#ffd54f;border:none;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:14px;font-weight:700;color:#a05a12;margin-top:6px}
+.fact{background:#fef3e0;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:14px;color:#a05a12}
+.quote{background:#fef3e0;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px;font-style:italic;color:#a05a12}
+.rule{background:#fdf9f2;border:2px solid #f0b26a;border-radius:10px;padding:9px 13px;margin:6px 0;font-size:16px}
+.sit{background:#fff4e0;border:2px solid #e8c880;border-radius:10px;padding:9px 13px;margin:6px 0;font-size:15px}
+.teacher{margin-top:16px;padding-top:12px;border-top:2px solid #efd9bd;font-size:14px;color:#6b5537;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>🍽 Английский язык • 4 класс</h1>
+<div style="font-size:20px;font-weight:600">Моя любимая еда. Правила поведения за столом (My Favourite Food. Table Manners)</div>
+<div class="meta">Spotlight 4 • Module 3 «Tasty treats!» • юниты 6a (пакетики и упаковки) и 6b «Tasty treats» (May I…?) • ФГОС НОО и ФРП</div>
+<div class="badge">⏱ 40 минут • урок-практикум</div>
+</header>
+
+<div class="tabs">
+<button class="tab on" data-p="p1">Цели и задачи</button>
+<button class="tab" data-p="p2">Ход урока</button>
+<button class="tab" data-p="p3">Разминка</button>
+<button class="tab" data-p="p4">Новые слова</button>
+<button class="tab" data-p="p5">Игра: пары</button>
+<button class="tab" data-p="p6">Еда и упаковки (6a)</button>
+<button class="tab" data-p="p7">Вежливые просьбы (6b)</button>
+<button class="tab" data-p="p8">За столом: диалог</button>
+<button class="tab" data-p="p9">Ролевая игра</button>
+<button class="tab" data-p="p10">Итоги</button>
+</div>
+
+<div class="panel on" id="p1">
+<h2>Цели и задачи урока</h2>
+<h3>Цель</h3>
+<p>Научиться говорить о любимой еде по-английски и вести себя за столом: вежливо просить передать блюдо, соблюдать правила поведения за столом.</p>
+<h3>Задачи</h3>
+<ul>
+<li><b>Обучающие:</b> ввести лексику по теме «Еда» (cheese, butter, sugar, biscuits, chocolate, juice) и упаковки продуктов (a packet of, a bar of, a kilo of, a loaf of, a jar of, a carton of, a bottle of, a tin of); отработать much / many / a lot of и вежливые просьбы May I…? / Can you pass me…?; познакомить с правилами поведения за столом (table manners).</li>
+<li><b>Развивающие:</b> развивать умения диалогической речи, аудирования и языковой догадки.</li>
+<li><b>Воспитательные:</b> воспитывать вежливость и аккуратность за столом, уважение к близким.</li>
+</ul>
+<h3>Планируемые результаты</h3>
+<table>
+<tr><th>Предметные</th><th>Метапредметные</th><th>Личностные</th></tr>
+<tr><td>Называет продукты и упаковки; различает much / many / a lot of; вежливо просит: May I have some juice, please?; соблюдает и называет правила за столом</td><td>Распределяет продукты по упаковкам, ведёт диалог за столом по опорам, проверяет себя</td><td>Ведёт себя вежливо за столом, благодарит и помогает близким</td></tr>
+</table>
+<p class="small"><b>Оборудование:</b> компьютер/телефон с браузером, проектор (по возможности), учебник Spotlight 4 (Module 3, юниты 6a и 6b).</p>
+<div class="quote">«Politeness costs nothing and gains everything» — «Вежливость ничего не стоит, а даёт всё». А за столом вежливость украшает даже самую простую кашу!</div>
+<div class="teacher">Учитель иностранного языка (английский) Марина Сергеевна К.<br>ГБОУ ХО «Подо-Калиновская школа Алешкинского района»</div>
+</div>
+
+<div class="panel" id="p2">
+<h2>Ход урока</h2>
+<table>
+<tr><th>Этап</th><th>Время</th><th>Деятельность учителя</th><th>Деятельность учеников</th></tr>
+<tr><td>Организационный момент</td><td>2 мин</td><td>Приветствует, объявляет тему и план</td><td>Приветствуют, включаются в работу</td></tr>
+<tr><td>Речевая разминка</td><td>3 мин</td><td>Задаёт вопросы по вкладке «Разминка»</td><td>Отвечают цепочкой с опорами</td></tr>
+<tr><td>Введение новой лексики</td><td>7 мин</td><td>Открывает вкладку «Новые слова», слушает произношение</td><td>Слушают, повторяют хором и индивидуально</td></tr>
+<tr><td>Лексическая игра</td><td>5 мин</td><td>Организует игру «Пары»</td><td>Играют индивидуально или в парах</td></tr>
+<tr><td>Юнит 6a: еда и упаковки</td><td>8 мин</td><td>Разбирает упаковки и much/many/a lot of, ведёт задания</td><td>Вставляют слова, проверяют</td></tr>
+<tr><td>Юнит 6b: вежливые просьбы May I…?</td><td>6 мин</td><td>Разбирает таблицу ответов, ведёт задания</td><td>Собирают фразы, проверяют</td></tr>
+<tr><td>Правила за столом и диалог</td><td>5 мин</td><td>Разбирает правила, читает диалог по ролям</td><td>Читают по ролям, викторина</td></tr>
+<tr><td>Ролевая игра</td><td>2 мин</td><td>Организует ситуации «За обеденным столом»</td><td>Составляют диалоги в парах</td></tr>
+<tr><td>Рефлексия и домашнее задание</td><td>2 мин</td><td>Проводит рефлексию, объясняет домашку</td><td>Оценивают работу, записывают задание</td></tr>
+</table>
+<p class="small"><b>Если урок 45 минут:</b> добавьте игру «Table Manners Mime» — один ученик изображает правило за столом, остальные угадывают по-английски («Always use your napkin!») — или игру «Магазин»: команды называют продукты и упаковки (We&#39;ve got a kilo of potatoes and two tins of beans in our shop!).</p>
+</div>
+
+<div class="panel" id="p3">
+<h2>Разминка — 4 вопроса цепочкой</h2>
+<p class="small">Нажмите на вопрос — откроется перевод и опора. Отвечайте по цепочке.</p>
+<div class="dline"><span class="emo">🍕</span>1. What is your favourite food?<div class="tr">Какая у тебя любимая еда? (Опора: My favourite food is pizza / chocolate. It is yummy!)</div></div>
+<div class="dline"><span class="emo">🥣</span>2. What do you have for breakfast?<div class="tr">Что ты ешь на завтрак? (Опора: I have porridge and milk for breakfast.)</div></div>
+<div class="dline"><span class="emo">🧑‍🍳</span>3. Do you help your mum in the kitchen?<div class="tr">Ты помогаешь маме на кухне? (Опора: Yes, I do. I wash the dishes and carry the plates.)</div></div>
+<div class="dline"><span class="emo">🙏</span>4. What do you say at the table?<div class="tr">Что ты говоришь за столом? (Опора: I say “please”, “thank you” and “May I have some more, please?”)</div></div>
+</div>
+
+<div class="panel" id="p4">
+<h2>Новые слова — 12 карточек со звучкой</h2>
+<p class="small">Нажмите кнопку 🔊 — слово прозвучит дважды. Нажмите на карточку — откроются перевод и пример.</p>
+<div id="words"></div>
+<div class="hint">💡 Полезные фразы юнитов: Here you are! — Вот, пожалуйста!; Not yet! — Ещё рано!; Help yourself! — Угощайся!; Bon appetit! — Приятного аппетита!; What&#39;s for lunch? — Что на обед?</div>
+</div>
+
+<div class="panel" id="p5">
+<h2>Игра: собери пары</h2>
+<p class="small">Откройте две плитки: слово и его перевод. Совпали — станут зелёными. Все 8 пар — победа!</p>
+<div id="game"></div>
+<div class="msg" id="gmsg"></div>
+<button class="check" id="grestart">Начать заново</button>
+</div>
+
+<div class="panel" id="p6">
+<h2>Юнит 6a: еда и упаковки</h2>
+<p class="small">Нажмите на строку — откроется перевод. Продукты «живут» в упаковках — у каждой своё слово!</p>
+<table>
+<tr><th>Упаковка</th><th>Перевод</th></tr>
+<tr class="dline"><td>a packet of biscuits</td><td>пачка печенья<div class="tr">packet — пачка</div></td></tr>
+<tr class="dline"><td>a bar of chocolate</td><td>плитка шоколада<div class="tr">bar — полоска, плитка</div></td></tr>
+<tr class="dline"><td>a kilo of potatoes</td><td>килограмм картошки<div class="tr">kilo — килограмм</div></td></tr>
+<tr class="dline"><td>a loaf of bread</td><td>буханка хлеба<div class="tr">loaf — буханка, каравай</div></td></tr>
+<tr class="dline"><td>a jar of jam</td><td>банка варенья<div class="tr">jar — банка</div></td></tr>
+<tr class="dline"><td>a carton of milk</td><td>пакет молока<div class="tr">carton — картонная упаковка</div></td></tr>
+<tr class="dline"><td>a bottle of Coke</td><td>бутылка колы<div class="tr">bottle — бутылка</div></td></tr>
+<tr class="dline"><td>a tin of beans</td><td>банка бобов<div class="tr">tin — жестяная банка</div></td></tr>
+</table>
+<h3>Сколько? Much, many или a lot of</h3>
+<p class="small">Нажмите на строку — откроется перевод.</p>
+<table>
+<tr><th>Слово</th><th>Когда</th><th>Пример</th></tr>
+<tr class="dline"><td>many</td><td>то, что можно посчитать<div class="tr">apples, eggs, biscuits</div></td><td>How many apples do we need?<div class="tr">Сколько яблок нам нужно?</div></td></tr>
+<tr class="dline"><td>much</td><td>то, что посчитать нельзя<div class="tr">sugar, milk, juice</div></td><td>How much sugar have we got?<div class="tr">Сколько у нас сахара?</div></td></tr>
+<tr class="dline"><td>a lot of</td><td>подходит для всего<div class="tr">и для яблок, и для молока</div></td><td>We&#39;ve got a lot of food in the kitchen.<div class="tr">У нас на кухне много еды.</div></td></tr>
+</table>
+<div class="bank">Слова для вставки: many · much · a lot of · much · many · a lot of</div>
+<div id="gaps"></div>
+<button class="check" id="gapcheck">Проверить</button>
+<div class="msg" id="gapmsg"></div>
+<div class="hint">💡 Памятка: how many + то, что считаем (how many eggs?), how much + то, что сыпем и льём (how much sugar?). Сомневаешься — ставь a lot of: это универсальное слово! Ловушка: a loaf of bread — одна буханка, а two loaves of bread — две буханки (f меняется на ves).</div>
+</div>
+
+<div class="panel" id="p7">
+<h2>Юнит 6b: вежливые просьбы — May I…?</h2>
+<p class="small">Нажмите на строку — откроется перевод. Это волшебные слова за столом!</p>
+<table>
+<tr><th>Фраза</th><th>Когда</th></tr>
+<tr class="dline"><td>May I have some more…, please?</td><td>попросить добавки<div class="tr">May I have some more potatoes? — Можно мне ещё картошки?</div></td></tr>
+<tr class="dline"><td>Can you pass me the…, please?</td><td>попросить передать<div class="tr">Can you pass me the salt, please? — Передай соль, пожалуйста!</div></td></tr>
+<tr class="dline"><td>Sure. Here you are!</td><td>согласие + передать<div class="tr">Конечно. Вот, пожалуйста!</div></td></tr>
+<tr class="dline"><td>Not yet!</td><td>вежливый отказ: рано<div class="tr">May I taste the pie? — Not yet! It&#39;s hot!</div></td></tr>
+<tr class="dline"><td>No, you may not.</td><td>вежливый запрет<div class="tr">May I eat in the living room? — No, you may not. Eat in the kitchen!</div></td></tr>
+<tr class="dline"><td>Thank you! — You&#39;re welcome!</td><td>благодарность и ответ<div class="tr">Спасибо! — Пожалуйста!</div></td></tr>
+</table>
+<div class="bank">Слова для вставки: May · pass · Here · Not · thank · may</div>
+<div id="gaps2"></div>
+<button class="check" id="gapcheck2">Проверить</button>
+<div class="msg" id="gapmsg2"></div>
+<div class="hint">💡 Памятка: May I…? — «Можно мне…?», самое вежливое начало просьбы. После May глагол стоит без to: May I have…? (не may to have!). Ответы: Sure! / Of course! / Here you are! — согласие; Not yet! — ещё рано; No, you may not — нельзя. И не забывайте два волшебных слова: please и thank you!</div>
+</div>
+
+<div class="panel" id="p8">
+<h2>Правила за столом и диалог</h2>
+<h3>Правила за столом — Table Manners</h3>
+<p class="small">Нажмите на правило — откроется перевод.</p>
+<div class="rule">1. Wash your hands before you eat.<div class="tr">Мой руки перед едой.</div></div>
+<div class="rule">2. Put your napkin on your knees.<div class="tr">Положи салфетку на колени.</div></div>
+<div class="rule">3. Sit up straight.<div class="tr">Сиди прямо.</div></div>
+<div class="rule">4. Never speak with your mouth full.<div class="tr">Никогда не разговаривай с полным ртом.</div></div>
+<div class="rule">5. Don&#39;t put your elbows on the table.<div class="tr">Не клади локти на стол.</div></div>
+<div class="rule">6. Say “please” and “thank you”.<div class="tr">Говори «пожалуйста» и «спасибо».</div></div>
+<h3>Диалог: обед у бабушки</h3>
+<p class="small">Нажмите 🔊 Listen — диалог прозвучит дважды. Нажмите на реплику — откроется перевод.</p>
+<div id="dialogue"></div>
+<h3>Проверь себя: вопросы по диалогу</h3>
+<div id="quiz"></div>
+<div class="msg" id="qmsg"></div>
+</div>
+
+<div class="panel" id="p9">
+<h2>Ролевая игра: за обеденным столом</h2>
+<p class="small">Ситуации для пар — выберите одну и разыграйте диалог:</p>
+<div class="sit">🍽 <b>Ситуация 1.</b> Домашний ужин: попроси вежливо передать тебе хлеб и соль (Can you pass me the…, please?) и попроси добавки (May I have some more…?).</div>
+<div class="sit">🧃 <b>Ситуация 2.</b> Ты в гостях у друга: спроси разрешения взять сок и печенье (May I have…?) — друг отвечает Sure! / Here you are!</div>
+<div class="sit">🍎 <b>Ситуация 3.</b> Школьная столовая: спроси у повара, можно ли взять два яблока и съесть мороженое в классе (No, you may not!).</div>
+<div class="sit">🎭 <b>Ситуация 4.</b> Игра «Мим»: один изображает правило за столом (кладёт салфетку, сидит прямо), остальные угадывают по-английски.</div>
+<h3>Опоры для диалога</h3>
+<div id="phrases"></div>
+<div class="hint">💡 Формула вежливого обеда: вопрос с May I…? → ответ → please → thank you! Помни: May + глагол без to, а после some — еда, которую не считаем (some juice, some pie).</div>
+</div>
+
+<div class="panel" id="p10">
+<h2>Итоги урока</h2>
+<h3>Теперь я могу…</h3>
+<ul>
+<li> 🍽 назвать любимую еду и продукты по-английски;</li>
+<li> 📦 сказать, сколько и в какой упаковке: a bar of chocolate, a kilo of potatoes, much/many/a lot of;</li>
+<li> 🙏 вежливо попросить за столом: May I have some more pie, please? / Can you pass me the bread, please?;</li>
+<li> ✨ соблюдать правила за столом и объяснить их по-английски.</li>
+</ul>
+<h3>Рефлексия: моя тарелка настроения</h3>
+<p class="small">Нажми на кружок: зелёный — всё понятно, жёлтый — не всё понятно, красный — нужна помощь.</p>
+<div>
+<button class="check" id="r1">🟩 Всё понятно!</button>
+<button class="check" id="r2">🟨 Не всё понятно</button>
+<button class="check" id="r3">🟥 Нужна помощь</button>
+</div>
+<div class="msg" id="rmsg"></div>
+<h3>Домашнее задание</h3>
+<p>📝 Напиши «My favourite food» — 5–6 предложений: что ты любишь (My favourite food is…), что ешь на завтрак и обед, одну упаковку (a carton of milk / a bar of chocolate) и одно May I…? / Can you pass me…?, please.</p>
+<p>⭐ Звёздочка: нарисуй плакат «Good manners at the table» — 4 правила за столом на английском с картинками и наклей его дома рядом с обеденным столом! ⭐</p>
+<p class="small">Молодцы! Politeness costs nothing and gains everything! 👏</p>
+</div>
+
+</div>
+<script>
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});
+document.querySelectorAll(".panel").forEach(function(x){x.classList.remove("on")});
+t.classList.add("on");document.getElementById(t.dataset.p).classList.add("on");});});
+
+document.querySelectorAll(".dline").forEach(function(d){d.addEventListener("click",function(){
+var tr=d.querySelector(".tr");if(tr){tr.style.display=tr.style.display==="block"?"none":"block";}});});
+
+function say(w){var u=new SpeechSynthesisUtterance(w);u.lang="en-GB";u.rate=0.88;
+speechSynthesis.speak(u);setTimeout(function(){speechSynthesis.speak(u);},1700);}
+
+var WORDS=[["yummy","вкусный","This apple pie is so yummy!"],
+["cheese","сыр","I like cheese sandwiches."],
+["butter","масло","Put some butter on the bread."],
+["bread","хлеб","We buy a loaf of bread every day."],
+["sugar","сахар","How much sugar do you want in your tea?"],
+["milk","молоко","I drink milk every morning."],
+["biscuits","печенье","There are a lot of biscuits in the packet."],
+["chocolate","шоколад","A bar of chocolate is a tasty treat!"],
+["juice","сок","May I have some juice, please?"],
+["fork","вилка","Use your fork properly."],
+["spoon","ложка","The soup needs a big spoon."],
+["napkin","салфетка","Put the napkin on your knees."]];
+var wbox=document.getElementById("words");
+WORDS.forEach(function(w){var c=document.createElement("div");c.className="card";
+c.innerHTML="<span class=\"word\">"+w[0]+"</span><button class=\"snd\">🔊</button><div class=\"tr\"><b>"+w[1]+"</b><br><i>"+w[2]+"</i></div>";
+c.querySelector(".snd").addEventListener("click",function(e){e.stopPropagation();say(w[0]);});
+c.addEventListener("click",function(){var tr=c.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+wbox.appendChild(c);});
+
+var PAIRS=[["cheese","сыр"],["bread","хлеб"],["sugar","сахар"],["milk","молоко"],["chocolate","шоколад"],["fork","вилка"],["spoon","ложка"],["napkin","салфетка"]];
+var gEl=document.getElementById("game"),gmsg=document.getElementById("gmsg"),first=null,lock=false,matched=0;
+function buildGame(){gEl.innerHTML="";gmsg.textContent="";first=null;lock=false;matched=0;
+var tiles=[];PAIRS.forEach(function(p,i){tiles.push({t:p[0],id:i});tiles.push({t:p[1],id:i});});
+tiles.sort(function(){return Math.random()-0.5;});
+tiles.forEach(function(tl){var b=document.createElement("div");b.className="tile";b.textContent=tl.t;b.dataset.id=tl.id;
+b.addEventListener("click",function(){pick(b);});gEl.appendChild(b);});}
+function pick(b){if(lock||b.classList.contains("done")||b===first)return;
+b.classList.add("sel");
+if(!first){first=b;return;}
+if(first.dataset.id===b.dataset.id&&first.textContent!==b.textContent){
+first.classList.remove("sel");first.classList.add("done");b.classList.add("done");matched++;first=null;
+if(matched===PAIRS.length){gmsg.textContent="🎉 Отлично! Все 8 пар собраны! Great job!";}
+}else{lock=true;var f=first;first=null;setTimeout(function(){f.classList.remove("sel");b.classList.remove("sel");lock=false;},700);}}
+buildGame();
+document.getElementById("grestart").addEventListener("click",buildGame);
+
+var GAPS=[["How ___ apples do we need for the salad?","many"],
+["How ___ sugar have we got?","much"],
+["We&#39;ve got ___ of food in the kitchen.","a lot"],
+["How ___ milk do you drink every day?","much"],
+["How ___ biscuits are there in the packet?","many"],
+["There are ___ of tomatoes in our shop.","a lot"]];
+var gapbox=document.getElementById("gaps");
+GAPS.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" style=\"width:90px\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox.appendChild(row);});
+document.getElementById("gapcheck").addEventListener("click",function(){
+var ok=0;var inputs=gapbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg").textContent="Правильно: "+ok+" из "+GAPS.length+(ok===GAPS.length?" — превосходно! 🎉":"");});
+
+var GAPS2=[["___ I have some more pie, please?","May"],
+["Can you ___ me the salt, please?","pass"],
+["Sure. ___ you are!","Here"],
+["___ yet — the pie is very hot!","Not"],
+["No, you ___ not. Eat in the kitchen!","may"],
+["___ you! — You&#39;re welcome!","Thank"]];
+var gapbox2=document.getElementById("gaps2");
+GAPS2.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" style=\"width:110px\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox2.appendChild(row);});
+document.getElementById("gapcheck2").addEventListener("click",function(){
+var ok=0;var inputs=gapbox2.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg2").textContent="Правильно: "+ok+" из "+GAPS2.length+(ok===GAPS2.length?" — превосходно! 🎉":"");});
+
+var DLG=[["Grandma","Lunch is ready, Kate! Wash your hands and come to the table.","Обед готов, Кейт! Вымой руки и садись за стол."],
+["Kate","May I help you carry the plates, Grandma?","Можно я помогу тебе нести тарелки, бабушка?"],
+["Grandma","Of course you may! Thank you, dear.","Конечно можно! Спасибо, дорогая."],
+["Kate","Grandma, can you pass me the bread, please?","Бабушка, передай мне хлеб, пожалуйста."],
+["Grandma","Sure. Here you are!","Конечно. Вот, пожалуйста!"],
+["Kate","Thank you! Mmm, apple pie! May I have some more pie, please?","Спасибо! Мм, яблочный пирог! Можно мне ещё пирога, пожалуйста?"],
+["Grandma","Not yet — it is very hot! First finish your soup.","Ещё рано — он очень горячий! Сначала доешь суп."],
+["Kate","OK. I put my napkin on my knees and eat with my spoon.","Хорошо. Я положу салфетку на колени и буду есть ложкой."],
+["Grandma","Good girl! And we never speak with our mouths full.","Молодец! И мы никогда не разговариваем с полным ртом."],
+["Kate","May I watch TV after lunch, please?","Можно я посмотрю телевизор после обеда, пожалуйста?"],
+["Grandma","Yes, you may. You are so polite today!","Да, можно. Ты сегодня такая вежливая!"],
+["Kate","Thank you, Grandma! Bon appetit!","Спасибо, бабушка! Приятного аппетита!"]];
+var dbox=document.getElementById("dialogue");
+DLG.forEach(function(l){var d=document.createElement("div");d.className="dline";
+d.innerHTML="<span class=\"speaker\">"+l[0]+":</span> "+l[1]+"<div class=\"tr\">"+l[2]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+dbox.appendChild(d);});
+var dtext=DLG.map(function(l){return l[0]+" says: "+l[1];}).join(" ");
+var sayBtn=document.createElement("button");sayBtn.className="say";sayBtn.textContent="🔊 Listen";
+sayBtn.addEventListener("click",function(){say(dtext);});
+dbox.parentElement.insertBefore(sayBtn,dbox);
+
+var QUIZ=[["What does Kate ask first?","to help carry the plates","to watch TV","to taste the pie"],
+["What does Grandma pass Kate?","the bread","the salt","the sugar"],
+["What does Kate want to eat?","apple pie","chocolate","biscuits"],
+["Why does Grandma say “Not yet”?","the pie is very hot","the pie is all gone","the pie is for dinner"],
+["Where must Kate eat her lunch?","in the kitchen","in the living room","in her room"]];
+var qbox=document.getElementById("quiz"),qScore=0,qDone=0;
+QUIZ.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";qDone++;
+if(o===right){b.classList.add("ok");qScore++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(qDone===QUIZ.length){document.getElementById("qmsg").textContent="Результат: "+qScore+" из 5. "+(qScore===5?"Превосходно! Excellent!":"Хорошая работа, послушай диалог ещё раз!");}
+});div.appendChild(b);});qbox.appendChild(div);});
+
+var PH=[["May I have some…, please?","Можно мне немного…, пожалуйста?"],
+["Can you pass me the…, please?","Передай мне…, пожалуйста."],
+["Sure. Here you are!","Конечно. Вот, пожалуйста!"],
+["Not yet!","Ещё рано!"],
+["No, you may not.","Нет, нельзя."],
+["Thank you! — You&#39;re welcome!","Спасибо! — Пожалуйста!"],
+["Help yourself!","Угощайся!"],
+["Bon appetit!","Приятного аппетита!"]];
+var phbox=document.getElementById("phrases");
+PH.forEach(function(p){var d=document.createElement("div");d.className="dline";d.innerHTML="<b>"+p[0]+"</b><div class=\"tr\">"+p[1]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+phbox.appendChild(d);});
+
+var msgs=["Ты настоящий знаток хороших манер! 🍽","Ещё чуть-чуть — и все вежливые фразы твои! 🍽","Спроси учителя — и всё получится! 🍽"];
+document.getElementById("r1").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[0];});
+document.getElementById("r2").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[1];});
+document.getElementById("r3").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[2];});
+</script>
+</body>
+</html>
