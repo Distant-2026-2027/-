@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Английский язык, 3 класс — Моя комната</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Arial,sans-serif;background:#eef4fb;color:#243b53;line-height:1.55;font-size:17px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#1c6ea4,#4aa3df 60%,#8fd0f5);color:#fff;border-radius:16px;padding:22px 24px;margin-bottom:14px;box-shadow:0 3px 10px rgba(28,110,164,.25)}
+header h1{font-size:25px;margin-bottom:6px}
+.meta{font-size:13px;opacity:.95}
+.badge{display:inline-block;background:#fff7d6;color:#0f5c8c;font-weight:700;border-radius:20px;padding:4px 14px;font-size:13px;margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{border:none;background:#d5e6f5;color:#0f5c8c;padding:8px 13px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:600}
+.tab.on{background:#1c6ea4;color:#fff}
+.panel{display:none;background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 2px 8px rgba(28,110,164,.12)}
+.panel.on{display:block}
+.panel h2{color:#155e8e;font-size:20px;margin-bottom:10px}
+.panel h3{color:#0f5c8c;font-size:16px;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}
+th,td{border:1px solid #c7ddf0;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#e3f0fa;color:#0f5c8c}
+.card{background:#f8fbfe;border:2px solid #cfe4f4;border-radius:11px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.word{font-weight:700;color:#155e8e;font-size:18px}
+.snd{background:#ffd54f;border:none;border-radius:7px;padding:3px 10px;cursor:pointer;font-size:15px;margin-left:8px}
+.tr{display:none;color:#0f5c8c;margin-top:5px;font-size:14px}
+.hint{background:#fff7d6;border-left:4px solid #e0a800;padding:9px 13px;border-radius:0 9px 9px 0;margin:10px 0;font-size:14px}
+.dline{background:#f8fbfe;border:2px solid #cfe4f4;border-radius:10px;padding:9px 13px;margin:6px 0;cursor:pointer;font-size:16px}
+.speaker{font-weight:700;color:#b35c00}
+.emo{font-size:24px;margin-right:6px}
+.quiz{margin:9px 0}
+.qbtn{display:block;width:100%;text-align:left;background:#f8fbfe;border:2px solid #c7ddf0;border-radius:9px;padding:8px 12px;margin:5px 0;cursor:pointer;font-size:15px}
+.qbtn.ok{background:#d9f2d9;border-color:#4caf50}
+.qbtn.bad{background:#fde0dc;border-color:#e57373}
+.tile{display:inline-block;background:#e3f0fa;border:2px solid #7db6e0;border-radius:9px;padding:9px 12px;margin:4px;cursor:pointer;font-size:15px;font-weight:700;min-width:110px;text-align:center;color:#0f5c8c}
+.tile.sel{background:#ffd54f;border-color:#d09500}
+.tile.done{background:#d9f2d9;border-color:#4caf50;cursor:default;opacity:.8}
+.gap{width:120px;border:1px solid #7db6e0;border-radius:7px;padding:5px 8px;font-size:15px;margin:4px}
+.check{background:#1c6ea4;color:#fff;border:none;border-radius:9px;padding:9px 18px;cursor:pointer;font-size:15px;font-weight:700;margin-top:8px}
+.mark{font-weight:700;margin-left:6px}
+.msg{color:#2e7d32;font-weight:700;margin-top:8px;font-size:15px}
+ul{margin:6px 0 6px 22px}
+li{margin:4px 0}
+.small{font-size:13px;color:#5a7391}
+.bank{background:#fff7d6;border:1px dashed #d0a600;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:15px;font-weight:600}
+.model{background:#f8fbfe;border:2px solid #7db6e0;border-radius:12px;padding:13px 15px;margin:11px 0}
+.model h3{margin:0 0 4px}
+.say{background:#ffd54f;border:none;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:14px;font-weight:700;color:#0f5c8c;margin-top:6px}
+.fact{background:#e3f0fa;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:14px;color:#0f5c8c}
+.quote{background:#e3f0fa;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px;font-style:italic;color:#0f5c8c}
+.rule{background:#f8fbfe;border:2px solid #7db6e0;border-radius:10px;padding:9px 13px;margin:6px 0;font-size:16px}
+.sit{background:#eaf6ff;border:2px solid #a8d4f0;border-radius:10px;padding:9px 13px;margin:6px 0;font-size:15px}
+.teacher{margin-top:16px;padding-top:12px;border-top:2px solid #c7ddf0;font-size:14px;color:#4a6076;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>🛏 Английский язык • 3 класс</h1>
+<div style="font-size:20px;font-weight:600">Моя комната (My Room)</div>
+<div class="meta">Spotlight 3 • Module 4 «Come in and play!» • юниты 8a «Toys» и 8b «My room» • предлоги in / on / under • ФГОС НОО и ФРП</div>
+<div class="badge">⏱ 40 минут • урок-практикум</div>
+</header>
+
+<div class="tabs">
+<button class="tab on" data-p="p1">Цели и задачи</button>
+<button class="tab" data-p="p2">Ход урока</button>
+<button class="tab" data-p="p3">Разминка</button>
+<button class="tab" data-p="p4">Новые слова</button>
+<button class="tab" data-p="p5">Игра: пары</button>
+<button class="tab" data-p="p6">Мебель и игрушки (8a)</button>
+<button class="tab" data-p="p7">Где? In, on, under (8b)</button>
+<button class="tab" data-p="p8">Диалог: убираем комнату</button>
+<button class="tab" data-p="p9">Ролевая игра</button>
+<button class="tab" data-p="p10">Итоги</button>
+</div>
+
+<div class="panel on" id="p1">
+<h2>Цели и задачи урока</h2>
+<h3>Цель</h3>
+<p>Научиться описывать свою комнату по-английски: называть мебель и игрушки, говорить, где что находится, спрашивать и отвечать Where is…? — It&#39;s in / on / under…</p>
+<h3>Задачи</h3>
+<ul>
+<li><b>Обучающие:</b> ввести лексику комнаты и игрушек (bed, chair, table, sofa, lamp, TV, toy box, teddy bear); отработать предлоги места in, on, under и вопрос Where is…? — It&#39;s…; повторить структуру There is / There are и This is / These are.</li>
+<li><b>Развивающие:</b> развивать умения диалогической речи, аудирования и языковой догадки.</li>
+<li><b>Воспитательные:</b> воспитывать аккуратность и порядок в комнате, бережное отношение к вещам и игрушкам.</li>
+</ul>
+<h3>Планируемые результаты</h3>
+<table>
+<tr><th>Предметные</th><th>Метапредметные</th><th>Личностные</th></tr>
+<tr><td>Называет мебель и игрушки; говорит, где предметы: The ball is under the bed; спрашивает Where is the teddy bear? и отвечает с предлогами in/on/under</td><td>Соотносит слова и картинки, ищет предметы «в комнате», проверяет себя</td><td>Поддерживает порядок в своей комнате, бережно относится к игрушкам</td></tr>
+</table>
+<p class="small"><b>Оборудование:</b> компьютер/телефон с браузером, проектор (по возможности), учебник Spotlight 3 (Module 4, юниты 8a и 8b), мелкие игрушки или карандаши для игры на предлоги.</p>
+<div class="quote">«A tidy room is a tidy mind» — «Чистая комната — чистая голова». Порядок в комнате — порядок и в мыслях!</div>
+<div class="teacher">Учитель иностранного языка (английский) Марина Сергеевна К.<br>ГБОУ ХО «Подо-Калиновская школа Алешкинского района»</div>
+</div>
+
+<div class="panel" id="p2">
+<h2>Ход урока</h2>
+<table>
+<tr><th>Этап</th><th>Время</th><th>Деятельность учителя</th><th>Деятельность учеников</th></tr>
+<tr><td>Организационный момент</td><td>2 мин</td><td>Приветствует, объявляет тему и план</td><td>Приветствуют, включаются в работу</td></tr>
+<tr><td>Речевая разминка</td><td>3 мин</td><td>Задаёт вопросы по вкладке «Разминка»</td><td>Отвечают цепочкой с опорами</td></tr>
+<tr><td>Введение новой лексики</td><td>7 мин</td><td>Открывает вкладку «Новые слова», слушает произношение</td><td>Слушают, повторяют хором и индивидуально</td></tr>
+<tr><td>Лексическая игра</td><td>5 мин</td><td>Организует игру «Пары»</td><td>Играют индивидуально или в парах</td></tr>
+<tr><td>Юнит 8a: мебель и игрушки</td><td>8 мин</td><td>Разбирает This is / These are и There is / There are, ведёт задания</td><td>Выбирают форму, проверяют</td></tr>
+<tr><td>Юнит 8b: предлоги in, on, under</td><td>6 мин</td><td>Разбирает Where is…? It&#39;s…, ведёт игру с предметами</td><td>Вставляют предлоги, играют с предметами</td></tr>
+<tr><td>Диалог «Убираем комнату»</td><td>5 мин</td><td>Читает диалог по ролям</td><td>Читают по ролям, викторина</td></tr>
+<tr><td>Ролевая игра</td><td>2 мин</td><td>Организует ситуации «В моей комнате»</td><td>Составляют диалоги в парах</td></tr>
+<tr><td>Рефлексия и домашнее задание</td><td>2 мин</td><td>Проводит рефлексию, объясняет домашку</td><td>Оценивают работу, записывают задание</td></tr>
+</table>
+<p class="small"><b>Если урок 45 минут:</b> добавьте физкультминутку «Simon says: put your hands on the table! Under the chair!» — учитель командует, дети показывают предлоги действием, или игру «Пасхальный охотник за предметами»: спрячьте игрушку в классе, дети спрашивают Where is the…? и ищут.</p>
+</div>
+
+<div class="panel" id="p3">
+<h2>Разминка — 4 вопроса цепочкой</h2>
+<p class="small">Нажмите на вопрос — откроется перевод и опора. Отвечайте по цепочке.</p>
+<div class="dline"><span class="emo">🏠</span>1. Do you have your own room?<div class="tr">У тебя есть своя комната? (Опора: Yes, I do. I have my own room. / No, I share my room with my brother.)</div></div>
+<div class="dline"><span class="emo">🧸</span>2. What toys have you got?<div class="tr">Какие игрушки у тебя есть? (Опора: I have got a teddy bear and two cars.)</div></div>
+<div class="dline"><span class="emo">📋</span>3. Is your room tidy?<div class="tr">В твоей комнате порядок? (Опора: Yes, it is. I put my toys in the toy box.)</div></div>
+<div class="dline"><span class="emo">🔍</span>4. Where is your bed?<div class="tr">Где твоя кровать? (Опора: My bed is next to the window.)</div></div>
+</div>
+
+<div class="panel" id="p4">
+<h2>Новые слова — 12 карточек со звучкой</h2>
+<p class="small">Нажмите кнопку 🔊 — слово прозвучит дважды. Нажмите на карточку — откроются перевод и пример.</p>
+<div id="words"></div>
+<div class="hint">💡 Полезные слова модуля: toy box — ящик для игрушек; next to — рядом с; tidy — аккуратный, прибранный; mess — беспорядок; tidy up — прибраться; favourite — любимый.</div>
+</div>
+
+<div class="panel" id="p5">
+<h2>Игра: собери пары</h2>
+<p class="small">Откройте две плитки: слово и его перевод. Совпали — станут зелёными. Все 8 пар — победа!</p>
+<div id="game"></div>
+<div class="msg" id="gmsg"></div>
+<button class="check" id="grestart">Начать заново</button>
+</div>
+
+<div class="panel" id="p6">
+<h2>Юнит 8a: мебель и игрушки</h2>
+<p class="small">Нажмите на строку — откроется перевод. Один предмет — This is, много предметов — These are!</p>
+<table>
+<tr><th>Правило</th><th>Пример</th></tr>
+<tr class="dline"><td>This is — один предмет<div class="tr">этот, вот это</div></td><td>This is my bed. This is my lamp.<div class="tr">Вот моя кровать. Вот моя лампа.</div></td></tr>
+<tr class="dline"><td>These are — много предметов<div class="tr">эти, вот эти</div></td><td>These are my toys. These are my chairs.<div class="tr">Вот мои игрушки. Вот мои стулья.</div></td></tr>
+<tr class="dline"><td>There is — один предмет где-то<div class="tr">есть, находится</div></td><td>There is a sofa in my room.<div class="tr">В моей комнате есть диван.</div></td></tr>
+<tr class="dline"><td>There are — много предметов<div class="tr">есть (несколько)</div></td><td>There are two lamps in my room.<div class="tr">В моей комнате две лампы.</div></td></tr>
+</table>
+<div class="bank">Слова для вставки: is · are · is · are · is · is</div>
+<div id="gaps"></div>
+<button class="check" id="gapcheck">Проверить</button>
+<div class="msg" id="gapmsg"></div>
+<div class="hint">💡 Памятка: this is — один, these are — много. There is a bed — одна кровать, there are two beds — две кровати (bed + s!). Ловушка: there is a TV — один телевизор, даже если он большой!</div>
+<h3>Моя комната Лулу</h3>
+<div class="model">
+<h3>Lulu&#39;s room</h3>
+<div class="desc">This is Lulu&#39;s room. It is small but very nice. There is a bed, a chair and a table in the room. There is a big toy box under the window! Lulu&#39;s toys are in the toy box: two balls, three cars and a teddy bear. There is a lamp on the table and there are books on the shelf. Lulu has got a TV too — it is on the desk next to the bed. In the evening Lulu sleeps in her bed, and the teddy bear sleeps next to her. What a tidy room!</div>
+<button class="say">🔊 Listen</button>
+<div class="fact">💡 Комната Лулу маленькая, но очень уютная: кровать, стул, стол и большой ящик для игрушек под окном. В ящике — мячики, машинки и плюшевый мишка. Лампа на столе, книги на полке, а телевизор — на парте рядом с кроватью. Вечером Лулу спит в кровати, а мишка — рядом с ней. Какой аккуратный порядок!</div>
+</div>
+</div>
+
+<div class="panel" id="p7">
+<h2>Юнит 8b: Где? In, on, under</h2>
+<p class="small">Нажмите на строку — откроется перевод. Три главных предлога места!</p>
+<table>
+<tr><th>Предлог</th><th>Когда</th><th>Пример</th></tr>
+<tr class="dline"><td>in</td><td>внутри чего-то<div class="tr">в ящике, в коробке</div></td><td>The teddy bear is in the toy box.<div class="tr">Мишка в ящике для игрушек.</div></td></tr>
+<tr class="dline"><td>on</td><td>на поверхности<div class="tr">на столе, на стуле</div></td><td>The lamp is on the table.<div class="tr">Лампа на столе.</div></td></tr>
+<tr class="dline"><td>under</td><td>под чем-то<div class="tr">под кроватью, под стулом</div></td><td>The ball is under the chair.<div class="tr">Мяч под стулом.</div></td></tr>
+<tr class="dline"><td>Where is…?</td><td>вопрос «где?»<div class="tr">про один предмет</div></td><td>Where is my pencil? — It is on the desk!<div class="tr">Где мой карандаш? — Он на парте!</div></td></tr>
+<tr class="dline"><td>Where are…?</td><td>вопрос «где?»<div class="tr">про много предметов</div></td><td>Where are my socks? — They are under the bed!<div class="tr">Где мои носки? — Они под кроватью!</div></td></tr>
+</table>
+<div class="bank">Предлоги для вставки: in · on · under · in · under · on</div>
+<div id="gaps2"></div>
+<button class="check" id="gapcheck2">Проверить</button>
+<div class="msg" id="gapmsg2"></div>
+<div class="hint">💡 Памятка: in — внутри (in the toy box), on — на поверхности (on the table), under — под (under the bed). Отвечаем коротко: It is… для одного предмета, They are… для нескольких. Ловушка: not on the bed — «не на кровати» — отрицание с not идёт после предлога.</div>
+<h3>Живая игра: где мяч?</h3>
+<p class="small">Учитель прячет мяч (или любой предмет): на парте, под стулом, в сумке. Дети спрашивают хором и угадывают:</p>
+<div class="rule">— Where is the ball? — It is <b>on</b> the desk!</div>
+<div class="rule">— Where is the ball? — It is <b>under</b> the chair!</div>
+<div class="rule">— Where is the ball? — It is <b>in</b> the bag!</div>
+<p class="small">Тот, кто угадал — прячет предмет следующим. Учитесь видеть предлоги вокруг себя!</p>
+</div>
+
+<div class="panel" id="p8">
+<h2>Диалог: убираем комнату</h2>
+<p class="small">Нажмите 🔊 Listen — диалог прозвучит дважды. Нажмите на реплику — откроется перевод.</p>
+<div id="dialogue"></div>
+<h3>Проверь себя: вопросы по диалогу</h3>
+<div id="quiz"></div>
+<div class="msg" id="qmsg"></div>
+</div>
+
+<div class="panel" id="p9">
+<h2>Ролевая игра: в моей комнате</h2>
+<p class="small">Ситуации для пар — выберите одну и разыграйте диалог:</p>
+<div class="sit">🛏 <b>Ситуация 1.</b> Уборка: мама просит убрать комнату — скажи, где лежат игрушки (The toys are in the toy box!), и договоритесь, что сначала, что потом.</div>
+<div class="sit">🔍 <b>Ситуация 2.</b> Охотник за предметами: друг ищет свой карандаш — подсказывай предлогами (It is on the desk! It is under the chair!).</div>
+<div class="sit">🏠 <b>Ситуация 3.</b> Экскурсия по комнате для друга: покажи и расскажи — This is my bed, there is a lamp on the table.</div>
+<div class="sit">🧸 <b>Ситуация 4.</b> Новая соседка по дому интересуется твоими игрушками: что где лежит, какая игрушка любимая и почему.</div>
+<h3>Опоры для диалога</h3>
+<div id="phrases"></div>
+<div class="hint">💡 Формула описания комнаты: There is a… + There are two… + My … is on / in / under the… + This is my favourite…! Так рассказ о комнате получается полным — как настоящая экскурсия!</div>
+</div>
+
+<div class="panel" id="p10">
+<h2>Итоги урока</h2>
+<h3>Теперь я могу…</h3>
+<ul>
+<li> 🛏 назвать мебель и игрушки по-английски;</li>
+<li> 🔢 выбрать форму: This is… один, These are… много, There is / There are;</li>
+<li> 📍 сказать, где предмет: in, on, under — The ball is under the bed;</li>
+<li> ❓ спросить Where is…? и ответить It is… / They are…</li>
+</ul>
+<h3>Рефлексия: моя комната настроения</h3>
+<p class="small">Нажми на кружок: зелёный — всё понятно, жёлтый — не всё понятно, красный — нужна помощь.</p>
+<div>
+<button class="check" id="r1">🟩 Всё понятно!</button>
+<button class="check" id="r2">🟨 Не всё понятно</button>
+<button class="check" id="r3">🟥 Нужна помощь</button>
+</div>
+<div class="msg" id="rmsg"></div>
+<h3>Домашнее задание</h3>
+<p>📝 Напиши «My room» — 5–6 предложений: что есть в комнате (There is… / There are…), где лежат игрушки (in / on / under) и какая вещь любимая.</p>
+<p>⭐ Звёздочка: нарисуй свою комнату и подпиши на рисунке 6 предметов по-английски + одну стрелку с предлогом (The ball is under the bed) ⭐</p>
+<p class="small">Молодцы! A tidy room is a tidy mind! 👏</p>
+</div>
+
+</div>
+<script>
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});
+document.querySelectorAll(".panel").forEach(function(x){x.classList.remove("on")});
+t.classList.add("on");document.getElementById(t.dataset.p).classList.add("on");});});
+
+document.querySelectorAll(".dline").forEach(function(d){d.addEventListener("click",function(){
+var tr=d.querySelector(".tr");if(tr){tr.style.display=tr.style.display==="block"?"none":"block";}});});
+
+function say(w){var u=new SpeechSynthesisUtterance(w);u.lang="en-GB";u.rate=0.85;
+speechSynthesis.speak(u);setTimeout(function(){speechSynthesis.speak(u);},1700);}
+
+var WORDS=[["room","комната","This is my room."],
+["bed","кровать","My bed is next to the window."],
+["table","стол","The lamp is on the table."],
+["chair","стул","The ball is under the chair."],
+["sofa","диван","The cat sleeps on the sofa."],
+["lamp","лампа","Turn on the lamp, please!"],
+["TV","телевизор","There is a TV in my room."],
+["toy box","ящик для игрушек","My toys are in the toy box."],
+["teddy bear","плюшевый мишка","My teddy bear sleeps next to me."],
+["car","машинка","I have got three toy cars."],
+["ball","мяч","The ball is under the bed!"],
+["shelf","полка","There are books on the shelf."]];
+var wbox=document.getElementById("words");
+WORDS.forEach(function(w){var c=document.createElement("div");c.className="card";
+c.innerHTML="<span class=\"word\">"+w[0]+"</span><button class=\"snd\">🔊</button><div class=\"tr\"><b>"+w[1]+"</b><br><i>"+w[2]+"</i></div>";
+c.querySelector(".snd").addEventListener("click",function(e){e.stopPropagation();say(w[0]);});
+c.addEventListener("click",function(){var tr=c.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+wbox.appendChild(c);});
+
+var PAIRS=[["bed","кровать"],["table","стол"],["chair","стул"],["sofa","диван"],["lamp","лампа"],["toy box","ящик для игрушек"],["teddy bear","плюшевый мишка"],["shelf","полка"]];
+var gEl=document.getElementById("game"),gmsg=document.getElementById("gmsg"),first=null,lock=false,matched=0;
+function buildGame(){gEl.innerHTML="";gmsg.textContent="";first=null;lock=false;matched=0;
+var tiles=[];PAIRS.forEach(function(p,i){tiles.push({t:p[0],id:i});tiles.push({t:p[1],id:i});});
+tiles.sort(function(){return Math.random()-0.5;});
+tiles.forEach(function(tl){var b=document.createElement("div");b.className="tile";b.textContent=tl.t;b.dataset.id=tl.id;
+b.addEventListener("click",function(){pick(b);});gEl.appendChild(b);});}
+function pick(b){if(lock||b.classList.contains("done")||b===first)return;
+b.classList.add("sel");
+if(!first){first=b;return;}
+if(first.dataset.id===b.dataset.id&&first.textContent!==b.textContent){
+first.classList.remove("sel");first.classList.add("done");b.classList.add("done");matched++;first=null;
+if(matched===PAIRS.length){gmsg.textContent="🎉 Отлично! Все 8 пар собраны! Great job!";}
+}else{lock=true;var f=first;first=null;setTimeout(function(){f.classList.remove("sel");b.classList.remove("sel");lock=false;},700);}}
+buildGame();
+document.getElementById("grestart").addEventListener("click",buildGame);
+
+var GAPS=[["There ___ a bed in my room.","is"],
+["There ___ two chairs in my room.","are"],
+["There ___ a TV in my room.","is"],
+["There ___ three toy cars under the table.","are"],
+["There ___ a lamp on the desk.","is"],
+["There ___ a big toy box in my room.","is"]];
+var gapbox=document.getElementById("gaps");
+GAPS.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" style=\"width:60px\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox.appendChild(row);});
+document.getElementById("gapcheck").addEventListener("click",function(){
+var ok=0;var inputs=gapbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg").textContent="Правильно: "+ok+" из "+GAPS.length+(ok===GAPS.length?" — превосходно! 🎉":"");});
+
+var GAPS2=[["The teddy bear is ___ the toy box.","in"],
+["The lamp is ___ the table.","on"],
+["The ball is ___ the chair.","under"],
+["The cat is ___ the room.","in"],
+["The socks are ___ the bed!","under"],
+["The books are ___ the shelf.","on"]];
+var gapbox2=document.getElementById("gaps2");
+GAPS2.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox2.appendChild(row);});
+document.getElementById("gapcheck2").addEventListener("click",function(){
+var ok=0;var inputs=gapbox2.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg2").textContent="Правильно: "+ok+" из "+GAPS2.length+(ok===GAPS2.length?" — превосходно! 🎉":"");});
+
+var DLG=[["Mum","Larry! It&#39;s time to tidy up your room!","Ларри! Пора прибраться в твоей комнате!"],
+["Larry","Oh no, Mum! Where do I start?","Ой нет, мам! С чего мне начать?"],
+["Mum","Look! The toys are under the bed. Put them in the toy box, please.","Смотри! Игрушки под кроватью. Положи их в ящик для игрушек, пожалуйста."],
+["Larry","OK. And where is my teddy bear?","Хорошо. А где мой плюшевый мишка?"],
+["Mum","It is on the sofa. And the lamp is on the floor!","Он на диване. А лампа на полу!"],
+["Larry","Oh! I put the lamp on the desk. Done!","Ой! Я поставлю лампу на парту. Готово!"],
+["Mum","Great! And where are your books?","Отлично! А где твои книги?"],
+["Larry","They are on the shelf now. My room is tidy!","Они теперь на полке. В моей комнате порядок!"],
+["Mum","Well done, Larry! Now you can play with your cars.","Молодец, Ларри! Теперь можешь играть со своими машинками."],
+["Larry","Thank you, Mum! Where are my cars?","Спасибо, мам! А где мои машинки?"],
+["Mum","Larry! They are in the toy box — you tidied them up yourself!","Ларри! Они в ящике для игрушек — ты же сам их туда убрал!"],
+["Larry","Oh, right! Ha-ha!","Ой, точно! Ха-ха!"]];
+var dbox=document.getElementById("dialogue");
+DLG.forEach(function(l){var d=document.createElement("div");d.className="dline";
+d.innerHTML="<span class=\"speaker\">"+l[0]+":</span> "+l[1]+"<div class=\"tr\">"+l[2]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+dbox.appendChild(d);});
+var dtext=DLG.map(function(l){return l[0]+" says: "+l[1];}).join(" ");
+var sayBtn=document.createElement("button");sayBtn.className="say";sayBtn.textContent="🔊 Listen";
+sayBtn.addEventListener("click",function(){say(dtext);});
+dbox.parentElement.insertBefore(sayBtn,dbox);
+
+var QUIZ=[["What does Mum ask Larry to do?","tidy up his room","watch TV","buy a lamp"],
+["Where are Larry&#39;s toys at the beginning?","under the bed","in the toy box","on the sofa"],
+["Where is the lamp at first?","on the floor","on the desk","on the shelf"],
+["Where does Larry put the books?","on the shelf","under the chair","in the toy box"],
+["Where are the toy cars at the end?","in the toy box","under the bed","in Mum&#39;s bag"]];
+var qbox=document.getElementById("quiz"),qScore=0,qDone=0;
+QUIZ.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";qDone++;
+if(o===right){b.classList.add("ok");qScore++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(qDone===QUIZ.length){document.getElementById("qmsg").textContent="Результат: "+qScore+" из 5. "+(qScore===5?"Превосходно! Excellent!":"Хорошая работа, послушай диалог ещё раз!");}
+});div.appendChild(b);});qbox.appendChild(div);});
+
+var PH=[["Where is my…?","Где мой…?"],
+["It is in / on / under the…","Он в / на / под…"],
+["Where are my…?","Где мои…?"],
+["They are in / on / under the…","Они в / на / под…"],
+["Tidy up your room!","Приберись в комнате!"],
+["Put the toys in the toy box, please.","Положи игрушки в ящик, пожалуйста."],
+["Well done!","Молодец!"],
+["My room is tidy!","В моей комнате порядок!"]];
+var phbox=document.getElementById("phrases");
+PH.forEach(function(p){var d=document.createElement("div");d.className="dline";d.innerHTML="<b>"+p[0]+"</b><div class=\"tr\">"+p[1]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+phbox.appendChild(d);});
+
+var msgs=["Ты настоящий знаток комнат! 🛏","Ещё чуть-чуть — и комната в порядке! 🛏","Спроси учителя — и всё получится! 🛏"];
+document.getElementById("r1").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[0];});
+document.getElementById("r2").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[1];});
+document.getElementById("r3").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[2];});
+</script>
+</body>
+</html>
