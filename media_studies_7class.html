@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Английский язык, 7 класс — Средства массовой информации</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Arial,sans-serif;background:#10182b;color:#e5eaf5;line-height:1.55;font-size:16px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#0d2b4e,#155a8a 60%,#2aa4c4);color:#fff;border-radius:16px;padding:22px 24px;margin-bottom:14px;box-shadow:0 3px 12px rgba(21,90,138,.4)}
+header h1{font-size:25px;margin-bottom:6px}
+.meta{font-size:13px;opacity:.95}
+.badge{display:inline-block;background:#ffd54f;color:#0d2b4e;font-weight:700;border-radius:20px;padding:4px 14px;font-size:13px;margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{border:none;background:#26334f;color:#dce8f5;padding:8px 13px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:600}
+.tab.on{background:#2aa4c4;color:#fff}
+.panel{display:none;background:#fff;color:#26324a;border-radius:14px;padding:20px 22px;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.panel.on{display:block}
+.panel h2{color:#155a8a;font-size:20px;margin-bottom:10px}
+.panel h3{color:#1d7ba8;font-size:16px;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+th,td{border:1px solid #c6d6e6;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#e3f0fa;color:#0d2b4e}
+.card{background:#f6fafd;border:2px solid #cfe2f2;border-radius:11px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.word{font-weight:700;color:#155a8a;font-size:18px}
+.snd{background:#ffd54f;border:none;border-radius:7px;padding:3px 10px;cursor:pointer;font-size:15px;margin-left:8px}
+.tr{display:none;color:#1d7ba8;margin-top:5px;font-size:14px}
+.hint{background:#fff7d6;border-left:4px solid #d09500;padding:9px 13px;border-radius:0 9px 9px 0;margin:10px 0;font-size:14px}
+.dline{background:#f6fafd;border:2px solid #cfe2f2;border-radius:10px;padding:9px 13px;margin:6px 0;cursor:pointer;font-size:15px}
+.speaker{font-weight:700;color:#b35c00}
+.emo{font-size:24px;margin-right:6px}
+.quiz{margin:9px 0}
+.qbtn{display:block;width:100%;text-align:left;background:#f6fafd;border:2px solid #c6d6e6;border-radius:9px;padding:8px 12px;margin:5px 0;cursor:pointer;font-size:15px}
+.qbtn.ok{background:#d9f2d9;border-color:#4caf50}
+.qbtn.bad{background:#fde0dc;border-color:#e57373}
+.tile{display:inline-block;background:#e3f0fa;border:2px solid #7db6e0;border-radius:9px;padding:9px 12px;margin:4px;cursor:pointer;font-size:15px;font-weight:700;min-width:110px;text-align:center;color:#155a8a}
+.tile.sel{background:#ffd54f;border-color:#d09500}
+.tile.done{background:#d9f2d9;border-color:#4caf50;cursor:default;opacity:.8}
+.gap{width:150px;border:1px solid #7db6e0;border-radius:7px;padding:5px 8px;font-size:14px;margin:4px}
+.check{background:#155a8a;color:#fff;border:none;border-radius:9px;padding:9px 18px;cursor:pointer;font-size:15px;font-weight:700;margin-top:8px}
+.mark{font-weight:700;margin-left:6px}
+.msg{color:#2e7d32;font-weight:700;margin-top:8px;font-size:15px}
+ul{margin:6px 0 6px 22px}
+li{margin:4px 0}
+.small{font-size:13px;color:#5a7391}
+.bank{background:#fff7d6;border:1px dashed #d0a600;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:15px;font-weight:600}
+.model{background:#f6fafd;border:2px solid #7db6e0;border-radius:12px;padding:13px 15px;margin:11px 0}
+.model h3{margin:0 0 4px}
+.say{background:#ffd54f;border:none;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:14px;font-weight:700;color:#155a8a;margin-top:6px}
+.fact{background:#e3f0fa;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:14px;color:#155a8a}
+.quote{background:#e3f0fa;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px;font-style:italic;color:#155a8a}
+.sit{background:#eaf6ff;border:2px solid #a8d4f0;border-radius:10px;padding:9px 13px;margin:6px 0;font-size:15px}
+.role{background:#f6fafd;border:2px solid #7db6e0;border-radius:10px;padding:9px 13px;margin:6px 0;font-size:15px}
+.teacher{margin-top:16px;padding-top:12px;border-top:2px solid #c6d6e6;font-size:14px;color:#4a6076;text-align:center}
+.plan{background:#f6fafd;border:2px dashed #7db6e0;border-radius:10px;padding:11px 13px;margin:10px 0;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>🎙 Английский язык • 7 класс</h1>
+<div style="font-size:20px;font-weight:600">Средства массовой информации: включайся и настраивайся!</div>
+<div class="meta">Spotlight 7 • Module 4 «In the news» • Extensive Reading 4 «Media Studies: Turn on &amp; tune in» (стр. 43) • ФГОС ООО и ФРП</div>
+<div class="badge">⏱ 40 минут • урок-практикум</div>
+</header>
+
+<div class="tabs">
+<button class="tab on" data-p="p1">Цели и задачи</button>
+<button class="tab" data-p="p2">Ход урока</button>
+<button class="tab" data-p="p3">Разминка</button>
+<button class="tab" data-p="p4">Новые слова</button>
+<button class="tab" data-p="p5">Игра: пары</button>
+<button class="tab" data-p="p6">Текст: Turn on &amp; Tune in</button>
+<button class="tab" data-p="p7">Кто делает радио</button>
+<button class="tab" data-p="p8">Виды СМИ</button>
+<button class="tab" data-p="p9">Ролевая игра: эфир</button>
+<button class="tab" data-p="p10">Итоги</button>
+</div>
+
+<div class="panel on" id="p1">
+<h2>Цели и задачи урока</h2>
+<h3>Цель</h3>
+<p>Научиться говорить о средствах массовой информации: называть виды СМИ и радиопрограмм, обсуждать роли людей за эфиром, составлять радиопрограмму о школьных новостях.</p>
+<h3>Задачи</h3>
+<ul>
+<li><b>Обучающие:</b> ввести лексику по теме «СМИ» (mass media, chart hits, DJ, journalist, producer, technician, on campus, gain experience); отработать навыки аудирования с пониманием основного содержания и поискового чтения; познакомить с текстом «Turn on &amp; tune in» о радиостанциях университетов Великобритании.</li>
+<li><b>Развивающие:</b> развивать умения аудирования, языковой догадки и групповой проектной деятельности (составление радиопрограммы).</li>
+<li><b>Воспитательные:</b> воспитывать культуру общения, критическое отношение к информации и интерес к медиаграмотности.</li>
+</ul>
+<h3>Планируемые результаты</h3>
+<table>
+<tr><th>Предметные</th><th>Метапредметные</th><th>Личностные</th></tr>
+<tr><td>Называет виды СМИ и роли на радиостанции; понимает текст о студенческом радио; составляет радиопрограмму и ведёт интервью в эфире</td><td>Прогнозирует содержание по заголовку, распределяет роли в группе, оценивает информацию</td><td>Проявляет познавательный интерес к миру СМИ и культуру общения в эфире</td></tr>
+</table>
+<p class="small"><b>Оборудование:</b> компьютер/телефон с браузером, проектор (по возможности), учебник Spotlight 7 (стр. 43).</p>
+<div class="quote">«The media informs, educates, entertains and forms public opinion» — «СМИ информируют, обучают, развлекают и формируют общественное мнение». Так что относитесь к эфиру критически!</div>
+<div class="teacher">Учитель иностранного языка (английский) Марина Сергеевна К.<br>ГБОУ ХО «Подо-Калиновская школа Алешкинского района»</div>
+</div>
+
+<div class="panel" id="p2">
+<h2>Ход урока</h2>
+<table>
+<tr><th>Этап</th><th>Время</th><th>Деятельность учителя</th><th>Деятельность учеников</th></tr>
+<tr><td>Организационный момент</td><td>2 мин</td><td>Приветствует, объявляет тему и план</td><td>Приветствуют, включаются в работу</td></tr>
+<tr><td>Речевая разминка</td><td>3 мин</td><td>Задаёт вопросы по вкладке «Разминка»</td><td>Отвечают цепочкой с опорами</td></tr>
+<tr><td>Введение новой лексики</td><td>7 мин</td><td>Открывает вкладку «Новые слова», слушает произношение</td><td>Слушают, повторяют хором и индивидуально</td></tr>
+<tr><td>Лексическая игра</td><td>5 мин</td><td>Организует игру «Пары»</td><td>Играют индивидуально или в парах</td></tr>
+<tr><td>Текст «Turn on &amp; tune in»</td><td>8 мин</td><td>Читает текст с озвучкой, разбирает заголовки к абзацам</td><td>Читают, подбирают заголовки, викторина</td></tr>
+<tr><td>Кто делает радио</td><td>5 мин</td><td>Разбирает роли: DJ, journalist, technician, producer</td><td>Соотносят роли и обязанности</td></tr>
+<tr><td>Виды СМИ: за и против</td><td>5 мин</td><td>Организует таблицу и мини-дискуссию</td><td>Составляют высказывания, дискутируют</td></tr>
+<tr><td>Ролевая игра: эфир</td><td>3 мин</td><td>Читает радио-диалог по ролям</td><td>Читают по ролям, составляют программу</td></tr>
+<tr><td>Рефлексия и домашнее задание</td><td>2 мин</td><td>Проводит рефлексию, объясняет домашку</td><td>Оценивают работу, записывают задание</td></tr>
+</table>
+<p class="small"><b>Если урок 45 минут:</b> добавьте групповой проект из учебника — составьте радиопрограмму о школьных новостях: 3–4 рубрики (school news, weather, music, interview) и распределите роли DJ, журналиста, техника и продюсера — или мини-дебаты «Radio vs the Internet».</p>
+</div>
+
+<div class="panel" id="p3">
+<h2>Разминка — 4 вопроса цепочкой</h2>
+<p class="small">Нажмите на вопрос — откроется перевод и опора. Отвечайте по цепочке.</p>
+<div class="dline"><span class="emo">📱</span>1. How do you usually get the news?<div class="tr">Как ты обычно узнаёшь новости? (Опора: I usually get the news from the Internet and my phone. Sometimes I watch TV.)</div></div>
+<div class="dline"><span class="emo">📻</span>2. Do you listen to the radio?<div class="tr">Ты слушаешь радио? (Опора: Yes, I listen to music on the radio on my way to school. / No, I prefer podcasts.)</div></div>
+<div class="dline"><span class="emo">🧭</span>3. What is your favourite news website or TV channel?<div class="tr">Какой твой любимый новостной сайт или канал? (Опора: My favourite channel is… because it shows interesting programmes.)</div></div>
+<div class="dline"><span class="emo">🤔</span>4. Can we believe everything we read online?<div class="tr">Можно ли верить всему, что написано в интернете? (Опора: No, we can&#39;t. We must check the facts first.)</div></div>
+</div>
+
+<div class="panel" id="p4">
+<h2>Новые слова — 12 карточек со звучкой</h2>
+<p class="small">Нажмите кнопку 🔊 — слово прозвучит дважды. Нажмите на карточку — откроются перевод и пример.</p>
+<div id="words"></div>
+<div class="hint">💡 Полезные словосочетания модуля: local / national / international news — местные / общенациональные / международные новости; weather forecast — прогноз погоды; chat show — ток-шоу; celebrity gossip — сплетни о знаменитостях; tune in — настроиться на волну; on air — в эфире.</div>
+</div>
+
+<div class="panel" id="p5">
+<h2>Игра: собери пары</h2>
+<p class="small">Откройте две плитки: слово и его перевод. Совпали — станут зелёными. Все 8 пар — победа!</p>
+<div id="game"></div>
+<div class="msg" id="gmsg"></div>
+<button class="check" id="grestart">Начать заново</button>
+</div>
+
+<div class="panel" id="p6">
+<h2>Текст: Turn on &amp; Tune in (стр. 43)</h2>
+<p class="small">Нажмите 🔊 Listen — текст прозвучит дважды. Нажмите на строку таблицы — откроется перевод.</p>
+<div class="model">
+<h3>Turn on &amp; Tune in</h3>
+<div class="desc">Lots of universities in Great Britain have their own radio station. Students who are studying media courses or hope to work in the radio industry usually run the stations. The radio stations entertain the students by playing all the latest music and chart hits. They also review bands, films and new CDs. On a more serious note, the radio station informs the students about all the news on campus and in the local area. A radio station needs several people to run smoothly. Firstly, there&#39;s a DJ who presents the show and plays the music. There is a journalist who writes and then reads the news. A technician or engineer is always nearby in case the equipment breaks down. Lastly, the producer organises everything and controls the show. Working for the radio station is good for the students involved. They gain useful practical experience that may help them find a job in the future.</div>
+<button class="say">🔊 Listen</button>
+<div class="fact">💡 В учебнике к этому тексту идёт задание на заголовки: абзац 1 — Music &amp; Fun (музыка и развлечения), абзац 2 — Up-to-date News (актуальные новости), абзац 3 — Various Roles (разные роли), абзац 4 — Good Work Experience (хороший опыт работы). Лишний заголовок — Hard Work (тяжёлая работа): студенты работают добровольно и с удовольствием!</div>
+</div>
+<h3>Сопоставь заголовок и абзац — проверь себя</h3>
+<div class="bank">Заголовки: Music &amp; Fun · Up-to-date News · Various Roles · Good Work Experience · Hard Work (лишний!)</div>
+<div id="quiz"></div>
+<div class="msg" id="qmsg"></div>
+<h3>Вставь слово по смыслу</h3>
+<div class="bank">Слова для вставки: radio station · entertain · chart hits · informs · DJ · journalist · equipment · experience</div>
+<div id="gaps"></div>
+<button class="check" id="gapcheck">Проверить</button>
+<div class="msg" id="gapmsg"></div>
+</div>
+
+<div class="panel" id="p7">
+<h2>Кто делает радио: четыре роли</h2>
+<p class="small">Нажмите на строку — откроется перевод. Без этих людей эфир не начнётся!</p>
+<table>
+<tr><th>Роль</th><th>Что делает</th></tr>
+<tr class="dline"><td>DJ<div class="tr">ди-джей</div></td><td>Presents the show and plays the music.<div class="tr">Ведёт шоу и ставит музыку.</div></td></tr>
+<tr class="dline"><td>Journalist<div class="tr">журналист</div></td><td>Writes and then reads the news.<div class="tr">Пишет, а затем читает новости.</div></td></tr>
+<tr class="dline"><td>Technician / engineer<div class="tr">техник / инженер</div></td><td>Is always nearby in case the equipment breaks down.<div class="tr">Всегда рядом, если оборудование сломается.</div></td></tr>
+<tr class="dline"><td>Producer<div class="tr">продюсер</div></td><td>Organises everything and controls the show.<div class="tr">Организует всё и контролирует шоу.</div></td></tr>
+</table>
+<div class="bank">Роли для вставки: DJ · journalist · producer · technician · equipment · chart hits</div>
+<div id="gaps2"></div>
+<button class="check" id="gapcheck2">Проверить</button>
+<div class="msg" id="gapmsg2"></div>
+<div class="hint">💡 Памятка: run a station — управлять станцией (run — не только «бежать»!); in case — на случай если (in case the equipment breaks down — после in case время настоящее); break down — ломаться, сломаться; gain experience — получать опыт. Ловушка: news — единственное число: The news is interesting (не are!).</div>
+</div>
+
+<div class="panel" id="p8">
+<h2>Виды СМИ: за и против</h2>
+<p class="small">Нажмите на строку — откроется перевод. Готовый материал для дискуссии!</p>
+<table>
+<tr><th>Вид СМИ</th><th>Плюс</th><th>Минус</th></tr>
+<tr class="dline"><td>TV — телевидение<div class="tr">каналы, документальные фильмы</div></td><td>Provides us with visual information and documentaries.<div class="tr">Даёт визуальную информацию и документальные фильмы.</div></td><td>Some programmes waste our time.<div class="tr">Некоторые передачи отнимают время.</div></td></tr>
+<tr class="dline"><td>Radio — радио<div class="tr">эфир, музыка, новости</div></td><td>You can listen and do your homework at the same time!<div class="tr">Можно слушать и делать уроки одновременно!</div></td><td>No pictures — sometimes you need to see the news.<div class="tr">Нет картинки — иногда новости нужно видеть.</div></td></tr>
+<tr class="dline"><td>The Internet — интернет<div class="tr">сайты, блоги, видео</div></td><td>The fastest source of news, 24/7.<div class="tr">Самый быстрый источник новостей, круглосуточно.</div></td><td>Not all information is true — check the facts!<div class="tr">Не вся информация правдива — проверяйте факты!</div></td></tr>
+<tr class="dline"><td>Newspapers — газеты<div class="tr">статьи, обзоры</div></td><td>Deep articles and opinions of experts.<div class="tr">Глубокие статьи и мнения экспертов.</div></td><td>Yesterday&#39;s news — they print once a day.<div class="tr">Вчерашние новости — выходят раз в день.</div></td></tr>
+</table>
+<h3>Собери высказывание</h3>
+<div class="bank">Окончания: because it is the fastest source of news. · because radio entertains and informs at the same time. · but we must always check the facts. · because DJs play the latest chart hits.</div>
+<div id="match"></div>
+<button class="check" id="mcheck">Проверить</button>
+<div class="msg" id="mmsg"></div>
+<div class="hint">💡 Формула для дискуссии: «I prefer… because… However, its minus is…». Пример: I prefer the Internet because it is the fastest source of news. However, not all information is true — we must check the facts first!</div>
+</div>
+
+<div class="panel" id="p9">
+<h2>Ролевая игра: в эфире школьного радио</h2>
+<p class="small">Нажмите 🔊 Listen — диалог прозвучит дважды. Нажмите на реплику — откроется перевод. Потом играйте в парах!</p>
+<div id="dialogue"></div>
+<h3>Фразы эфира и интервью</h3>
+<div id="phrases"></div>
+<p class="small"><b>Ролевая игра в группах:</b> распределите роли из вкладки «Кто делает радио» — DJ, журналист, продюсер и гость. Составьте двухминутную радиопрограмму о школьных новостях: приветствие, рубрика новостей, интервью с гостем, музыка и прощание. Потом поменяйтесь ролями!</p>
+<div class="hint">💡 В эфире не забудьте: You&#39;re listening to School Radio! — Вы слушаете школьное радио!; What&#39;s the news on campus? — Какие новости в школе?; Stay tuned! — Оставайтесь с нами!</div>
+</div>
+
+<div class="panel" id="p10">
+<h2>Итоги урока</h2>
+<h3>Теперь я могу…</h3>
+<ul>
+<li> 📺 назвать виды СМИ и радиопрограмм по-английски;</li>
+<li> 🎙 рассказать, кто делает радио: DJ, journalist, technician, producer;</li>
+<li> 📰 обсудить плюсы и минусы каждого вида СМИ;</li>
+<li> 📻 провести фрагмент радиопрограммы о школьных новостях.</li>
+</ul>
+<h3>Рефлексия: мой эфир настроения</h3>
+<p class="small">Нажми на кружок: зелёный — всё понятно, жёлтый — не всё понятно, красный — нужна помощь.</p>
+<div>
+<button class="check" id="r1">🟩 Всё понятно!</button>
+<button class="check" id="r2">🟨 Не всё понятно</button>
+<button class="check" id="r3">🟥 Нужна помощь</button>
+</div>
+<div class="msg" id="rmsg"></div>
+<h3>Домашнее задание</h3>
+<p>📝 Напиши короткое эссе «My favourite type of mass media» (80–100 слов): какой вид СМИ ты выбираешь и почему (I prefer… because…), один плюс и один минус, и один совет слушателям о проверке фактов.</p>
+<p>⭐ Звёздочка: в группе составьте сценарий школьной радиопрограммы на 2 минуты — приветствие, 2 новости, интервью и прощание — и запишите её голосом или сыграйте на следующем уроке ⭐</p>
+<p class="small">Молодцы! Stay tuned and check your facts! 👏</p>
+</div>
+
+</div>
+<script>
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});
+document.querySelectorAll(".panel").forEach(function(x){x.classList.remove("on")});
+t.classList.add("on");document.getElementById(t.dataset.p).classList.add("on");});});
+
+document.querySelectorAll(".dline").forEach(function(d){d.addEventListener("click",function(){
+var tr=d.querySelector(".tr");if(tr){tr.style.display=tr.style.display==="block"?"none":"block";}});});
+
+function say(w){var u=new SpeechSynthesisUtterance(w);u.lang="en-GB";u.rate=0.9;
+speechSynthesis.speak(u);setTimeout(function(){speechSynthesis.speak(u);},1700);}
+
+var WORDS=[["mass media","средства массовой информации","Mass media informs us about the world."],
+["radio station","радиостанция","Our school has its own radio station."],
+["chart hits","хит-парады","The DJ plays all the latest chart hits."],
+["DJ","ди-джей","The DJ presents the show."],
+["journalist","журналист","The journalist writes and reads the news."],
+["producer","продюсер","The producer controls the show."],
+["technician","техник","The technician repairs the equipment."],
+["equipment","оборудование","The equipment breaks down sometimes."],
+["entertain","развлекать","Radio stations entertain the students."],
+["inform","информировать","The radio informs students about the news."],
+["gain experience","получать опыт","Students gain useful practical experience."],
+["tune in","настроиться на волну","Tune in to School Radio every morning!"]];
+var wbox=document.getElementById("words");
+WORDS.forEach(function(w){var c=document.createElement("div");c.className="card";
+c.innerHTML="<span class=\"word\">"+w[0]+"</span><button class=\"snd\">🔊</button><div class=\"tr\"><b>"+w[1]+"</b><br><i>"+w[2]+"</i></div>";
+c.querySelector(".snd").addEventListener("click",function(e){e.stopPropagation();say(w[0]);});
+c.addEventListener("click",function(){var tr=c.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+wbox.appendChild(c);});
+
+var PAIRS=[["radio station","радиостанция"],["chart hits","хит-парады"],["journalist","журналист"],["producer","продюсер"],["equipment","оборудование"],["entertain","развлекать"],["gain experience","получать опыт"],["tune in","настроиться на волну"]];
+var gEl=document.getElementById("game"),gmsg=document.getElementById("gmsg"),first=null,lock=false,matched=0;
+function buildGame(){gEl.innerHTML="";gmsg.textContent="";first=null;lock=false;matched=0;
+var tiles=[];PAIRS.forEach(function(p,i){tiles.push({t:p[0],id:i});tiles.push({t:p[1],id:i});});
+tiles.sort(function(){return Math.random()-0.5;});
+tiles.forEach(function(tl){var b=document.createElement("div");b.className="tile";b.textContent=tl.t;b.dataset.id=tl.id;
+b.addEventListener("click",function(){pick(b);});gEl.appendChild(b);});}
+function pick(b){if(lock||b.classList.contains("done")||b===first)return;
+b.classList.add("sel");
+if(!first){first=b;return;}
+if(first.dataset.id===b.dataset.id&&first.textContent!==b.textContent){
+first.classList.remove("sel");first.classList.add("done");b.classList.add("done");matched++;first=null;
+if(matched===PAIRS.length){gmsg.textContent="🎉 Отлично! Все 8 пар собраны! Great job!";}
+}else{lock=true;var f=first;first=null;setTimeout(function(){f.classList.remove("sel");b.classList.remove("sel");lock=false;},700);}}
+buildGame();
+document.getElementById("grestart").addEventListener("click",buildGame);
+
+var QUIZ=[["Why do UK universities have radio stations?","students of media courses run them","the government pays for them","teachers want to sing songs"],
+["How do radio stations entertain students?","playing the latest music and chart hits","showing cartoons","printing newspapers"],
+["What does the radio station inform students about?","the news on campus and in the local area","only international sport","yesterday&#39;s weather"],
+["Who reads the news on air?","the journalist","the producer","the technician"],
+["Why is working for the radio station good for students?","they gain useful practical experience","they get free food","they can skip lessons"]];
+var qbox=document.getElementById("quiz"),qScore=0,qDone=0;
+QUIZ.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";qDone++;
+if(o===right){b.classList.add("ok");qScore++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(qDone===QUIZ.length){document.getElementById("qmsg").textContent="Результат: "+qScore+" из 5. "+(qScore===5?"Превосходно! Excellent!":"Хорошая работа, перечитай текст ещё раз!");}
+});div.appendChild(b);});qbox.appendChild(div);});
+
+document.querySelectorAll(".model .say").forEach(function(b){b.addEventListener("click",function(){
+var md=b.closest(".model");var d=md.querySelector(".desc").textContent;say(d);});});
+
+var GAPS=[["Our school has its own ___ station.","radio"],
+["Radio stations ___ the students with music.","entertain"],
+["The DJ plays all the latest chart ___.","hits"],
+["The radio ___ students about the news on campus.","informs"],
+["The ___ writes and then reads the news.","journalist"],
+["The ___ organises everything and controls the show.","producer"],
+["The technician repairs the ___.","equipment"],
+["Students gain useful practical ___.","experience"]];
+var gapbox=document.getElementById("gaps");
+GAPS.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox.appendChild(row);});
+document.getElementById("gapcheck").addEventListener("click",function(){
+var ok=0;var inputs=gapbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg").textContent="Правильно: "+ok+" из "+GAPS.length+(ok===GAPS.length?" — превосходно! 🎉":"");});
+
+var GAPS2=[["The ___ presents the show and plays the music.","DJ"],
+["The ___ is always nearby in case things break down.","technician"],
+["Radio plays the latest ___ hits.","chart"],
+["The station informs students about the news on ___.","campus"],
+["Working at the radio is good work ___.","experience"],
+["The ___ controls the show.","producer"]];
+var gapbox2=document.getElementById("gaps2");
+GAPS2.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox2.appendChild(row);});
+document.getElementById("gapcheck2").addEventListener("click",function(){
+var ok=0;var inputs=gapbox2.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg2").textContent="Правильно: "+ok+" из "+GAPS2.length+(ok===GAPS2.length?" — превосходно! 🎉":"");});
+
+var MATCH=[["I prefer the Internet","because it is the fastest source of news."],
+["I like radio","because radio entertains and informs at the same time."],
+["The Internet is great,","but we must always check the facts."],
+["Students tune in to the radio","because DJs play the latest chart hits."]];
+var mbox=document.getElementById("match");
+MATCH.forEach(function(m,ix){var row=document.createElement("div");
+row.innerHTML="<b>"+(ix+1)+".</b> "+m[0]+" — <input class=\"gap\" style=\"width:300px\" data-a=\""+m[1]+"\"> <span class=\"mark\"></span>";
+mbox.appendChild(row);});
+document.getElementById("mcheck").addEventListener("click",function(){
+var ok=0;var inputs=mbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a.toLowerCase()){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("mmsg").textContent="Правильно: "+ok+" из "+MATCH.length+(ok===MATCH.length?" — аргументы как у диктора! 🎉":"");});
+
+var DLG=[["DJ","Hello and welcome to School Radio! You&#39;re listening to the school news hour. I&#39;m Alex, your DJ for today.","Привет и добро пожаловать на школьное радио! Вы слушаете выпуск школьных новостей. Я Алекс, ваш ди-джей на сегодня."],
+["Producer","Alex, two minutes to the show! The journalist is ready with the news.","Алекс, две минуты до эфира! Журналист готов с новостями."],
+["Journalist","Here are today&#39;s headlines: our school basketball team won the city cup! And the weather forecast says it will be sunny tomorrow.","Вот сегодняшние заголовки: наша школьная баскетбольная команда выиграла городской кубок! А прогноз погоды обещает солнечный день завтра."],
+["DJ","Great news! Now let&#39;s welcome our guest — Ms Brown, the head of the media club.","Отличные новости! А теперь встречайте нашего гостя — мисс Браун, руководителя медиаклуба."],
+["Guest","Thank you! I want to tell students about our radio club. They can gain useful practical experience here.","Спасибо! Я хочу рассказать школьникам о нашем радио-клубе. Здесь они могут получить полезный практический опыт."],
+["DJ","Interesting! And who can join the club?","Интересно! А кто может вступить в клуб?"],
+["Guest","Everyone! We need DJs, journalists and technicians. Don&#39;t worry if the equipment breaks down — we&#39;ll teach you to fix it!","Все! Нам нужны ди-джеи, журналисты и техники. Не волнуйтесь, если оборудование сломается — мы научим вас его чинить!"],
+["Journalist","And what about students who prefer writing?","А что насчёт тех, кто любит писать?"],
+["Guest","We need them too! Journalists write the news and reviews of films and bands.","Они тоже нужны! Журналисты пишут новости и обзоры фильмов и групп."],
+["Producer","Sorry, interrupt — we&#39;re going on air with the chart hits in ten seconds!","Извините, что перебиваю — мы выходим в эфир с хит-парадом через десять секунд!"],
+["DJ","You&#39;re right! So, students: join the radio club, gain experience and have fun. Stay tuned!","Верно! Итак, ребята: вступайте в радио-клуб, получайте опыт и получайте удовольствие. Оставайтесь с нами!"],
+["All","Goodbye from School Radio!","До свидания от школьного радио!"]];
+var dbox=document.getElementById("dialogue");
+DLG.forEach(function(l){var d=document.createElement("div");d.className="dline";
+d.innerHTML="<span class=\"speaker\">"+l[0]+":</span> "+l[1]+"<div class=\"tr\">"+l[2]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+dbox.appendChild(d);});
+var dtext=DLG.map(function(l){return l[0]+" says: "+l[1];}).join(" ");
+var sayBtn=document.createElement("button");sayBtn.className="say";sayBtn.textContent="🔊 Listen";
+sayBtn.addEventListener("click",function(){say(dtext);});
+dbox.parentElement.insertBefore(sayBtn,dbox);
+
+var PH=[["You&#39;re listening to School Radio!","Вы слушаете школьное радио!"],
+["Here are today&#39;s headlines:…","Вот сегодняшние заголовки:…"],
+["What&#39;s the news on campus?","Какие новости в школе?"],
+["Let&#39;s welcome our guest!","Встречайте нашего гостя!"],
+["Why did you join the radio club?","Почему ты вступил в радио-клуб?"],
+["I gain useful practical experience.","Я получаю полезный практический опыт."],
+["Stay tuned!","Оставайтесь с нами!"],
+["Check the facts before you believe them!","Проверяйте факты, прежде чем верить им!"]];
+var phbox=document.getElementById("phrases");
+PH.forEach(function(p){var d=document.createElement("div");d.className="dline";d.innerHTML="<b>"+p[0]+"</b><div class=\"tr\">"+p[1]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+phbox.appendChild(d);});
+
+var msgs=["Ты настоящий голос эфира! 🎙","Ещё чуть-чуть — и станция твоя! 🎙","Спроси учителя — и всё получится! 🎙"];
+document.getElementById("r1").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[0];});
+document.getElementById("r2").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[1];});
+document.getElementById("r3").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[2];});
+</script>
+</body>
+</html>
+
