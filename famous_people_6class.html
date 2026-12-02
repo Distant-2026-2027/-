@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Английский язык, 6 класс — Выдающиеся люди родной страны</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Arial,sans-serif;background:#fbf6ec;color:#43331a;line-height:1.55;font-size:16px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#8a6d1f,#c9a13b 60%,#e8cf7a);color:#fff;border-radius:16px;padding:22px 24px;margin-bottom:14px;box-shadow:0 3px 10px rgba(138,109,31,.25)}
+header h1{font-size:25px;margin-bottom:6px}
+.meta{font-size:13px;opacity:.95}
+.badge{display:inline-block;background:#fff7d6;color:#8a6d1f;font-weight:700;border-radius:20px;padding:4px 14px;font-size:13px;margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{border:none;background:#ecdfbd;color:#8a6d1f;padding:8px 13px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:600}
+.tab.on{background:#8a6d1f;color:#fff}
+.panel{display:none;background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 2px 8px rgba(138,109,31,.12)}
+.panel.on{display:block}
+.panel h2{color:#8a6d1f;font-size:20px;margin-bottom:10px}
+.panel h3{color:#a3822a;font-size:16px;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+th,td{border:1px solid #e8d9b4;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#f7eed6;color:#8a6d1f}
+.card{background:#fdfaf3;border:2px solid #ecdfbd;border-radius:11px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.word{font-weight:700;color:#8a6d1f;font-size:18px}
+.snd{background:#ffd54f;border:none;border-radius:7px;padding:3px 10px;cursor:pointer;font-size:15px;margin-left:8px}
+.tr{display:none;color:#a3822a;margin-top:5px;font-size:14px}
+.hint{background:#fff7d6;border-left:4px solid #d0a600;padding:9px 13px;border-radius:0 9px 9px 0;margin:10px 0;font-size:14px}
+.dline{background:#fdfaf3;border:2px solid #ecdfbd;border-radius:10px;padding:9px 13px;margin:6px 0;cursor:pointer;font-size:15px}
+.speaker{font-weight:700;color:#2e6e8e}
+.emo{font-size:24px;margin-right:6px}
+.quiz{margin:9px 0}
+.qbtn{display:block;width:100%;text-align:left;background:#fdfaf3;border:2px solid #e8d9b4;border-radius:9px;padding:8px 12px;margin:5px 0;cursor:pointer;font-size:15px}
+.qbtn.ok{background:#d9f2d9;border-color:#4caf50}
+.qbtn.bad{background:#fde0dc;border-color:#e57373}
+.tile{display:inline-block;background:#f7eed6;border:2px solid #d9b95e;border-radius:9px;padding:9px 12px;margin:4px;cursor:pointer;font-size:15px;font-weight:700;min-width:110px;text-align:center;color:#8a6d1f}
+.tile.sel{background:#ffd54f;border-color:#d09500}
+.tile.done{background:#d9f2d9;border-color:#4caf50;cursor:default;opacity:.8}
+.gap{width:140px;border:1px solid #d9b95e;border-radius:7px;padding:5px 8px;font-size:14px;margin:4px}
+.check{background:#8a6d1f;color:#fff;border:none;border-radius:9px;padding:9px 18px;cursor:pointer;font-size:15px;font-weight:700;margin-top:8px}
+.mark{font-weight:700;margin-left:6px}
+.msg{color:#2e7d32;font-weight:700;margin-top:8px;font-size:15px}
+ul{margin:6px 0 6px 22px}
+li{margin:4px 0}
+.small{font-size:13px;color:#8a7a5a}
+.bank{background:#fff7d6;border:1px dashed #d0a600;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:15px;font-weight:600}
+.model{background:#fdfaf3;border:2px solid #d9b95e;border-radius:12px;padding:13px 15px;margin:11px 0}
+.model h3{margin:0 0 4px}
+.say{background:#ffd54f;border:none;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:14px;font-weight:700;color:#8a6d1f;margin-top:6px}
+.fact{background:#f7eed6;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:14px;color:#8a6d1f}
+.quote{background:#f7eed6;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px;font-style:italic;color:#8a6d1f}
+.plan{background:#fdfaf3;border:2px dashed #d9b95e;border-radius:10px;padding:11px 13px;margin:10px 0;font-size:14px}
+textarea{width:100%;min-height:150px;border:2px solid #e8d9b4;border-radius:10px;padding:10px 12px;font-size:15px;font-family:Segoe UI,Arial,sans-serif;resize:vertical}
+.teacher{margin-top:16px;padding-top:12px;border-top:2px solid #e8d9b4;font-size:14px;color:#6b5a34;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>✒️ Английский язык • 6 класс</h1>
+<div style="font-size:20px;font-weight:600">Выдающиеся люди родной страны: писатели, поэты, учёные</div>
+<div class="meta">Spotlight 6 • Module 3 • Extensive Reading «Famous Firsts» (стр. 70) + Spotlight on Russia • Past Simple • ФГОС ООО и ФРП</div>
+<div class="badge">⏱ 40 минут • урок-практикум</div>
+</header>
+
+<div class="tabs">
+<button class="tab on" data-p="p1">Цели и задачи</button>
+<button class="tab" data-p="p2">Ход урока</button>
+<button class="tab" data-p="p3">Разминка</button>
+<button class="tab" data-p="p4">Новые слова</button>
+<button class="tab" data-p="p5">Игра: пары</button>
+<button class="tab" data-p="p6">Национальная гордость</button>
+<button class="tab" data-p="p7">Past Simple</button>
+<button class="tab" data-p="p8">План биографии</button>
+<button class="tab" data-p="p9">Ролевая игра: интервью</button>
+<button class="tab" data-p="p10">Итоги</button>
+</div>
+
+<div class="panel on" id="p1">
+<h2>Цели и задачи урока</h2>
+<h3>Цель</h3>
+<p>Научиться рассказывать о выдающихся людях родной страны: называть профессии, запрашивать и давать информацию биографического характера, писать краткую биографию в Past Simple.</p>
+<h3>Задачи</h3>
+<ul>
+<li><b>Обучающие:</b> ввести лексику по теме «Знаменитые люди» (writer, poet, scientist, composer, cosmonaut, masterpiece, be famous for); отработать Past Simple (was/were, правильные и неправильные глаголы) и чтение дат; освоить план биографии из учебника (Name, Date of birth, Early years, Famous for…).</li>
+<li><b>Развивающие:</b> развивать умения монологической речи (рассказ о знаменитом человеке), поискового чтения и диалога-расспроса в форме интервью.</li>
+<li><b>Воспитательные:</b> воспитывать интерес к истории и культуре родной страны, чувство национальной гордости и уважения к достижениям земляков.</li>
+</ul>
+<h3>Планируемые результаты</h3>
+<table>
+<tr><th>Предметные</th><th>Метапредметные</th><th>Личностные</th></tr>
+<tr><td>Называет профессии выдающихся людей; рассказывает о биографии в Past Simple; читает даты; пишет краткую биографию по плану из Spotlight 6</td><td>Собирает информацию по плану, задаёт вопросы интервью, сопоставляет факты</td><td>Гордится выдающимися людьми своей страны, стремится к собственным достижениям</td></tr>
+</table>
+<p class="small"><b>Оборудование:</b> компьютер/телефон с браузером, проектор (по возможности), учебник Spotlight 6 (стр. 70).</p>
+<div class="quote">«Reading is to the mind what exercise is to the body» — Joseph Addison. «Чтение для ума — то же, что упражнение для тела». — Джозеф Аддисон</div>
+<div class="teacher">Учитель иностранного языка (английский) Марина Сергеевна К.<br>ГБОУ ХО «Подо-Калиновская школа Алешкинского района»</div>
+</div>
+
+<div class="panel" id="p2">
+<h2>Ход урока</h2>
+<table>
+<tr><th>Этап</th><th>Время</th><th>Деятельность учителя</th><th>Деятельность учеников</th></tr>
+<tr><td>Организационный момент</td><td>2 мин</td><td>Приветствует, объявляет тему и план</td><td>Приветствуют, включаются в работу</td></tr>
+<tr><td>Речевая разминка</td><td>3 мин</td><td>Задаёт вопросы по вкладке «Разминка»</td><td>Отвечают цепочкой с опорами</td></tr>
+<tr><td>Введение новой лексики</td><td>7 мин</td><td>Открывает вкладку «Новые слова», слушает произношение</td><td>Слушают, повторяют хором и индивидуально</td></tr>
+<tr><td>Лексическая игра</td><td>5 мин</td><td>Организует игру «Пары» и игру «Угадай профессию»</td><td>Играют индивидуально или в парах</td></tr>
+<tr><td>Национальная гордость: текст о Пушкине</td><td>8 мин</td><td>Читает текст с озвучкой, разбирает факты и даты</td><td>Читают, отвечают на вопросы, викторина</td></tr>
+<tr><td>Past Simple: глаголы и даты</td><td>7 мин</td><td>Разбирает таблицу форм прошедшего времени, ведёт задания</td><td>Вставляют формы, проверяют</td></tr>
+<tr><td>План биографии</td><td>4 мин</td><td>Разбирает план из учебника, ведёт мини-письмо</td><td>Составляют заметки по плану</td></tr>
+<tr><td>Ролевая игра: интервью в музее</td><td>2 мин</td><td>Читает диалог по ролям</td><td>Читают по ролям, составляют диалоги</td></tr>
+<tr><td>Рефлексия и домашнее задание</td><td>2 мин</td><td>Проводит рефлексию, объясняет домашку</td><td>Оценивают работу, записывают задание</td></tr>
+</table>
+<p class="small"><b>Если урок 45 минут:</b> добавьте игру «Guess the profession» — учитель описывает выдающегося человека, класс угадывает (He was born in 1874. He was a great scientist. He discovered the periodic law. Who is he? — Dmitry Mendeleev!) или мини-дебаты «Books or films?».</p>
+</div>
+
+<div class="panel" id="p3">
+<h2>Разминка — 4 вопроса цепочкой</h2>
+<p class="small">Нажмите на вопрос — откроется перевод и опора. Отвечайте по цепочке.</p>
+<div class="dline"><span class="emo">📚</span>1. Who is your favourite Russian writer or poet?<div class="tr">Кто твой любимый русский писатель или поэт? (Опора: My favourite writer is Pushkin. He wrote fairy tales and poems.)</div></div>
+<div class="dline"><span class="emo">🔬</span>2. What famous scientists do you know?<div class="tr">Каких известных учёных ты знаешь? (Опора: I know Dmitry Mendeleev. He discovered the periodic law.)</div></div>
+<div class="dline"><span class="emo">🏆</span>3. Why are these people famous?<div class="tr">Почему эти люди знамениты? (Опора: They are famous for their books and discoveries.)</div></div>
+<div class="dline"><span class="emo">🌱</span>4. What would you like to be famous for?<div class="tr">За что тебе хотелось бы стать знаменитым? (Опора: I would like to be famous for my inventions / books.)</div></div>
+</div>
+
+<div class="panel" id="p4">
+<h2>Новые слова — 12 карточек со звучкой</h2>
+<p class="small">Нажмите кнопку 🔊 — слово прозвучит дважды. Нажмите на карточку — откроются перевод и пример.</p>
+<div id="words"></div>
+<div class="hint">💡 Полезные словосочетания темы: be born — родиться; be famous for — быть знаменитым чем-то; write books — писать книги; make discoveries — делать открытия; win an award — получить награду; national pride — национальная гордость. Полезные глаголы: achieve — достигать, invent — изобретать.</div>
+</div>
+
+<div class="panel" id="p5">
+<h2>Игра: собери пары</h2>
+<p class="small">Откройте две плитки: слово и его перевод. Совпали — станут зелёными. Все 8 пар — победа!</p>
+<div id="game"></div>
+<div class="msg" id="gmsg"></div>
+<button class="check" id="grestart">Начать заново</button>
+</div>
+
+<div class="panel" id="p6">
+<h2>Национальная гордость: Александр Пушкин</h2>
+<p class="small">Нажмите 🔊 Listen — текст прозвучит дважды. Нажмите на строку таблицы — откроется перевод.</p>
+<div class="model">
+<h3>Pushkin — Russia&#39;s national pride</h3>
+<div class="desc">Alexander Pushkin was born in Moscow on the 6th of June, 1799. From a young age his nurse told him Russian folktales, and he loved to read — he spent many hours in his father&#39;s library. Alexander wrote his first poem at the age of eight and published his first poem at fifteen. His work was very different from the other writers at the time, and this often got him into trouble with the Tsar. In 1831 he married Natalya Goncharova and continued to write. Millions of people all over the world consider his novel Eugene Onegin and his poem The Bronze Horsemasterpieces. Pushkin was only thirty-seven when he died in 1837, but he played a great part in the Golden Age of Russian Literature. He is Russia&#39;s greatest poet and national pride.</div>
+<button class="say">🔊 Listen</button>
+<div class="fact">💡 Пушкин родился в Москве 6 июня 1799 года. Няня рассказывала ему народные сказки, а сам он часами читал в библиотеке отца. Первое стихотворение написал в 8 лет, издал в 15. Его роман «Евгений Онегин» и поэма «Медный всадник» считаются шедеврами. Поэт погиб в 37 лет, но стал гордостью России и золотым веком русской литературы. 6 июня в России отмечают Пушкинский день — День русского языка!</div>
+</div>
+<table>
+<tr><th>Профессия</th><th>Кто это в России</th></tr>
+<tr class="dline"><td>writer / poet<div class="tr">писатель / поэт</div></td><td>Alexander Pushkin · Leo Tolstoy · Sergei Yesenin<div class="tr">Пушкин · Толстой · Есенин</div></td></tr>
+<tr class="dline"><td>scientist<div class="tr">учёный</div></td><td>Dmitry Mendeleev · Mikhail Lomonosov<div class="tr">Менделеев · Ломоносов</div></td></tr>
+<tr class="dline"><td>composer<div class="tr">композитор</div></td><td>Pyotr Tchaikovsky · Sergei Prokofiev<div class="tr">Чайковский · Прокофьев</div></td></tr>
+<tr class="dline"><td>cosmonaut / explorer<div class="tr">космонавт / первооткрыватель</div></td><td>Yuri Gagarin · Mikhail Lomonosov<div class="tr">Гагарин — первый человек в космосе (1961)</div></td></tr>
+</table>
+<h3>Проверь себя: вопросы по тексту</h3>
+<div id="quiz"></div>
+<div class="msg" id="qmsg"></div>
+<h3>Вставь слово по смыслу</h3>
+<div class="bank">Слова для вставки: poet · scientist · composer · cosmonaut · masterpiece · pride · published · discoveries</div>
+<div id="gaps"></div>
+<button class="check" id="gapcheck">Проверить</button>
+<div class="msg" id="gapmsg"></div>
+</div>
+
+<div class="panel" id="p7">
+<h2>Past Simple: рассказываем о прошлом</h2>
+<p class="small">Нажмите на строку — откроется перевод. Биография живёт в Past Simple!</p>
+<table>
+<tr><th>Форма</th><th>Когда</th><th>Пример</th></tr>
+<tr class="dline"><td>was / were<div class="tr">был / были</div></td><td>глагол be в прошлом<div class="tr">одно лицо — was, много — were</div></td><td>Pushkin was born in 1799. They were famous writers.<div class="tr">Пушкин родился в 1799 году.</div></td></tr>
+<tr class="dline"><td>V-ed (правильные глаголы)<div class="tr">publish → published, marry → married</div></td><td>обычные действия в прошлом<div class="tr">удвоение согласной: stop → stopped</div></td><td>He published his first poem at fifteen.<div class="tr">Он издал первое стихотворение в 15 лет.</div></td></tr>
+<tr class="dline"><td>V2 (неправильные глаголы)<div class="tr">write → wrote, go → went, win → won</div></td><td>их надо запомнить!<div class="tr">таблица неправильных глаголов</div></td><td>He wrote Eugene Onegin.<div class="tr">Он написал «Евгения Онегина».</div></td></tr>
+<tr class="dline"><td>didn&#39;t + V<div class="tr">отрицание</div></td><td>чего не было<div class="tr">после didn&#39;t — первая форма!</div></td><td>He didn&#39;t like the Tsar&#39;s rules.<div class="tr">Ему не нравились царские правила.</div></td></tr>
+<tr class="dline"><td>Did … V?<div class="tr">вопрос</div></td><td>спросить о прошлом<div class="tr">Did he write poems? — Yes, he did.</div></td><td>When did Pushkin die? — In 1837.<div class="tr">Когда умер Пушкин? — В 1837 году.</div></td></tr>
+</table>
+<div class="bank">Формы для вставки: was · wrote · published · married · died · won</div>
+<div id="gaps2"></div>
+<button class="check" id="gapcheck2">Проверить</button>
+<div class="msg" id="gapmsg2"></div>
+<div class="hint">💡 Памятка: даты читаем парами — 1799 = seventeen ninety-nine, 1837 = eighteen thirty-seven. Ловушка 1: после didn&#39;t и Did — только первая форма (Did he write? — не did he wrote!). Ловушка 2: be born — always was/were born: He was born in Moscow.</div>
+</div>
+
+<div class="panel" id="p8">
+<h2>План биографии (стр. 70)</h2>
+<p class="small">Так в Spotlight 6 устроена биография знаменитого человека. Нажмите на строку — откроется перевод и подсказка.</p>
+<table>
+<tr><th>Пункт плана</th><th>Что писать</th></tr>
+<tr class="dline"><td>Name<div class="tr">имя</div></td><td>Alexander Pushkin<div class="tr">полное имя знаменитого человека</div></td></tr>
+<tr class="dline"><td>Date of birth<div class="tr">дата рождения</div></td><td>He was born on the 6th of June, 1799.<div class="tr">was born on + дата, in + год</div></td></tr>
+<tr class="dline"><td>Place of birth<div class="tr">место рождения</div></td><td>He was born in Moscow.<div class="tr">in + город или страна</div></td></tr>
+<tr class="dline"><td>Early years<div class="tr">ранние годы</div></td><td>His nurse told him folktales. He wrote his first poem at 8.<div class="tr">детство, семья, первый успех</div></td></tr>
+<tr class="dline"><td>Later years<div class="tr">поздние годы</div></td><td>In 1831 he married Natalya Goncharova.<div class="tr">главные события взрослой жизни</div></td></tr>
+<tr class="dline"><td>Famous for<div class="tr">известен чем</div></td><td>He is famous for Eugene Onegin and The Bronze Horseman.<div class="tr">be famous for + существительное</div></td></tr>
+<tr class="dline"><td>Date of death<div class="tr">дата смерти</div></td><td>He died in 1837 at the age of 37.<div class="tr">у живых людей — «He lives and works today!»</div></td></tr>
+</table>
+<h3>Мини-биография: собери заметки</h3>
+<div class="plan"><b>Шаблон (40–50 слов):</b><br>
+1. [Name] was born in [year] in [place].<br>
+2. He was a [profissão: writer / scientist…].<br>
+3. He wrote / discovered / composed [главный труд].<br>
+4. He is famous for [что].<br>
+5. He is [pride / a great person] of our country.</div>
+<p><textarea id="bio" placeholder="Write your mini-biography here…"></textarea></p>
+<p><button class="check" id="bcount">📊 Посчитать слова</button></p>
+<div class="msg" id="bmsg"></div>
+<div class="hint">💡 Порядок даты по-английски: on the 6th of June, 1799 — сначала число, потом месяц, год читается парами. Не забудьте was born — это «родился» по-английски!</div>
+</div>
+
+<div class="panel" id="p9">
+<h2>Ролевая игра: интервью в музее</h2>
+<p class="small">Нажмите 🔊 Listen — интервью прозвучит дважды. Нажмите на реплику — откроется перевод. Потом играйте в парах!</p>
+<div id="dialogue"></div>
+<h3>Фразы интервью</h3>
+<div id="phrases"></div>
+<p class="small"><b>Ролевая игра в парах:</b> один — журналист школьной газеты, второй — экскурсовод музея выдающихся людей. Возьмите интервью об одном знаменитом человеке: когда родился, что написал или открыл, чем знаменит. Потом поменяйтесь ролями!</p>
+<div class="hint">💡 В интервью не забудьте: When was he born? — When did he write…? — What is he famous for? А экскурсовод отвечает в Past Simple с датами парами!</div>
+</div>
+
+<div class="panel" id="p10">
+<h2>Итоги урока</h2>
+<h3>Теперь я могу…</h3>
+<ul>
+<li> ✒️ назвать профессии выдающихся людей: writer, poet, scientist, composer, cosmonaut;</li>
+<li> 📖 рассказать о биографии в Past Simple: was born, wrote, published, died;</li>
+<li> 📅 читать даты парами: 1799 — seventeen ninety-nine;</li>
+<li> 📝 написать мини-биографию по плану из учебника.</li>
+</ul>
+<h3>Рефлексия: моя страница истории</h3>
+<p class="small">Нажми на кружок: зелёный — всё понятно, жёлтый — не всё понятно, красный — нужна помощь.</p>
+<div>
+<button class="check" id="r1">🟩 Всё понятно!</button>
+<button class="check" id="r2">🟨 Не всё понятно</button>
+<button class="check" id="r3">🟥 Нужна помощь</button>
+</div>
+<div class="msg" id="rmsg"></div>
+<h3>Домашнее задание</h3>
+<p>📝 Напиши биографию выдающегося человека России (40–60 слов) по плану из вкладки «План биографии»: писатель, поэт или учёный на твой выбор — с датами и Past Simple.</p>
+<p>⭐ Звёздочка: узнай у родителей или в библиотеке об известном человеке родного края — сделай 5–6 заметок по-английски и нарисуй его портрет с подписью «He is famous for…» ⭐</p>
+<p class="small">Молодцы! Every great person started as a curious child! 👏</p>
+</div>
+
+</div>
+<script>
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});
+document.querySelectorAll(".panel").forEach(function(x){x.classList.remove("on")});
+t.classList.add("on");document.getElementById(t.dataset.p).classList.add("on");});});
+
+document.querySelectorAll(".dline").forEach(function(d){d.addEventListener("click",function(){
+var tr=d.querySelector(".tr");if(tr){tr.style.display=tr.style.display==="block"?"none":"block";}});});
+
+function say(w){var u=new SpeechSynthesisUtterance(w);u.lang="en-GB";u.rate=0.9;
+speechSynthesis.speak(u);setTimeout(function(){speechSynthesis.speak(u);},1700);}
+
+var WORDS=[["writer","писатель","Pushkin was a great Russian writer."],
+["poet","поэт","Yesenin wrote beautiful poems about nature."],
+["scientist","учёный","Mendeleev was a famous scientist."],
+["composer","композитор","Tchaikovsky wrote wonderful music."],
+["cosmonaut","космонавт","Yuri Gagarin was the first cosmonaut."],
+["explorer","первооткрыватель","Explorers travel to new places."],
+["be born","родиться","He was born in Moscow in 1799."],
+["publish","издать, опубликовать","She published her first book at 15."],
+["masterpiece","шедевр","Eugene Onegin is a masterpiece."],
+["be famous for","быть знаменитым чем-то","He is famous for his poems."],
+["discover","открыть (закон, явление)","The scientist made great discoveries."],
+["award","награда","He won an award for his book."]];
+var wbox=document.getElementById("words");
+WORDS.forEach(function(w){var c=document.createElement("div");c.className="card";
+c.innerHTML="<span class=\"word\">"+w[0]+"</span><button class=\"snd\">🔊</button><div class=\"tr\"><b>"+w[1]+"</b><br><i>"+w[2]+"</i></div>";
+c.querySelector(".snd").addEventListener("click",function(e){e.stopPropagation();say(w[0]);});
+c.addEventListener("click",function(){var tr=c.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+wbox.appendChild(c);});
+
+var PAIRS=[["writer","писатель"],["poet","поэт"],["scientist","учёный"],["composer","композитор"],["cosmonaut","космонавт"],["masterpiece","шедевр"],["discover","открыть"],["award","награда"]];
+var gEl=document.getElementById("game"),gmsg=document.getElementById("gmsg"),first=null,lock=false,matched=0;
+function buildGame(){gEl.innerHTML="";gmsg.textContent="";first=null;lock=false;matched=0;
+var tiles=[];PAIRS.forEach(function(p,i){tiles.push({t:p[0],id:i});tiles.push({t:p[1],id:i});});
+tiles.sort(function(){return Math.random()-0.5;});
+tiles.forEach(function(tl){var b=document.createElement("div");b.className="tile";b.textContent=tl.t;b.dataset.id=tl.id;
+b.addEventListener("click",function(){pick(b);});gEl.appendChild(b);});}
+function pick(b){if(lock||b.classList.contains("done")||b===first)return;
+b.classList.add("sel");
+if(!first){first=b;return;}
+if(first.dataset.id===b.dataset.id&&first.textContent!==b.textContent){
+first.classList.remove("sel");first.classList.add("done");b.classList.add("done");matched++;first=null;
+if(matched===PAIRS.length){gmsg.textContent="🎉 Отлично! Все 8 пар собраны! Great job!";}
+}else{lock=true;var f=first;first=null;setTimeout(function(){f.classList.remove("sel");b.classList.remove("sel");lock=false;},700);}}
+buildGame();
+document.getElementById("grestart").addEventListener("click",buildGame);
+
+var QUIZ=[["Where was Pushkin born?","in Moscow","in St Petersburg","in London"],
+["Who told him Russian folktales?","his nurse","his teacher","his friend"],
+["How old was he when he wrote his first poem?","eight","fifteen","thirty-seven"],
+["What did he write in 1833?","The Bronze Horseman","Romeo and Juliet","The Internet"],
+["What is Pushkin for Russia?","national pride","a foreign writer","a cartoon character"]];
+var qbox=document.getElementById("quiz"),qScore=0,qDone=0;
+QUIZ.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";qDone++;
+if(o===right){b.classList.add("ok");qScore++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(qDone===QUIZ.length){document.getElementById("qmsg").textContent="Результат: "+qScore+" из 5. "+(qScore===5?"Превосходно! Excellent!":"Хорошая работа, перечитай текст ещё раз!");}
+});div.appendChild(b);});qbox.appendChild(div);});
+
+document.querySelectorAll(".model .say").forEach(function(b){b.addEventListener("click",function(){
+var md=b.closest(".model");var d=md.querySelector(".desc").textContent;say(d);});});
+
+var GAPS=[["Pushkin is a great Russian ___.","poet"],
+["Mendeleev was a famous ___.","scientist"],
+["Tchaikovsky was a great ___.","composer"],
+["Gagarin was the first Russian ___.","cosmonaut"],
+["Eugene Onegin is a ___.","masterpiece"],
+["Pushkin is Russia&#39;s national ___.","pride"],
+["He ___ his first poem at fifteen.","published"],
+["Mendeleev made great ___.","discoveries"]];
+var gapbox=document.getElementById("gaps");
+GAPS.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox.appendChild(row);});
+document.getElementById("gapcheck").addEventListener("click",function(){
+var ok=0;var inputs=gapbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg").textContent="Правильно: "+ok+" из "+GAPS.length+(ok===GAPS.length?" — превосходно! 🎉":"");});
+
+var GAPS2=[["Pushkin ___ born in Moscow in 1799.","was"],
+["He ___ Eugene Onegin.","wrote"],
+["He ___ his first poem at fifteen.","published"],
+["In 1831 he ___ Natalya Goncharova.","married"],
+["Yuri Gagarin ___ the first flight into space.","won"],
+["Pushkin ___ in 1837.","died"]];
+var gapbox2=document.getElementById("gaps2");
+GAPS2.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox2.appendChild(row);});
+document.getElementById("gapcheck2").addEventListener("click",function(){
+var ok=0;var inputs=gapbox2.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg2").textContent="Правильно: "+ok+" из "+GAPS2.length+(ok===GAPS2.length?" — превосходно! 🎉":"");});
+
+function lw(t){return t.trim().split(/\s+/).filter(Boolean).length;}
+document.getElementById("bcount").addEventListener("click",function(){
+var n=lw(document.getElementById("bio").value);
+document.getElementById("bmsg").textContent="Слов: "+n+". Норма — 40–50."+(n<40?" Добавьте ещё один факт из жизни!":n>50?" Сократите повтор.":" Объём в норме! Проверьте план: имя, даты, труд, знаменитость.");});
+
+var DLG=[["Journalist","Hello! I&#39;m a journalist from our school newspaper. Is this the Pushkin museum?","Здравствуйте! Я журналист нашей школьной газеты. Это музей Пушкина?"],
+["Guide","Yes, it is! Welcome! I&#39;m the guide here. What would you like to know?","Да! Добро пожаловать! Я здесь экскурсовод. Что вы хотели бы узнать?"],
+["Journalist","When was Pushkin born?","Когда родился Пушкин?"],
+["Guide","He was born in Moscow on the 6th of June, 1799.","Он родился в Москве 6 июня 1799 года."],
+["Journalist","Was he a good student?","Он хорошо учился?"],
+["Guide","Not really! But he loved to read and wrote his first poem at the age of eight.","Не очень! Но он любил читать и написал первое стихотворение в восемь лет."],
+["Journalist","What is he famous for?","Чем он знаменит?"],
+["Guide","He wrote Eugene Onegin and The Bronze Horseman. Millions of people consider them masterpieces.","Он написал «Евгения Онегина» и «Медного всадника». Миллионы людей считают их шедеврами."],
+["Journalist","Did he live a long life?","Он прожил долгую жизнь?"],
+["Guide","No, he didn&#39;t. He died in 1837 at the age of thirty-seven. But his poems live forever!","Нет. Он умер в 1837 году в возрасте 37 лет. Но его стихи живут вечно!"],
+["Journalist","Why do we call him national pride?","Почему мы называем его национальной гордостью?"],
+["Guide","Because he played a great part in the Golden Age of Russian Literature. Come to our museum and see!","Потому что он сыграл большую роль в золотом веке русской литературы. Приходите в музей и убедитесь!"]];
+var dbox=document.getElementById("dialogue");
+DLG.forEach(function(l){var d=document.createElement("div");d.className="dline";
+d.innerHTML="<span class=\"speaker\">"+l[0]+":</span> "+l[1]+"<div class=\"tr\">"+l[2]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+dbox.appendChild(d);});
+var dtext=DLG.map(function(l){return l[0]+" says: "+l[1];}).join(" ");
+var sayBtn=document.createElement("button");sayBtn.className="say";sayBtn.textContent="🔊 Listen";
+sayBtn.addEventListener("click",function(){say(dtext);});
+dbox.parentElement.insertBefore(sayBtn,dbox);
+
+var PH=[["When was he born?","Когда он родился?"],
+["He was born in [year] in [place].","Он родился в [год] в [место]."],
+["What did he write?","Что он написал?"],
+["What is he famous for?","Чем он знаменит?"],
+["He is famous for…","Он знаменит…"],
+["Did he win an award?","Он получал награду?"],
+["He died in [year].","Он умер в [год]."],
+["He is our national pride!","Он наша национальная гордость!"]];
+var phbox=document.getElementById("phrases");
+PH.forEach(function(p){var d=document.createElement("div");d.className="dline";d.innerHTML="<b>"+p[0]+"</b><div class=\"tr\">"+p[1]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+phbox.appendChild(d);});
+
+var msgs=["Ты настоящий хранитель истории! ✒️","Ещё чуть-чуть — и биография готова! ✒️","Спроси учителя — и всё получится! ✒️"];
+document.getElementById("r1").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[0];});
+document.getElementById("r2").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[1];});
+document.getElementById("r3").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[2];});
+</script>
+</body>
+</html>
