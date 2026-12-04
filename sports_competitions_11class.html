@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Английский язык, 11 класс — Спортивные соревнования: Against All Odds</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Arial,sans-serif;background:#faf3ee;color:#3a1f1a;line-height:1.55;font-size:16px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#8f1d2c,#c43e2a 60%,#e8873a);color:#fff;border-radius:16px;padding:22px 24px;margin-bottom:14px;box-shadow:0 3px 10px rgba(143,29,44,.3)}
+header h1{font-size:25px;margin-bottom:6px}
+.meta{font-size:13px;opacity:.95}
+.badge{display:inline-block;background:#fbe9e2;color:#8f1d2c;font-weight:700;border-radius:20px;padding:4px 14px;font-size:13px;margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{border:none;background:#f3ddd2;color:#8f1d2c;padding:8px 13px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:600}
+.tab.on{background:#8f1d2c;color:#fff}
+.panel{display:none;background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 2px 8px rgba(143,29,44,.12)}
+.panel.on{display:block}
+.panel h2{color:#8f1d2c;font-size:20px;margin-bottom:10px}
+.panel h3{color:#c43e2a;font-size:16px;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+th,td{border:1px solid #ecd8cd;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#fbe9e2;color:#8f1d2c}
+.card{background:#fdf9f6;border:2px solid #f3ddd2;border-radius:11px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.word{font-weight:700;color:#8f1d2c;font-size:18px}
+.snd{background:#ffd54f;border:none;border-radius:7px;padding:3px 10px;cursor:pointer;font-size:15px;margin-left:8px}
+.tr{display:none;color:#c43e2a;margin-top:5px;font-size:14px}
+.hint{background:#fff7d6;border-left:4px solid #d09500;padding:9px 13px;border-radius:0 9px 9px 0;margin:10px 0;font-size:14px}
+.dline{background:#fdf9f6;border:2px solid #f3ddd2;border-radius:10px;padding:9px 13px;margin:6px 0;cursor:pointer;font-size:15px}
+.speaker{font-weight:700;color:#1d5f8f}
+.emo{font-size:24px;margin-right:6px}
+.quiz{margin:9px 0}
+.qbtn{display:block;width:100%;text-align:left;background:#fdf9f6;border:2px solid #ecd8cd;border-radius:9px;padding:8px 12px;margin:5px 0;cursor:pointer;font-size:15px}
+.qbtn.ok{background:#d9f2d9;border-color:#4caf50}
+.qbtn.bad{background:#fde0dc;border-color:#e57373}
+.tile{display:inline-block;background:#fbe9e2;border:2px solid #e8873a;border-radius:9px;padding:9px 12px;margin:4px;cursor:pointer;font-size:15px;font-weight:700;min-width:110px;text-align:center;color:#8f1d2c}
+.tile.sel{background:#ffd54f;border-color:#d09500}
+.tile.done{background:#d9f2d9;border-color:#4caf50;cursor:default;opacity:.8}
+.gap{width:150px;border:1px solid #e8873a;border-radius:7px;padding:5px 8px;font-size:14px;margin:4px}
+.check{background:#8f1d2c;color:#fff;border:none;border-radius:9px;padding:9px 18px;cursor:pointer;font-size:15px;font-weight:700;margin-top:8px}
+.mark{font-weight:700;margin-left:6px}
+.msg{color:#2e7d32;font-weight:700;margin-top:8px;font-size:15px}
+ul{margin:6px 0 6px 22px}
+li{margin:4px 0}
+.small{font-size:13px;color:#7a5a4d}
+.bank{background:#fff7d6;border:1px dashed #d0a600;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:15px;font-weight:600}
+.say{background:#ffd54f;border:none;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:14px;font-weight:700;color:#8f1d2c;margin-top:6px}
+.fact{background:#fbe9e2;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:14px;color:#8f1d2c}
+.quote{background:#fbe9e2;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px;font-style:italic;color:#8f1d2c}
+.role{background:#fdf9f6;border:2px solid #e8873a;border-radius:10px;padding:9px 13px;margin:6px 0;font-size:15px}
+.tag{display:inline-block;background:#8f1d2c;color:#fff;border-radius:6px;padding:2px 10px;font-size:12px;font-weight:700;margin-right:6px}
+.teacher{margin-top:16px;padding-top:12px;border-top:2px solid #ecd8cd;font-size:14px;color:#63443a;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>🏟 Английский язык • 11 класс</h1>
+<div style="font-size:20px;font-weight:600">Спортивные соревнования: Against All Odds!</div>
+<div class="meta">Spotlight 11 • Module 4 «Danger!» (4a–4e): травмы и здоровье, пассивный залог и каузатив, повествование • ФГОС СОО и ФРП</div>
+<div class="badge">⏱ 40 минут • урок-практикум</div>
+</header>
+
+<div class="tabs">
+<button class="tab on" data-p="p1">Цели и задачи</button>
+<button class="tab" data-p="p2">Ход урока</button>
+<button class="tab" data-p="p3">Разминка</button>
+<button class="tab" data-p="p4">Новые слова</button>
+<button class="tab" data-p="p5">Игра: пары</button>
+<button class="tab" data-p="p6">Текст: гонка вопреки всему</button>
+<button class="tab" data-p="p7">Пассив и каузатив</button>
+<button class="tab" data-p="p8">Экстремальный спорт: за и против</button>
+<button class="tab" data-p="p9">Ролевая игра: интервью с чемпионом</button>
+<button class="tab" data-p="p10">Итоги</button>
+</div>
+
+<div class="panel on" id="p1">
+<h2>Цели и задачи урока</h2>
+<h3>Цель</h3>
+<p>Научиться говорить о спортивных соревнованиях по-английски: описывать события гонки, травмы спортсменов и их возвращение в спорт — с помощью пассивного залога и каузатива, а также писать повествование по плану.</p>
+<h3>Задачи</h3>
+<ul>
+<li><b>Обучающие:</b> ввести лексику модуля 4 (injury, sprain, fracture, bruise, stiff, swollen, unconscious, willpower, against all odds) и соревновательную лексику (competitor, spectator, championship); отработать пассивный залог во всех временах и каузативную конструкцию have something done; повторить фразовый глагол go.</li>
+<li><b>Развивающие:</b> развивать умения поискового чтения, говорения на основе повествования (narrative), аудирования и языковой догадки.</li>
+<li><b>Воспитательные:</b> воспитывать волю к победе, уважение к сопернику и ответственное отношение к здоровью и безопасности на соревнованиях.</li>
+</ul>
+<h3>Планируемые результаты</h3>
+<table>
+<tr><th>Предметные</th><th>Метапредметные</th><th>Личностные</th></tr>
+<tr><td>Называет травмы и соревнования по-английски; строит пассивные и каузативные конструкции; пишет повествование о спортивном событии по плану</td><td>Анализирует риски экстремального спорта, выстраивает рассказ по схеме beginning–climax–ending</td><td>Проявляет силу воли, уважение к соперникам и бережное отношение к здоровью</td></tr>
+</table>
+<p class="small"><b>Оборудование:</b> компьютер/телефон с браузером, проектор (по возможности), учебник Spotlight 11 (Module 4).</p>
+<div class="quote">«It&#39;s not whether you get knocked down, it&#39;s whether you get up» — Vince Lombardi. «Важно не то, что ты падаешь, а то, что ты поднимаешься».</div>
+<div class="teacher">Учитель иностранного языка (английский) Марина Сергеевна К.<br>ГБОУ ХО «Подо-Калиновская школа Алешкинского района»</div>
+</div>
+
+<div class="panel" id="p2">
+<h2>Ход урока</h2>
+<table>
+<tr><th>Этап</th><th>Время</th><th>Деятельность учителя</th><th>Деятельность учеников</th></tr>
+<tr><td>Организационный момент</td><td>2 мин</td><td>Приветствует, объявляет тему и план</td><td>Приветствуют, включаются в работу</td></tr>
+<tr><td>Речевая разминка</td><td>3 мин</td><td>Задаёт вопросы по вкладке «Разминка»</td><td>Отвечают цепочкой с опорами</td></tr>
+<tr><td>Введение новой лексики</td><td>7 мин</td><td>Открывает вкладку «Новые слова», слушает произношение</td><td>Слушают, повторяют хором и индивидуально</td></tr>
+<tr><td>Лексическая игра</td><td>4 мин</td><td>Организует игру «Пары»</td><td>Играют индивидуально или в парах</td></tr>
+<tr><td>Текст «The Race Against All Odds»</td><td>8 мин</td><td>Прогнозирует содержание, разбирает план повествования</td><td>Прогнозируют, читают, викторина</td></tr>
+<tr><td>Пассивный залог и каузатив</td><td>7 мин</td><td>Разбирает формулы to be + V3 и have something done</td><td>Вставляют формы, преобразуют предложения</td></tr>
+<tr><td>Экстремальный спорт: за и против</td><td>4 мин</td><td>Организует мини-дискуссию</td><td>Составляют высказывания с оценкой</td></tr>
+<tr><td>Ролевая игра: интервью с чемпионом</td><td>3 мин</td><td>Читает образец диалога</td><td>Разыгрывают интервью в парах</td></tr>
+<tr><td>Рефлексия и домашнее задание</td><td>2 мин</td><td>Проводит рефлексию, объясняет домашку</td><td>Оценивают работу, записывают задание</td></tr>
+</table>
+<p class="small"><b>Если урок 45 минут:</b> добавьте упражнение на фразовый глагол go из модуля (go off, go on, go through, go ahead) и творческий комментарий к пословицам о здоровье: Health is not valued till sickness comes; An apple a day keeps the doctor away.</p>
+</div>
+
+<div class="panel" id="p3">
+<h2>Разминка — 4 вопроса цепочкой</h2>
+<p class="small">Нажмите на вопрос — откроется перевод и опора. Отвечайте по цепочке.</p>
+<div class="dline"><span class="emo">🏃</span>1. Do you take part in any sports competitions?<div class="tr">Участвуете ли вы в спортивных соревнованиях? (Опора: Yes, I compete in… / No, but I often watch them as a spectator.)</div></div>
+<div class="dline"><span class="emo">🤕</span>2. Have you ever had a sports injury?<div class="tr">Случались ли у вас спортивные травмы? (Опора: Yes, once I sprained my ankle and it was swollen for a week.)</div></div>
+<div class="dline"><span class="emo">🔥</span>3. Are extreme sports worth the risk?<div class="tr">Стоит ли риск экстремального спорта того? (Опора: I think… because… but every athlete should be careful.)</div></div>
+<div class="dline"><span class="emo">🥇</span>4. What does it take to be a champion?<div class="tr">Что нужно, чтобы стать чемпионом? (Опора: It takes willpower, hard training and a bit of luck.)</div></div>
+</div>
+
+<div class="panel" id="p4">
+<h2>Новые слова — 12 карточек со звучкой</h2>
+<p class="small">Нажмите кнопку 🔊 — слово прозвучит дважды. Нажмите на карточку — откроются перевод и пример.</p>
+<div id="words"></div>
+<div class="hint">💡 Полезные словосочетания модуля: a nagging pain — ноющая боль; a narrow escape — спасение на волоске; get into a dangerous situation — попасть в опасную ситуацию; risk your life — рисковать жизнью; feel under the weather — неважно себя чувствовать; put out of joint — вывихнуть. Ловушка-пара: pain — боль (существительное), hurt — болеть (глагол); injury — повреждение, wound — рана.</div>
+</div>
+
+<div class="panel" id="p5">
+<h2>Игра: собери пары</h2>
+<p class="small">Откройте две плитки: слово и его перевод. Совпали — станут зелёными. Все 8 пар — победа!</p>
+<div id="game"></div>
+<div class="msg" id="gmsg"></div>
+<button class="check" id="grestart">Начать заново</button>
+</div>
+
+<div class="panel" id="p6">
+<h2>Текст: The Race Against All Odds</h2>
+<p class="small">Нажмите 🔊 Listen — текст прозвучит дважды. Нажмите на строку таблицы — откроется перевод. Обратите внимание на план повествования из юнита 4e: beginning → main body → climax → ending!</p>
+<table>
+<tr><th>Часть рассказа</th><th>Текст</th></tr>
+<tr class="dline"><td><span class="tag">Beginning</span><div class="tr">Завязка: кто, где, когда</div></td><td>Alex had always dreamed of running the city marathon. On that cold October morning, he stood among 40,000 competitors. He had trained for two years, and nothing was going to stop him.<div class="tr">Алекс всегда мечтал пробежать городской марафон. В то холодное октябрьское утро он стоял среди 40 000 участников. Он тренировался два года, и ничто не собиралось его остановить.</div></td></tr>
+<tr class="dline"><td><span class="tag">Main body</span><div class="tr">Развитие событий</div></td><td>At the 30th kilometre, disaster struck. Alex missed a step, fell and sprained his ankle. Soon it was swollen, and every step brought a nagging pain. Medical teams were already waiting by the road — but Alex got up and kept running.<div class="tr">На 30-м километре случилась беда. Алекс оступился, упал и растянул лодыжку. Вскоре она опухла, и каждый шаг приносил ноющую боль. Медицинские бригады уже ждали у дороги — но Алекс поднялся и продолжил бежать.</div></td></tr>
+<tr class="dline"><td><span class="tag">Climax</span><div class="tr">Кульминация</div></td><td>Thousands of spectators were cheering his name from the stands. Against all odds, Alex crossed the finish line — the last of all, but a true champion in the eyes of the crowd. The stadium stood up and applauded.<div class="tr">Тысячи зрителей выкрикивали его имя с трибун. Вопреки всему Алекс пересёк финишную черту — последним из всех, но настоящим чемпионом в глазах толпы. Стадион встал и зааплодировал.</div></td></tr>
+<tr class="dline"><td><span class="tag">Ending</span><div class="tr">Развязка: чувства и последствия</div></td><td>&#171;I&#39;m glad I didn&#39;t give up,&#187; Alex said. At the hospital, he had his ankle examined and treated. A week later, he was awarded a special medal — not for speed, but for willpower.<div class="tr">«Я рад, что не сдался», — сказал Алекс. В больнице ему обследовали и вылечили лодыжку. Через неделю ему вручили особую медаль — не за скорость, а за силу воли.</div></td></tr>
+</table>
+<button class="say">🔊 Listen</button>
+<div class="fact">💡 Прогноз из учебника: перед чтением рассмотрите заголовок и структуру. Помните план повествования из 4e: первый абзац — завязка (кто, где, когда), второй-третий — события по порядку с кульминацией, четвёртый — чувства и последствия. Прямая речь в конце делает рассказ живым!</div>
+<h3>Проверь себя: вопросы по тексту</h3>
+<div id="quiz"></div>
+<div class="msg" id="qmsg"></div>
+<h3>Вставь слово по смыслу</h3>
+<div class="bank">Слова для вставки: competitors · sprained · swollen · nagging · spectators · odds · willpower · awarded</div>
+<div id="gaps"></div>
+<button class="check" id="gapcheck">Проверить</button>
+<div class="msg" id="gapmsg"></div>
+</div>
+
+<div class="panel" id="p7">
+<h2>Пассивный залог и каузатив</h2>
+<p class="small">Нажмите на строку — откроется перевод. Формулы — из грамматики модуля 4c!</p>
+<table>
+<tr><th>Конструкция</th><th>Пример</th></tr>
+<tr class="dline"><td>Present Simple Passive<div class="tr">настоящее простое</div></td><td>The marathon is held every October.<div class="tr">Марафон проводится каждое октябрьское утро.</div></td></tr>
+<tr class="dline"><td>Past Simple Passive<div class="tr">прошедшее простое</div></td><td>A special medal was awarded to Alex.<div class="tr">Алексу была вручена особая медаль.</div></td></tr>
+<tr class="dline"><td>Modal + Passive<div class="tr">модальный глагол + пассив</div></td><td>Injured athletes must be treated immediately.<div class="tr">Травмированных спортсменов нужно немедленно лечить.</div></td></tr>
+<tr class="dline"><td>Have something done<div class="tr">каузатив: попросить/нанять кого-то сделать</div></td><td>He had his ankle examined at the hospital.<div class="tr">Ему обследовали лодыжку в больнице (сделал это специалист).</div></td></tr>
+<tr class="dline"><td>Have something done (другие времена)<div class="tr">каузатив в разных временах</div></td><td>She is having her knee checked now. Records will be broken next season.<div class="tr">Ей сейчас проверяют колено. Рекорды будут побиты в следующем сезоне.</div></td></tr>
+</table>
+<div class="bank">Формы для вставки: held · awarded · treated · examined · built · seen · had · is</div>
+<div id="gaps2"></div>
+<button class="check" id="gapcheck2">Проверить</button>
+<div class="msg" id="gapmsg2"></div>
+<div class="hint">💡 Памятка: пассив нужен, когда важнее действие, чем исполнитель: Records are broken every season — «Рекорды бьют каждый сезон» (кем — неважно). Каузатив have something done — когда действие делает за вас специалист: She had her ankle X-rayed — «Ей сделали рентген лодыжки» (сделал врач, а не она сама!). Ловушка: не путайте She had her ankle examined (каузатив) и She examined her ankle (осмотрела сама). Фразовый глагол go из модуля: go off — испортиться, go on — продолжаться, go through — пережить, go ahead — действуйте!</div>
+</div>
+
+<div class="panel" id="p8">
+<h2>Экстремальный спорт: за и против</h2>
+<p class="small">Нажмите на строку — откроется перевод. Готовый материал для дискуссии в формате ЕГЭ!</p>
+<table>
+<tr><th>Вид соревнований</th><th>Плюс</th><th>Минус</th></tr>
+<tr class="dline"><td>Extreme sports — скейтборд, сёрфинг, скалолазание<div class="tr">экстремальный спорт</div></td><td>They develop courage and quick reaction.<div class="tr">Развивают смелость и быструю реакцию.</div></td><td>You can get serious injuries — from a sprain to a fractured skull.<div class="tr">Можно получить серьёзные травмы — от растяжения до перелома черепа.</div></td></tr>
+<tr class="dline"><td>Marathons<div class="tr">марафоны</div></td><td>They train willpower and endurance.<div class="tr">Тренируют силу воли и выносливость.</div></td><td>Months of training are needed, and knees suffer.<div class="tr">Нужны месяцы подготовки, страдают колени.</div></td></tr>
+<tr class="dline"><td>Team championships — футбол, волейбол, баскетбол<div class="tr">командные чемпионаты</div></td><td>Players learn teamwork and fair play.<div class="tr">Игроки учатся командной работе и честной игре.</div></td><td>Competitions are intense, and injuries happen.<div class="tr">Соревнования напряжённые, случаются травмы.</div></td></tr>
+<tr class="dline"><td>Being a spectator<div class="tr">быть зрителем</div></td><td>You enjoy the atmosphere and support your team.<div class="tr">Наслаждаешься атмосферой и поддерживаешь команду.</div></td><td>It is less active than doing sport yourself.<div class="tr">Менее активно, чем заниматься самому.</div></td></tr>
+</table>
+<h3>Собери совет по теме</h3>
+<div class="bank">Окончания: and your willpower will grow. · but always warm up before training. · — the medal is not worth your health. · and cheer for your favourite team!</div>
+<div id="match"></div>
+<button class="check" id="mcheck">Проверить</button>
+<div class="msg" id="mmsg"></div>
+<div class="hint">💡 Формула для дискуссии: «I&#39;d rather… because… However, …». Пример: I&#39;d rather watch competitions as a spectator because I enjoy the atmosphere. However, I go jogging every morning to keep fit. Здоровьесберегающий вывод модуля: помните, что здоровье дороже любой медали — health is not valued till sickness comes!</div>
+</div>
+
+<div class="panel" id="p9">
+<h2>Ролевая игра: интервью с чемпионом</h2>
+<p class="small">Нажмите 🔊 Listen — диалог прозвучит дважды. Нажмите на реплику — откроется перевод. Потом играйте в парах!</p>
+<div id="dialogue"></div>
+<h3>Фразы интервью о спорте</h3>
+<div id="phrases"></div>
+<p class="small"><b>Ролевая игра в парах:</b> один — журналист спортивного канала, второй — чемпион или участник соревнований. Задайте минимум 5 вопросов (How do you feel? What happened? What kept you going? What&#39;s next? How are you going to train?), получите ответы с минимум 2 пассивными или каузативными конструкциями. Потом поменяйтесь ролями!</p>
+<div class="hint">💡 В интервью не забудьте: начало Congratulations on your victory!; сочувствие I&#39;m sorry to hear that; восхищение That&#39;s amazing!; вежливый финал Good luck at the championship! И помните про каузатив, если говорите о врачебной помощи: I&#39;ve had my knee examined.</div>
+</div>
+
+<div class="panel" id="p10">
+<h2>Итоги урока</h2>
+<h3>Теперь я могу…</h3>
+<ul>
+<li> 🏟 рассказать о спортивных соревнованиях: competitor, spectator, championship;</li>
+<li> 🤕 описать травму спортсмена: sprain, fracture, bruise, stiff, swollen, nagging pain;</li>
+<li> 🏗 построить пассив: The medal was awarded… и каузатив: I had my ankle examined;</li>
+<li> ✍️ написать повествование по плану 4e: beginning → main body → climax → ending.</li>
+</ul>
+<h3>Рефлексия: пьедестал настроения</h3>
+<p class="small">Нажми на кружок: зелёный — всё понятно, жёлтый — не всё понятно, красный — нужна помощь.</p>
+<div>
+<button class="check" id="r1">🟩 Всё понятно!</button>
+<button class="check" id="r2">🟨 Не всё понятно</button>
+<button class="check" id="r3">🟥 Нужна помощь</button>
+</div>
+<div class="msg" id="rmsg"></div>
+<h3>Домашнее задание</h3>
+<p>📝 Напишите повествование «A Sporting Event to Remember» (120–150 слов) по плану юнита 4e: beginning (кто, где, когда), main body (события по порядку), climax (кульминация — падение, рекорд, травма!), ending (чувства и результаты). Используйте Past Simple / Continuous / Perfect и минимум 2 конструкции: пассив (The medal was awarded…) или каузатив (He had his ankle treated…).</p>
+<p>⭐ Звёздочка: придумайте плакат-афишу «Sports competitions in Russia» — выберите 2 знаменитых соревнования России (например, Московский марафон, Кубок России по футболу), укажите name, type, place, time, competitors, spectators, prizes — и будьте готовы представить афишу на следующем уроке ⭐</p>
+<p class="small">Молодцы! Champions keep playing until they get it right! 👏</p>
+</div>
+
+</div>
+<script>
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});
+document.querySelectorAll(".panel").forEach(function(x){x.classList.remove("on")});
+t.classList.add("on");document.getElementById(t.dataset.p).classList.add("on");});});
+
+document.querySelectorAll(".dline").forEach(function(d){d.addEventListener("click",function(){
+var tr=d.querySelector(".tr");if(tr){tr.style.display=tr.style.display==="block"?"none":"block";}});});
+
+function say(w){var u=new SpeechSynthesisUtterance(w);u.lang="en-GB";u.rate=0.9;
+speechSynthesis.speak(u);setTimeout(function(){speechSynthesis.speak(u);},1700);}
+
+var WORDS=[["sprain","растянуть (связки)","He sprained his ankle during the race."],
+["fracture","сломать; перелом","She fractured her wrist in training."],
+["bruise","ушиб; синяк","He bruised his knee in the final."],
+["stiff","одеревеневший","My legs felt stiff after the match."],
+["swollen","опухший","His ankle was swollen after the fall."],
+["unconscious","без сознания","The boxer was unconscious for a minute."],
+["injury","травма, повреждение","A serious injury kept him out for a season."],
+["competitor","участник соревнований","There were 40,000 competitors in the marathon."],
+["spectator","зритель","Millions of spectators watched the final."],
+["championship","чемпионат, соревнование","The championship is held every two years."],
+["willpower","сила воли","Willpower helped her finish the race."],
+["against all odds","вопреки всему","Against all odds, he won gold."]];
+var wbox=document.getElementById("words");
+WORDS.forEach(function(w){var c=document.createElement("div");c.className="card";
+c.innerHTML="<span class=\"word\">"+w[0]+"</span><button class=\"snd\">🔊</button><div class=\"tr\"><b>"+w[1]+"</b><br><i>"+w[2]+"</i></div>";
+c.querySelector(".snd").addEventListener("click",function(e){e.stopPropagation();say(w[0]);});
+c.addEventListener("click",function(){var tr=c.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+wbox.appendChild(c);});
+
+var PAIRS=[["sprain","растянуть"],["injury","травма"],["spectator","зритель"],["championship","чемпионат"],["willpower","сила воли"],["competitor","участник"],["bruise","синяк"],["unconscious","без сознания"]];
+var gEl=document.getElementById("game"),gmsg=document.getElementById("gmsg"),first=null,lock=false,matched=0;
+function buildGame(){gEl.innerHTML="";gmsg.textContent="";first=null;lock=false;matched=0;
+var tiles=[];PAIRS.forEach(function(p,i){tiles.push({t:p[0],id:i});tiles.push({t:p[1],id:i});});
+tiles.sort(function(){return Math.random()-0.5;});
+tiles.forEach(function(tl){var b=document.createElement("div");b.className="tile";b.textContent=tl.t;b.dataset.id=tl.id;
+b.addEventListener("click",function(){pick(b);});gEl.appendChild(b);});}
+function pick(b){if(lock||b.classList.contains("done")||b===first)return;
+b.classList.add("sel");
+if(!first){first=b;return;}
+if(first.dataset.id===b.dataset.id&&first.textContent!==b.textContent){
+first.classList.remove("sel");first.classList.add("done");b.classList.add("done");matched++;first=null;
+if(matched===PAIRS.length){gmsg.textContent="🎉 Отлично! Все 8 пар собраны! Great job!";}
+}else{lock=true;var f=first;first=null;setTimeout(function(){f.classList.remove("sel");b.classList.remove("sel");lock=false;},700);}}
+buildGame();
+document.getElementById("grestart").addEventListener("click",buildGame);
+
+var QUIZ=[["How many competitors were there in the marathon?","40,000","400","4,000"],
+["What happened to Alex at the 30th kilometre?","he fell and sprained his ankle","he won the race","he gave up immediately"],
+["Who was cheering Alex from the stands?","thousands of spectators","his parents only","nobody"],
+["Where was Alex examined after the race?","at the hospital","at the stadium office","at his school"],
+["What was Alex awarded a week later?","a special medal for willpower","a new car","a ticket to Sochi"],
+["How did Alex finish the race?","the last of all, but a true champion","first, breaking a record","he never finished"]];
+var qbox=document.getElementById("quiz"),qScore=0,qDone=0;
+QUIZ.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";qDone++;
+if(o===right){b.classList.add("ok");qScore++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(qDone===QUIZ.length){document.getElementById("qmsg").textContent="Результат: "+qScore+" из 6. "+(qScore===6?"Превосходно! Excellent!":"Хорошая работа, перечитай текст ещё раз!");}
+});div.appendChild(b);});qbox.appendChild(div);});
+
+var GAPS=[["There were 40,000 ___ in the marathon.","competitors"],
+["Alex fell and ___ his ankle.","sprained"],
+["Soon it was ___, and every step hurt.","swollen"],
+["Every step brought a ___ pain.","nagging"],
+["Thousands of ___ were cheering his name.","spectators"],
+["Against all ___, Alex crossed the finish line.","odds"],
+["A week later he was ___ a special medal.","awarded"],
+["The medal was not for speed, but for ___.","willpower"]];
+var gapbox=document.getElementById("gaps");
+GAPS.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox.appendChild(row);});
+document.getElementById("gapcheck").addEventListener("click",function(){
+var ok=0;var inputs=gapbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg").textContent="Правильно: "+ok+" из "+GAPS.length+(ok===GAPS.length?" — превосходно! 🎉":"");});
+
+var GAPS2=[["The marathon ___ held every October.","is"],
+["A special medal was ___ to Alex.","awarded"],
+["Injured athletes must be ___ immediately.","treated"],
+["He had his ankle ___ at the hospital.","examined"],
+["She is ___ her knee checked now.","having"],
+["New stadiums ___ built every year.","are"],
+["The final will be ___ on live TV.","seen"],
+["He ___ his ankle X-rayed yesterday.","had"]];
+var gapbox2=document.getElementById("gaps2");
+GAPS2.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox2.appendChild(row);});
+document.getElementById("gapcheck2").addEventListener("click",function(){
+var ok=0;var inputs=gapbox2.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg2").textContent="Правильно: "+ok+" из "+GAPS2.length+(ok===GAPS2.length?" — грамматика покорена! 🎉":"");});
+
+var MATCH=[["Train regularly","and your willpower will grow."],
+["Warm up before every competition","but always warm up before training."],
+["Never risk your health for a medal","— the medal is not worth your health."],
+["Go to the stadium as a spectator","and cheer for your favourite team!"]];
+var mbox=document.getElementById("match");
+MATCH.forEach(function(m,ix){var row=document.createElement("div");
+row.innerHTML="<b>"+(ix+1)+".</b> "+m[0]+" — <input class=\"gap\" style=\"width:300px\" data-a=\""+m[1]+"\"> <span class=\"mark\"></span>";
+mbox.appendChild(row);});
+document.getElementById("mcheck").addEventListener("click",function(){
+var ok=0;var inputs=mbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a.toLowerCase()){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("mmsg").textContent="Правильно: "+ok+" из "+MATCH.length+(ok===MATCH.length?" — советы как у тренера! 🎉":"");});
+
+var DLG=[["Journalist","Congratulations on finishing the marathon! How do you feel now?","Поздравляю с завершением марафона! Как вы себя чувствуете сейчас?"],
+["Alex","I&#39;m exhausted, but happy — my dream has come true.","Я измотан, но счастлив — моя мечта сбылась."],
+["Journalist","You fell at the 30th kilometre. What happened?","Вы упали на 30-м километре. Что случилось?"],
+["Alex","I missed a step and sprained my ankle. It was swollen, and every step brought a nagging pain.","Я оступился и растянул лодыжку. Она опухла, и каждый шаг приносил ноющую боль."],
+["Journalist","Medical teams were waiting by the road. Why didn&#39;t you stop?","Медицинские бригады ждали у дороги. Почему вы не остановились?"],
+["Alex","Willpower. And the spectators — thousands of them were cheering my name!","Сила воли. И зрители — тысячи из них выкрикивали моё имя!"],
+["Journalist","Have you seen a doctor since the race?","Вы уже были у врача после гонки?"],
+["Alex","Yes, I&#39;ve had my ankle examined and treated. Nothing is broken — just a bad sprain.","Да, мне обследовали и вылечили лодыжку. Ничего не сломано — просто сильное растяжение."],
+["Journalist","What&#39;s next for you?","Что дальше?"],
+["Alex","The national championship next spring. The medal is important, but health comes first!","Национальный чемпионат следующей весной. Медаль важна, но здоровье — прежде всего!"],
+["Journalist","Against all odds — you are a true champion. Good luck!","Вопреки всему — вы настоящий чемпион. Удачи!"],
+["Alex","Thank you! See you at the finish line.","Спасибо! Увидимся на финише."]];
+var dbox=document.getElementById("dialogue");
+DLG.forEach(function(l){var d=document.createElement("div");d.className="dline";
+d.innerHTML="<span class=\"speaker\">"+l[0]+":</span> "+l[1]+"<div class=\"tr\">"+l[2]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+dbox.appendChild(d);});
+var dtext=DLG.map(function(l){return l[0]+" says: "+l[1];}).join(" ");
+var sayBtn=document.createElement("button");sayBtn.className="say";sayBtn.textContent="🔊 Listen";
+sayBtn.addEventListener("click",function(){say(dtext);});
+dbox.parentElement.insertBefore(sayBtn,dbox);
+
+var PH=[["Congratulations on your victory!","Поздравляю с победой!"],
+["How do you feel after the race?","Как вы себя чувствуете после гонки?"],
+["What happened during the competition?","Что случилось во время соревнования?"],
+["I sprained my ankle.","Я растянул(а) лодыжку."],
+["I&#39;m sorry to hear that!","Сочувствую!"],
+["What kept you going?","Что заставляло вас идти дальше?"],
+["I&#39;ve had my ankle examined.","Мне обследовали лодыжку."],
+["The medal was awarded to…","Медаль была вручена…"],
+["Health comes first!","Здоровье — прежде всего!"],
+["Good luck at the championship!","Удачи на чемпионате!"]];
+var phbox=document.getElementById("phrases");
+PH.forEach(function(p){var d=document.createElement("div");d.className="dline";d.innerHTML="<b>"+p[0]+"</b><div class=\"tr\">"+p[1]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+phbox.appendChild(d);});
+
+var msgs=["Ты настоящий чемпион этого урока! 🏟","Ещё чуть-чуть — и пьедестал твой! 🏟","Спроси учителя — и всё получится! 🏟"];
+document.getElementById("r1").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[0];});
+document.getElementById("r2").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[1];});
+document.getElementById("r3").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[2];});
+</script>
+</body>
+</html>
