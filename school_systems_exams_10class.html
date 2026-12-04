@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Английский язык, 10 класс — School Systems &amp; Exam Practice</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Arial,sans-serif;background:#f4f1e8;color:#2d3320;line-height:1.55;font-size:16px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#1d4d33,#3a7d54 60%,#8fb573);color:#fff;border-radius:16px;padding:22px 24px;margin-bottom:14px;box-shadow:0 3px 10px rgba(29,77,51,.3)}
+header h1{font-size:25px;margin-bottom:6px}
+.meta{font-size:13px;opacity:.95}
+.badge{display:inline-block;background:#eef3e4;color:#1d4d33;font-weight:700;border-radius:20px;padding:4px 14px;font-size:13px;margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{border:none;background:#dfe5cf;color:#1d4d33;padding:8px 13px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:600}
+.tab.on{background:#1d4d33;color:#fff}
+.panel{display:none;background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 2px 8px rgba(29,77,51,.12)}
+.panel.on{display:block}
+.panel h2{color:#1d4d33;font-size:20px;margin-bottom:10px}
+.panel h3{color:#3a7d54;font-size:16px;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+th,td{border:1px solid #d7dcc4;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#eef3e4;color:#1d4d33}
+.card{background:#f9f9f3;border:2px solid #dfe5cf;border-radius:11px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.word{font-weight:700;color:#1d4d33;font-size:18px}
+.snd{background:#ffd54f;border:none;border-radius:7px;padding:3px 10px;cursor:pointer;font-size:15px;margin-left:8px}
+.tr{display:none;color:#3a7d54;margin-top:5px;font-size:14px}
+.hint{background:#fff7d6;border-left:4px solid #d09500;padding:9px 13px;border-radius:0 9px 9px 0;margin:10px 0;font-size:14px}
+.dline{background:#f9f9f3;border:2px solid #dfe5cf;border-radius:10px;padding:9px 13px;margin:6px 0;cursor:pointer;font-size:15px}
+.speaker{font-weight:700;color:#a34a00}
+.emo{font-size:24px;margin-right:6px}
+.quiz{margin:9px 0}
+.qbtn{display:block;width:100%;text-align:left;background:#f9f9f3;border:2px solid #d7dcc4;border-radius:9px;padding:8px 12px;margin:5px 0;cursor:pointer;font-size:15px}
+.qbtn.ok{background:#d9f2d9;border-color:#4caf50}
+.qbtn.bad{background:#fde0dc;border-color:#e57373}
+.tile{display:inline-block;background:#eef3e4;border:2px solid #8fb573;border-radius:9px;padding:9px 12px;margin:4px;cursor:pointer;font-size:15px;font-weight:700;min-width:110px;text-align:center;color:#1d4d33}
+.tile.sel{background:#ffd54f;border-color:#d09500}
+.tile.done{background:#d9f2d9;border-color:#4caf50;cursor:default;opacity:.8}
+.gap{width:170px;border:1px solid #8fb573;border-radius:7px;padding:5px 8px;font-size:14px;margin:4px}
+.check{background:#1d4d33;color:#fff;border:none;border-radius:9px;padding:9px 18px;cursor:pointer;font-size:15px;font-weight:700;margin-top:8px}
+.mark{font-weight:700;margin-left:6px}
+.msg{color:#2e7d32;font-weight:700;margin-top:8px;font-size:15px}
+ul{margin:6px 0 6px 22px}
+li{margin:4px 0}
+.small{font-size:13px;color:#5a6347}
+.bank{background:#fff7d6;border:1px dashed #d0a600;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:15px;font-weight:600}
+.say{background:#ffd54f;border:none;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:14px;font-weight:700;color:#1d4d33;margin-top:6px}
+.fact{background:#eef3e4;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:14px;color:#1d4d33}
+.quote{background:#eef3e4;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px;font-style:italic;color:#1d4d33}
+.role{background:#f9f9f3;border:2px solid #8fb573;border-radius:10px;padding:9px 13px;margin:6px 0;font-size:15px}
+.step{background:#f9f9f3;border:2px solid #dfe5cf;border-radius:10px;padding:9px 13px;margin:6px 0;font-size:15px}
+.teacher{margin-top:16px;padding-top:12px;border-top:2px solid #d7dcc4;font-size:14px;color:#4a5540;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>🏫 Английский язык • 10 класс</h1>
+<div style="font-size:20px;font-weight:600">School Systems &amp; Exam Practice: как учатся в Великобритании и США</div>
+<div class="meta">Spotlight 10 • Module 3 «School Days &amp; Work» • Spotlight on Exams (Listening, Reading, Use of English, Speaking, Writing) • ФГОС СОО и ФРП</div>
+<div class="badge">⏱ 40 минут • урок-практикум в формате экзамена</div>
+</header>
+
+<div class="tabs">
+<button class="tab on" data-p="p1">Цели и задачи</button>
+<button class="tab" data-p="p2">Ход урока</button>
+<button class="tab" data-p="p3">Разминка</button>
+<button class="tab" data-p="p4">Новые слова</button>
+<button class="tab" data-p="p5">Игра: пары</button>
+<button class="tab" data-p="p6">School systems: UK и США</button>
+<button class="tab" data-p="p7">Listening: новая школа Тома</button>
+<button class="tab" data-p="p8">Use of English</button>
+<button class="tab" data-p="p9">Speaking: экзаменационные навыки</button>
+<button class="tab" data-p="p10">Итоги</button>
+</div>
+
+<div class="panel on" id="p1">
+<h2>Цели и задачи урока</h2>
+<h3>Цель</h3>
+<p>Узнать, как устроена школьная система Великобритании и США, и отработать все разделы формата «Spotlight on Exams»: аудирование, чтение, словообразование, говорение и письмо.</p>
+<h3>Задачи</h3>
+<ul>
+<li><b>Обучающие:</b> ввести лексику модуля 3 (compulsory, comprehensive, vocational, attend, cheat, fail, extra-curricular, term, headmaster, co-educational, sixth form, GCSE); познакомить со школьными системами Великобритании и США; отработать задания экзаменационного формата.</li>
+<li><b>Развивающие:</b> развивать умения аудирования с выбором ответа, поискового чтения с подбором заголовков, словообразования, монологического описания фотографии и диалога-интервью.</li>
+<li><b>Воспитательные:</b> воспитывать уважительное отношение к системам образования разных стран, ответственность за собственную учёбу и культуру поведения на экзамене.</li>
+</ul>
+<h3>Планируемые результаты</h3>
+<table>
+<tr><th>Предметные</th><th>Метапредметные</th><th>Личностные</th></tr>
+<tr><td>Называет этапы и особенности школьной системы Великобритании и США по-английски; выполняет задания формата Listening, Reading, Use of English; строит интервью о своей школе</td><td>Сравнивает системы образования, выделяет ключевые слова в аудиотексте, вырабатывает экзаменационную стратегию</td><td>Осознаёт ценность образования, уважает различия культур и отвечает за свои результаты</td></tr>
+</table>
+<p class="small"><b>Оборудование:</b> компьютер/телефон с браузером, проектор (по возможности), учебник Spotlight 10 (Module 3, Spotlight on Exams).</p>
+<div class="quote">«Live as if you were to die tomorrow. Learn as if you were to live forever» — Mahatma Gandhi. «Живи так, будто завтра умрёшь. Учись так, будто будешь жить вечно».</div>
+<div class="teacher">Учитель иностранного языка (английский) Марина Сергеевна К.<br>ГБОУ ХО «Подо-Калиновская школа Алешкинского района»</div>
+</div>
+
+<div class="panel" id="p2">
+<h2>Ход урока</h2>
+<table>
+<tr><th>Этап</th><th>Время</th><th>Деятельность учителя</th><th>Деятельность учеников</th></tr>
+<tr><td>Организационный момент</td><td>2 мин</td><td>Приветствует, объявляет тему и план</td><td>Приветствуют, включаются в работу</td></tr>
+<tr><td>Речевая разминка</td><td>3 мин</td><td>Задаёт вопросы по вкладке «Разминка»</td><td>Отвечают цепочкой с опорами</td></tr>
+<tr><td>Введение новой лексики</td><td>6 мин</td><td>Открывает вкладку «Новые слова», слушает произношение</td><td>Слушают, повторяют хором и индивидуально</td></tr>
+<tr><td>Лексическая игра</td><td>4 мин</td><td>Организует игру «Пары»</td><td>Играют индивидуально или в парах</td></tr>
+<tr><td>Школьные системы UK и США</td><td>7 мин</td><td>Разбирает сравнительную таблицу и викторину</td><td>Изучают таблицу, отвечают на вопросы</td></tr>
+<tr><td>Listening: интервью</td><td>7 мин</td><td>Объясняет стратегию: слушать ключевые слова дважды</td><td>Слушают, выбирают ответы A/B/C</td></tr>
+<tr><td>Use of English: словообразование</td><td>5 мин</td><td>Разбирает суффиксы существительных и прилагательных</td><td>Вставляют образованные слова</td></tr>
+<tr><td>Speaking: интервью о школе</td><td>4 мин</td><td>Читает образец диалога-интервью</td><td>Разыгрывают интервью в парах</td></tr>
+<tr><td>Рефлексия и домашнее задание</td><td>2 мин</td><td>Проводит рефлексию, объясняет домашку</td><td>Оценивают работу, записывают задание</td></tr>
+</table>
+<p class="small"><b>Если урок 45 минут:</b> добавьте раздел Reading — прочитайте 5 коротких профилей школ и подберите к каждому говорящего (в учебнике это задания 2–3 Spotlight on Exams: One speaker is F — statement not used!).</p>
+</div>
+
+<div class="panel" id="p3">
+<h2>Разминка — 4 вопроса цепочкой</h2>
+<p class="small">Нажмите на вопрос — откроется перевод и опора. Отвечайте по цепочке.</p>
+<div class="dline"><span class="emo">🏫</span>1. Describe your typical school day.<div class="tr">Опиши свой обычный школьный день. (Опора: My school day starts at… We have… lessons and a long break.)</div></div>
+<div class="dline"><span class="emo">🇬🇧</span>2. What do you know about schools in the UK or the USA?<div class="tr">Что ты знаешь о школах Великобритании или США? (Опора: In the UK pupils wear uniforms and take GCSE exams.)</div></div>
+<div class="dline"><span class="emo">📝</span>3. What do you do to prepare for exams?<div class="tr">Как вы готовитесь к экзаменам? (Опора: I make a revision plan, do practice tests and have a good sleep before.)</div></div>
+<div class="dline"><span class="emo">⚖️</span>4. Which is better: strict rules or freedom at school?<div class="tr">Что лучше: строгие правила или свобода в школе? (Опора: I think… because… but too much freedom can be a problem.)</div></div>
+</div>
+
+<div class="panel" id="p4">
+<h2>Новые слова — 12 карточек со звучкой</h2>
+<p class="small">Нажмите кнопку 🔊 — слово прозвучит дважды. Нажмите на карточку — откроются перевод и пример.</p>
+<div id="words"></div>
+<div class="hint">💡 Полезные словосочетания модуля: take an exam — сдавать экзамен; sit an exam — сдавать экзамен (брит.); pass/fail an exam — сдать/провалить экзамен; get good marks — получать хорошие оценки; cheat in an exam — списывать на экзамене; public transport to school — добираться в школу на общественном транспор.</div>
+</div>
+
+<div class="panel" id="p5">
+<h2>Игра: собери пары</h2>
+<p class="small">Откройте две плитки: слово и его перевод. Совпали — станут зелёными. Все 8 пар — победа!</p>
+<div id="game"></div>
+<div class="msg" id="gmsg"></div>
+<button class="check" id="grestart">Начать заново</button>
+</div>
+
+<div class="panel" id="p6">
+<h2>Школьные системы: Великобритания и США</h2>
+<p class="small">Нажмите на строку — откроется перевод. Сравните с российской системой!</p>
+<table>
+<tr><th>Этап</th><th>Великобритания 🇬🇧</th><th>США 🇺🇸</th></tr>
+<tr class="dline"><td>Начало учёбы<div class="tr">когда идут в школу</div></td><td>Compulsory education starts at 5.<div class="tr">Обязательное обучение начинается с 5 лет.</div></td><td>Children start elementary school at 5–6.<div class="tr">Дети идут в начальную школу в 5–6 лет.</div></td></tr>
+<tr class="dline"><td>Школьные ступени<div class="tr">как делятся школы</div></td><td>Primary school, then secondary school (often comprehensive).<div class="tr">Начальная, затем средняя (часто комплексная).</div></td><td>Elementary, middle and high school.<div class="tr">Начальная, средняя и старшая школа.</div></td></tr>
+<tr class="dline"><td>Экзамены<div class="tr">что сдают</div></td><td>GCSE at 16, then A-levels at 18 for university.<div class="tr">GCSE в 16 лет, затем A-level в 18 для вуза.</div></td><td>SAT or ACT tests for college.<div class="tr">Тесты SAT или ACT для колледжа.</div></td></tr>
+<tr class="dline"><td>Форма<div class="tr">uniform</div></td><td>Most schools have a strict uniform.<div class="tr">В большинстве школ строгая форма.</div></td><td>Usually no uniform in public schools.<div class="tr">В государственных школах обычно без формы.</div></td></tr>
+<tr class="dline"><td>Учебный год<div class="tr">terms</div></td><td>Three terms: autumn, winter, spring.<div class="tr">Три триместра: осенний, зимний, весенний.</div></td><td>Two semesters, September to May/June.<div class="tr">Два семестра, с сентября по май/июнь.</div></td></tr>
+<tr class="dline"><td>Оценки<div class="tr">marks</div></td><td>Grades A–E, the best is A.<div class="tr">Оценки от A до E, лучшая — A.</div></td><td>Grades A–F, the best is A (GPA system).<div class="tr">Оценки от A до F, лучшая — A (система GPA).</div></td></tr>
+</table>
+<div class="fact">💡 Интересный факт: в Великобритании слово school может означать и начальную, и среднюю школу, а sixth form — это последние два года обучения (16–18 лет), готовящие к A-levels. В США выпускники школ получают diploma, а не certificate!</div>
+<h3>Проверь себя: викторина по системам</h3>
+<div id="quiz2"></div>
+<div class="msg" id="q2msg"></div>
+</div>
+
+<div class="panel" id="p7">
+<h2>Listening: новая школа Тома (Winterville)</h2>
+<p class="small">Нажмите 🔊 Listen — интервью прозвучит дважды, как на реальном экзамене. Нажмите на реплику — откроется перевод. Стратегия: до прослушивания прочитайте вопросы и подчеркните ключевые слова!</p>
+<div id="dialogue"></div>
+<div class="fact">💡 Это задание из Spotlight on Exams, Module 3: интервьюер говорит с 15-летним Томом Гринвеллом, который полгода назад сменил школу. На экзамене выбирайте ответ A, B или C — и помните: правильный ответ часто перефразирован, а не звучит дословно!</div>
+<h3>Проверь себя: вопросы формата Listening</h3>
+<div id="quiz"></div>
+<div class="msg" id="qmsg"></div>
+<h3>Вставь слово по смыслу</h3>
+<div class="bank">Слова для вставки: old-fashioned · uniform · timetable · relaxed · rules · strict · attend · friends</div>
+<div id="gaps"></div>
+<button class="check" id="gapcheck">Проверить</button>
+<div class="msg" id="gapmsg"></div>
+</div>
+
+<div class="panel" id="p8">
+<h2>Use of English: словообразование</h2>
+<p class="small">Образуйте слово от исходного — как в задании 4 Spotlight on Exams. Нажмите на строку — откроется перевод.</p>
+<table>
+<tr><th>Правило</th><th>Пример</th></tr>
+<tr class="dline"><td>Существительное: -tion, -ment, -ance<div class="tr">educate → education, develop → development</div></td><td>Education is compulsory in many countries.<div class="tr">Образование обязательно во многих странах.</div></td></tr>
+<tr class="dline"><td>Прилагательное: -al, -able, -ous<div class="tr">nation → national, enjoy → enjoyable</div></td><td>It was an enjoyable school year.<div class="tr">Это был приятный школьный год.</div></td></tr>
+<tr class="dline"><td>Наречие: -ly<div class="tr">rare → rarely, usual → usually</div></td><td>Pupils rarely cheat in this school.<div class="tr">Ученики редко списывают в этой школе.</div></td></tr>
+<tr class="dline"><td>Отрицание: un-, in-, dis-<div class="tr">usual → unusual, formal → informal</div></td><td>His behaviour was unusual for a top student.<div class="tr">Его поведение было необычным для отличника.</div></td></tr>
+</table>
+<div class="bank">Образуйте: educate → ___ · national → ___ · childhood → childhood-adj? · vary → ___ · Europe → ___ · protect → ___ · rare → ___ · transport → ___</div>
+<div id="gaps2"></div>
+<button class="check" id="gapcheck2">Проверить</button>
+<div class="msg" id="gapmsg2"></div>
+<div class="hint">💡 Экзаменационная стратегия Word Formation: сначала определите, какая часть речи нужна — посмотрите на слово перед пропуском и на глагол после него. Артикль a/an → нужен noun! После be, seem, look → adjective! Ловушка: need + -ing = пассивное значение (The house needs painting), а need + to do = активное.</div>
+</div>
+
+<div class="panel" id="p9">
+<h2>Speaking: интервью о школе</h2>
+<p class="small">Нажмите 🔊 Listen — диалог прозвучит дважды. Нажмите на реплику — откроется перевод. Это образец для ролевой игры в парах!</p>
+<div id="dialogue2"></div>
+<h3>Фразы интервью о школе</h3>
+<div id="phrases"></div>
+<p class="small"><b>Ролевая игра в парах:</b> один — журналист телепрограммы о школах России, второй — ученик. Журналист задаёт минимум 5 вопросов (When does school start? How do you get to school? Do students wear a uniform? Are there rules in your school? What are your favourite subjects?), ученик отвечает полными фразами. Потом поменяйтесь ролями!</p>
+<div class="step"><b>Бонус — задание Speaking Task 3 (формат ЕГЭ):</b> представьте, что это фото из вашего альбома. Расскажите непрерывно 2 минуты: where and when the photo was taken, what/who is in the photo, what is happening, why you keep it, why you decided to show it to your friend. Начните с фразы: «I&#39;ve chosen photo number…».</div>
+<div class="hint">💡 Экзаменационная стратегия Speaking: говорите непрерывно, не делайте длинных пауз; используйте связки First of all, Also, Finally; в конце добавьте личное мнение (I believe that…). Ловушка: в задании «прямые вопросы» каждый вопрос — отдельная фраза с вопросительным словом, не забывайте косвенное вежливое вступление Could you tell me…? только в диалоге, а не в Task 3!</div>
+</div>
+
+<div class="panel" id="p10">
+<h2>Итоги урока</h2>
+<h3>Теперь я могу…</h3>
+<ul>
+<li> 🏫 рассказать о школьной системе Великобритании и США по-английски;</li>
+<li> 🎧 слушать интервью и выбирать ответ по ключевым словам (формат Listening);</li>
+<li> 🔤 образовывать слова с суффиксами -tion, -al, -ly и отрицаниями un-, in-, dis-;</li>
+<li> 🎤 вести интервью о школе и описывать фотографию непрерывно 2 минуты;</li>
+<li> ✍️ писать неофициальное письмо о своей школе по плану.</li>
+</ul>
+<h3>Рефлексия: школьная доска настроения</h3>
+<p class="small">Нажми на кружок: зелёный — всё понятно, жёлтый — не всё понятно, красный — нужна помощь.</p>
+<div>
+<button class="check" id="r1">🟩 Всё понятно!</button>
+<button class="check" id="r2">🟨 Не всё понятно</button>
+<button class="check" id="r3">🟥 Нужна помощь</button>
+</div>
+<div class="msg" id="rmsg"></div>
+<h3>Домашнее задание</h3>
+<p>📝 Writing (формат Spotlight on Exams): Вы получили письмо от друга по переписке. Он пишет: «…We are doing a school project about education in different countries. Tell me about your school and school life in Russia. What subjects do you enjoy and why? Do you have any school traditions?» Напишите письмо (100–140 слов), соблюдайте правила неофициального письма: обращение, благодарность за письмо, ответы на все три вопроса, надежда на будущий контакт, подпись.</p>
+<p>⭐ Звёздочка: составьте мини-постер «My dream school» — сравните свою школу с школой Winterville из интервью: 5–6 предложений с лексикой модуля (compulsory, comprehensive, extra-curricular…) и словами сравнения (while, whereas, unlike) ⭐</p>
+<p class="small">Молодцы! Education is the most powerful weapon which you can use to change the world! 👏</p>
+</div>
+
+</div>
+<script>
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});
+document.querySelectorAll(".panel").forEach(function(x){x.classList.remove("on")});
+t.classList.add("on");document.getElementById(t.dataset.p).classList.add("on");});});
+
+document.querySelectorAll(".dline").forEach(function(d){d.addEventListener("click",function(){
+var tr=d.querySelector(".tr");if(tr){tr.style.display=tr.style.display==="block"?"none":"block";}});});
+
+function say(w){var u=new SpeechSynthesisUtterance(w);u.lang="en-GB";u.rate=0.9;
+speechSynthesis.speak(u);setTimeout(function(){speechSynthesis.speak(u);},1700);}
+
+var WORDS=[["compulsory","обязательный","Education is compulsory up to 16."],
+["comprehensive","комплексная (школа)","A comprehensive school takes all abilities."],
+["vocational","профессиональный","Vocational courses prepare for a job."],
+["attend","посещать","Pupils must attend all lessons."],
+["cheat","списывать","Never cheat in an exam!"],
+["fail","провалить (экзамен)","He failed his Maths test."],
+["extra-curricular","внеучебный","Extra-curricular activities are great fun."],
+["term","триместр, семестр","The autumn term starts in September."],
+["headmaster","директор школы","The headmaster gave a speech."],
+["co-educational","совместное обучение","A co-educational school has boys and girls."],
+["sixth form","два последних года школы","She studies Maths in the sixth form."],
+["GCSE","экзамен в 16 лет (Британия)","GCSE exams are taken at sixteen."]];
+var wbox=document.getElementById("words");
+WORDS.forEach(function(w){var c=document.createElement("div");c.className="card";
+c.innerHTML="<span class=\"word\">"+w[0]+"</span><button class=\"snd\">🔊</button><div class=\"tr\"><b>"+w[1]+"</b><br><i>"+w[2]+"</i></div>";
+c.querySelector(".snd").addEventListener("click",function(e){e.stopPropagation();say(w[0]);});
+c.addEventListener("click",function(){var tr=c.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+wbox.appendChild(c);});
+
+var PAIRS=[["compulsory","обязательный"],["comprehensive","комплексная школа"],["vocational","профессиональный"],["attend","посещать"],["cheat","списывать"],["term","триместр"],["headmaster","директор школы"],["GCSE","экзамен в 16 лет"]];
+var gEl=document.getElementById("game"),gmsg=document.getElementById("gmsg"),first=null,lock=false,matched=0;
+function buildGame(){gEl.innerHTML="";gmsg.textContent="";first=null;lock=false;matched=0;
+var tiles=[];PAIRS.forEach(function(p,i){tiles.push({t:p[0],id:i});tiles.push({t:p[1],id:i});});
+tiles.sort(function(){return Math.random()-0.5;});
+tiles.forEach(function(tl){var b=document.createElement("div");b.className="tile";b.textContent=tl.t;b.dataset.id=tl.id;
+b.addEventListener("click",function(){pick(b);});gEl.appendChild(b);});}
+function pick(b){if(lock||b.classList.contains("done")||b===first)return;
+b.classList.add("sel");
+if(!first){first=b;return;}
+if(first.dataset.id===b.dataset.id&&first.textContent!==b.textContent){
+first.classList.remove("sel");first.classList.add("done");b.classList.add("done");matched++;first=null;
+if(matched===PAIRS.length){gmsg.textContent="🎉 Отлично! Все 8 пар собраны! Great job!";}
+}else{lock=true;var f=first;first=null;setTimeout(function(){f.classList.remove("sel");b.classList.remove("sel");lock=false;},700);}}
+buildGame();
+document.getElementById("grestart").addEventListener("click",buildGame);
+
+var DLG=[["Interviewer","Today we have Tom Greenwell, fifteen, who changed his school six months ago. Why did you decide to do it?","Сегодня у нас Том Гринвелл, пятнадцати лет, который сменил школу полгода назад. Почему вы так решили?"],
+["Tom","Honestly, my old school was very old-fashioned and it just wasn&#39;t fun. The teachers were really strict, and I didn&#39;t feel I was learning much.","Честно говоря, моя старая школа была очень старомодной, и там было не весело. Учителя были очень строгими, и я не чувствовал, что многому учусь."],
+["Interviewer","How did you find Winterville?","Как вы нашли Винтервилл?"],
+["Tom","My good friend went there. He told me about all the interesting things they did, and he wanted me to change schools too. Finally I asked my parents, and they agreed!","Мой хороший друг учился там. Он рассказывал обо всём интересном, что там происходило, и хотел, чтобы я тоже сменил школу. В итоге я поговорил с родителями, и они согласились!"],
+["Interviewer","What do you like best about your new school?","Что вам больше всего нравится в новой школе?"],
+["Tom","First of all, I don&#39;t have to wear a uniform any more — I love it! But the best thing is that we can choose what we want to study. And we organise our own timetable every day!","Во-первых, мне больше не нужно носить форму — это здорово! Но лучше всего то, что мы можем выбирать, что изучать. И мы сами составляем расписание каждый день!"],
+["Interviewer","Are the lessons different?","Уроки отличаются?"],
+["Tom","Yes, the atmosphere is much more relaxed. We discuss questions in pairs or groups before written tasks. I find my lessons interesting because we learn in active ways.","Да, атмосфера гораздо свободнее. Мы обсуждаем вопросы в парах или группах перед письменными заданиями. Уроки интересны тем, что мы учимся активно."],
+["Interviewer","Do pupils have any rights?","У учеников есть права?"],
+["Tom","Teachers really listen to students. We have school meetings twice a week, and pupils are allowed to help make the rules!","Учителя действительно слушают учеников. У нас школьные собрания дважды в неделю, и ученики могут помогать создавать правила!"],
+["Interviewer","Is there anything you miss?","Есть ли что-то, чего вам не хватает?"],
+["Tom","Only one thing — my old friends. But I make new ones every week!","Только одно — старые друзья. Но я приобретаю новых каждую неделю!"]];
+var dbox=document.getElementById("dialogue");
+DLG.forEach(function(l){var d=document.createElement("div");d.className="dline";
+d.innerHTML="<span class=\"speaker\">"+l[0]+":</span> "+l[1]+"<div class=\"tr\">"+l[2]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+dbox.appendChild(d);});
+var dtext=DLG.map(function(l){return l[0]+" says: "+l[1];}).join(" ");
+var sayBtn=document.createElement("button");sayBtn.className="say";sayBtn.textContent="🔊 Listen";
+sayBtn.addEventListener("click",function(){say(dtext);});
+dbox.parentElement.insertBefore(sayBtn,dbox);
+
+var QUIZ=[["In Tom&#39;s old school…","he didn&#39;t enjoy learning.","he had a lot of fun.","the teachers were excellent."],
+["Tom&#39;s friend…","encouraged him to change schools.","wanted to leave his own school too.","refused to talk to Tom&#39;s parents."],
+["In Winterville Tom loves…","choosing his subjects and timetable.","studying Maths all day.","wearing a new uniform."],
+["Tom finds lessons interesting because…","they learn in active ways.","they use computers a lot.","the breaks are long."],
+["Pupils in Winterville are allowed to…","help make the rules.","tell teachers what to do.","skip school meetings."],
+["The only thing Tom misses is…","his old friends.","the long journey to school.","having lessons outside."]];
+var qbox=document.getElementById("quiz"),qScore=0,qDone=0;
+QUIZ.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";qDone++;
+if(o===right){b.classList.add("ok");qScore++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(qDone===QUIZ.length){document.getElementById("qmsg").textContent="Результат: "+qScore+" из 6. "+(qScore===6?"Превосходно! Excellent!":"Хорошая работа, перечитай интервью ещё раз!");}
+});div.appendChild(b);});qbox.appendChild(div);});
+
+var QUIZ2=[["When does compulsory education start in the UK?","at 5","at 7","at 6"],
+["Which exam do British students take at 16?","GCSE","A-level","SAT"],
+["What are the three UK school terms?","autumn, winter, spring","spring, summer, autumn","winter, spring, fall"],
+["What do American students take for college?","SAT or ACT","GCSE","Eleven-plus"],
+["What is the sixth form?","the last two years before university","the first year of primary school","a sports club"],
+["What is the best mark in the British system?","A","E","C"]];
+var q2box=document.getElementById("quiz2"),q2Score=0,q2Done=0;
+QUIZ2.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";q2Done++;
+if(o===right){b.classList.add("ok");q2Score++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(q2Done===QUIZ2.length){document.getElementById("q2msg").textContent="Результат: "+q2Score+" из 6. "+(q2Score===6?"Блестяще! You know the systems!":"Хорошо, загляните в таблицу ещё раз!");}
+});div.appendChild(b);});q2box.appendChild(div);});
+
+var GAPS=[["My old school was very ___ — nothing changed there for years.","old-fashioned"],
+["I don&#39;t have to wear a ___ any more.","uniform"],
+["We organise our own ___ every day.","timetable"],
+["The atmosphere is much more ___.","relaxed"],
+["Pupils are allowed to help make the ___.","rules"],
+["The teachers were really ___.","strict"],
+["All pupils must ___ lessons on time.","attend"],
+["I miss my old ___.","friends"]];
+var gapbox=document.getElementById("gaps");
+GAPS.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox.appendChild(row);});
+document.getElementById("gapcheck").addEventListener("click",function(){
+var ok=0;var inputs=gapbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg").textContent="Правильно: "+ok+" из "+GAPS.length+(ok===GAPS.length?" — интервью покорено! 🎉":"");});
+
+var GAPS2=[["Education is the best ___ for a young person. (educate)","education"],
+["This is a very ___ problem in our region. (nation)","national"],
+["The park is a place for ___ activities. (vary)","various"],
+["Fruit and vegetables are important for the ___ of a healthy diet. (protect)","protection"],
+["He ___ ever does his homework on time. (rare)","rarely"],
+["Public ___ in our city works well. (transport)","transportation"],
+["It was a very ___ trip around Europe. (Europe)","European"],
+["She remembered her happy ___. (child)","childhood"]];
+var gapbox2=document.getElementById("gaps2");
+GAPS2.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0]+" <input class=\"gap\" data-a=\""+g[1]+"\"> <span class=\"mark\"></span>";
+gapbox2.appendChild(row);});
+document.getElementById("gapcheck2").addEventListener("click",function(){
+var ok=0;var inputs=gapbox2.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg2").textContent="Правильно: "+ok+" из "+GAPS2.length+(ok===GAPS2.length?" — словообразование покорено! 🎉":"");});
+
+var DLG2=[["A","Hello, we&#39;re making a TV program about schools in Russia. Could you tell me about your school?","Здравствуйте, мы делаем телепрограмму о школах России. Расскажите о вашей школе?"],
+["B","Yes, of course. What would you like to know?","Конечно. Что бы вы хотели узнать?"],
+["A","When does school start?","Когда начинается учёба?"],
+["B","School starts at 8 am.","Учёба начинается в 8 утра."],
+["A","And how do you get to school?","А как вы добираетесь в школу?"],
+["B","I go on public transport. It takes 20 minutes.","Я езжу на общественном транспорте. Это занимает 20 минут."],
+["A","Do students wear a uniform?","Ученики носят форму?"],
+["B","No, we can wear what we like, but it must be neat.","Нет, мы носим что хотим, но опрятно."],
+["A","Are there rules in your school?","В вашей школе есть правила?"],
+["B","Yes, of course, but they are not that strict.","Конечно, но не такие строгие."],
+["A","What are your extra-curricular activities?","Какие у вас внеучебные занятия?"],
+["B","We have a drama club, robotics and basketball. Extra-curricular activities are the best part of school!","У нас есть драмкружок, робототехника и баскетбол. Внеучебные занятия — лучшая часть школы!"]];
+var dbox2=document.getElementById("dialogue2");
+DLG2.forEach(function(l){var d=document.createElement("div");d.className="dline";
+d.innerHTML="<span class=\"speaker\">"+l[0]+":</span> "+l[1]+"<div class=\"tr\">"+l[2]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+dbox2.appendChild(d);});
+var dtext2=DLG2.map(function(l){return l[0]+" says: "+l[1];}).join(" ");
+var sayBtn2=document.createElement("button");sayBtn2.className="say";sayBtn2.textContent="🔊 Listen";
+sayBtn2.addEventListener("click",function(){say(dtext2);});
+dbox2.parentElement.insertBefore(sayBtn2,dbox2);
+
+var PH=[["Could you tell me about your school?","Расскажите, пожалуйста, о вашей школе?"],
+["What would you like to know?","Что бы вы хотели узнать?"],
+["When does school start?","Когда начинается учёба?"],
+["How do you get to school?","Как вы добираетесь в школу?"],
+["Do students wear a uniform?","Ученики носят форму?"],
+["Are there rules in your school?","В школе есть правила?"],
+["What are your extra-curricular activities?","Какие у вас внеучебные занятия?"],
+["What subjects do you enjoy and why?","Какие предметы нравятся и почему?"],
+["Education is compulsory up to…","Образование обязательно до…"],
+["Thank you very much for the interview!","Большое спасибо за интервью!"]];
+var phbox=document.getElementById("phrases");
+PH.forEach(function(p){var d=document.createElement("div");d.className="dline";d.innerHTML="<b>"+p[0]+"</b><div class=\"tr\">"+p[1]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+phbox.appendChild(d);});
+
+var msgs=["Ты готов к экзамену как настоящий профессионал! 🎓","Ещё чуть-чуть — и все разделы покорены! 🎓","Спроси учителя — и всё получится! 🎓"];
+document.getElementById("r1").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[0];});
+document.getElementById("r2").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[1];});
+document.getElementById("r3").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[2];});
+</script>
+</body>
+</html>
