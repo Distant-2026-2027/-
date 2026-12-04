@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Английский язык, 9 класс — Maps, Symbols &amp; Road Signs</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Arial,sans-serif;background:#eef3f6;color:#263440;line-height:1.55;font-size:16px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#1f5f8b,#2a89b5 60%,#5fc2c0);color:#fff;border-radius:16px;padding:22px 24px;margin-bottom:14px;box-shadow:0 3px 10px rgba(31,95,139,.3)}
+header h1{font-size:25px;margin-bottom:6px}
+.meta{font-size:13px;opacity:.95}
+.badge{display:inline-block;background:#e3f2f5;color:#1f5f8b;font-weight:700;border-radius:20px;padding:4px 14px;font-size:13px;margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{border:none;background:#d3e2ec;color:#1f5f8b;padding:8px 13px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:600}
+.tab.on{background:#1f5f8b;color:#fff}
+.panel{display:none;background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 2px 8px rgba(31,95,139,.12)}
+.panel.on{display:block}
+.panel h2{color:#1f5f8b;font-size:20px;margin-bottom:10px}
+.panel h3{color:#2a89b5;font-size:16px;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+th,td{border:1px solid #cfdde6;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#e3f2f5;color:#1f5f8b}
+.card{background:#f7fafc;border:2px solid #d8e8f0;border-radius:11px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.word{font-weight:700;color:#1f5f8b;font-size:18px}
+.snd{background:#ffd54f;border:none;border-radius:7px;padding:3px 10px;cursor:pointer;font-size:15px;margin-left:8px}
+.tr{display:none;color:#2a89b5;margin-top:5px;font-size:14px}
+.hint{background:#fff7d6;border-left:4px solid #d09500;padding:9px 13px;border-radius:0 9px 9px 0;margin:10px 0;font-size:14px}
+.dline{background:#f7fafc;border:2px solid #d8e8f0;border-radius:10px;padding:9px 13px;margin:6px 0;cursor:pointer;font-size:15px}
+.speaker{font-weight:700;color:#b3542f}
+.emo{font-size:24px;margin-right:6px}
+.quiz{margin:9px 0}
+.qbtn{display:block;width:100%;text-align:left;background:#f7fafc;border:2px solid #cfdde6;border-radius:9px;padding:8px 12px;margin:5px 0;cursor:pointer;font-size:15px}
+.qbtn.ok{background:#d9f2d9;border-color:#4caf50}
+.qbtn.bad{background:#fde0dc;border-color:#e57373}
+.tile{display:inline-block;background:#e3f2f5;border:2px solid #8fc2d8;border-radius:9px;padding:9px 12px;margin:4px;cursor:pointer;font-size:15px;font-weight:700;min-width:110px;text-align:center;color:#1f5f8b}
+.tile.sel{background:#ffd54f;border-color:#d09500}
+.tile.done{background:#d9f2d9;border-color:#4caf50;cursor:default;opacity:.8}
+.gap{width:150px;border:1px solid #8fc2d8;border-radius:7px;padding:5px 8px;font-size:14px;margin:4px}
+.check{background:#1f5f8b;color:#fff;border:none;border-radius:9px;padding:9px 18px;cursor:pointer;font-size:15px;font-weight:700;margin-top:8px}
+.mark{font-weight:700;margin-left:6px}
+.msg{color:#2e7d32;font-weight:700;margin-top:8px;font-size:15px}
+ul{margin:6px 0 6px 22px}
+li{margin:4px 0}
+.small{font-size:13px;color:#5a7391}
+.bank{background:#fff7d6;border:1px dashed #d0a600;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:15px;font-weight:600}
+.model{background:#f7fafc;border:2px solid #8fc2d8;border-radius:12px;padding:13px 15px;margin:11px 0}
+.model h3{margin:0 0 4px}
+.say{background:#ffd54f;border:none;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:14px;font-weight:700;color:#1f5f8b;margin-top:6px}
+.fact{background:#e3f2f5;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:14px;color:#1f5f8b}
+.quote{background:#e3f2f5;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px;font-style:italic;color:#1f5f8b}
+.sit{background:#eaf6f8;border:2px solid #a8d8d8;border-radius:10px;padding:9px 13px;margin:6px 0;font-size:15px}
+.role{background:#f7fafc;border:2px solid #8fc2d8;border-radius:10px;padding:9px 13px;margin:6px 0;font-size:15px}
+.teacher{margin-top:16px;padding-top:12px;border-top:2px solid #cfdde6;font-size:14px;color:#4a6076;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>🗺 Английский язык • 9 класс</h1>
+<div style="font-size:20px;font-weight:600">Maps, Symbols &amp; Road Signs: как не потеряться в городе</div>
+<div class="meta">Spotlight 9 • Module 6 «Town &amp; Community» • Unit 6b «Maps, Symbols &amp; Road Signs» (стр. 94–95) • ФГОС ООО и ФРП</div>
+<div class="badge">⏱ 40 минут • урок-практикум</div>
+</header>
+
+<div class="tabs">
+<button class="tab on" data-p="p1">Цели и задачи</button>
+<button class="tab" data-p="p2">Ход урока</button>
+<button class="tab" data-p="p3">Разминка</button>
+<button class="tab" data-p="p4">Новые слова</button>
+<button class="tab" data-p="p5">Игра: пары</button>
+<button class="tab" data-p="p6">Диалог: я потерялся</button>
+<button class="tab" data-p="p7">Маршрут: предлоги и глаголы</button>
+<button class="tab" data-p="p8">Знаки и места города</button>
+<button class="tab" data-p="p9">Ролевая игра: экскурсия</button>
+<button class="tab" data-p="p10">Итоги</button>
+</div>
+
+<div class="panel on" id="p1">
+<h2>Цели и задачи урока</h2>
+<h3>Цель</h3>
+<p>Научиться ориентироваться в городе по-английски: называть дорожные знаки и городские объекты, спрашивать дорогу, объяснять маршрут и помогать заблудившемуся — то есть решать проблему потерянного пути.</p>
+<h3>Задачи</h3>
+<ul>
+<li><b>Обучающие:</b> ввести лексику модуля 6b (traffic lights, zebra crossing, pavement, junction, roundabout, bus lane, cycle lane, car park, parking meter, town hall, tourist information office, passerby, rubbish bin, nature reserve); отработать речевые формулы вопроса и объяснения дороги (Turn left…, Go straight ahead until…, It&#39;s opposite…, Is it a long way from here?); учить реагировать на реплики (Could you repeat that, please? — Go ahead!).</li>
+<li><b>Развивающие:</b> развивать умения диалогической речи (комбинированный диалог), аудирования с выборочным пониманием, поискового чтения и языковой догадки.</li>
+<li><b>Воспитательные:</b> воспитывать готовность помочь человеку в трудной ситуации, культуру общения с прохожими и интерес к своему городу.</li>
+</ul>
+<h3>Планируемые результаты</h3>
+<table>
+<tr><th>Предметные</th><th>Метапредметные</th><th>Личностные</th></tr>
+<tr><td>Называет знаки и объекты города; спрашивает дорогу и объясняет маршрут с предлогами движения; ведёт диалог с заблудившимся до решения проблемы</td><td>Читает карту и знаки как источник информации, строит пошаговый маршрут, проверяет понимание репликами-клише</td><td>Проявляет готовность помочь и уважение к чужой культуре общения в городе</td></tr>
+</table>
+<p class="small"><b>Оборудование:</b> компьютер/телефон с браузером, проектор (по возможности), учебник Spotlight 9 (стр. 94–95).</p>
+<div class="quote">«Lost is not lost until you give up» — «Заблудившийся не потерян, пока не сдаётся». В этом уроке вы всегда найдёте дорогу!</div>
+<div class="teacher">Учитель иностранного языка (английский) Марина Сергеевна К.<br>ГБОУ ХО «Подо-Калиновская школа Алешкинского района»</div>
+</div>
+
+<div class="panel" id="p2">
+<h2>Ход урока</h2>
+<table>
+<tr><th>Этап</th><th>Время</th><th>Деятельность учителя</th><th>Деятельность учеников</th></tr>
+<tr><td>Организационный момент</td><td>2 мин</td><td>Приветствует, объявляет тему и план</td><td>Приветствуют, включаются в работу</td></tr>
+<tr><td>Речевая разминка</td><td>3 мин</td><td>Задаёт вопросы по вкладке «Разминка»</td><td>Отвечают цепочкой с опорами</td></tr>
+<tr><td>Введение новой лексики</td><td>7 мин</td><td>Открывает вкладку «Новые слова», слушает произношение</td><td>Слушают, повторяют хором и индивидуально</td></tr>
+<tr><td>Лексическая игра</td><td>5 мин</td><td>Организует игру «Пары»</td><td>Играют индивидуально или в парах</td></tr>
+<tr><td>Диалог «Я потерялся»</td><td>8 мин</td><td>Прогнозирует содержание, читает диалог с озвучкой</td><td>Прогнозируют, читают, викторина</td></tr>
+<tr><td>Маршрут: предлоги и глаголы движения</td><td>6 мин</td><td>Разбирает формулы маршрута из учебника</td><td>Вставляют слова, строят маршруты</td></tr>
+<tr><td>Знаки и места города</td><td>4 мин</td><td>Организует соотнесение знаков и правил</td><td>Соотносят знак и запрет/разрешение</td></tr>
+<tr><td>Ролевая игра: экскурсия для туриста</td><td>3 мин</td><td>Читает образец диалога</td><td>Разыгрывают ситуации в парах</td></tr>
+<tr><td>Рефлексия и домашнее задание</td><td>2 мин</td><td>Проводит рефлексию, объясняет домашку</td><td>Оценивают работу, записывают задание</td></tr>
+</table>
+<p class="small"><b>Если урок 45 минут:</b> добавьте игру «Слепой маршрут» — один ученик объясняет дорогу от школы до магазина, второй рисует маршрут по инструкции, потом сравните карты — или мини-проект «Знаки нашей улицы».</p>
+</div>
+
+<div class="panel" id="p3">
+<h2>Разминка — 4 вопроса цепочкой</h2>
+<p class="small">Нажмите на вопрос — откроется перевод и опора. Отвечайте по цепочке.</p>
+<div class="dline"><span class="emo">🧭</span>1. Have you ever lost your way in a city?<div class="tr">Случалось ли вам заблудиться в городе? (Опора: Yes, once I got lost… but I asked a passerby for directions.)</div></div>
+<div class="dline"><span class="emo">🤝</span>2. Have you ever helped a tourist find a place?<div class="tr">Помогали ли вы туристу найти место? (Опора: Yes, I showed him the way to the bus stop.)</div></div>
+<div class="dline"><span class="emo">🚦</span>3. What road signs do you see on the way to school?<div class="tr">Какие дорожные знаки вы видите по дороге в школу? (Опора: I see a zebra crossing, traffic lights and a bus lane sign.)</div></div>
+<div class="dline"><span class="emo">📱</span>4. Maps or apps: how do you find your way?<div class="tr">Карты или приложения: как вы ищете дорогу? (Опора: I usually use a map app, but paper maps work without the Internet.)</div></div>
+</div>
+
+<div class="panel" id="p4">
+<h2>Новые слова — 12 карточек со звучкой</h2>
+<p class="small">Нажмите кнопку 🔊 — слово прозвучит дважды. Нажмите на карточку — откроются перевод и пример.</p>
+<div id="words"></div>
+<div class="hint">💡 Полезные словосочетания модуля: go straight ahead — идите прямо; take the second turning on the right — поверните во второй поворот направо; just across the road — прямо через дорогу; a five-minute walk away — в пяти минутах ходьбы; tourist information office — справочное бюро для туристов; park and ride — перехватывающая стоянка.</div>
+</div>
+
+<div class="panel" id="p5">
+<h2>Игра: собери пары</h2>
+<p class="small">Откройте две плитки: слово и его перевод. Совпали — станут зелёными. Все 8 пар — победа!</p>
+<div id="game"></div>
+<div class="msg" id="gmsg"></div>
+<button class="check" id="grestart">Начать заново</button>
+</div>
+
+<div class="panel" id="p6">
+<h2>Диалог: I&#39;m lost — can you help me?</h2>
+<p class="small">Нажмите 🔊 Listen — диалог прозвучит дважды. Нажмите на реплику — откроется перевод. Сначала спрогнозируйте: о чём попросит турист?</p>
+<div id="dialogue"></div>
+<div class="fact">💡 Ключевые фразы из учебника: I&#39;m lost — can you help me? — Я потерялся, не поможете ли?; Is it a long way from here? — Это далеко отсюда?; Could you repeat that, please? — Повторите, пожалуйста.; Go ahead — давай, продолжай. Диалог из учебника проверяет маршрут до ресторана Marco&#39;s: «Turn right and go to a car park, the restaurant is opposite it».</div>
+<h3>Проверь себя: вопросы по диалогу</h3>
+<div id="quiz"></div>
+<div class="msg" id="qmsg"></div>
+<h3>Вставь слово по смыслу</h3>
+<div class="bank">Слова для вставки: lost · passerby · pavement · zebra crossing · junction · roundabout · traffic lights · directions</div>
+<div id="gaps"></div>
+<button class="check" id="gapcheck">Проверить</button>
+<div class="msg" id="gapmsg"></div>
+</div>
+
+<div class="panel" id="p7">
+<h2>Маршрут: глаголы и предлоги движения</h2>
+<p class="small">Нажмите на строку — откроется перевод. Это готовая формула любого маршрута!</p>
+<table>
+<tr><th>Формула</th><th>Пример из учебника</th></tr>
+<tr class="dline"><td>Go straight ahead until…<div class="tr">Идите прямо до…</div></td><td>Go straight ahead until you get to the traffic lights.<div class="tr">Идите прямо до светофора.</div></td></tr>
+<tr class="dline"><td>Take the (first/second) turning on the right/left<div class="tr">Поверните в (первый/второй) поворот направо/налево</div></td><td>Go past the bookshop, then take the second turning on the right into Apple Street.<div class="tr">Пройдите мимо книжного, потом во второй поворот направо на Эппл-стрит.</div></td></tr>
+<tr class="dline"><td>Go round the roundabout and take the (third) exit<div class="tr">Обойдите кольцо и выезжайте по (третьему) выезду</div></td><td>Go round the roundabout and take the third exit.<div class="tr">Обойдите кольцевую и возьмите третий выезд.</div></td></tr>
+<tr class="dline"><td>Cross at the zebra crossing<div class="tr">Переходите по «зебре»</div></td><td>Cross at the zebra crossing and then turn left down Eaton Road.<div class="tr">Перейдите по зебре и поверните налево на Итон-роуд.</div></td></tr>
+<tr class="dline"><td>It&#39;s on the left, opposite…<div class="tr">Оно слева, напротив…</div></td><td>The hospital is on the left, just opposite the shop.<div class="tr">Больница слева, прямо напротив магазина.</div></td></tr>
+</table>
+<div class="bank">Формы для вставки: ahead · turning · exit · crossing · opposite · pavement · roundabout · lane</div>
+<div id="gaps2"></div>
+<button class="check" id="gapcheck2">Проверить</button>
+<div class="msg" id="gapmsg2"></div>
+<div class="hint">💡 Памятка: on foot / in the street; walk on the pavement, not on the road — ходите по тротуару, а не по дороге. Ловушка 1: until — это «до» (пока не дойдёте), не «до»-расстояния. Ловушка 2: opposite — «напротив», а in front of — «перед» (ближе к наблюдателю). Согласие водителя: You mustn&#39;t drive in the bus lane — it&#39;s for buses only!</div>
+</div>
+
+<div class="panel" id="p8">
+<h2>Знаки и места города: что разрешено</h2>
+<p class="small">Нажмите на строку — откроется перевод. Мини-дискуссия: какой знак вы видели сегодня?</p>
+<table>
+<tr><th>Знак / место</th><th>Что означает</th></tr>
+<tr class="dline"><td>Zebra crossing<div class="tr">«Зебра» — наземный переход</div></td><td>Let&#39;s cross the road here — it&#39;s safer.<div class="tr">Пересекайте дорогу здесь — так безопаснее.</div></td></tr>
+<tr class="dline"><td>Traffic lights (red)<div class="tr">Светофор (красный)</div></td><td>Stop! You must wait for the green light.<div class="tr">Стоп! Дождитесь зелёного света.</div></td></tr>
+<tr class="dline"><td>Bus lane<div class="tr">Автобусная полоса</div></td><td>You mustn&#39;t drive in the bus lane.<div class="tr">Нельзя ехать по автобусной полосе.</div></td></tr>
+<tr class="dline"><td>Cycle lane<div class="tr">Велосипедная дорожка</div></td><td>It&#39;s for bikes only — cars must keep out.<div class="tr">Только для велосипедов — машинам въезд запрещён.</div></td></tr>
+<tr class="dline"><td>Parking meter / car park<div class="tr">Паркомат / стоянка</div></td><td>Is there any room in the car park?<div class="tr">Есть ли место на стоянке?</div></td></tr>
+<tr class="dline"><td>Town hall<div class="tr">Здание муниципалитета</div></td><td>The town hall organises life in the community.<div class="tr">Мэрия организует жизнь города.</div></td></tr>
+</table>
+<h3>Собери совет по теме</h3>
+<div class="bank">Окончания: and you won&#39;t get lost. · before you cross the road. · if the street looks unfamiliar. · — it&#39;s safer for everyone.</div>
+<div id="match"></div>
+<button class="check" id="mcheck">Проверить</button>
+<div class="msg" id="mmsg"></div>
+<div class="hint">💡 Формула помощи: «If you are lost, you should…». Пример: If you are lost, you should ask a passerby or go to the tourist information office — and you won&#39;t get lost again!</div>
+</div>
+
+<div class="panel" id="p9">
+<h2>Ролевая игра: маршрут для туриста</h2>
+<p class="small">Выберите ситуацию и разыграйте её в парах: турист должен понять маршрут с первого раза — проверьте понимание фразой Could you repeat that, please?</p>
+<div class="role"><b>Ситуация 1 — Заблудившийся турист.</b> Иностранец ищет ближайшую аптеку (chemist&#39;s). Он потерялся у книжного магазина. Объясните маршрут: аптека через дорогу, направо, потом до светофора.</div>
+<div class="role"><b>Ситуация 2 — Дорога на вокзал.</b> Гость города спрашивает, как добраться до автовокзала. Посоветуйте обратиться в tourist information office — или объясните сами: автобус № 5 от станции.</div>
+<div class="role"><b>Ситуация 3 — Куда пойти в городе?</b> Турист хочет осмотреть достопримечательности (go sightseeing). Рекомендуйте: ратуша, парк, заповедник за городом — и подскажите, где остановиться (stay at a hotel).</div>
+<h3>Фразы навигации</h3>
+<div id="phrases"></div>
+<p class="small"><b>Ролевая игра в парах:</b> один — заблудившийся турист, второй — местный житель или сотрудник справочного бюро. Задайте вопросы (Is it a long way from here?), получите маршрут с минимум 3 формулами движения и повторите его вслух (So, I turn right, then…). Потом поменяйтесь ролями!</p>
+<div class="hint">💡 В диалоге помощи не забудьте: вежливое начало Excuse me, could you help me?; уточнение Could you repeat that, please?; благодарность Thank you very much! И решение проблемы в конце — вы нашли дорогу!</div>
+</div>
+
+<div class="panel" id="p10">
+<h2>Итоги урока</h2>
+<h3>Теперь я могу…</h3>
+<ul>
+<li> 🗺 назвать знаки и места города по-английски: traffic lights, zebra crossing, roundabout, town hall;</li>
+<li> 🙋 спросить дорогу: I&#39;m lost — can you help me? Is it a long way from here?</li>
+<li> ➡️ объяснить маршрут: Go straight ahead until…, take the second turning on the right;</li>
+<li> 🤝 помочь заблудившемуся — и вежливо завершить разговор.</li>
+</ul>
+<h3>Рефлексия: мой маршрут урока</h3>
+<p class="small">Нажми на кружок: зелёный — всё понятно, жёлтый — не всё понятно, красный — нужна помощь.</p>
+<div>
+<button class="check" id="r1">🟩 Всё понятно!</button>
+<button class="check" id="r2">🟨 Не всё понятно</button>
+<button class="check" id="r3">🟥 Нужна помощь</button>
+</div>
+<div class="msg" id="rmsg"></div>
+<h3>Домашнее задание</h3>
+<p>📝 Напишите мини-эссе «My route to school» (80–100 слов): какие места и знаки вы встречаете по дороге, повороты и ориентиры (go straight ahead, take the first turning on the left, the school is opposite…), и что бы вы посоветовали туристу в вашем городе.</p>
+<p>⭐ Звёздочка: нарисуйте упрощённую карту своей улицы с 5–6 объектами и подпишите их по-английски (library, chemist&#39;s, car park, junction…) — а на следующем уроке объясните маршрут по своей карте напарнику ⭐</p>
+<p class="small">Молодцы! Every city speaks to those who know its road signs! 👏</p>
+</div>
+
+</div>
+<script>
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});
+document.querySelectorAll(".panel").forEach(function(x){x.classList.remove("on")});
+t.classList.add("on");document.getElementById(t.dataset.p).classList.add("on");});});
+
+document.querySelectorAll(".dline").forEach(function(d){d.addEventListener("click",function(){
+var tr=d.querySelector(".tr");if(tr){tr.style.display=tr.style.display==="block"?"none":"block";}});});
+
+function say(w){var u=new SpeechSynthesisUtterance(w);u.lang="en-GB";u.rate=0.9;
+speechSynthesis.speak(u);setTimeout(function(){speechSynthesis.speak(u);},1700);}
+
+var WORDS=[["traffic lights","светофор","Stop! The traffic lights are red."],
+["zebra crossing","наземный переход, «зебра»","Let&#39;s cross at the zebra crossing."],
+["pavement","тротуар","Walk on the pavement, not on the road."],
+["junction","перекрёсток","Two roads meet at a junction."],
+["roundabout","кольцевая развязка","Go round the roundabout and take the third exit."],
+["bus lane","автобусная полоса","You mustn&#39;t drive in the bus lane."],
+["cycle lane","велосипедная дорожка","This cycle lane is for bikes only."],
+["car park","стоянка","Is there any room in the car park?"],
+["passerby","прохожий","I asked a passerby for directions."],
+["town hall","здание муниципалитета","The town hall is opposite the square."],
+["nature reserve","заповедник","The nature reserve is far from the city."],
+["directions","указания, как дойти","Could you give me directions, please?"]];
+var wbox=document.getElementById("words");
+WORDS.forEach(function(w){var c=document.createElement("div");c.className="card";
+c.innerHTML="<span class=\"word\">"+w[0]+"</span><button class=\"snd\">🔊</button><div class=\"tr\"><b>"+w[1]+"</b><br><i>"+w[2]+"</i></div>";
+c.querySelector(".snd").addEventListener("click",function(e){e.stopPropagation();say(w[0]);});
+c.addEventListener("click",function(){var tr=c.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+wbox.appendChild(c);});
+
+var PAIRS=[["traffic lights","светофор"],["zebra crossing","«зебра»"],["pavement","тротуар"],["junction","перекрёсток"],["roundabout","кольцевая развязка"],["car park","стоянка"],["passerby","прохожий"],["directions","указания, как дойти"]];
+var gEl=document.getElementById("game"),gmsg=document.getElementById("gmsg"),first=null,lock=false,matched=0;
+function buildGame(){gEl.innerHTML="";gmsg.textContent="";first=null;lock=false;matched=0;
+var tiles=[];PAIRS.forEach(function(p,i){tiles.push({t:p[0],id:i});tiles.push({t:p[1],id:i});});
+tiles.sort(function(){return Math.random()-0.5;});
+tiles.forEach(function(tl){var b=document.createElement("div");b.className="tile";b.textContent=tl.t;b.dataset.id=tl.id;
+b.addEventListener("click",function(){pick(b);});gEl.appendChild(b);});}
+function pick(b){if(lock||b.classList.contains("done")||b===first)return;
+b.classList.add("sel");
+if(!first){first=b;return;}
+if(first.dataset.id===b.dataset.id&&first.textContent!==b.textContent){
+first.classList.remove("sel");first.classList.add("done");b.classList.add("done");matched++;first=null;
+if(matched===PAIRS.length){gmsg.textContent="🎉 Отлично! Все 8 пар собраны! Great job!";}
+}else{lock=true;var f=first;first=null;setTimeout(function(){f.classList.remove("sel");b.classList.remove("sel");lock=false;},700);}}
+buildGame();
+document.getElementById("grestart").addEventListener("click",buildGame);
+
+var DLG=[["Tourist","Excuse me, I&#39;m afraid I&#39;m lost. Can you help me?","Извините, кажется, я потерялся. Не поможете мне?"],
+["Local","Of course! Where do you want to go?","Конечно! Куда вы хотите попасть?"],
+["Tourist","I&#39;m looking for Marco&#39;s Restaurant. Is it a long way from here?","Я ищу ресторан Марко. Это далеко отсюда?"],
+["Local","No, it&#39;s just a five-minute walk away. Go straight ahead until you get to the traffic lights.","Нет, это в пяти минутах ходьбы. Идите прямо до светофора."],
+["Tourist","Sorry, could you repeat that, please?","Извините, не могли бы вы повторить?"],
+["Local","Sure. Turn right and go to the car park. Marco&#39;s Restaurant is opposite it.","Конечно. Поверните направо и идите до стоянки. Ресторан Марко — напротив неё."],
+["Tourist","Opposite the car park — got it! And is there a good café around here too?","Напротив стоянки — понял! А поблизости есть хорошее кафе?"],
+["Local","Yes, there&#39;s one just across the road. But for more places, ask at the tourist information office — it&#39;s next to the town hall.","Да, прямо через дорогу. А для остальных мест спросите в справочном бюро для туристов — оно рядом с мэрией."],
+["Tourist","Thank you very much! You&#39;ve been really helpful.","Большое спасибо! Вы мне очень помогли."],
+["Local","You&#39;re welcome. Go ahead — and enjoy your stay!","Пожалуйста. Идите — и приятного пребывания!"]];
+var dbox=document.getElementById("dialogue");
+DLG.forEach(function(l){var d=document.createElement("div");d.className="dline";
+d.innerHTML="<span class=\"speaker\">"+l[0]+":</span> "+l[1]+"<div class=\"tr\">"+l[2]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+dbox.appendChild(d);});
+var dtext=DLG.map(function(l){return l[0]+" says: "+l[1];}).join(" ");
+var sayBtn=document.createElement("button");sayBtn.className="say";sayBtn.textContent="🔊 Listen";
+sayBtn.addEventListener("click",function(){say(dtext);});
+dbox.parentElement.insertBefore(sayBtn,dbox);
+
+var QUIZ=[["What is the tourist looking for?","Marco&#39;s Restaurant","the town hall","a nature reserve"],
+["How long does it take to walk there?","about five minutes","about an hour","two hours"],
+["Where is the restaurant?","opposite the car park","behind the town hall","across the roundabout"],
+["What does the tourist say to check the information?","Could you repeat that, please?","What have I done now?","Is there any room?"],
+["Where can the tourist find more places?","the tourist information office","the bus lane","the rubbish bin"]];
+var qbox=document.getElementById("quiz"),qScore=0,qDone=0;
+QUIZ.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";qDone++;
+if(o===right){b.classList.add("ok");qScore++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(qDone===QUIZ.length){document.getElementById("qmsg").textContent="Результат: "+qScore+" из 5. "+(qScore===5?"Превосходно! Excellent!":"Хорошая работа, перечитай диалог ещё раз!");}
+});div.appendChild(b);});qbox.appendChild(div);});
+
+var GAPS=[["I&#39;m afraid I&#39;m ___ — can you help me?","lost"],
+["I asked a ___ for directions.","passerby"],
+["Walk on the ___, not on the road.","pavement"],
+["Let&#39;s cross at the ___ — it&#39;s safer.","zebra crossing"],
+["Two roads meet at a ___.","junction"],
+["Go round the ___ and take the third exit.","roundabout"],
+["Stop! The traffic ___ are red.","lights"],
+["Could you give me ___ , please?","directions"]];
+var gapbox=document.getElementById("gaps");
+GAPS.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox.appendChild(row);});
+document.getElementById("gapcheck").addEventListener("click",function(){
+var ok=0;var inputs=gapbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg").textContent="Правильно: "+ok+" из "+GAPS.length+(ok===GAPS.length?" — превосходно! 🎉":"");});
+
+var GAPS2=[["Go straight ___ until you get to the traffic lights.","ahead"],
+["Go past the bookshop, then take the second ___ on the right.","turning"],
+["Go round the roundabout and take the third ___.","exit"],
+["Cross at the zebra ___ and then turn left.","crossing"],
+["The hospital is on the left, just ___ the shop.","opposite"],
+["You mustn&#39;t drive in the bus ___.","lane"],
+["Is there any room in the car ___?","park"],
+["Walk on the pavement, not on the ___.","road"]];
+var gapbox2=document.getElementById("gaps2");
+GAPS2.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox2.appendChild(row);});
+document.getElementById("gapcheck2").addEventListener("click",function(){
+var ok=0;var inputs=gapbox2.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg2").textContent="Правильно: "+ok+" из "+GAPS2.length+(ok===GAPS2.length?" — маршрут покорён! 🎉":"");});
+
+var MATCH=[["Walk on the pavement","and you won&#39;t get lost."],
+["Stop at the traffic lights","before you cross the road."],
+["Ask a passerby or a tourist information office","if the street looks unfamiliar."],
+["Cross at the zebra crossing","— it&#39;s safer for everyone."]];
+var mbox=document.getElementById("match");
+MATCH.forEach(function(m,ix){var row=document.createElement("div");
+row.innerHTML="<b>"+(ix+1)+".</b> "+m[0]+" — <input class=\"gap\" style=\"width:300px\" data-a=\""+m[1]+"\"> <span class=\"mark\"></span>";
+mbox.appendChild(row);});
+document.getElementById("mcheck").addEventListener("click",function(){
+var ok=0;var inputs=mbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a.toLowerCase()){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("mmsg").textContent="Правильно: "+ok+" из "+MATCH.length+(ok===MATCH.length?" — навигатор года! 🎉":"");});
+
+var PH=[["Excuse me, I&#39;m afraid I&#39;m lost.","Извините, кажется, я потерялся."],
+["Can you help me, please?","Не поможете мне, пожалуйста?"],
+["Is it a long way from here?","Это далеко отсюда?"],
+["No, it&#39;s just a five-minute walk away.","Нет, это в пяти минутах ходьбы."],
+["Go straight ahead until…","Идите прямо до…"],
+["Take the second turning on the right.","Поверните во второй поворот направо."],
+["It&#39;s opposite the car park.","Это напротив стоянки."],
+["Could you repeat that, please?","Повторите, пожалуйста."],
+["Thank you very much!","Большое спасибо!"],
+["Go ahead — and enjoy your stay!","Идите — и приятного пребывания!"]];
+var phbox=document.getElementById("phrases");
+PH.forEach(function(p){var d=document.createElement("div");d.className="dline";d.innerHTML="<b>"+p[0]+"</b><div class=\"tr\">"+p[1]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+phbox.appendChild(d);});
+
+var msgs=["Ты настоящий навигатор города! 🗺","Ещё чуть-чуть — и маршрут построен! 🗺","Спроси учителя — и всё получится! 🗺"];
+document.getElementById("r1").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[0];});
+document.getElementById("r2").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[1];});
+document.getElementById("r3").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[2];});
+</script>
+</body>
+</html>
