@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Английский язык, 3 класс — In my lunch box!</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Arial,sans-serif;background:#fff8e6;color:#4d3a12;line-height:1.55;font-size:17px}
+.wrap{max-width:880px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#d17a00,#f0a520 60%,#ffd478);color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:14px;box-shadow:0 3px 10px rgba(209,122,0,.3)}
+header h1{font-size:26px;margin-bottom:6px}
+.meta{font-size:14px;opacity:.95}
+.badge{display:inline-block;background:#fff3d9;color:#b36a00;font-weight:700;border-radius:20px;padding:4px 14px;font-size:14px;margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{border:none;background:#f5e6c8;color:#b36a00;padding:9px 14px;border-radius:11px;cursor:pointer;font-size:15px;font-weight:700}
+.tab.on{background:#d17a00;color:#fff}
+.panel{display:none;background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 2px 8px rgba(209,122,0,.12)}
+.panel.on{display:block}
+.panel h2{color:#d17a00;font-size:22px;margin-bottom:10px}
+.panel h3{color:#e8960f;font-size:18px;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:16px}
+th,td{border:1px solid #f0e0be;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#fff3d9;color:#b36a00}
+.card{background:#fffcf4;border:2px solid #f5e6c8;border-radius:13px;padding:11px 13px;margin:9px 0;cursor:pointer}
+.word{font-weight:700;color:#b36a00;font-size:21px}
+.snd{background:#ffd54f;border:none;border-radius:9px;padding:4px 12px;cursor:pointer;font-size:17px;margin-left:8px}
+.tr{display:none;color:#e8960f;margin-top:6px;font-size:15px}
+.hint{background:#fff7d6;border-left:4px solid #d09500;padding:10px 13px;border-radius:0 11px 11px 0;margin:10px 0;font-size:15px}
+.dline{background:#fffcf4;border:2px solid #f5e6c8;border-radius:12px;padding:10px 13px;margin:7px 0;cursor:pointer;font-size:18px}
+.speaker{font-weight:700;color:#c75000}
+.emo{font-size:26px;margin-right:6px}
+.quiz{margin:10px 0}
+.qbtn{display:block;width:100%;text-align:left;background:#fffcf4;border:2px solid #f0e0be;border-radius:11px;padding:9px 13px;margin:6px 0;cursor:pointer;font-size:16px}
+.qbtn.ok{background:#d9f2d9;border-color:#4caf50}
+.qbtn.bad{background:#fde0dc;border-color:#e57373}
+.tile{display:inline-block;background:#fff3d9;border:2px solid #e8c07a;border-radius:11px;padding:10px 13px;margin:5px;cursor:pointer;font-size:17px;font-weight:700;min-width:110px;text-align:center;color:#b36a00}
+.tile.sel{background:#ffd54f;border-color:#d09500}
+.tile.done{background:#d9f2d9;border-color:#4caf50;cursor:default;opacity:.85}
+.gap{width:150px;border:1px solid #e8c07a;border-radius:8px;padding:6px 9px;font-size:16px;margin:4px}
+.check{background:#d17a00;color:#fff;border:none;border-radius:11px;padding:10px 20px;cursor:pointer;font-size:16px;font-weight:700;margin-top:8px}
+.mark{font-weight:700;margin-left:6px}
+.msg{color:#2e7d32;font-weight:700;margin-top:8px;font-size:16px}
+ul{margin:6px 0 6px 24px}
+li{margin:5px 0}
+.small{font-size:14px;color:#8a734a}
+.say{background:#ffd54f;border:none;border-radius:9px;padding:6px 14px;cursor:pointer;font-size:16px;font-weight:700;color:#b36a00;margin-top:6px}
+.fact{background:#fff3d9;border-radius:12px;padding:9px 13px;margin-top:8px;font-size:15px;color:#b36a00}
+.quote{background:#fff3d9;border-radius:12px;padding:11px 14px;margin:10px 0;font-size:16px;font-style:italic;color:#b36a00}
+.song{background:#fdeffd;border:2px solid #f0c4ec;border-radius:12px;padding:11px 14px;margin:9px 0;font-size:18px}
+.teacher{margin-top:18px;padding-top:12px;border-top:2px solid #f0e0be;font-size:15px;color:#6b5527;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>🥪 Английский язык • 3 класс</h1>
+<div style="font-size:22px;font-weight:700">In my lunch box! — что в твоём ланчбоксе?</div>
+<div class="meta">Spotlight 3 • Module 3 «All the things I like!» • Уроки 6a (стр. 46–47) и 6b (стр. 48–49) • ФГОС НОО и ФРП</div>
+<div class="badge">⏱ 40 минут • урок-пикник</div>
+</header>
+
+<div class="tabs">
+<button class="tab on" data-p="p1">Цели и задачи</button>
+<button class="tab" data-p="p2">Ход урока</button>
+<button class="tab" data-p="p3">Разминка</button>
+<button class="tab" data-p="p4">Новые слова</button>
+<button class="tab" data-p="p5">Игра: пары</button>
+<button class="tab" data-p="p6">Диалог: В кафе</button>
+<button class="tab" data-p="p7">Some и any</button>
+<button class="tab" data-p="p8">Еда: фрукты, овощи, напитки</button>
+<button class="tab" data-p="p9">Игра: Собери ланчбокс</button>
+<button class="tab" data-p="p10">Итоги</button>
+</div>
+
+<div class="panel on" id="p1">
+<h2>Цели и задачи урока</h2>
+<h3>Цель</h3>
+<p>Научиться говорить о еде в ланчбоксе по-английски: называть продукты, рассказывать, что у меня есть (I&#39;ve got some…), чего нет (I haven&#39;t got any…), и вежливо просить еду (Can I have some…, please?).</p>
+<h3>Задачи</h3>
+<ul>
+<li><b>Обучающие:</b> ввести лексику уроков 6a–6b (lunch box, menu, potatoes, pasta, carrots, sausages, rice, popcorn, cheese, meat, biscuits, milk, cake, orange juice, Coke, shopping list, need); познакомить с употреблением some и any; отработать этикетные фразы Can I have some…? — Here you are. Thank you.</li>
+<li><b>Развивающие:</b> развивать умения аудирования, чтения записки о списке покупок, мини-диалога в кафе и парной игры.</li>
+<li><b>Воспитательные:</b> воспитывать культуру поведения за столом и вежливое общение, интерес к здоровой еде.</li>
+</ul>
+<h3>Планируемые результаты</h3>
+<table>
+<tr><th>Предметные</th><th>Метапредметные</th><th>Личностные</th></tr>
+<tr><td>Называет продукты по-английски; строит утверждения с some и отрицания с any; ведёт мини-диалог «В кафе» с фразами вежливости</td><td>Делит еду на группы, составляет список покупок, играет в паре по правилам</td><td>Проявляет вежливость, ценит дружеское общение и здоровую еду</td></tr>
+</table>
+<p class="small"><b>Оборудование:</b> компьютер/телефон с браузером, проектор (по возможности), учебник Spotlight 3 (стр. 46–49), картинки продуктов.</p>
+<div class="quote">«An apple a day keeps the doctor away» — «Одно яблоко в день — и доктор не нужен»!</div>
+<div class="teacher">Учитель иностранного языка (английский) Марина Сергеевна К.</div>
+</div>
+
+<div class="panel" id="p2">
+<h2>Ход урока</h2>
+<table>
+<tr><th>Этап</th><th>Время</th><th>Деятельность учителя</th><th>Деятельность учеников</th></tr>
+<tr><td>Начало урока</td><td>2 мин</td><td>Приветствует, показывает ланчбокс, загадывает загадки про еду</td><td>Приветствуют, угадывают продукты</td></tr>
+<tr><td>Речевая разминка</td><td>4 мин</td><td>Задаёт вопросы Do you like…? по вкладке «Разминка»</td><td>Отвечают Yes, I do / No, I don&#39;t</td></tr>
+<tr><td>Новая лексика</td><td>8 мин</td><td>Открывает вкладку «Новые слова», слушает произношение</td><td>Слушают, повторяют хором и индивидуально</td></tr>
+<tr><td>Лексическая игра</td><td>5 мин</td><td>Организует игру «Пары»</td><td>Играют индивидуально или в парах</td></tr>
+<tr><td>Диалог «В кафе»</td><td>8 мин</td><td>Слушает с детьми диалог, разбирает фразы вежливости</td><td>Слушают, отвечают, разыгрывают</td></tr>
+<tr><td>Грамматика: some и any</td><td>6 мин</td><td>Создаёт проблемную ситуацию, строит схему-подсказку</td><td>Анализируют, вставляют some/any</td></tr>
+<tr><td>Еда: фрукты, овощи, напитки</td><td>5 мин</td><td>Организует деление еды на группы</td><td>Сортируют продукты, читают записку</td></tr>
+<tr><td>Игра «Собери ланчбокс»</td><td>2 мин</td><td>Инструктирует игру, показывает образец</td><td>Играют, рассказывают I&#39;ve got some…</td></tr>
+<tr><td>Рефлексия и домашнее задание</td><td>2 мин</td><td>Проводит рефлексию, объясняет домашку</td><td>Оценивают работу, записывают задание</td></tr>
+</table>
+<p class="small"><b>Совет учителю:</b> в начале урока включите песню про еду из модуля для разминки; для игры «Собери ланчбокс» приготовьте настоящую коробку и карточки продуктов — можно захватить овощи и фрукты из следующего урока 6b.</p>
+</div>
+
+<div class="panel" id="p3">
+<h2>Разминка — 4 вопроса цепочкой</h2>
+<p class="small">Нажмите на вопрос — откроется опора. Отвечайте по цепочке.</p>
+<div class="dline"><span class="emo">🍎</span>1. Do you like apples?<div class="tr">Опора: Yes, I do. / No, I don&#39;t.</div></div>
+<div class="dline"><span class="emo">🥕</span>2. Do you like carrots?<div class="tr">Опора: Yes, I do. Carrots are good for me! / No, I don&#39;t.</div></div>
+<div class="dline"><span class="emo">🥪</span>3. What do you take to school for lunch?<div class="tr">Что ты берёшь в школу на обед? (Опора: I take a sandwich, an apple and juice.)</div></div>
+<div class="dline"><span class="emo">🧺</span>4. Do you like picnics?<div class="tr">Любите ли вы пикники? (Опора: Yes! We take sandwiches and juice to the picnic.)</div></div>
+</div>
+
+<div class="panel" id="p4">
+<h2>Новые слова — 12 карточек со звучкой</h2>
+<p class="small">Нажмите кнопку 🔊 — слово прозвучит дважды. Нажмите на карточку — откроются перевод и пример.</p>
+<div id="words"></div>
+<div class="hint">💡 Полезные слова урока: lunch box — ланчбокс (коробочка для обеда), menu — меню, shopping list — список покупок, need — нуждаться. Полезные фразы: Can I have some…, please? — Можно мне…, пожалуйста? Here you are. — Вот, возьми(те). Thank you! — Спасибо!</div>
+</div>
+
+<div class="panel" id="p5">
+<h2>Игра: собери пары</h2>
+<p class="small">Откройте две плитки: слово и его перевод. Совпали — станут зелёными. Все 8 пар — победа!</p>
+<div id="game"></div>
+<div class="msg" id="gmsg"></div>
+<button class="check" id="grestart">Начать заново</button>
+</div>
+
+<div class="panel" id="p6">
+<h2>Диалог: At the cafe (В кафе)</h2>
+<p class="small">Нажмите 🔊 Listen — диалог прозвучит дважды. Нажмите на реплику — откроется перевод. Обратите внимание: в просьбе Can I have some…? звучит some — потому что это вежливая просьба!</p>
+<div id="dialogue"></div>
+<div class="fact">💡 Фразы вежливости из учебника: Can I have some meat and potatoes, please? — Here you are. — Thank you! Запомните: вежливая просьба — это some, даже в вопросе!</div>
+<h3>Проверь себя: вопросы по диалогу</h3>
+<div id="quiz"></div>
+<div class="msg" id="qmsg"></div>
+</div>
+
+<div class="panel" id="p7">
+<h2>Грамматика: some и any</h2>
+<p class="small">Нажмите на строку — откроется перевод. Правило простое — смотри схему!</p>
+<table>
+<tr><th>Предложение</th><th>Слово</th><th>Пример</th></tr>
+<tr class="dline"><td>Утверждение ➕<div class="tr">что-то есть</div></td><td>some<div class="tr">немного, несколько</div></td><td>I&#39;ve got some cheese.<div class="tr">У меня есть сыр.</div></td></tr>
+<tr class="dline"><td>Отрицание ➖<div class="tr">чего-то нет</div></td><td>any<div class="tr">нисколько, никакого</div></td><td>I haven&#39;t got any milk.<div class="tr">У меня нет молока.</div></td></tr>
+<tr class="dline"><td>Вопрос ❓<div class="tr">спрашиваем</div></td><td>any<div class="tr">есть ли хоть немного</div></td><td>Have you got any biscuits?<div class="tr">У тебя есть печенье?</div></td></tr>
+<tr class="dline"><td>Вежливая просьба 🙏<div class="tr">просим что-то</div></td><td>some!<div class="tr">особый случай</div></td><td>Can I have some Coke, please?<div class="tr">Можно мне колы, пожалуйста?</div></td></tr>
+</table>
+<div class="bank">Вставь some или any: I&#39;ve got ___ potatoes. · I haven&#39;t got ___ rice. · Have you got ___ carrots? · Can I have ___ orange juice, please?</div>
+<div id="gaps"></div>
+<button class="check" id="gapcheck">Проверить</button>
+<div class="msg" id="gapmsg"></div>
+<div class="hint">💡 Памятка: some — «немного» в утверждении, any — в отрицании и вопросе. Но! В вежливой просьбе (Can I have some…, please?) всегда some — мы не спрашиваем «есть ли у тебя», а просим подать. Ловушка: не забывайте some перед неисчисляемым (some milk, some juice) и перед множественным числом (some carrots).</div>
+</div>
+
+<div class="panel" id="p8">
+<h2>Еда: фрукты, овощи, напитки</h2>
+<p class="small">Нажмите на строку — откроется перевод. Материал урока 6b: делите еду на группы!</p>
+<table>
+<tr><th>Группа</th><th>Продукты</th></tr>
+<tr class="dline"><td>Fruits — фрукты<div class="tr">яблоки, бананы, апельсины</div></td><td>an apple, a banana, an orange, grapes<div class="tr">яблоко, банан, апельсин, виноград</div></td></tr>
+<tr class="dline"><td>Vegetables — овощи<div class="tr">морковь, картофель, помидоры</div></td><td>carrots, potatoes, tomatoes<div class="tr">морковь, картофель, помидоры</div></td></tr>
+<tr class="dline"><td>Drinks — напитки<div class="tr">молоко, сок, кола</div></td><td>milk, orange juice, Coke<div class="tr">молоко, апельсиновый сок, кола</div></td></tr>
+<tr class="dline"><td>Yummy things — вкусняшки<div class="tr">пирожное, печенье, попкорн</div></td><td>cake, biscuits, popcorn<div class="tr">торт, печенье, попкорн</div></td></tr>
+</table>
+<h3>Записка Карен: список покупок</h3>
+<div class="dline"><b>Dear Mum,</b><div class="tr">Дорогая мамочка,</div></div>
+<div class="dline">Please buy some food for my lunch box. I need cheese, meat and biscuits. I haven&#39;t got any orange juice! Don&#39;t forget the cake for Grandma — she loves it!<div class="tr">Пожалуйста, купи еду в мой ланчбокс. Мне нужны сыр, мясо и печенье. У меня нет апельсинового сока! Не забудь торт для бабушки — она его обожает!</div></div>
+<div class="dline"><b>Karen</b><div class="tr">Карен</div></div>
+<h3>Вставь слово по смыслу</h3>
+<div class="bank">Слова для вставки: cheese · meat · biscuits · orange juice · cake · carrots</div>
+<div id="gaps2"></div>
+<button class="check" id="gapcheck2">Проверить</button>
+<div class="msg" id="gapmsg2"></div>
+<div class="fact">💡 Задание из учебника: прочитайте записку Карен и заполните таблицу — что ей нужно купить, чего у неё нет. Потом помогите Карен и составьте свой список покупок для ланчбокса!</div>
+</div>
+
+<div class="panel" id="p9">
+<h2>Игра: Собери свой ланчбокс!</h2>
+<p class="small">Выберите 3 продукта для своего ланчбокса — нажмите на плитки (максимум 3). Потом расскажите: I&#39;ve got some… , some … and some … in my lunch box!</p>
+<div id="pick"></div>
+<div class="msg" id="pmsg">Выбрано 0 из 3.</div>
+<div id="presult"></div>
+<button class="check" id="prestart">Собрать заново</button>
+<div class="hint">💡 Играйте в парах: один спрашивает Have you got any…?, второй отвечает Yes, I have. / No, I haven&#39;t. Потом поменяйтесь ролями! Бонус: спросите вежливо Can I have some…, please? — и разделите еду по-дружески!</div>
+</div>
+
+<div class="panel" id="p10">
+<h2>Итоги урока</h2>
+<h3>Теперь я могу…</h3>
+<ul>
+<li> 🥪 назвать продукты: potatoes, pasta, carrots, sausages, rice, biscuits, cheese, meat;</li>
+<li> ➕ сказать, что у меня есть: I&#39;ve got some cheese;</li>
+<li> ➖ сказать, чего нет: I haven&#39;t got any milk;</li>
+<li> ❓ спросить: Have you got any biscuits?</li>
+<li> 🙏 вежливо попросить: Can I have some Coke, please? — Here you are. — Thank you!</li>
+</ul>
+<h3>Рефлексия: тарелки настроения</h3>
+<p class="small">Нажми на кружок: зелёный — всё понятно, жёлтый — не всё понятно, красный — нужна помощь.</p>
+<div>
+<button class="check" id="r1">🟩 Всё понятно!</button>
+<button class="check" id="r2">🟨 Не всё понятно</button>
+<button class="check" id="r3">🟥 Нужна помощь</button>
+</div>
+<div class="msg" id="rmsg"></div>
+<h3>Домашнее задание</h3>
+<p>📝 Учебник, стр. 46, упр. 1 — выучить новые слова; стр. 47, упр. 6 — нарисовать в тетради свой ланчбокс с 3 продуктами и подписать их по-английски.</p>
+<p>🎨 Творческое задание: составьте список покупок для домашнего пикника (4–5 продуктов) и расскажите родителям по-английски: We need some…, some … and some… !</p>
+<p class="small">Молодцы! Bon appetit — приятного аппетита! 🥪👏</p>
+</div>
+
+</div>
+<script>
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});
+document.querySelectorAll(".panel").forEach(function(x){x.classList.remove("on")});
+t.classList.add("on");document.getElementById(t.dataset.p).classList.add("on");});});
+
+document.querySelectorAll(".dline").forEach(function(d){d.addEventListener("click",function(){
+var tr=d.querySelector(".tr");if(tr){tr.style.display=tr.style.display==="block"?"none":"block";}});});
+
+function say(w){var u=new SpeechSynthesisUtterance(w);u.lang="en-GB";u.rate=0.85;
+speechSynthesis.speak(u);setTimeout(function(){speechSynthesis.speak(u);},1700);}
+
+var WORDS=[["lunch box","ланчбокс","This is my lunch box!"],
+["menu","меню","Look at the menu, please!"],
+["potatoes","картофель","I&#39;ve got some potatoes."],
+["pasta","макароны","Pasta is my favourite food."],
+["carrots","морковь","Rabbits love carrots!"],
+["sausages","сосиски","Sausages are yummy!"],
+["rice","рис","I haven&#39;t got any rice."],
+["popcorn","попкорн","Popcorn for the film!"],
+["biscuits","печенье","Have you got any biscuits?"],
+["cheese","сыр","I need some cheese."],
+["milk","молоко","I drink milk every day."],
+["orange juice","апельсиновый сок","Can I have some orange juice, please?"]];
+var wbox=document.getElementById("words");
+WORDS.forEach(function(w){var c=document.createElement("div");c.className="card";
+c.innerHTML="<span class=\"word\">"+w[0]+"</span><button class=\"snd\">🔊</button><div class=\"tr\"><b>"+w[1]+"</b><br><i>"+w[2]+"</i></div>";
+c.querySelector(".snd").addEventListener("click",function(e){e.stopPropagation();say(w[0]);});
+c.addEventListener("click",function(){var tr=c.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+wbox.appendChild(c);});
+
+var PAIRS=[["potatoes","картофель"],["carrots","морковь"],["sausages","сосиски"],["rice","рис"],["popcorn","попкорн"],["biscuits","печенье"],["cheese","сыр"],["milk","молоко"]];
+var gEl=document.getElementById("game"),gmsg=document.getElementById("gmsg"),first=null,lock=false,matched=0;
+function buildGame(){gEl.innerHTML="";gmsg.textContent="";first=null;lock=false;matched=0;
+var tiles=[];PAIRS.forEach(function(p,i){tiles.push({t:p[0],id:i});tiles.push({t:p[1],id:i});});
+tiles.sort(function(){return Math.random()-0.5;});
+tiles.forEach(function(tl){var b=document.createElement("div");b.className="tile";b.textContent=tl.t;b.dataset.id=tl.id;
+b.addEventListener("click",function(){pick(b);});gEl.appendChild(b);});}
+function pick(b){if(lock||b.classList.contains("done")||b===first)return;
+b.classList.add("sel");
+if(!first){first=b;return;}
+if(first.dataset.id===b.dataset.id&&first.textContent!==b.textContent){
+first.classList.remove("sel");first.classList.add("done");b.classList.add("done");matched++;first=null;
+if(matched===PAIRS.length){gmsg.textContent="🎉 Молодцы! Все пары собраны! Great job!";}
+}else{lock=true;var f=first;first=null;setTimeout(function(){f.classList.remove("sel");b.classList.remove("sel");lock=false;},700);}}
+buildGame();
+document.getElementById("grestart").addEventListener("click",buildGame);
+
+var DLG=[["A","Good afternoon! Can I help you?","Добрый день! Чем могу помочь?"],
+["B","Yes, please. I&#39;m hungry!","Да, пожалуйста. Я голодный!"],
+["A","Look at the menu. What do you want?","Посмотрите на меню. Что вы хотите?"],
+["B","Can I have some meat and potatoes, please?","Можно мне мяса и картофеля, пожалуйста?"],
+["A","Here you are. Anything else?","Вот, возьмите. Что-нибудь ещё?"],
+["B","Can I have some orange juice, too, please?","А ещё можно апельсинового сока, пожалуйста?"],
+["A","Of course! Here you are.","Конечно! Вот, возьмите."],
+["B","Thank you! How much is it?","Спасибо! Сколько это стоит?"],
+["A","Twenty roubles.","Двадцать рублей."],
+["B","Here you are. The food is yummy!","Вот, пожалуйста. Еда очень вкусная!"],
+["A","Come again! Goodbye!","Приходите ещё! До свидания!"],
+["B","Goodbye!","До свидания!"]];
+var dbox=document.getElementById("dialogue");
+DLG.forEach(function(l){var d=document.createElement("div");d.className="dline";
+d.innerHTML="<span class=\"speaker\">"+l[0]+":</span> "+l[1]+"<div class=\"tr\">"+l[2]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+dbox.appendChild(d);});
+var dtext=DLG.map(function(l){return l[0]+" says: "+l[1];}).join(" ");
+var sayBtn=document.createElement("button");sayBtn.className="say";sayBtn.textContent="🔊 Listen";
+sayBtn.addEventListener("click",function(){say(dtext);});
+dbox.parentElement.insertBefore(sayBtn,dbox);
+
+var QUIZ=[["What does B ask for first?","meat and potatoes","a cake","milk"],
+["What does the waiter say when he gives food?","Here you are.","Thank you!","Goodbye!"],
+["What drink does B ask for?","orange juice","Coke","tea"],
+["How much is the food?","twenty roubles","two roubles","ten roubles"],
+["What does B say about the food?","It is yummy!","It is bad!","It is cold!"]];
+var qbox=document.getElementById("quiz"),qScore=0,qDone=0;
+QUIZ.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";qDone++;
+if(o===right){b.classList.add("ok");qScore++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(qDone===QUIZ.length){document.getElementById("qmsg").textContent="Результат: "+qScore+" из 5. "+(qScore===5?"Превосходно! Excellent!":"Хорошая работа, послушай диалог ещё раз!");}
+});div.appendChild(b);});qbox.appendChild(div);});
+
+var GAPS=[["I&#39;ve got ___ potatoes.","some"],
+["I haven&#39;t got ___ rice.","any"],
+["Have you got ___ carrots?","any"],
+["Can I have ___ orange juice, please?","some"],
+["I&#39;ve got ___ biscuits.","some"],
+["I haven&#39;t got ___ milk.","any"],
+["Have you got ___ cheese?","any"],
+["Can I have ___ cake, please?","some"]];
+var gapbox=document.getElementById("gaps");
+GAPS.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox.appendChild(row);});
+document.getElementById("gapcheck").addEventListener("click",function(){
+var ok=0;var inputs=gapbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg").textContent="Правильно: "+ok+" из "+GAPS.length+(ok===GAPS.length?" — some и any покорены! 🎉":"");});
+
+var GAPS2=[["Please buy ___ and meat for my lunch box.","cheese"],
+["I need ___ , meat and biscuits.","carrots"],
+["I haven&#39;t got any ___ !","orange juice"],
+["Don&#39;t forget the ___ for Grandma!","cake"],
+["I haven&#39;t got any ___ for my sandwiches.","meat"],
+["Have you got any ___ for the picnic?","biscuits"]];
+var gapbox2=document.getElementById("gaps2");
+GAPS2.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox2.appendChild(row);});
+document.getElementById("gapcheck2").addEventListener("click",function(){
+var ok=0;var inputs=gapbox2.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg2").textContent="Правильно: "+ok+" из "+GAPS2.length+(ok===GAPS2.length?" — список покупок готов! 🎉":"");});
+
+var FOODS=[["Potatoes","🥔"],["Carrots","🥕"],["Sausages","🌭"],["Rice","🍚"],["Biscuits","🍪"],["Cheese","🧀"],["Milk","🥛"],["Orange juice","🧃"],["Popcorn","🍿"],["Cake","🍰"],["Pasta","🍝"],["Meat","🍖"]];
+var pickbox=document.getElementById("pick"),pmsg=document.getElementById("pmsg"),presult=document.getElementById("presult"),picked=[];
+function buildPick(){pickbox.innerHTML="";presult.innerHTML="";picked=[];pmsg.textContent="Выбрано 0 из 3.";
+FOODS.forEach(function(f){var b=document.createElement("div");b.className="tile";
+b.textContent=f[1]+" "+f[0];
+b.addEventListener("click",function(){togglePick(b,f[0]);});pickbox.appendChild(b);});}
+function togglePick(b,name){
+if(b.classList.contains("done"))return;
+if(picked.indexOf(name)>=0){picked.splice(picked.indexOf(name),1);b.classList.remove("sel");}
+else if(picked.length<3){picked.push(name);b.classList.add("sel");}
+pmsg.textContent="Выбрано "+picked.length+" из 3.";
+if(picked.length===3){
+presult.innerHTML="<div class=\"fact\">🎉 Отлично! Ваш ланчбокс собран! Скажите вслух: I&#39;ve got some "+picked.join(", some ")+" in my lunch box!</div>";
+}}
+buildPick();
+document.getElementById("prestart").addEventListener("click",buildPick);
+
+var msgs=["Ты настоящий шеф-повар английской кухни! 🥪","Ещё чуть-чуть — и ланчбокс полон! 🥪","Спроси учителя — и всё получится! 🥪"];
+document.getElementById("r1").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[0];});
+document.getElementById("r2").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[1];});
+document.getElementById("r3").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[2];});
+</script>
+</body>
+</html>
