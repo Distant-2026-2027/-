@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Английский язык, 2 класс — In the Bath!</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Arial,sans-serif;background:#e8f6fb;color:#20505e;line-height:1.55;font-size:17px}
+.wrap{max-width:880px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#0f7fa8,#31b3d6 60%,#8fe0f0);color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:14px;box-shadow:0 3px 10px rgba(15,127,168,.3)}
+header h1{font-size:26px;margin-bottom:6px}
+.meta{font-size:14px;opacity:.95}
+.badge{display:inline-block;background:#e2f5fa;color:#0f7fa8;font-weight:700;border-radius:20px;padding:4px 14px;font-size:14px;margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{border:none;background:#cfeaf3;color:#0f7fa8;padding:9px 14px;border-radius:11px;cursor:pointer;font-size:15px;font-weight:700}
+.tab.on{background:#0f7fa8;color:#fff}
+.panel{display:none;background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 2px 8px rgba(15,127,168,.12)}
+.panel.on{display:block}
+.panel h2{color:#0f7fa8;font-size:22px;margin-bottom:10px}
+.panel h3{color:#1e9fc4;font-size:18px;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:16px}
+th,td{border:1px solid #cfe8f1;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#e2f5fa;color:#0f7fa8}
+.card{background:#f4fcff;border:2px solid #cfeaf3;border-radius:13px;padding:11px 13px;margin:9px 0;cursor:pointer}
+.word{font-weight:700;color:#0f7fa8;font-size:21px}
+.snd{background:#ffd54f;border:none;border-radius:9px;padding:4px 12px;cursor:pointer;font-size:17px;margin-left:8px}
+.tr{display:none;color:#1e9fc4;margin-top:6px;font-size:15px}
+.hint{background:#fff7d6;border-left:4px solid #d09500;padding:10px 13px;border-radius:0 11px 11px 0;margin:10px 0;font-size:15px}
+.dline{background:#f4fcff;border:2px solid #cfeaf3;border-radius:12px;padding:10px 13px;margin:7px 0;cursor:pointer;font-size:18px}
+.speaker{font-weight:700;color:#0f7fa8}
+.emo{font-size:26px;margin-right:6px}
+.quiz{margin:10px 0}
+.qbtn{display:block;width:100%;text-align:left;background:#f4fcff;border:2px solid #cfe8f1;border-radius:11px;padding:9px 13px;margin:6px 0;cursor:pointer;font-size:16px}
+.qbtn.ok{background:#d9f2d9;border-color:#4caf50}
+.qbtn.bad{background:#fde0dc;border-color:#e57373}
+.tile{display:inline-block;background:#e2f5fa;border:2px solid #7fd0e8;border-radius:11px;padding:10px 13px;margin:5px;cursor:pointer;font-size:17px;font-weight:700;min-width:110px;text-align:center;color:#0f7fa8}
+.tile.sel{background:#ffd54f;border-color:#d09500}
+.tile.done{background:#d9f2d9;border-color:#4caf50;cursor:default;opacity:.85}
+.check{background:#0f7fa8;color:#fff;border:none;border-radius:11px;padding:10px 20px;cursor:pointer;font-size:16px;font-weight:700;margin-top:8px}
+.mark{font-weight:700;margin-left:6px}
+.msg{color:#2e7d32;font-weight:700;margin-top:8px;font-size:16px}
+ul{margin:6px 0 6px 24px}
+li{margin:5px 0}
+.small{font-size:14px;color:#5a7d8a}
+.say{background:#ffd54f;border:none;border-radius:9px;padding:6px 14px;cursor:pointer;font-size:16px;font-weight:700;color:#0f7fa8;margin-top:6px}
+.fact{background:#e2f5fa;border-radius:12px;padding:9px 13px;margin-top:8px;font-size:15px;color:#0f7fa8}
+.quote{background:#e2f5fa;border-radius:12px;padding:11px 14px;margin:10px 0;font-size:16px;font-style:italic;color:#0f7fa8}
+.song{background:#fdeffd;border:2px solid #f0c4ec;border-radius:12px;padding:11px 14px;margin:9px 0;font-size:18px}
+.teacher{margin-top:18px;padding-top:12px;border-top:2px solid #cfe8f1;font-size:15px;color:#3f6b78;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>🛁 Английский язык • 2 класс</h1>
+<div style="font-size:22px;font-weight:700">In the Bath! — где прячется Чаклз?</div>
+<div class="meta">Spotlight 2 • Module 1 • Урок 3a «In the Bath!» (стр. 34–35) • ФГОС НОО и ФРП</div>
+<div class="badge">⏱ 40 минут • урок-игра</div>
+</header>
+
+<div class="tabs">
+<button class="tab on" data-p="p1">Цели и задачи</button>
+<button class="tab" data-p="p2">Ход урока</button>
+<button class="tab" data-p="p3">Разминка</button>
+<button class="tab" data-p="p4">Новые слова</button>
+<button class="tab" data-p="p5">Игра: пары</button>
+<button class="tab" data-p="p6">Диалог: Где Чаклз?</button>
+<button class="tab" data-p="p7">Звуки e и ee</button>
+<button class="tab" data-p="p8">Дом Чаклза</button>
+<button class="tab" data-p="p9">Игра: Найди Чаклза</button>
+<button class="tab" data-p="p10">Итоги</button>
+</div>
+
+<div class="panel on" id="p1">
+<h2>Цели и задачи урока</h2>
+<h3>Цель</h3>
+<p>Научиться называть комнаты и предметы дома по-английски и спрашивать, где кто-то спрятался: Is Chuckles in the bathroom? — Yes, he is! / No, he isn&#39;t.</p>
+<h3>Задачи</h3>
+<ul>
+<li><b>Обучающие:</b> ввести лексику урока 3a (living room, bathroom, bath, window, floor, door) и рецептивно (clean, chimney, smoke); отработать вопрос Is… in the…? и краткие ответы Yes, he is. / No, he isn&#39;t.</li>
+<li><b>Развивающие:</b> развивать умения аудирования, говорения в мини-диалоге, фонетических навыков (звуки e и ee) и координацию движений через песню.</li>
+<li><b>Воспитательные:</b> воспитывать дружелюбие, умение играть по правилам и любовь к родному дому.</li>
+</ul>
+<h3>Планируемые результаты</h3>
+<table>
+<tr><th>Предметные</th><th>Метапредметные</th><th>Личностные</th></tr>
+<tr><td>Называет комнаты и предметы дома; задаёт вопрос Is… in the…? и отвечает Yes, he is. / No, he isn&#39;t</td><td>Отгадывает загадки по описанию, играет в паре по правилам, слушает до конца</td><td>Радуется игре с одноклассниками, бережно относится к дому</td></tr>
+</table>
+<p class="small"><b>Оборудование:</b> компьютер/телефон с браузером, проектор (по возможности), учебник Spotlight 2 (стр. 34–35), картинки комнат дома.</p>
+<div class="quote">«Home sweet home» — «В гостях хорошо, а дома лучше»!</div>
+<div class="teacher">Учитель иностранного языка (английский) Марина Сергеевна К.</div>
+</div>
+
+<div class="panel" id="p2">
+<h2>Ход урока</h2>
+<table>
+<tr><th>Этап</th><th>Время</th><th>Деятельность учителя</th><th>Деятельность учеников</th></tr>
+<tr><td>Начало урока</td><td>2 мин</td><td>Приветствует, показывает плакат модуля, угадывает слова</td><td>Приветствуют, называют слова</td></tr>
+<tr><td>Речевая разминка</td><td>4 мин</td><td>Задаёт вопросы по вкладке «Разминка»</td><td>Отвечают цепочкой с опорами</td></tr>
+<tr><td>Новая лексика</td><td>8 мин</td><td>Открывает вкладку «Новые слова», слушает произношение</td><td>Слушают, повторяют хором и индивидуально</td></tr>
+<tr><td>Лексическая игра</td><td>5 мин</td><td>Организует игру «Пары»</td><td>Играют индивидуально или в парах</td></tr>
+<tr><td>Диалог «Где Чаклз?»</td><td>8 мин</td><td>Прогнозирует содержание, слушает диалог, читает с детьми</td><td>Слушают, отвечают, разыгрывают</td></tr>
+<tr><td>Фонетика: e и ee</td><td>5 мин</td><td>Разбирает звуки на примере bed и tree</td><td>Повторяют, делят слова на две группы</td></tr>
+<tr><td>Песня с движениями</td><td>4 мин</td><td>Показывает движения: дом, дверь, окно, труба</td><td>Поют и повторяют движения</td></tr>
+<tr><td>Игра «Найди Чаклза»</td><td>2 мин</td><td>Организует игру-отгадку</td><td>Задают вопросы, отгадывают комнату</td></tr>
+<tr><td>Рефлексия и домашнее задание</td><td>2 мин</td><td>Проводит рефлексию, объясняет домашку</td><td>Оценивают работу, записывают задание</td></tr>
+</table>
+<p class="small"><b>Совет учителю:</b> в уроке используется песенка «Chuckles is in the house» из урока 2b — её можно включить в начале для разминки, а стихотворение про следы (footprints) приготовить к следующему уроку 3b.</p>
+</div>
+
+<div class="panel" id="p3">
+<h2>Разминка — 4 вопроса цепочкой</h2>
+<p class="small">Нажмите на вопрос — откроется перевод и опора. Отвечайте по цепочке.</p>
+<div class="dline"><span class="emo">🏠</span>1. Do you live in a house or in a flat?<div class="tr">Ты живёшь в доме или квартире? (Опора: I live in a house / a flat.)</div></div>
+<div class="dline"><span class="emo">🛏</span>2. What rooms are in your home?<div class="tr">Какие комнаты есть у тебя дома? (Опора: bedroom, kitchen, living room…)</div></div>
+<div class="dline"><span class="emo">🙈</span>3. Do you like playing hide-and-seek?<div class="tr">Любишь играть в прятки? (Опора: Yes, I do! It&#39;s fun!)</div></div>
+<div class="dline"><span class="emo">🛁</span>4. Do you like taking a bath?<div class="tr">Любишь купаться в ванне? (Опора: Yes! I take a bath with bubbles.)</div></div>
+</div>
+
+<div class="panel" id="p4">
+<h2>Новые слова — 8 карточек со звучкой</h2>
+<p class="small">Нажмите кнопку 🔊 — слово прозвучит дважды. Нажмите на карточку — откроются перевод и пример.</p>
+<div id="words"></div>
+<div class="hint">💡 Новые слова урока: living room — гостиная, bathroom — ванная комната, bath — ванна, window — окно, floor — пол, door — дверь. Повторяем: house — дом, bedroom — спальня, kitchen — кухня. Рецептивно (слышим и понимаем): clean — чистый, chimney — труба, smoke — дым.</div>
+</div>
+
+<div class="panel" id="p5">
+<h2>Игра: собери пары</h2>
+<p class="small">Откройте две плитки: слово и его перевод. Совпали — станут зелёными. Все 6 пар — победа!</p>
+<div id="game"></div>
+<div class="msg" id="gmsg"></div>
+<button class="check" id="grestart">Начать заново</button>
+</div>
+
+<div class="panel" id="p6">
+<h2>Диалог: Where&#39;s Chuckles? (стр. 35)</h2>
+<p class="small">Нажмите 🔊 Listen — диалог прозвучит дважды. Нажмите на реплику — откроется перевод. Сначала спрогнозируйте: где прячется Чаклз?</p>
+<div id="dialogue"></div>
+<div class="fact">💡 Сюжет урока: Ларри и Лулу ищут свою обезьянку Чаклза по всему дому! Он оставил следы (footprints) на кухне и в гостиной. Где же он? Ответ: он в ванной, в ванне, весь в пузырях!</div>
+<h3>Проверь себя: вопросы по диалогу</h3>
+<div id="quiz"></div>
+<div class="msg" id="qmsg"></div>
+<h3>Вставь слово по смыслу</h3>
+<div class="bank">Слова для вставки: living room · bathroom · bath · window · floor · door · bedroom · kitchen</div>
+<div id="gaps"></div>
+<button class="check" id="gapcheck">Проверить</button>
+<div class="msg" id="gapmsg"></div>
+</div>
+
+<div class="panel" id="p7">
+<h2>Звуки e и ee</h2>
+<p class="small">Нажмите кнопку 🔊 — слово прозвучит дважды. Одна буква e — короткий звук, две буквы ee — длинный!</p>
+<div id="phon"></div>
+<h3>Раздели слова на две группы</h3>
+<div class="bank">Слова: hen, tree, bed, red, green, egg, sheep, queen — куда какое?</div>
+<div id="sort"></div>
+<button class="check" id="scheck">Проверить</button>
+<div class="msg" id="smsg"></div>
+<div class="hint">💡 Памятка: буква e перед согласной звучит коротко — [e], как в словах bed, egg, hen, red. Две буквы ee звучат долго — [iː], как в словах tree, green, sheep, queen. Ловушка: не путайте hen (курица) и hen с долгим звуком — долгий звук живёт только в ee!</div>
+</div>
+
+<div class="panel" id="p8">
+<h2>Песня-стихотворение: дом Чаклза</h2>
+<p class="small">Нажмите 🔊 Listen — стихотворение прозвучит дважды. Нажмите на строку — откроется перевод. Потом споём с движениями!</p>
+<div id="songlines"></div>
+<button class="say" id="songbtn">🔊 Listen</button>
+<div class="song">
+<b>Движения к стихотворению:</b><br>
+🏠 This is my house — рисуем крышу руками над головой<br>
+🚪 This is the door — стучим в воображаемую дверь<br>
+🪟 The windows are clean — «моем» окно круговыми движениями<br>
+🧹 And so is the floor — «подметаем» пол<br>
+🏭 Outside there&#39;s a chimney — поднимаем руку вверх, как труба<br>
+💨 With smoke that goes up — тянем руки вверх и «пускаем дым»
+</div>
+<h3>Вставь пропущенное слово</h3>
+<div class="bank">Слова для вставки: house · door · clean · floor · chimney · smoke · up</div>
+<div id="gaps2"></div>
+<button class="check" id="gapcheck2">Проверить</button>
+<div class="msg" id="gapmsg2"></div>
+<div class="fact">💡 Эта песня включена в школьную пьесу — её можно спеть на утреннике! Слово footprints — «следы» — пригодится на следующем уроке: Чаклз оставил следы по всему дому!</div>
+</div>
+
+<div class="panel" id="p9">
+<h2>Игра: Найди Чаклза!</h2>
+<p class="small">В каждой комнате дома спрятался Чаклз — только в одной! Отгадайте, где он, — нажмите на комнату. Если ошиблись, попробуйте ещё раз!</p>
+<div id="hide"></div>
+<div class="msg" id="hmsg"></div>
+<button class="check" id="hrestart">Начать заново</button>
+<div class="hint">💡 Играйте в парах: один прячет Чаклза (рисует его на листке в одной комнате), второй спрашивает: Is Chuckles in the kitchen? Первый отвечает: Yes, he is! / No, he isn&#39;t. Потом поменяйтесь ролями!</div>
+</div>
+
+<div class="panel" id="p10">
+<h2>Итоги урока</h2>
+<h3>Теперь я могу…</h3>
+<ul>
+<li> 🏠 назвать комнаты дома: living room, bathroom, bedroom, kitchen;</li>
+<li> 🛁 назвать предметы: bath, window, floor, door;</li>
+<li> ❓ спросить, где кто-то: Is Chuckles in the bathroom?</li>
+<li> ✅ ответить: Yes, he is! / No, he isn&#39;t.</li>
+</ul>
+<h3>Рефлексия: пузырьки настроения</h3>
+<p class="small">Нажми на кружок: зелёный — всё понятно, жёлтый — не всё понятно, красный — нужна помощь.</p>
+<div>
+<button class="check" id="r1">🟩 Всё понятно!</button>
+<button class="check" id="r2">🟨 Не всё понятно</button>
+<button class="check" id="r3">🟥 Нужна помощь</button>
+</div>
+<div class="msg" id="rmsg"></div>
+<h3>Домашнее задание</h3>
+<p>📝 Рабочая тетрадь, стр. 18, упражнение 1: соедини следы по цвету и подпиши названия комнат (kitchen, living room, bedroom, bathroom).</p>
+<p>🎨 Творческое задание: нарисуй свой дом и подпиши комнаты и предметы по-английски — door, window, floor. Расскажи родителям диалог про Чаклза: пусть они спросят Is Chuckles in the…?, а ты ответь Yes, he is! или No, he isn&#39;t!</p>
+<p class="small">Молодцы! Чаклз гордится вами! 🛁👏</p>
+</div>
+
+</div>
+<script>
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});
+document.querySelectorAll(".panel").forEach(function(x){x.classList.remove("on")});
+t.classList.add("on");document.getElementById(t.dataset.p).classList.add("on");});});
+
+document.querySelectorAll(".dline").forEach(function(d){d.addEventListener("click",function(){
+var tr=d.querySelector(".tr");if(tr){tr.style.display=tr.style.display==="block"?"none":"block";}});});
+
+function say(w){var u=new SpeechSynthesisUtterance(w);u.lang="en-GB";u.rate=0.85;
+speechSynthesis.speak(u);setTimeout(function(){speechSynthesis.speak(u);},1700);}
+
+var WORDS=[["living room","гостиная","We watch TV in the living room."],
+["bathroom","ванная комната","The bathroom is clean."],
+["bath","ванна","Chuckles is in the bath!"],
+["window","окно","The window is clean."],
+["floor","пол","The ball is on the floor."],
+["door","дверь","Close the door, please!"],
+["house","дом","This is my house."],
+["bedroom","спальня","I sleep in the bedroom."]];
+var wbox=document.getElementById("words");
+WORDS.forEach(function(w){var c=document.createElement("div");c.className="card";
+c.innerHTML="<span class=\"word\">"+w[0]+"</span><button class=\"snd\">🔊</button><div class=\"tr\"><b>"+w[1]+"</b><br><i>"+w[2]+"</i></div>";
+c.querySelector(".snd").addEventListener("click",function(e){e.stopPropagation();say(w[0]);});
+c.addEventListener("click",function(){var tr=c.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+wbox.appendChild(c);});
+
+var PAIRS=[["living room","гостиная"],["bathroom","ванная комната"],["bath","ванна"],["window","окно"],["floor","пол"],["door","дверь"]];
+var gEl=document.getElementById("game"),gmsg=document.getElementById("gmsg"),first=null,lock=false,matched=0;
+function buildGame(){gEl.innerHTML="";gmsg.textContent="";first=null;lock=false;matched=0;
+var tiles=[];PAIRS.forEach(function(p,i){tiles.push({t:p[0],id:i});tiles.push({t:p[1],id:i});});
+tiles.sort(function(){return Math.random()-0.5;});
+tiles.forEach(function(tl){var b=document.createElement("div");b.className="tile";b.textContent=tl.t;b.dataset.id=tl.id;
+b.addEventListener("click",function(){pick(b);});gEl.appendChild(b);});}
+function pick(b){if(lock||b.classList.contains("done")||b===first)return;
+b.classList.add("sel");
+if(!first){first=b;return;}
+if(first.dataset.id===b.dataset.id&&first.textContent!==b.textContent){
+first.classList.remove("sel");first.classList.add("done");b.classList.add("done");matched++;first=null;
+if(matched===PAIRS.length){gmsg.textContent="🎉 Молодцы! Все пары собраны! Great job!";}
+}else{lock=true;var f=first;first=null;setTimeout(function(){f.classList.remove("sel");b.classList.remove("sel");lock=false;},700);}}
+buildGame();
+document.getElementById("grestart").addEventListener("click",buildGame);
+
+var DLG=[["Larry","Where&#39;s Chuckles? I can&#39;t find him!","Где Чаклз? Я не могу его найти!"],
+["Lulu","Is Chuckles in the living room?","Чаклз в гостиной?"],
+["Larry","No, he isn&#39;t.","Нет, не там."],
+["Lulu","Is Chuckles in the kitchen?","Чаклз на кухне?"],
+["Larry","No, he isn&#39;t.","Нет, не там."],
+["Lulu","Is he in the bedroom?","Он в спальне?"],
+["Larry","No, he isn&#39;t. Look — footprints!","Нет, не там. Смотри — следы!"],
+["Lulu","Is he in the bathroom?","Он в ванной?"],
+["Larry","Yes, he is! Look! He&#39;s in the bath!","Да, он там! Смотри! Он в ванне!"],
+["Lulu","Silly Chuckles! He&#39;s playing with the bubbles!","Глупыш Чаклз! Он играет с пузырями!"]];
+var dbox=document.getElementById("dialogue");
+DLG.forEach(function(l){var d=document.createElement("div");d.className="dline";
+d.innerHTML="<span class=\"speaker\">"+l[0]+":</span> "+l[1]+"<div class=\"tr\">"+l[2]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+dbox.appendChild(d);});
+var dtext=DLG.map(function(l){return l[0]+" says: "+l[1];}).join(" ");
+var sayBtn=document.createElement("button");sayBtn.className="say";sayBtn.textContent="🔊 Listen";
+sayBtn.addEventListener("click",function(){say(dtext);});
+dbox.parentElement.insertBefore(sayBtn,dbox);
+
+var QUIZ=[["Where is Chuckles?","in the bath","in the bedroom","in the garden"],
+["Is Chuckles in the living room?","No, he isn&#39;t.","Yes, he is.","Maybe!"],
+["What does Lulu see on the floor?","footprints","a toy","a ball"],
+["What is Chuckles playing with?","bubbles","a radio","a cake"]];
+var qbox=document.getElementById("quiz"),qScore=0,qDone=0;
+QUIZ.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";qDone++;
+if(o===right){b.classList.add("ok");qScore++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(qDone===QUIZ.length){document.getElementById("qmsg").textContent="Результат: "+qScore+" из 4. "+(qScore===4?"Превосходно! Excellent!":"Хорошая работа, послушай диалог ещё раз!");}
+});div.appendChild(b);});qbox.appendChild(div);});
+
+var GAPS=[["We watch TV in the ___.","living room"],
+["Chuckles is in the ___!","bath"],
+["The ___ is clean.","window"],
+["Close the ___, please!","door"],
+["I sleep in the ___.","bedroom"],
+["The ball is on the ___.","floor"],
+["Is Chuckles in the ___?","bathroom"],
+["We cook dinner in the ___.","kitchen"]];
+var gapbox=document.getElementById("gaps");
+GAPS.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox.appendChild(row);});
+document.getElementById("gapcheck").addEventListener("click",function(){
+var ok=0;var inputs=gapbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg").textContent="Правильно: "+ok+" из "+GAPS.length+(ok===GAPS.length?" — превосходно! 🎉":"");});
+
+var PHON=[["bed","кровать","короткий звук [e]"],
+["egg","яйцо","короткий звук [e]"],
+["hen","курица","короткий звук [e]"],
+["red","красный","короткий звук [e]"],
+["tree","дерево","долгий звук [iː]"],
+["green","зелёный","долгий звук [iː]"],
+["sheep","овца","долгий звук [iː]"],
+["queen","королева","долгий звук [iː]"]];
+var pbox=document.getElementById("phon");
+PHON.forEach(function(w){var c=document.createElement("div");c.className="card";
+c.innerHTML="<span class=\"word\">"+w[0]+"</span><button class=\"snd\">🔊</button><div class=\"tr\"><b>"+w[1]+"</b> — "+w[2]+"<br><i>Пример: This is a "+w[0]+"!</i></div>";
+c.querySelector(".snd").addEventListener("click",function(e){e.stopPropagation();say(w[0]);});
+c.addEventListener("click",function(){var tr=c.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+pbox.appendChild(c);});
+
+var SORTWORDS=[["hen","e"],["tree","ee"],["bed","e"],["red","e"],["green","ee"],["egg","e"],["sheep","ee"],["queen","ee"]];
+var sortbox=document.getElementById("sort");
+SORTWORDS.forEach(function(s,ix){var row=document.createElement("div");
+row.innerHTML="<b>"+(ix+1)+". "+s[0]+"</b> — напишите букву (e или ee): <input class=\"gap\" style=\"width:80px\" data-a=\""+s[1]+"\"> <span class=\"mark\"></span>";
+sortbox.appendChild(row);});
+document.getElementById("scheck").addEventListener("click",function(){
+var ok=0;var inputs=sortbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("smsg").textContent="Правильно: "+ok+" из "+SORTWORDS.length+(ok===SORTWORDS.length?" — звуки покорены! 🎉":"");});
+
+var SONG=[["This is my house, this is the door!","Это мой дом, это дверь!"],
+["The windows are clean, and so is the floor!","Окна чистые, и пол тоже!"],
+["Outside there&#39;s a chimney, as tall as can be,","Снаружи есть труба, самая высокая,"],
+["With smoke that goes up, come and see!","Из которой поднимается дым, иди и посмотри!"]];
+var sbox=document.getElementById("songlines");
+SONG.forEach(function(l){var d=document.createElement("div");d.className="dline";
+d.innerHTML="<b>"+l[0]+"</b><div class=\"tr\">"+l[1]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+sbox.appendChild(d);});
+var songtext=SONG.map(function(l){return l[0];}).join(" ");
+document.getElementById("songbtn").addEventListener("click",function(){say(songtext);});
+
+var GAPS2=[["This is my ___, this is the door!","house"],
+["The windows are ___, and so is the floor!","clean"],
+["Outside there&#39;s a ___, as tall as can be.","chimney"],
+["With ___ that goes up, come and see!","smoke"]];
+var gapbox2=document.getElementById("gaps2");
+GAPS2.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox2.appendChild(row);});
+document.getElementById("gapcheck2").addEventListener("click",function(){
+var ok=0;var inputs=gapbox2.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg2").textContent="Правильно: "+ok+" из "+GAPS2.length+(ok===GAPS2.length?" — песня покорена! 🎉":"");});
+
+var ROOMS=[["Living room","🛋"],["Kitchen","🍰"],["Bedroom","🛏"],["Bathroom","🛁"]];
+var hidebox=document.getElementById("hide"),hmsg=document.getElementById("hmsg"),hSecret=0,hTries=0;
+function buildHide(){hidebox.innerHTML="";hmsg.textContent="";hTries=0;hSecret=Math.floor(Math.random()*ROOMS.length);
+ROOMS.forEach(function(r,ix){var b=document.createElement("div");b.className="tile";b.style.minWidth="200px";b.style.fontSize="20px";
+b.textContent=r[1]+" "+r[0];b.dataset.ix=ix;
+b.addEventListener("click",function(){pickHide(b);});hidebox.appendChild(b);});}
+function pickHide(b){if(b.classList.contains("done"))return;hTries++;
+if(Number(b.dataset.ix)===hSecret){b.classList.add("done");hmsg.textContent="🎉 Yes, he is! Чаклз найден с "+hTries+" попытки! Он в ванне с пузырями!";}
+else{b.classList.add("done");hmsg.textContent="No, he isn&#39;t! Попробуйте ещё раз!";}}
+buildHide();
+document.getElementById("hrestart").addEventListener("click",buildHide);
+
+var msgs=["Ты настоящий хозяин дома! 🛁","Ещё чуть-чуть — и все комнаты твои! 🛁","Спроси учителя — и всё получится! 🛁"];
+document.getElementById("r1").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[0];});
+document.getElementById("r2").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[1];});
+document.getElementById("r3").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[2];});
+</script>
+</body>
+</html>
