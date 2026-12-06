@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Английский язык, 6 класс — Проверочный диктант: Выдающиеся люди родной страны</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Arial,sans-serif;background:#f4f0fa;color:#2e2050;line-height:1.55;font-size:16px}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#4a2c8f,#7b4fd0 60%,#b18ae8);color:#fff;border-radius:16px;padding:22px 24px;margin-bottom:14px;box-shadow:0 3px 10px rgba(74,44,143,.3)}
+header h1{font-size:24px;margin-bottom:6px}
+.meta{font-size:13px;opacity:.95}
+.badge{display:inline-block;background:#ece4fa;color:#4a2c8f;font-weight:700;border-radius:20px;padding:4px 14px;font-size:13px;margin-top:8px;margin-right:6px}
+.panel{background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 2px 8px rgba(74,44,143,.12);margin-bottom:14px}
+.panel h2{color:#4a2c8f;font-size:20px;margin-bottom:10px}
+.panel h3{color:#7b4fd0;font-size:16px;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+th,td{border:1px solid #ddd2f0;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#ece4fa;color:#4a2c8f}
+.hint{background:#fff7d6;border-left:4px solid #d09500;padding:9px 13px;border-radius:0 9px 9px 0;margin:10px 0;font-size:14px}
+.small{font-size:13px;color:#6a5a8a}
+.qnum{font-weight:700;color:#7b4fd0}
+.qq{margin:12px 0;padding:12px 14px;background:#faf8ff;border:2px solid #e6ddfa;border-radius:11px}
+.qbtn{display:block;width:100%;text-align:left;background:#faf8ff;border:2px solid #ddd2f0;border-radius:9px;padding:8px 12px;margin:5px 0;cursor:pointer;font-size:15px}
+.qbtn:hover{border-color:#7b4fd0}
+.qbtn.ok{background:#d9f2d9;border-color:#4caf50}
+.qbtn.bad{background:#fde0dc;border-color:#e57373}
+.qbtn:disabled{cursor:default}
+input[type=text]{width:100%;border:1px solid #b79ae0;border-radius:8px;padding:8px 12px;font-size:15px;margin:4px 0}
+.startbtn{background:#4a2c8f;color:#fff;border:none;border-radius:11px;padding:12px 26px;cursor:pointer;font-size:17px;font-weight:700}
+.startbtn:hover{background:#5e3aad}
+.startbtn:disabled{background:#9b8bc0;cursor:default}
+.timer{position:sticky;top:8px;z-index:5;background:#4a2c8f;color:#fff;border-radius:12px;padding:9px 16px;font-size:17px;font-weight:700;display:inline-block;box-shadow:0 2px 6px rgba(74,44,143,.35)}
+.timer.warn{background:#c0392b;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.6}}
+.result{font-size:19px;font-weight:700;color:#4a2c8f;margin:8px 0}
+.mailbtn{background:#2e7d32;color:#fff;border:none;border-radius:11px;padding:12px 24px;cursor:pointer;font-size:16px;font-weight:700;text-decoration:none;display:inline-block;margin-top:8px}
+.mailbtn:hover{background:#1b5e20}
+.resline{padding:6px 10px;border-radius:8px;margin:4px 0;font-size:15px}
+.good{background:#d9f2d9}
+.badd{background:#fde0dc}
+ul{margin:6px 0 6px 22px}
+li{margin:4px 0}
+.teacher{margin-top:16px;padding-top:12px;border-top:2px solid #ddd2f0;font-size:14px;color:#57456e;text-align:center}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>📝 Английский язык • 6 класс • Проверочный диктант</h1>
+<div style="font-size:20px;font-weight:600">Выдающиеся люди родной страны: писатели, поэты, учёные</div>
+<div class="meta">12 слов и словосочетаний • Spotlight 6 • Module 3 «Great Minds»</div>
+<div><span class="badge">⏱ 2 минуты</span><span class="badge">🎯 1 попытка</span><span class="badge">📩 результат на почту учителя</span></div>
+</header>
+
+<div class="panel" id="intro">
+<h2>Инструкция</h2>
+<ul>
+<li> ✍️ В диктанте <b>12 заданий</b> — все слова урока: writer, poet, scientist, composer, cosmonaut, explorer, be born, publish, masterpiece, be famous for, discover, award.</li>
+<li> ⏱ На выполнение даётся <b>2 минуты</b> — таймер запустится после старта и высветится сверху.</li>
+<li> 🎯 Попытка <b>одна</b>: кнопка «Начать» заблокируется после старта, возврата нет!</li>
+<li> 📩 В конце появится результат и кнопка «Отправить результаты учителю» — откроется готовое письмо на почту учителя, проверьте и нажмите «Отправить».</li>
+</ul>
+<h3>Впиши имя и фамилию (по ним учитель узнает работу)</h3>
+<input type="text" id="sname" placeholder="Имя и фамилия, например: Иван Петров">
+<input type="text" id="sclass" placeholder="Класс, например: 6А">
+<div class="hint">💡 Перед стартом: сравни «в голове» каждое слово с переводом. Профессии пишутся с маленькой буквы (a writer), а be born, be famous for — это словосочетания с глаголом be.</div>
+<button class="startbtn" id="startBtn">▶ Начать диктант (2 минуты)</button>
+<p class="small" id="warnMsg"></p>
+</div>
+
+<div class="panel hidden" id="test">
+<div><span class="timer" id="timer">⏱ 02:00</span></div>
+<div id="questions"></div>
+<button class="startbtn" id="finishBtn">✅ Завершить и увидеть результат</button>
+</div>
+
+<div class="panel hidden" id="out">
+<h2>Результат</h2>
+<div class="result" id="rescore"></div>
+<div id="reslist"></div>
+<button class="mailbtn" id="mailBtn">📩 Отправить результаты учителю на почту</button>
+<p class="small">Откроется почтовая программа с готовым письмом: проверьте, что указаны ваше имя и класс, и нажмите «Отправить». Если письмо не открылось автоматически — перепишите результат в тетрадь и покажите учителю.</p>
+</div>
+
+<div class="panel">
+<div class="teacher">Учитель иностранного языка (английский) Марина Сергеевна К.<br>ГБОУ ХО «Подо-Калиновская школа Алешкинского района»</div>
+</div>
+
+</div>
+<script>
+var ITEMS=[
+["writer","писатель","Sholokhov is a great Russian writer."],
+["poet","поэт","Pushkin is the most famous Russian poet."],
+["scientist","учёный","Mendeleev was a famous scientist."],
+["composer","композитор","Tchaikovsky is a great Russian composer."],
+["cosmonaut","космонавт","Gagarin was the first cosmonaut."],
+["explorer","исследователь","Przhevalsky was a brave explorer."],
+["be born","родиться","Tolstoy was born in 1828."],
+["publish","издавать, публиковать","The poet published his first book at 18."],
+["masterpiece","шедевр","«War and Peace» is a masterpiece."],
+["be famous for","быть знаменитым","Our country is famous for its scientists."],
+["discover","открывать","Scientists discover new planets."],
+["award","награда; награждать","He got an award for his book."]];
+
+var QUESTIONS=[
+["Как переводится слово <b>writer</b>?","писатель","поэт","учёный","композитор"],
+["Как переводится слово <b>poet</b>?","поэт","писатель","исследователь","космонавт"],
+["Как переводится слово <b>scientist</b>?","учёный","композитор","писатель","награда"],
+["Как переводится слово <b>composer</b>?","композитор","поэт","космонавт","исследователь"],
+["Как переводится слово <b>cosmonaut</b>?","космонавт","учёный","исследователь","писатель"],
+["Как переводится слово <b>explorer</b>?","исследователь","композитор","писатель","поэт"],
+["Выберите перевод словосочетания <b>be born</b>:","родиться","издавать","открывать","награждать"],
+["Выберите перевод глагола <b>publish</b>:","издавать, публиковать","родиться","быть знаменитым","открывать"],
+["Как переводится слово <b>masterpiece</b>?","шедевр","награда","писатель","открытие"],
+["Выберите перевод словосочетания <b>be famous for</b>:","быть знаменитым (чем-то)","родиться","публиковать","открывать"],
+["Как переводится глагол <b>discover</b>?","открывать (что-то новое)","издавать","награждать","родиться"],
+["Как переводится слово <b>award</b>?","награда; награждать","шедевр","учёный","писатель"]];
+
+var started=false,finished=false,timerId=null,timeLeft=120,answers=[];
+
+document.getElementById("startBtn").addEventListener("click",function(){
+var n=document.getElementById("sname").value.trim();
+if(n.length<2){document.getElementById("warnMsg").textContent="⚠ Впишите имя и фамилию — без них учитель не узнает, чья это работа!";return;}
+if(n.toLowerCase().indexOf(" ")<0){document.getElementById("warnMsg").textContent="⚠ Впиши и имя, и фамилию!";return;}
+started=true;
+document.getElementById("intro").classList.add("hidden");
+document.getElementById("test").classList.remove("hidden");
+buildQuestions();
+startTimer();
+});
+
+function buildQuestions(){
+var box=document.getElementById("questions");
+QUESTIONS.forEach(function(q,ix){
+var div=document.createElement("div");div.className="qq";
+var opts=[q[1],q[2],q[3],q[4]].sort(function(){return Math.random()-0.5;});
+var html="<span class=\"qnum\">Задание "+(ix+1)+".</span> "+q[0];
+div.innerHTML=html;
+opts.forEach(function(o){
+var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(finished||div.dataset.done)return;
+div.dataset.done="1";
+answers[ix]=o;
+if(o===q[1]){b.classList.add("ok");}else{b.classList.add("bad");}
+div.querySelectorAll(".qbtn").forEach(function(x){x.disabled=true;});
+});
+div.appendChild(b);
+});
+box.appendChild(div);
+});
+}
+
+function startTimer(){
+updateTimer();
+timerId=setInterval(function(){
+timeLeft--;
+updateTimer();
+if(timeLeft<=0){clearInterval(timerId);finish(true);}
+},1000);
+}
+function updateTimer(){
+var m=Math.floor(timeLeft/60),s=timeLeft%60;
+var t=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+var el=document.getElementById("timer");
+el.textContent="⏱ "+t;
+if(timeLeft<=20)el.classList.add("warn");
+}
+
+document.getElementById("finishBtn").addEventListener("click",function(){finish(false);});
+
+function finish(auto){
+if(finished)return;finished=true;clearInterval(timerId);
+document.getElementById("test").classList.add("hidden");
+document.getElementById("out").classList.remove("hidden");
+var score=0,lines="";
+QUESTIONS.forEach(function(q,ix){
+var right=q[1],got=answers[ix]||"— не отвечено";
+var ok=got===right;
+if(ok)score++;
+lines+="<div class=\"resline "+(ok?"good":"badd")+"\"><b>"+(ix+1)+".</b> "+q[0].replace(/<[^>]+>/g,"")+" <b>"+got+"</b>"+(ok?" ✅":" ❌ верно: "+right)+"</div>";
+});
+var grade=score>=11?"5 (отлично)":(score>=9?"4 (хорошо)":(score>=7?"3 (удовлетворительно)":"2 (нужно повторить слова)"));
+document.getElementById("rescore").textContent=(auto?"⏰ Время вышло! ":"")+name+" · "+cls+" · Баллы: "+score+" из 12 · Оценка: "+grade;
+document.getElementById("reslist").innerHTML=lines;
+var body="Диктант: Выдающиеся люди родной страны%0D%0AУченик: "+encodeURIComponent(name)+", "+encodeURIComponent(cls)+"%0D%0AБаллов: "+score+" из 12%0D%0AОценка: "+grade+"%0D%0AДата: "+new Date().toLocaleDateString("ru-RU")+" "+new Date().toLocaleTimeString("ru-RU").slice(0,5)+"%0D%0A%0D%0AОтветы:%0D%0A"+answers.map(function(a,ix){return (ix+1)+". "+(a||"—")+" "+(a===QUESTIONS[ix][1]?"(верно)":"(неверно, верно: "+QUESTIONS[ix][1]+")");}).join("%0D%0A");
+var link="mailto:kudrya_marina_sergeevna@mail.ru?subject="+encodeURIComponent("Диктант 6 класс: "+name+" — "+score+"/12")+"&body="+body;
+var mb=document.getElementById("mailBtn");
+mb.addEventListener("click",function(){window.location.href=link;});
+mb.setAttribute("onclick","window.location.href='"+link+"'");
+}
+
+var name="",cls="";
+document.getElementById("startBtn").addEventListener("click",function(){
+name=document.getElementById("sname").value.trim();
+cls=document.getElementById("sclass").value.trim()||"6 класс";
+});
+</script>
+</body>
+</html>
