@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Английский язык, 2 класс — My Home!</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Arial,sans-serif;background:#fdf1e3;color:#4a3018;line-height:1.55;font-size:17px}
+.wrap{max-width:880px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#a85b1e,#d98c3f 60%,#f2c078);color:#fff;border-radius:18px;padding:22px 24px;margin-bottom:14px;box-shadow:0 3px 10px rgba(168,91,30,.3)}
+header h1{font-size:26px;margin-bottom:6px}
+.meta{font-size:14px;opacity:.95}
+.badge{display:inline-block;background:#fbe9d4;color:#a85b1e;font-weight:700;border-radius:20px;padding:4px 14px;font-size:14px;margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{border:none;background:#f2dfc4;color:#a85b1e;padding:9px 14px;border-radius:11px;cursor:pointer;font-size:15px;font-weight:700}
+.tab.on{background:#a85b1e;color:#fff}
+.panel{display:none;background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 2px 8px rgba(168,91,30,.12)}
+.panel.on{display:block}
+.panel h2{color:#a85b1e;font-size:22px;margin-bottom:10px}
+.panel h3{color:#c9772e;font-size:18px;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:16px}
+th,td{border:1px solid #eeddc2;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#fbe9d4;color:#a85b1e}
+.card{background:#fffaf2;border:2px solid #f2dfc4;border-radius:13px;padding:11px 13px;margin:9px 0;cursor:pointer}
+.word{font-weight:700;color:#a85b1e;font-size:21px}
+.snd{background:#ffd54f;border:none;border-radius:9px;padding:4px 12px;cursor:pointer;font-size:17px;margin-left:8px}
+.tr{display:none;color:#c9772e;margin-top:6px;font-size:15px}
+.hint{background:#fff7d6;border-left:4px solid #d09500;padding:10px 13px;border-radius:0 11px 11px 0;margin:10px 0;font-size:15px}
+.dline{background:#fffaf2;border:2px solid #f2dfc4;border-radius:12px;padding:10px 13px;margin:7px 0;cursor:pointer;font-size:18px}
+.speaker{font-weight:700;color:#0f7fa8}
+.emo{font-size:26px;margin-right:6px}
+.quiz{margin:10px 0}
+.qbtn{display:block;width:100%;text-align:left;background:#fffaf2;border:2px solid #eeddc2;border-radius:11px;padding:9px 13px;margin:6px 0;cursor:pointer;font-size:16px}
+.qbtn.ok{background:#d9f2d9;border-color:#4caf50}
+.qbtn.bad{background:#fde0dc;border-color:#e57373}
+.tile{display:inline-block;background:#fbe9d4;border:2px solid #d9a760;border-radius:11px;padding:10px 13px;margin:5px;cursor:pointer;font-size:17px;font-weight:700;min-width:110px;text-align:center;color:#a85b1e}
+.tile.sel{background:#ffd54f;border-color:#d09500}
+.tile.done{background:#d9f2d9;border-color:#4caf50;cursor:default;opacity:.85}
+.gap{width:150px;border:1px solid #d9a760;border-radius:8px;padding:6px 9px;font-size:16px;margin:4px}
+.check{background:#a85b1e;color:#fff;border:none;border-radius:11px;padding:10px 20px;cursor:pointer;font-size:16px;font-weight:700;margin-top:8px}
+.mark{font-weight:700;margin-left:6px}
+.msg{color:#2e7d32;font-weight:700;margin-top:8px;font-size:16px}
+ul{margin:6px 0 6px 24px}
+li{margin:5px 0}
+.small{font-size:14px;color:#8a6b45}
+.say{background:#ffd54f;border:none;border-radius:9px;padding:6px 14px;cursor:pointer;font-size:16px;font-weight:700;color:#a85b1e;margin-top:6px}
+.fact{background:#fbe9d4;border-radius:12px;padding:9px 13px;margin-top:8px;font-size:15px;color:#a85b1e}
+.quote{background:#fbe9d4;border-radius:12px;padding:11px 14px;margin:10px 0;font-size:16px;font-style:italic;color:#a85b1e}
+.song{background:#fdeffd;border:2px solid #f0c4ec;border-radius:12px;padding:11px 14px;margin:9px 0;font-size:18px}
+.teacher{margin-top:18px;padding-top:12px;border-top:2px solid #eeddc2;font-size:15px;color:#6b4e2e;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>🏠 Английский язык • 2 класс</h1>
+<div style="font-size:22px;font-weight:700">My Home! — что стоит в моём доме?</div>
+<div class="meta">Spotlight 2 • Module 1 «My Home!» • Уроки 1a (стр. 24–25) и 1b (стр. 26–27) • ФГОС НОО и ФРП</div>
+<div class="badge">⏱ 40 минут • урок-игра</div>
+</header>
+
+<div class="tabs">
+<button class="tab on" data-p="p1">Цели и задачи</button>
+<button class="tab" data-p="p2">Ход урока</button>
+<button class="tab" data-p="p3">Разминка</button>
+<button class="tab" data-p="p4">Новые слова</button>
+<button class="tab" data-p="p5">Игра: пары</button>
+<button class="tab" data-p="p6">Диалог: Домик на дереве</button>
+<button class="tab" data-p="p7">Что это? Что он? Что она?</button>
+<button class="tab" data-p="p8">Дом и мебель</button>
+<button class="tab" data-p="p9">Игра: Угадай предмет</button>
+<button class="tab" data-p="p10">Итоги</button>
+</div>
+
+<div class="panel on" id="p1">
+<h2>Цели и задачи урока</h2>
+<h3>Цель</h3>
+<p>Научиться называть дом, комнаты и мебель по-английски и спрашивать о незнакомом предмете: What&#39;s this? — It&#39;s a table!</p>
+<h3>Задачи</h3>
+<ul>
+<li><b>Обучающие:</b> ввести лексику уроков 1a–1b (house, home, tree house, chair, table, bed, radio, garden, kitchen, bedroom) и цвета (black, brown); отработать вопрос What&#39;s this? и ответ It&#39;s a…; познакомить с местоимениями he и she.</li>
+<li><b>Развивающие:</b> развивать умения аудирования, говорения в мини-диалоге, языковой догадки и координацию движений через песню.</li>
+<li><b>Воспитательные:</b> воспитывать любовь к родному дому, дружелюбие и умение играть по правилам.</li>
+</ul>
+<h3>Планируемые результаты</h3>
+<table>
+<tr><th>Предметные</th><th>Метапредметные</th><th>Личностные</th></tr>
+<tr><td>Называет дом, комнаты и мебель; задаёт вопрос What&#39;s this? и отвечает It&#39;s a…; различает he и she</td><td>Угадывает предмет по описанию, делит слова на группы, играет в паре по правилам</td><td>Радуется игре с одноклассниками, бережно относится к своему дому</td></tr>
+</table>
+<p class="small"><b>Оборудование:</b> компьютер/телефон с браузером, проектор (по возможности), учебник Spotlight 2 (стр. 24–27), картинки мебели.</p>
+<div class="quote">«Home sweet home» — «В гостях хорошо, а дома лучше»!</div>
+<div class="teacher">Учитель иностранного языка (английский) Марина Сергеевна К.</div>
+</div>
+
+<div class="panel" id="p2">
+<h2>Ход урока</h2>
+<table>
+<tr><th>Этап</th><th>Время</th><th>Деятельность учителя</th><th>Деятельность учеников</th></tr>
+<tr><td>Начало урока</td><td>2 мин</td><td>Приветствует, показывает картинки дома и мебели, загадывает загадки</td><td>Приветствуют, угадывают слова</td></tr>
+<tr><td>Речевая разминка</td><td>4 мин</td><td>Задаёт вопросы по вкладке «Разминка»</td><td>Отвечают цепочкой с опорами</td></tr>
+<tr><td>Новая лексика</td><td>8 мин</td><td>Открывает вкладку «Новые слова», слушает произношение</td><td>Слушают, повторяют хором и индивидуально</td></tr>
+<tr><td>Лексическая игра</td><td>5 мин</td><td>Организует игру «Пары»</td><td>Играют индивидуально или в парах</td></tr>
+<tr><td>Диалог «Домик на дереве»</td><td>8 мин</td><td>Прогнозирует содержание, слушает диалог, читает с детьми</td><td>Слушают, отвечают, разыгрывают</td></tr>
+<tr><td>Грамматика: What&#39;s this?</td><td>5 мин</td><td>Разбирает вопрос и ответ, местоимения he и she</td><td>Вставляют слова, строят мини-диалоги</td></tr>
+<tr><td>Дом и мебель: группы</td><td>5 мин</td><td>Организует деление слов на группы</td><td>Сортируют мебель, комнаты и цвета</td></tr>
+<tr><td>Игра «Угадай предмет»</td><td>2 мин</td><td>Инструктирует игру, показывает образец</td><td>Угадывают слова по картинке</td></tr>
+<tr><td>Рефлексия и домашнее задание</td><td>2 мин</td><td>Проводит рефлексию, объясняет домашку</td><td>Оценивают работу, записывают задание</td></tr>
+</table>
+<p class="small"><b>Совет учителю:</b> для физкультминутки используйте песню «This is my house» из модуля 1 — дети показывают руками дом, дверь и окно; карточки мебели из «Банка ресурсов» пригодятся для игры «Угадай предмет».</p>
+</div>
+
+<div class="panel" id="p3">
+<h2>Разминка — 4 вопроса цепочкой</h2>
+<p class="small">Нажмите на вопрос — откроется перевод и опора. Отвечайте по цепочке.</p>
+<div class="dline"><span class="emo">🏠</span>1. Do you live in a house or in a flat?<div class="tr">Ты живёшь в доме или в квартире? (Опора: I live in a house / a flat.)</div></div>
+<div class="dline"><span class="emo">🛏</span>2. What do you have in your room?<div class="tr">Что есть в твоей комнате? (Опора: I have a bed, a table and a chair.)</div></div>
+<div class="dline"><span class="emo">🌳</span>3. Would you like a tree house?<div class="tr">Хотели бы вы домик на дереве? (Опора: Yes! A tree house is fun!)</div></div>
+<div class="dline"><span class="emo">🎨</span>4. What colour is your room?<div class="tr">Какого цвета твоя комната? (Опора: It&#39;s white / blue / brown.)</div></div>
+</div>
+
+<div class="panel" id="p4">
+<h2>Новые слова — 12 карточек со звучкой</h2>
+<p class="small">Нажмите кнопку 🔊 — слово прозвучит дважды. Нажмите на карточку — откроются перевод и пример.</p>
+<div id="words"></div>
+<div class="hint">💡 Новые слова уроков 1a–1b: house — дом (здание), home — дом (где живёшь), tree house — домик на дереве, chair — стул, table — стол, bed — кровать, radio — радио, garden — сад, kitchen — кухня, bedroom — спальня, black — чёрный, brown — коричневый. Словосочетание What&#39;s this? читается вместе: «Вотс зис?» — «Что это?»</div>
+</div>
+
+<div class="panel" id="p5">
+<h2>Игра: собери пары</h2>
+<p class="small">Откройте две плитки: слово и его перевод. Совпали — станут зелёными. Все 8 пар — победа!</p>
+<div id="game"></div>
+<div class="msg" id="gmsg"></div>
+<button class="check" id="grestart">Начать заново</button>
+</div>
+
+<div class="panel" id="p6">
+<h2>Диалог: Домик на дереве (стр. 24–27)</h2>
+<p class="small">Нажмите 🔊 Listen — диалог прозвучит дважды. Нажмите на реплику — откроется перевод. Сначала спрогнозируйте: что стоит в домике Лулу?</p>
+<div id="dialogue"></div>
+<div class="fact">💡 Сюжет урока: Ларри и Лулу показывают свой дом и домик на дереве! В нём стоит стол, стул и кровать, а на столе — радио. Главный вопрос урока: What&#39;s this? — Что это? Ответ всегда начинается со слов It&#39;s a…</div>
+<h3>Проверь себя: вопросы по диалогу</h3>
+<div id="quiz"></div>
+<div class="msg" id="qmsg"></div>
+<h3>Вставь слово по смыслу</h3>
+<div class="bank">Слова для вставки: house · tree house · chair · table · bed · radio · garden · kitchen</div>
+<div id="gaps"></div>
+<button class="check" id="gapcheck">Проверить</button>
+<div class="msg" id="gapmsg"></div>
+</div>
+
+<div class="panel" id="p7">
+<h2>Грамматика: вопрос и ответ, he и she</h2>
+<p class="small">Нажмите на строку — откроется перевод. Три формулы урока!</p>
+<table>
+<tr><th>Формула</th><th>Пример</th></tr>
+<tr class="dline"><td>What&#39;s this? — It&#39;s a…<div class="tr">Что это? — Это…</div></td><td>What&#39;s this? — It&#39;s a table.<div class="tr">Что это? — Это стол.</div></td></tr>
+<tr class="dline"><td>Is it a…? — Yes, it is. / No, it isn&#39;t.<div class="tr">Это…? — Да. / Нет.</div></td><td>Is it a bed? — Yes, it is!<div class="tr">Это кровать? — Да!</div></td></tr>
+<tr class="dline"><td>he — он, she — она<div class="tr">о мальчике и девочке</div></td><td>This is my brother. He is in the garden. This is my sister. She is in the kitchen.<div class="tr">Это мой брат. Он в саду. Это моя сестра. Она на кухне.</div></td></tr>
+<tr class="dline"><td>Цвета предмета<div class="tr">black и brown</div></td><td>The chair is black. The table is brown.<div class="tr">Стул чёрный. Стол коричневый.</div></td></tr>
+</table>
+<div class="bank">Вставь he или she: This is my mummy. ___ is in the kitchen. · This is my daddy. ___ is in the garden. · This is my brother. ___ is in the bedroom.</div>
+<div id="gaps2"></div>
+<button class="check" id="gapcheck2">Проверить</button>
+<div class="msg" id="gapmsg2"></div>
+<div class="hint">💡 Памятка: What&#39;s this? = What is this? — «Что это?» О мальчике и мужчине говорим he — «он», о девочке и женщине — she — «она». Ловушка: про предметы говорить he и she нельзя — только it: What&#39;s this? It&#39;s a chair!</div>
+</div>
+
+<div class="panel" id="p8">
+<h2>Дом и мебель: раздели на группы</h2>
+<p class="small">Нажмите на строку — откроется перевод. Материал уроков 1a–1b!</p>
+<table>
+<tr><th>Группа</th><th>Слова</th></tr>
+<tr class="dline"><td>Дома 🏠<div class="tr">где живём</div></td><td>house, home, tree house<div class="tr">дом (здание), дом (родной), домик на дереве</div></td></tr>
+<tr class="dline"><td>Мебель 🪑<div class="tr">что стоит в комнате</div></td><td>chair, table, bed, radio<div class="tr">стул, стол, кровать, радио</div></td></tr>
+<tr class="dline"><td>Комнаты и места 🍳<div class="tr">где что делаем</div></td><td>kitchen, bedroom, garden<div class="tr">кухня, спальня, сад</div></td></tr>
+<tr class="dline"><td>Цвета 🎨<div class="tr">какого цвета</div></td><td>black, brown<div class="tr">чёрный, коричневый</div></td></tr>
+</table>
+<h3>Собери предложение о доме</h3>
+<div class="bank">Начала: This is my house. · The chair is black. · The table is brown. · He is in the garden.</div>
+<div id="match"></div>
+<button class="check" id="mcheck">Проверить</button>
+<div class="msg" id="mmsg"></div>
+<div class="fact">💡 Из учебника: домашние животные и члены семьи тоже живут в доме — а Чаклз и Ларри с Лулу покажут вам домик на дереве! Слово home — это дом, где живёт семья, а house — просто здание: My home is my house!</div>
+</div>
+
+<div class="panel" id="p9">
+<h2>Игра: Угадай предмет!</h2>
+<p class="small">Посмотрите на картинку-подсказку и выберите правильное английское слово. 8 предметов — угадайте все!</p>
+<div id="guess"></div>
+<div class="msg" id="gumsg"></div>
+<button class="check" id="gurestart">Начать заново</button>
+<div class="hint">💡 Играйте в парах: один показывает картинку (или предмет из дома), второй спрашивает What&#39;s this? — первый отвечает It&#39;s a… Потом поменяйтесь ролями! Бонус: добавьте цвет — It&#39;s a brown table!</div>
+</div>
+
+<div class="panel" id="p10">
+<h2>Итоги урока</h2>
+<h3>Теперь я могу…</h3>
+<ul>
+<li> 🏠 назвать дом и комнаты: house, home, tree house, kitchen, bedroom, garden;</li>
+<li> 🪑 назвать мебель: chair, table, bed, radio;</li>
+<li> ❓ спросить и ответить: What&#39;s this? — It&#39;s a table!</li>
+<li> 👦👧 сказать he — про мальчика, she — про девочку;</li>
+<li> 🎨 назвать цвета: black, brown.</li>
+</ul>
+<h3>Рефлексия: домики настроения</h3>
+<p class="small">Нажми на кружок: зелёный — всё понятно, жёлтый — не всё понятно, красный — нужна помощь.</p>
+<div>
+<button class="check" id="r1">🟩 Всё понятно!</button>
+<button class="check" id="r2">🟨 Не всё понятно</button>
+<button class="check" id="r3">🟥 Нужна помощь</button>
+</div>
+<div class="msg" id="rmsg"></div>
+<h3>Домашнее задание</h3>
+<p>📝 Учебник, стр. 24, упр. 1 — выучить новые слова; Рабочая тетрадь, стр. 12–13 — выполнить упражнения по теме «Мой дом».</p>
+<p>🎨 Творческое задание: нарисуй свою комнату и подпиши мебель по-английски — chair, table, bed. Расскажи родителям по-английски: This is my room! It&#39;s a table! It&#39;s a bed! А на следующем уроке Чаклз спрячется в ванной — будем его искать!</p>
+<p class="small">Молодцы! Ваш дом теперь говорит по-английски! 🏠👏</p>
+</div>
+
+</div>
+<script>
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});
+document.querySelectorAll(".panel").forEach(function(x){x.classList.remove("on")});
+t.classList.add("on");document.getElementById(t.dataset.p).classList.add("on");});});
+
+document.querySelectorAll(".dline").forEach(function(d){d.addEventListener("click",function(){
+var tr=d.querySelector(".tr");if(tr){tr.style.display=tr.style.display==="block"?"none":"block";}});});
+
+function say(w){var u=new SpeechSynthesisUtterance(w);u.lang="en-GB";u.rate=0.85;
+speechSynthesis.speak(u);setTimeout(function(){speechSynthesis.speak(u);},1700);}
+
+var WORDS=[["house","дом (здание)","It&#39;s a big house."],
+["home","дом (где живёшь)","I love my home!"],
+["tree house","домик на дереве","My tree house is fun!"],
+["chair","стул","The chair is black."],
+["table","стол","The table is brown."],
+["bed","кровать","This is my bed."],
+["radio","радио","The radio is on the table."],
+["garden","сад","He is in the garden."],
+["kitchen","кухня","She is in the kitchen."],
+["bedroom","спальня","I sleep in the bedroom."],
+["black","чёрный","The cat is black."],
+["brown","коричневый","The table is brown."]];
+var wbox=document.getElementById("words");
+WORDS.forEach(function(w){var c=document.createElement("div");c.className="card";
+c.innerHTML="<span class=\"word\">"+w[0]+"</span><button class=\"snd\">🔊</button><div class=\"tr\"><b>"+w[1]+"</b><br><i>"+w[2]+"</i></div>";
+c.querySelector(".snd").addEventListener("click",function(e){e.stopPropagation();say(w[0]);});
+c.addEventListener("click",function(){var tr=c.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+wbox.appendChild(c);});
+
+var PAIRS=[["house","дом (здание)"],["tree house","домик на дереве"],["chair","стул"],["table","стол"],["bed","кровать"],["radio","радио"],["garden","сад"],["bedroom","спальня"]];
+var gEl=document.getElementById("game"),gmsg=document.getElementById("gmsg"),first=null,lock=false,matched=0;
+function buildGame(){gEl.innerHTML="";gmsg.textContent="";first=null;lock=false;matched=0;
+var tiles=[];PAIRS.forEach(function(p,i){tiles.push({t:p[0],id:i});tiles.push({t:p[1],id:i});});
+tiles.sort(function(){return Math.random()-0.5;});
+tiles.forEach(function(tl){var b=document.createElement("div");b.className="tile";b.textContent=tl.t;b.dataset.id=tl.id;
+b.addEventListener("click",function(){pick(b);});gEl.appendChild(b);});}
+function pick(b){if(lock||b.classList.contains("done")||b===first)return;
+b.classList.add("sel");
+if(!first){first=b;return;}
+if(first.dataset.id===b.dataset.id&&first.textContent!==b.textContent){
+first.classList.remove("sel");first.classList.add("done");b.classList.add("done");matched++;first=null;
+if(matched===PAIRS.length){gmsg.textContent="🎉 Молодцы! Все пары собраны! Great job!";}
+}else{lock=true;var f=first;first=null;setTimeout(function(){f.classList.remove("sel");b.classList.remove("sel");lock=false;},700);}}
+buildGame();
+document.getElementById("grestart").addEventListener("click",buildGame);
+
+var DLG=[["Lulu","Look! This is my tree house!","Смотри! Это мой домик на дереве!"],
+["Larry","Wow! It&#39;s lovely! What&#39;s this?","Ух ты! Какой чудесный! Что это?"],
+["Lulu","It&#39;s a table.","Это стол."],
+["Larry","And what&#39;s this?","А что это?"],
+["Lulu","It&#39;s a chair. My chair is brown.","Это стул. Мой стул коричневый."],
+["Larry","Is it a bed?","А это кровать?"],
+["Lulu","Yes, it is! I sleep in my tree house in summer!","Да! Летом я сплю в своём домике на дереве!"],
+["Larry","What&#39;s that on the table?","А что это на столе?"],
+["Lulu","It&#39;s a radio! I listen to music.","Это радио! Я слушаю музыку."],
+["Larry","Your tree house is great! Where is Chuckles?","Твой домик замечательный! А где Чаклз?"],
+["Lulu","He is in the garden. And my sister is in the kitchen.","Он в саду. А моя сестра на кухне."],
+["Larry","Let&#39;s go and play together!","Пойдём играть вместе!"]];
+var dbox=document.getElementById("dialogue");
+DLG.forEach(function(l){var d=document.createElement("div");d.className="dline";
+d.innerHTML="<span class=\"speaker\">"+l[0]+":</span> "+l[1]+"<div class=\"tr\">"+l[2]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+dbox.appendChild(d);});
+var dtext=DLG.map(function(l){return l[0]+" says: "+l[1];}).join(" ");
+var sayBtn=document.createElement("button");sayBtn.className="say";sayBtn.textContent="🔊 Listen";
+sayBtn.addEventListener("click",function(){say(dtext);});
+dbox.parentElement.insertBefore(sayBtn,dbox);
+
+var QUIZ=[["What does Lulu show Larry?","her tree house","her school bag","her toy box"],
+["What is on the table?","a radio","a cat","a cake"],
+["What colour is Lulu&#39;s chair?","brown","black","blue"],
+["Where is Chuckles?","in the garden","in the kitchen","in the bath"],
+["Where is Lulu&#39;s sister?","in the kitchen","in the garden","in the tree house"]];
+var qbox=document.getElementById("quiz"),qScore=0,qDone=0;
+QUIZ.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";qDone++;
+if(o===right){b.classList.add("ok");qScore++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(qDone===QUIZ.length){document.getElementById("qmsg").textContent="Результат: "+qScore+" из 5. "+(qScore===5?"Превосходно! Excellent!":"Хорошая работа, послушай диалог ещё раз!");}
+});div.appendChild(b);});qbox.appendChild(div);});
+
+var GAPS=[["This is my ___. It has a red door.","house"],
+["My ___ is fun!","tree house"],
+["What&#39;s this? It&#39;s a ___.","chair"],
+["What&#39;s this? It&#39;s a brown ___.","table"],
+["This is my ___. I sleep here.","bed"],
+["The ___ is on the table.","radio"],
+["Chuckles is in the ___.","garden"],
+["We cook in the ___.","kitchen"]];
+var gapbox=document.getElementById("gaps");
+GAPS.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox.appendChild(row);});
+document.getElementById("gapcheck").addEventListener("click",function(){
+var ok=0;var inputs=gapbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg").textContent="Правильно: "+ok+" из "+GAPS.length+(ok===GAPS.length?" — превосходно! 🎉":"");});
+
+var GAPS2=[["This is my mummy. ___ is in the kitchen.","She"],
+["This is my daddy. ___ is in the garden.","He"],
+["This is my brother. ___ is in the bedroom.","He"],
+["This is my sister. ___ is in the living room.","She"],
+["The chair is ___. (чёрный)","black"],
+["The table is ___. (коричневый)","brown"]];
+var gapbox2=document.getElementById("gaps2");
+GAPS2.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox2.appendChild(row);});
+document.getElementById("gapcheck2").addEventListener("click",function(){
+var ok=0;var inputs=gapbox2.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg2").textContent="Правильно: "+ok+" из "+GAPS2.length+(ok===GAPS2.length?" — he и she покорены! 🎉":"");});
+
+var MATCH=[["What&#39;s this?","It&#39;s a table!"],
+["Is it a bed?","Yes, it is!"],
+["Where is Chuckles?","He is in the garden."],
+["Where is Lulu?","She is in the kitchen."]];
+var mbox=document.getElementById("match");
+MATCH.forEach(function(m,ix){var row=document.createElement("div");
+row.innerHTML="<b>"+(ix+1)+".</b> "+m[0]+" — <input class=\"gap\" style=\"width:280px\" data-a=\""+m[1]+"\"> <span class=\"mark\"></span>";
+mbox.appendChild(row);});
+document.getElementById("mcheck").addEventListener("click",function(){
+var ok=0;var inputs=mbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a.toLowerCase()){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("mmsg").textContent="Правильно: "+ok+" из "+MATCH.length+(ok===MATCH.length?" — формулы покорены! 🎉":"");});
+
+var GUESS=[["🏠","house","chair","radio"],
+["🪑","chair","bed","garden"],
+["🛏","bed","table","kitchen"],
+["📺","radio","table","house"],
+["🌳","tree house","bedroom","chair"],
+["🍳","kitchen","garden","bed"],
+["🛋","bedroom","house","radio"],
+["🌼","garden","table","tree house"]];
+var gubox=document.getElementById("guess"),gumsg=document.getElementById("gumsg"),guScore=0,guDone=0;
+GUESS.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<span style=\"font-size:30px\">"+q[0]+"</span> <b>What&#39;s this?</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent="It&#39;s a "+o+"!";
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";guDone++;
+if(o===right){b.classList.add("ok");guScore++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent==="It&#39;s a "+right+"!")x.classList.add("ok");});}
+if(guDone===GUESS.length){gumsg.textContent="Результат: "+guScore+" из "+GUESS.length+". "+(guScore===GUESS.length?"Превосходно! Excellent!":"Хорошая работа, попробуй ещё раз!");}
+});div.appendChild(b);});gubox.appendChild(div);});
+document.getElementById("gurestart").addEventListener("click",function(){location.reload();});
+
+var msgs=["Ты настоящий хозяин своего дома! 🏠","Ещё чуть-чуть — и вся мебель твоя! 🏠","Спроси учителя — и всё получится! 🏠"];
+document.getElementById("r1").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[0];});
+document.getElementById("r2").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[1];});
+document.getElementById("r3").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[2];});
+</script>
+</body>
+</html>
