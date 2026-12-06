@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Биология, 6 класс — Побег: из чего он состоит и как устроен</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Arial,sans-serif;background:#f2f7ee;color:#22381e;line-height:1.55;font-size:16px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#2f6b2f,#4f9b3f 60%,#a3d46f);color:#fff;border-radius:16px;padding:22px 24px;margin-bottom:14px;box-shadow:0 3px 10px rgba(47,107,47,.3)}
+header h1{font-size:25px;margin-bottom:6px}
+.meta{font-size:13px;opacity:.95}
+.badge{display:inline-block;background:#e8f4dd;color:#2f6b2f;font-weight:700;border-radius:20px;padding:4px 14px;font-size:13px;margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{border:none;background:#dcead0;color:#2f6b2f;padding:8px 13px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:600}
+.tab.on{background:#2f6b2f;color:#fff}
+.panel{display:none;background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 2px 8px rgba(47,107,47,.12)}
+.panel.on{display:block}
+.panel h2{color:#2f6b2f;font-size:20px;margin-bottom:10px}
+.panel h3{color:#4f9b3f;font-size:16px;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+th,td{border:1px solid #d3e2c4;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#e8f4dd;color:#2f6b2f}
+.card{background:#f9fcf5;border:2px solid #dcead0;border-radius:11px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.word{font-weight:700;color:#2f6b2f;font-size:18px}
+.snd{background:#ffd54f;border:none;border-radius:7px;padding:3px 10px;cursor:pointer;font-size:15px;margin-left:8px}
+.tr{display:none;color:#4f9b3f;margin-top:5px;font-size:14px}
+.hint{background:#fff7d6;border-left:4px solid #d09500;padding:9px 13px;border-radius:0 9px 9px 0;margin:10px 0;font-size:14px}
+.dline{background:#f9fcf5;border:2px solid #dcead0;border-radius:10px;padding:9px 13px;margin:6px 0;cursor:pointer;font-size:15px}
+.speaker{font-weight:700;color:#8a5a00}
+.emo{font-size:24px;margin-right:6px}
+.quiz{margin:9px 0}
+.qbtn{display:block;width:100%;text-align:left;background:#f9fcf5;border:2px solid #d3e2c4;border-radius:9px;padding:8px 12px;margin:5px 0;cursor:pointer;font-size:15px}
+.qbtn.ok{background:#d9f2d9;border-color:#4caf50}
+.qbtn.bad{background:#fde0dc;border-color:#e57373}
+.tile{display:inline-block;background:#e8f4dd;border:2px solid #8fc06a;border-radius:9px;padding:9px 12px;margin:4px;cursor:pointer;font-size:15px;font-weight:700;min-width:110px;text-align:center;color:#2f6b2f}
+.tile.sel{background:#ffd54f;border-color:#d09500}
+.tile.done{background:#d9f2d9;border-color:#4caf50;cursor:default;opacity:.8}
+.gap{width:170px;border:1px solid #8fc06a;border-radius:7px;padding:5px 8px;font-size:14px;margin:4px}
+.check{background:#2f6b2f;color:#fff;border:none;border-radius:9px;padding:9px 18px;cursor:pointer;font-size:15px;font-weight:700;margin-top:8px}
+.mark{font-weight:700;margin-left:6px}
+.msg{color:#2e7d32;font-weight:700;margin-top:8px;font-size:15px}
+ul{margin:6px 0 6px 22px}
+li{margin:4px 0}
+.small{font-size:13px;color:#5a7247}
+.bank{background:#fff7d6;border:1px dashed #d0a600;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:15px;font-weight:600}
+.say{background:#ffd54f;border:none;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:14px;font-weight:700;color:#2f6b2f;margin-top:6px}
+.fact{background:#e8f4dd;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:14px;color:#2f6b2f}
+.quote{background:#e8f4dd;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px;font-style:italic;color:#2f6b2f}
+.step{background:#f9fcf5;border:2px solid #dcead0;border-radius:10px;padding:9px 13px;margin:6px 0;font-size:15px}
+.tag{display:inline-block;background:#2f6b2f;color:#fff;border-radius:6px;padding:2px 10px;font-size:12px;font-weight:700;margin-right:6px}
+.lab{background:#eef6ff;border:2px solid #a9cbe8;border-radius:12px;padding:12px 15px;margin:11px 0}
+.lab h3{margin:0 0 6px}
+.teacher{margin-top:16px;padding-top:12px;border-top:2px solid #d3e2c4;font-size:14px;color:#45603a;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>🌿 Биология • 6 класс</h1>
+<div style="font-size:20px;font-weight:600">Побег: из чего он состоит и как устроен</div>
+<div class="meta">Почка — зачаточный побег • Строение стебля • Внешнее строение листа • 3 лабораторные работы • ФГОС ООО и ФРП</div>
+<div class="badge">⏱ 45 минут • урок-исследование</div>
+</header>
+
+<div class="tabs">
+<button class="tab on" data-p="p1">Цели и задачи</button>
+<button class="tab" data-p="p2">Ход урока</button>
+<button class="tab" data-p="p3">Актуализация: алгоритм анализа</button>
+<button class="tab" data-p="p4">ЛР №1: Почка</button>
+<button class="tab" data-p="p5">ЛР №2: Стебель под микроскопом</button>
+<button class="tab" data-p="p6">ЛР №3: Лист и листорасположение</button>
+<button class="tab" data-p="p7">Игра: пары</button>
+<button class="tab" data-p="p8">Паспорт побега</button>
+<button class="tab" data-p="p9">Итоги</button>
+</div>
+
+<div class="panel on" id="p1">
+<h2>Цели и задачи урока</h2>
+<h3>Цель</h3>
+<p>Сформировать понятие «побег» и изучить его строение: почку как зачаточный побег, внутреннее строение стебля и внешнее строение листа — через работу с макропрепаратами, микропрепаратом и живыми объектами.</p>
+<h3>Задачи</h3>
+<ul>
+<li><b>Обучающие:</b> сформировать понятие «побег» и его частей (стебель, листья, почки, узел, междоузлие); изучить строение вегетативной и генеративной почек; разобрать строение стебля (кора, камбий, древесина, сердцевина) и связь тканей с функциями; изучить внешнее строение листа (черешок, пластинка, жилки), типы жилкования и листорасположения.</li>
+<li><b>Развивающие:</b> развивать умения наблюдения, сравнения и работы с разными типами наглядности (макропрепараты под лупой, микропрепарат под микроскопом, живые комнатные растения); формировать УУД анализа и обобщения.</li>
+<li><b>Воспитательные:</b> воспитывать культуру лабораторной работы, аккуратность при работе с микроскопом и бережное отношение к растениям.</li>
+</ul>
+<h3>Планируемые результаты</h3>
+<table>
+<tr><th>Предметные</th><th>Метапредметные</th><th>Личностные</th></tr>
+<tr><td>Называет части побега; на рисунке подписывает части почки; на срезе находит кору, древесину, сердцевину и годичные кольца; определяет жилкование и листорасположение</td><td>Работает по алгоритму анализа; сравнивает макро- и микроструктуру; делает выводы «строение → функция»</td><td>Соблюдает правила работы с оборудованием, бережно относится к комнатным растениям</td></tr>
+</table>
+<p class="small"><b>Оборудование:</b> макропрепараты почек (ветки сирени, тополя, яблони), лупы, микроскопы, микропрепарат «Поперечный срез ветки дерева», комнатные растения (традесканция, фикус, герань, хлорофитум), таблица «Паспорт побега», учебник биологии 6 класса.</p>
+<div class="quote">«Всё великое начинается с малого — целый побег спрятан в крошечной почке».</div>
+<div class="teacher">Учитель биологии Оксана Владимировна К.<br>ГБОУ ХО «Подо-Калиновская школа Алешкинского района»</div>
+</div>
+
+<div class="panel" id="p2">
+<h2>Ход урока</h2>
+<table>
+<tr><th>Этап</th><th>Время</th><th>Деятельность учителя</th><th>Деятельность учеников</th></tr>
+<tr><td>Актуализация знаний</td><td>3–5 мин</td><td>Задаёт вопрос «Что такое побег?», фиксирует на доске части: стебель, листья, почки — это «алгоритм анализа»</td><td>Отвечают, называют части побега</td></tr>
+<tr><td>ЛР №1 «Изучение строения почек»</td><td>10–12 мин</td><td>Демонстрирует ветки с почками, раздаёт макропрепараты и лупы</td><td>В парах рассматривают почки, подписывают части на рисунке</td></tr>
+<tr><td>ЛР №2 «Микроскопическое строение ветки»</td><td>10–12 мин</td><td>Показывает работу с микропрепаратом, направляет наблюдение</td><td>Рассматривают срез, находят кору, древесину, сердцевину, годичные кольца</td></tr>
+<tr><td>ЛР №3 «Внешнее строение листьев»</td><td>8–10 мин</td><td>Раздаёт комнатные растения, объясняет признаки</td><td>Находят черешок и пластинку, определяют жилкование и листорасположение</td></tr>
+<tr><td>Рефлексия: «Паспорт побега»</td><td>3–5 мин</td><td>Организует заполнение первой строки «Паспорта побега»</td><td>Вписывают признаки почки, стебля и листа</td></tr>
+<tr><td>Домашнее задание</td><td>1 мин</td><td>Объясняет домашку</td><td>Записывают задание</td></tr>
+</table>
+<p class="small"><b>Совет учителю:</b> перед уроком проверьте микропрепараты и поставьте ветки с почками в воду заранее (за 2–3 недели) — развёрнутые почки нагляднее. Для ЛР №3 подберите растения с разными типами жилкования: традесканция (параллельное), фикус (сетчатое), герань (сетчатое, пальчатое).</p>
+</div>
+
+<div class="panel" id="p3">
+<h2>Актуализация: что такое побег? (3–5 мин)</h2>
+<p class="small">Нажмите на строку — откроется пояснение. Это наш «алгоритм анализа» на все уроки темы!</p>
+<div class="dline"><span class="emo">🌱</span><b>Вопрос классу:</b> Что такое побег? Назовите его части.<div class="tr">Ожидаемый ответ: побег — это стебель с расположенными на нём листьями и почками.</div></div>
+<div class="dline"><span class="emo">📐</span><b>Фиксируем на доске — части побега:</b> стебель • листья • почки<div class="tr">Этот список станет алгоритмом: каждый орган побега анализируем по плану «строение → функции».</div></div>
+<div class="dline"><span class="emo">🔬</span><b>Алгоритм анализа органа (для всех уроков):</b> 1. Внешнее строение → 2. Внутреннее строение (клетки, ткани) → 3. Функции → 4. Связь строения с функцией<div class="tr">План «от внешнего к внутреннему и к функции» — универсальный ключ к анализу растительных органов.</div></div>
+<div class="hint">💡 Новые понятия урока: <b>узел</b> — участок стебля, от которого отходит лист; <b>междоузлие</b> — расстояние между двумя узлами; <b>пазуха листа</b> — угол между стеблем и листом (там сидит пазушная почка). Побег развивается из почки или семени — побег с листьями называют вегетативным, а с цветками — генеративным.</div>
+<h3>Проверь себя: входная мини-викторина</h3>
+<div id="quiz0"></div>
+<div class="msg" id="q0msg"></div>
+</div>
+
+<div class="panel" id="p4">
+<h2>ЛР №1: Изучение строения вегетативных и генеративных почек</h2>
+<div class="lab">
+<h3>🔬 Лабораторная работа №1 (макропрепараты, лупа)</h3>
+<b>Оборудование:</b> ветки сирени, тополя или яблони с почками, лупа, препаровальная игла.<br>
+<b>Ход работы:</b> 1) Рассмотрите почку невооружённым глазом, затем через лупу. 2) Аккуратно снимите почечные чешуи. 3) Найдите зачаточный стебель и зачаточные листья. 4) Сравните вегетативную и генеративную почки. 5) Подпишите части на рисунке в тетради.
+</div>
+<p class="small">Нажмите кнопку 🔊 — термин прозвучит. Нажмите на карточку — откроется пояснение.</p>
+<div id="words"></div>
+<h3>Сравним почки: таблица для парной работы</h3>
+<table>
+<tr><th>Признак</th><th>Вегетативная почка 🌿</th><th>Генеративная почка 🌸</th></tr>
+<tr><td>Что внутри</td><td>зачаточный стебель и листья</td><td>зачаточный стебель, листья и цветки</td></tr>
+<tr><td>Форма</td><td>чаще вытянутая, узкая</td><td>чаще округлая, крупнее</td></tr>
+<tr><td>Что разовьётся</td><td>новый побег с листьями</td><td>побег с цветками (соцветие)</td></tr>
+</table>
+<div class="fact">💡 Схема почки сверху вниз: почечные чешуи → зачаточные листья → зачаточные почки → зачаточный стебель с конусом нарастания на верхушке.</div>
+<h3>Вставь слово по смыслу</h3>
+<div class="bank">Слова для вставки: побег · чешуи · листья · стебель · генеративная · вегетативная · нарастания · пазушная</div>
+<div id="gaps"></div>
+<button class="check" id="gapcheck">Проверить</button>
+<div class="msg" id="gapmsg"></div>
+<div class="hint">💡 Ловушка: генеративная почка — не «почка с генами»! От слова «генерация» — она несёт зачатки цветков, а не листьев. Вегетативная — от «вегетация» (рост, зелёная жизнь растения).</div>
+</div>
+
+<div class="panel" id="p5">
+<h2>ЛР №2: Рассматривание микроскопического строения ветки дерева</h2>
+<div class="lab">
+<h3>🔬 Лабораторная работа №2 (микропрепарат)</h3>
+<b>Оборудование:</b> микроскоп, микропрепарат «Поперечный срез ветки дерева», учебник с рисунком среза.<br>
+<b>Ход работы:</b> 1) Настройте микроскоп на малое увеличение. 2) Рассмотрите срез: от края к центру. 3) Найдите кору, камбий, древесину, сердцевину. 4) На старой ветке найдите годичные кольца. 5) Зарисуйте срез и подпишите части.
+</div>
+<p class="small">Нажмите на строку — откроется пояснение. Главная мысль: каждое строение работает на функцию!</p>
+<table>
+<tr><th>Часть стебля</th><th>Что это</th><th>Функция</th></tr>
+<tr class="dline"><td>Кора<div class="tr">внешний слой</div></td><td>кожица и пробка снаружи, луб внутри<div class="tr">защита и транспорт</div></td><td>защищает стебель; луб проводит органические вещества <b>вниз</b> — от листьев к корням<div class="tr">нисходящий ток</div></td></tr>
+<tr class="dline"><td>Камбий<div class="tr">узкий образовательный слой</div></td><td>слой клеток между корой и древесиной<div class="tr">целина стебля</div></td><td>делится и даёт новые клетки: стебель растёт в толщину<div class="tr">образовательная ткань</div></td></tr>
+<tr class="dline"><td>Древесина<div class="tr">ксилема</div></td><td>широкое кольцо внутри<div class="tr">самая прочная часть</div></td><td>проводит воду и минеральные соли <b>вверх</b> — от корней к листьям; даёт опору<div class="tr">восходящий ток</div></td></tr>
+<tr class="dline"><td>Сердцевина<div class="tr">центр среза</div></td><td>рыхлая ткань в центре<div class="tr">клетки крупные</div></td><td>запасает питательные вещества<div class="tr">запасающая функция</div></td></tr>
+</table>
+<div class="fact">💡 Годичные кольца: за сезон камбий образует слой древесины — весной клетки крупные и рыхлые, к осени мелкие и плотные. Граница между ними — годичное кольцо. Посчитайте кольца на спиле — узнаете возраст дерева! В микропрепарате кольца видны как разная плотность клеток древесины.</div>
+<h3>Соедини: часть → функция</h3>
+<div class="bank">Функции: защищает стебель и проводит органику вниз · растит стебель в толщину · проводит воду вверх и держит опору · запасает питательные вещества</div>
+<div id="match"></div>
+<button class="check" id="mcheck">Проверить</button>
+<div class="msg" id="mmsg"></div>
+<h3>Проверь себя: вопросы по срезу</h3>
+<div id="quiz"></div>
+<div class="msg" id="qmsg"></div>
+<div class="hint">💡 Мнемоника: <b>ЛУб — ЛУжится вниз</b> (органика от листьев вниз), <b>Древесина — Движение вверх</b> (вода от корней). Не путайте: если флоэма перепутана с ксилемой, транспорт пойдёт не в ту сторону!</div>
+</div>
+
+<div class="panel" id="p6">
+<h2>ЛР №3: Внешнее строение листьев и листорасположение</h2>
+<div class="lab">
+<h3>🔬 Лабораторная работа №3 (комнатные растения)</h3>
+<b>Оборудование:</b> комнатные растения: традесканция, фикус, герань, хлорофитум; лупа.<br>
+<b>Ход работы:</b> 1) Рассмотрите лист: найдите черешок, листовую пластинку и жилки. 2) Определите тип жилкования (сетчатое, параллельное, дуговое). 3) Определите листорасположение: как листья сидят на стебле. 4) Заполните таблицу в тетради для каждого растения. 5) Растения не обрывайте — работаем бережно!
+</div>
+<p class="small">Нажмите на строку — откроется пояснение.</p>
+<table>
+<tr><th>Признак</th><th>Виды</th></tr>
+<tr class="dline"><td>Строение листа<div class="tr">из чего состоит</div></td><td>черешок (стебелёк листа), листовая пластинка (широкая часть), жилки (сосудистые пучки)<div class="tr">лист без черешка — сидячий</div></td></tr>
+<tr class="dline"><td>Жилкование<div class="tr">как идут жилки</div></td><td>сетчатое (дуб, фикус, герань), параллельное (традесканция, злаки), дуговое (подорожник, ландыш)<div class="tr">сеть / ровные линии / дуги</div></td></tr>
+<tr class="dline"><td>Листорасположение<div class="tr">как сидят на стебле</div></td><td>очерёдное (один лист в узле — фикус), супротивное (два друг против друга — герань), мутовчатое (три и больше — олеандр)<div class="tr">по очереди / попарно / венцом</div></td></tr>
+<tr class="dline"><td>Простой и сложный<div class="tr">одна пластинка или много</div></td><td>простой лист — одна пластинка (фикус), сложный — несколько на одном черешке (каштан, рябина)<div class="tr">листики сложного листа опадают вместе или по отдельности</div></td></tr>
+</table>
+<div class="fact">💡 Вывод урока: лист — боковой орган побега, приспособленный к фотосинтезу. Плоская широкая пластинка ловит максимум солнечного света, жилки подносят воду и выносят сахар, а устьица на нижней стороне дышат. Строение листа — это «машина для света»!</div>
+<h3>Проверь себя: определите признак</h3>
+<div id="quiz2"></div>
+<div class="msg" id="q2msg"></div>
+<div class="hint">💡 Экспресс-подсказка в классе: традесканция — параллельное жилкование, очерёдное расположение; фикус — сетчатое, очерёдное; герань — сетчатое, супротивное. Если у растения двудольное — скорее всего сетчатое жилкование, однодольное — параллельное или дуговое.</div>
+</div>
+
+<div class="panel" id="p7">
+<h2>Игра: собери пары — терминология побега</h2>
+<p class="small">Откройте две плитки: термин и его значение. Совпали — станут зелёными. Все 8 пар — победа!</p>
+<div id="game"></div>
+<div class="msg" id="gmsg"></div>
+<button class="check" id="grestart">Начать заново</button>
+</div>
+
+<div class="panel" id="p8">
+<h2>Рефлексия: Паспорт побега (3–5 мин)</h2>
+<p class="small">Заполняем первую строку «Паспорта побега»! Впишите признак — нажмите «Проверить».</p>
+<table>
+<tr><th>Орган побега</th><th>Главный признак (впиши)</th></tr>
+<tr><td>🌿 Почка</td><td>это зачаточный <input class="gap" data-a="побег"> — спрятанный будущий стебель с листьями</td></tr>
+<tr><td>🪵 Стебель</td><td>опора и <input class="gap" data-a="транспорт"> веществ между корнями и листьями</td></tr>
+<tr><td>🍃 Лист</td><td>боковой орган побега, приспособлен к <input class="gap" data-a="фотосинтезу"></td></tr>
+</table>
+<button class="check" id="passcheck">Проверить паспорт</button>
+<div class="msg" id="passmsg"></div>
+<h3>Вывод урока — соберите фразу</h3>
+<div class="bank">Окончания: с листьями и почками · развивается из почки · связаны строением с функциями</div>
+<div id="concl"></div>
+<button class="check" id="ccheck">Проверить</button>
+<div class="msg" id="cmsg"></div>
+<div class="hint">💡 Итоговая формула: <b>Побег — это стебель с листьями и почками; он развивается из почки, а все его части связаны строением с функциями.</b> Эта строка — «алгоритм анализа» для следующих уроков: корень, цветок, плод.</div>
+</div>
+
+<div class="panel" id="p9">
+<h2>Итоги урока</h2>
+<h3>Теперь я могу…</h3>
+<ul>
+<li> 🌱 объяснить, что такое побег, и назвать его части: стебель, листья, почки;</li>
+<li> 🔍 рассмотреть почку через лупу и подписать: чешуи, зачаточный стебель, зачаточные листья, зачаточные почки;</li>
+<li> 🪵 отличить вегетативную почку от генеративной;</li>
+<li> 🔬 найти на срезе ветки кору, камбий, древесину, сердцевину и годичные кольца — и объяснить функции каждого слоя;</li>
+<li> 🍃 у живого растения определить черешок, пластинку, жилкование и листорасположение.</li>
+</ul>
+<h3>Рефлексия: листик настроения</h3>
+<p class="small">Нажми на кружок: зелёный — всё понятно, жёлтый — не всё понятно, красный — нужна помощь.</p>
+<div>
+<button class="check" id="r1">🟩 Всё понятно!</button>
+<button class="check" id="r2">🟨 Не всё понятно</button>
+<button class="check" id="r3">🟥 Нужна помощь</button>
+</div>
+<div class="msg" id="rmsg"></div>
+<h3>Домашнее задание</h3>
+<p>📝 § учебника по теме «Побег»: ответить на вопросы параграфа устно; закончить рисунки и таблицы всех трёх лабораторных работ в тетради.</p>
+<p>🎨 Творческое задание (по желанию): найдите дома ветку дерева (или фото), посчитайте годичные кольца на спиле/фото, определите возраст дерева и запишите свой подсчёт в тетрадь — самый интересный результат озвучим на следующем уроке!</p>
+<p class="small">Молодцы! В каждой почке спрятано целое дерево! 🌿👏</p>
+</div>
+
+</div>
+<script>
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});
+document.querySelectorAll(".panel").forEach(function(x){x.classList.remove("on")});
+t.classList.add("on");document.getElementById(t.dataset.p).classList.add("on");});});
+
+document.querySelectorAll(".dline").forEach(function(d){d.addEventListener("click",function(){
+var tr=d.querySelector(".tr");if(tr){tr.style.display=tr.style.display==="block"?"none":"block";}});});
+
+function say(w){var u=new SpeechSynthesisUtterance(w);u.lang="en-GB";u.rate=0.85;
+speechSynthesis.speak(u);setTimeout(function(){speechSynthesis.speak(u);},1700);}
+
+var WORDS=[["почка","зачаточный побег","В почке спрятан будущий побег."],
+["почечные чешуи","защитные листья-«крышечки» почки","Чешуи защищают почку зимой."],
+["зачаточный стебель","будущий стебель внутри почки","Внутри почки — зачаточный стебель."],
+["конус нарастания","верхушка растущего побега","Конус нарастания растёт всю жизнь."],
+["вегетативная почка","развивается в побег с листьями","Вегетативные почки сидят на стебле."],
+["генеративная почка","развивается в побег с цветками","Генеративная почка крупнее и округлее."],
+["узел","участок стебля, где отходит лист","Лист растёт из узла."],
+["междоузлие","расстояние между узлами","Длинные междоузлия — у побега-«хлыста»."],
+["камбий","слой роста стебля в толщину","Камбий образует годичные кольца."],
+["луб","ткань коры, проводит органику вниз","По лубу сахар идёт вниз."],
+["древесина","ткань, проводит воду вверх","Древесина — самая прочная часть."],
+["сердцевина","центр стебля, запас питательных веществ","В сердцевине запас сахаров."]];
+var wbox=document.getElementById("words");
+WORDS.forEach(function(w){var c=document.createElement("div");c.className="card";
+c.innerHTML="<span class=\"word\">"+w[0]+"</span><button class=\"snd\">🔊</button><div class=\"tr\"><b>"+w[1]+"</b></div>";
+c.querySelector(".snd").addEventListener("click",function(e){e.stopPropagation();say(w[0]);});
+c.addEventListener("click",function(){var tr=c.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+wbox.appendChild(c);});
+
+var Q0=[["Побег — это…","стебель с листьями и почками","только корень растения","только цветок"],
+["Узел стебля — это…","участок, от которого отходит лист","самая широкая часть стебля","верхушка побега"],
+["Что НЕ относится к частям побега?","корень","стебель","лист"]];
+var q0box=document.getElementById("quiz0"),q0Score=0,q0Done=0;
+Q0.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";q0Done++;
+if(o===right){b.classList.add("ok");q0Score++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(q0Done===Q0.length){document.getElementById("q0msg").textContent="Результат: "+q0Score+" из "+Q0.length+". "+(q0Score===Q0.length?"Отличное начало!":"Повторите части побега по подсказке!");}
+});div.appendChild(b);});q0box.appendChild(div);});
+
+var GAPS=[["Почка — это зачаточный ___.","побег"],
+["Почечные ___ защищают почку.","чешуи"],
+["Внутри почки — зачаточные листья и зачаточный ___.","стебель"],
+["Почка, из которой вырастет побег с цветками, — ___.","генеративная"],
+["Почка, из которой вырастет стебель с листьями, — ___.","вегетативная"],
+["На верхушке зачаточного стебля — конус ___.","нарастания"],
+["Почка в пазухе листа называется ___.","пазушная"]];
+var gapbox=document.getElementById("gaps");
+GAPS.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox.appendChild(row);});
+document.getElementById("gapcheck").addEventListener("click",function(){
+var ok=0;var inputs=gapbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg").textContent="Правильно: "+ok+" из "+GAPS.length+(ok===GAPS.length?" — почка разгадана! 🎉":"");});
+
+var MATCH=[["Кора и луб","защищает стебель и проводит органику вниз"],
+["Камбий","растит стебель в толщину"],
+["Древесина","проводит воду вверх и держит опору"],
+["Сердцевина","запасает питательные вещества"]];
+var mbox=document.getElementById("match");
+MATCH.forEach(function(m,ix){var row=document.createElement("div");
+row.innerHTML="<b>"+(ix+1)+".</b> "+m[0]+" — <input class=\"gap\" style=\"width:320px\" data-a=\""+m[1]+"\"> <span class=\"mark\"></span>";
+mbox.appendChild(row);});
+document.getElementById("mcheck").addEventListener("click",function(){
+var ok=0;var inputs=mbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a.toLowerCase()){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("mmsg").textContent="Правильно: "+ok+" из "+MATCH.length+(ok===MATCH.length?" — строение и функции соеденены! 🎉":"");});
+
+var QUIZ=[["Какая часть стебля проводит органические вещества вниз?","луб (кора)","древесина","сердцевина"],
+["Какая часть стебля проводит воду и минеральные соли вверх?","древесина","кора","камбий"],
+["За счёт чего стебель растёт в толщину?","за счёт камбия","за счёт сердцевины","за счёт коры"],
+["Что такое годичные кольца?","граница слоёв древесины за один сезон","круги на воде","кольца на ветке от проволоки"],
+["Где запасаются питательные вещества в стебле?","в сердцевине","в пробке","в лубе"],
+["Каким током луб проводит вещества?","нисходящим (вниз)","восходящим (вверх)","никаким"]];
+var qbox=document.getElementById("quiz"),qScore=0,qDone=0;
+QUIZ.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";qDone++;
+if(o===right){b.classList.add("ok");qScore++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(qDone===QUIZ.length){document.getElementById("qmsg").textContent="Результат: "+qScore+" из "+QUIZ.length+". "+(qScore===QUIZ.length?"Превосходно! Отличный микроскопист!":"Хорошая работа, пересмотрите срез ещё раз!");}
+});div.appendChild(b);});qbox.appendChild(div);});
+
+var QUIZ2=[["Какое жилкование у традесканции?","параллельное","сетчатое","дуговое"],
+["Какое жилкование у фикуса и герани?","сетчатое","параллельное","дуговое"],
+["У какого растения дуговое жилкование?","подорожник","дуб","клён"],
+["Какое листорасположение, если в узле два листа друг против друга?","супротивное","очерёдное","мутовчатое"],
+["Какое листорасположение, если в узле три листа и больше?","мутовчатое","очерёдное","супротивное"],
+["Какое листорасположение, если в узле один лист?","очерёдное","супротивное","мутовчатое"],
+["Лист без черешка называется…","сидячим","сложным","паразитным"],
+["Почему лист приспособлен к фотосинтезу?","плоская пластинка ловит много света","он очень толстый","он весь в волосках"]];
+var q2box=document.getElementById("quiz2"),q2Score=0,q2Done=0;
+QUIZ2.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";q2Done++;
+if(o===right){b.classList.add("ok");q2Score++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(q2Done===QUIZ2.length){document.getElementById("q2msg").textContent="Результат: "+q2Score+" из "+QUIZ2.length+". "+(q2Score===QUIZ2.length?"Блестяще! Вы настоящий ботаник!":"Хорошо, повторите таблицу листа!");}
+});div.appendChild(b);});q2box.appendChild(div);});
+
+var PAIRS=[["почка","зачаточный побег"],["камбий","рост стебля в толщину"],["луб","органика вниз"],["древесина","вода вверх"],["междоузлие","расстояние между узлами"],["генеративная почка","побег с цветками"],["узел","место отхождения листа"],["сердцевина","запас веществ"]];
+var gEl=document.getElementById("game"),gmsg=document.getElementById("gmsg"),first=null,lock=false,matched=0;
+function buildGame(){gEl.innerHTML="";gmsg.textContent="";first=null;lock=false;matched=0;
+var tiles=[];PAIRS.forEach(function(p,i){tiles.push({t:p[0],id:i});tiles.push({t:p[1],id:i});});
+tiles.sort(function(){return Math.random()-0.5;});
+tiles.forEach(function(tl){var b=document.createElement("div");b.className="tile";b.textContent=tl.t;b.dataset.id=tl.id;
+b.addEventListener("click",function(){pick(b);});gEl.appendChild(b);});}
+function pick(b){if(lock||b.classList.contains("done")||b===first)return;
+b.classList.add("sel");
+if(!first){first=b;return;}
+if(first.dataset.id===b.dataset.id&&first.textContent!==b.textContent){
+first.classList.remove("sel");first.classList.add("done");b.classList.add("done");matched++;first=null;
+if(matched===PAIRS.length){gmsg.textContent="🎉 Отлично! Все 8 пар собраны! Побег покорён!";}
+}else{lock=true;var f=first;first=null;setTimeout(function(){f.classList.remove("sel");b.classList.remove("sel");lock=false;},700);}}
+buildGame();
+document.getElementById("grestart").addEventListener("click",buildGame);
+
+var CONCL=[["Побег — это стебель","с листьями и почками"],
+["Новый побег","развивается из почки"],
+["Все части побега","связаны строением с функциями"]];
+var cbox=document.getElementById("concl");
+CONCL.forEach(function(m,ix){var row=document.createElement("div");
+row.innerHTML="<b>"+(ix+1)+".</b> "+m[0]+" — <input class=\"gap\" style=\"width:320px\" data-a=\""+m[1]+"\"> <span class=\"mark\"></span>";
+cbox.appendChild(row);});
+document.getElementById("ccheck").addEventListener("click",function(){
+var ok=0;var inputs=cbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a.toLowerCase()){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("cmsg").textContent="Правильно: "+ok+" из "+CONCL.length+(ok===CONCL.length?" — вывод сформулирован! 🎉":"");});
+
+var msgs=["Ты настоящий ботаник-исследователь! 🌿","Ещё чуть-чуть — и паспорт побега готов! 🌿","Спроси учителя — и всё получится! 🌿"];
+document.getElementById("r1").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[0];});
+document.getElementById("r2").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[1];});
+document.getElementById("r3").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[2];});
+
+document.getElementById("passcheck").addEventListener("click",function(){
+var ok=0;var inputs=document.querySelectorAll("#p8 table input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){if(!m){m=document.createElement("span");m.className="mark";i.parentElement.appendChild(m);}
+m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{if(!m){m=document.createElement("span");m.className="mark";i.parentElement.appendChild(m);}
+m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("passmsg").textContent="Правильно: "+ok+" из 3. "+(ok===3?"Паспорт побега открыт! 🎉":"Впишите: побег, транспорт, фотосинтезу.");});
+</script>
+</body>
+</html>
