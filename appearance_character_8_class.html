@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Английский язык, 8 класс — Appearance & Character: описываем знаменитостей и персонажей</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Arial,sans-serif;background:#fdf2f6;color:#3c1e33;line-height:1.55;font-size:16px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#8a2b5c,#c4508a 60%,#f0a3c8);color:#fff;border-radius:16px;padding:22px 24px;margin-bottom:14px;box-shadow:0 3px 10px rgba(138,43,92,.3)}
+header h1{font-size:24px;margin-bottom:6px}
+.meta{font-size:13px;opacity:.95}
+.badge{display:inline-block;background:#fbe4ef;color:#8a2b5c;font-weight:700;border-radius:20px;padding:4px 14px;font-size:13px;margin-top:8px;margin-right:6px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{border:none;background:#f2d7e4;color:#8a2b5c;padding:8px 13px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:700}
+.tab.on{background:#8a2b5c;color:#fff}
+.panel{display:none;background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 2px 8px rgba(138,43,92,.12)}
+.panel.on{display:block}
+.panel h2{color:#8a2b5c;font-size:20px;margin-bottom:10px}
+.panel h3{color:#c4508a;font-size:16px;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+th,td{border:1px solid #eccbdb;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#fbe4ef;color:#8a2b5c}
+.card{background:#fdf7fa;border:2px solid #f2d7e4;border-radius:11px;padding:10px 13px;margin:8px 0;cursor:pointer}
+.word{font-weight:700;color:#8a2b5c;font-size:19px}
+.snd{background:#ffd54f;border:none;border-radius:8px;padding:3px 11px;cursor:pointer;font-size:15px;margin-left:8px}
+.tr{display:none;color:#c4508a;margin-top:5px;font-size:14px}
+.hint{background:#fff7d6;border-left:4px solid #d09500;padding:9px 13px;border-radius:0 9px 9px 0;margin:10px 0;font-size:14px}
+.dline{background:#fdf7fa;border:2px solid #f2d7e4;border-radius:10px;padding:9px 13px;margin:6px 0;cursor:pointer;font-size:15px}
+.emo{font-size:24px;margin-right:6px}
+.quiz{margin:9px 0}
+.qbtn{display:block;width:100%;text-align:left;background:#fdf7fa;border:2px solid #eccbdb;border-radius:9px;padding:8px 12px;margin:5px 0;cursor:pointer;font-size:15px}
+.qbtn.ok{background:#d9f2d9;border-color:#4caf50}
+.qbtn.bad{background:#fde0dc;border-color:#e57373}
+.tile{display:inline-block;background:#fbe4ef;border:2px solid #d98ab3;border-radius:9px;padding:9px 12px;margin:4px;cursor:pointer;font-size:15px;font-weight:700;min-width:100px;text-align:center;color:#8a2b5c}
+.tile.sel{background:#ffd54f;border-color:#d09500}
+.tile.done{background:#d9f2d9;border-color:#4caf50;cursor:default;opacity:.8}
+.gap{width:170px;border:1px solid #d98ab3;border-radius:7px;padding:5px 8px;font-size:14px;margin:4px}
+.check{background:#8a2b5c;color:#fff;border:none;border-radius:9px;padding:9px 18px;cursor:pointer;font-size:15px;font-weight:700;margin-top:8px}
+.mark{font-weight:700;margin-left:6px}
+.msg{color:#2e7d32;font-weight:700;margin-top:8px;font-size:15px}
+ul{margin:6px 0 6px 22px}
+li{margin:4px 0}
+.small{font-size:13px;color:#7c5468}
+.bank{background:#fff7d6;border:1px dashed #d0a600;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:15px;font-weight:600}
+.say{background:#ffd54f;border:none;border-radius:8px;padding:5px 13px;cursor:pointer;font-size:14px;font-weight:700;color:#8a2b5c;margin-top:6px}
+.fact{background:#fbe4ef;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:14px;color:#8a2b5c}
+.quote{background:#fbe4ef;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px;font-style:italic;color:#8a2b5c}
+.template{background:#f3f8ff;border:2px solid #a9cbe8;border-radius:12px;padding:12px 15px;margin:11px 0}
+.teacher{margin-top:16px;padding-top:12px;border-top:2px solid #eccbdb;font-size:14px;color:#6b4457;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>⭐ Английский язык • 8 класс</h1>
+<div style="font-size:20px;font-weight:600">Appearance & Character: описываем знаменитостей и персонажей</div>
+<div class="meta">Spotlight 8 • Module 4 «Be Yourself» • Unit 4d Vocabulary & Speaking • ФГОС ООО и ФРП</div>
+<div><span class="badge">⏱ 45 минут</span><span class="badge">🌟 урок-подиум</span><span class="badge">💬 описание людей</span></div>
+</header>
+
+<div class="tabs">
+<button class="tab on" data-p="p1">Цели и задачи</button>
+<button class="tab" data-p="p2">Ход урока</button>
+<button class="tab" data-p="p3">Разминка: кто это?</button>
+<button class="tab" data-p="p4">Внешность: слова</button>
+<button class="tab" data-p="p5">Характер: слова</button>
+<button class="tab" data-p="p6">Диалог: на красной дорожке</button>
+<button class="tab" data-p="p7">Персонажи и знаменитости</button>
+<button class="tab" data-p="p8">Игра: пары</button>
+<button class="tab" data-p="p9">Итоги</button>
+</div>
+
+<div class="panel on" id="p1">
+<h2>Цели и задачи урока</h2>
+<h3>Цель</h3>
+<p>Научиться описывать внешность и характер человека — знаменитости и литературного персонажа — на английском языке: освоить лексику юнита 4d, отработать конструкции описания (He has got…, He is…, He seems…) и составить «портрет-загадку» о знаменитости.</p>
+<h3>Задачи</h3>
+<ul>
+<li><b>Обучающие:</b> ввести и активизировать лексику по внешности (slim, overweight, frizzy hair, bushy eyebrows, crooked nose, protruding ears, pointed nose, spotty skin) и характеру (optimistic, sensitive, patient, easy-going, sociable, honest, reliable, stubborn, selfish, shy, cheerful, annoying); отработать конструкции описания внешности и характера, глаголы seem/look; развивать умения монологического описания.</li>
+<li><b>Развивающие:</b> развивать умения смыслового чтения, языковую догадку, умение сравнивать (positive vs negative traits); формировать навыки монологической речи по опоре.</li>
+<li><b>Воспитательные:</b> воспитывать тактичность при описании людей, позитивное отношение к себе и другим, толерантность к внешности окружающих.</li>
+</ul>
+<h3>Планируемые результаты</h3>
+<table>
+<tr><th>Предметные</th><th>Метапредметные</th><th>Личностные</th></tr>
+<tr><td>Называет черты внешности и характера; строит описание знаменитости и литературного персонажа по опоре; различает positive и negative прилагательные</td><td>Сравнивает и классифицирует слова; составляет загадку-описание по плану; работает в паре</td><td>Проявляет тактичность в оценках внешности; принимает себя и других; гордится выдающимися земляками</td></tr>
+</table>
+<p class="small"><b>Оборудование:</b> компьютер/телефон с браузером, проектор (по возможности), учебник Spotlight 8 (Module 4), фото знаменитостей, иллюстрации литературных персонажей.</p>
+<div class="quote">«Be yourself. Everyone else is taken» — «Будь собой: остальные роли уже заняты» (Оскар Уайльд).</div>
+<div class="teacher">Учитель иностранного языка (английский) Марина Сергеевна К.<br>ГБОУ ХО «Подо-Калиновская школа Алешкинского района»</div>
+</div>
+
+<div class="panel" id="p2">
+<h2>Ход урока</h2>
+<table>
+<tr><th>Этап</th><th>Время</th><th>Деятельность учителя</th><th>Деятельность учеников</th></tr>
+<tr><td>Организационный момент</td><td>1 мин</td><td>Приветствует, объявляет формат «подиума»</td><td>Приветствуют учителя</td></tr>
+<tr><td>Фонетическая зарядка</td><td>2 мин</td><td>Отрабатывает звуки /p/, /b/ на лексике внешности</td><td>Повторяют слова хором</td></tr>
+<tr><td>Речевая разминка: загадки</td><td>5 мин</td><td>Читает описания знаменитостей, класс угадывает</td><td>Угадывают, называют черты</td></tr>
+<tr><td>Мотивация и постановка цели</td><td>3 мин</td><td>Подводит к теме: как описать внешность и характер</td><td>Формулируют цель урока</td></tr>
+<tr><td>Лексика: внешность</td><td>8 мин</td><td>Вводит слова со звучкой, организует сортировку</td><td>Слушают, повторяют, сортируют</td></tr>
+<tr><td>Лексика: характер</td><td>8 мин</td><td>Вводит прилагательные, делит на positive/negative</td><td>Классифицируют черты характера</td></tr>
+<tr><td>Диалог «На красной дорожке»</td><td>7 мин</td><td>Проводит аудирование, организует работу в парах</td><td>Слушают, читают, разыгрывают</td></tr>
+<tr><td>Портреты: персонажи и знаменитости</td><td>7 мин</td><td>Организует игру «угадай по описанию»</td><td>Составляют и отгадывают описания</td></tr>
+<tr><td>Рефлексия и домашнее задание</td><td>4 мин</td><td>Проводит рефлексию, объясняет домашку</td><td>Оценивают работу, записывают задание</td></tr>
+</table>
+<p class="small"><b>Совет учителю:</b> тема стыкуется с юнитами 4a–4b «Be yourself»: дети уже читали текст о самооценке — на этом уроке выход на говорение. Важный воспитательный момент: обсудите с классом, что описывать внешность нужно уважительно; шутки про вес или пятна — табу. Для игры «угадай по описанию» подготовьте фото: Гагарин, Пушкин, Гарри Поттер, Шерлок Холмс, Дед Мороз.</p>
+</div>
+
+<div class="panel" id="p3">
+<h2>Разминка: кто это? (5 мин)</h2>
+<p class="small">Нажмите на строку — откроется ответ. Угадайте знаменитость по описанию!</p>
+<div class="dline"><span class="emo">🎬</span>He is an American actor and film producer. He is quite handsome, humorous and easy-going. His fans love him.<div class="tr">Леонардо Ди Каприо! Обратите внимание: handsome (красивый, о мужчине), humorous, easy-going.</div></div>
+<div class="dline"><span class="emo">🚀</span>He was a famous Russian cosmonaut. He was short but very brave and determined. He was the first man in space.<div class="tr">Юрий Гагарин! Brave и determined — черты характера, не внешности.</div></div>
+<div class="dline"><span class="emo">🪄</span>He is a fictional character. He has got round glasses and a lightning scar on his forehead. He is brave and loyal to his friends.<div class="tr">Гарри Поттер! Литературный персонаж описывается так же, как реальный человек.</div></div>
+<div class="dline"><span class="emo">🎅</span>He is tall and slim. His nose is straight. He has got long curly hair, bushy eyebrows and a long, thick beard.<div class="tr">Дед Мороз — пример описания внешности из учебника (упр. 4, стр. 58)! Обратите внимание на bushy eyebrows и thick beard.</div></div>
+<div class="hint">💡 Заметьте разницу: внешность — то, что мы видим (hair, nose, build), характер — то, что в человеке (brave, funny, stubborn). Сегодня научимся описывать и то, и другое!</div>
+</div>
+
+<div class="panel" id="p4">
+<h2>Внешность: слова юнита 4d со звучкой</h2>
+<p class="small">Нажмите кнопку 🔊 — слово прозвучит дважды. Нажмите на карточку — откроются перевод и пример.</p>
+<div id="words"></div>
+<h3>Сортировка: слово → часть внешности</h3>
+<div class="bank">Группы: hair (волосы) · build (телосложение) · eyebrows (брови) · nose (нос) · ears (уши) · skin (кожа)</div>
+<div id="sort"></div>
+<button class="check" id="sortcheck">Проверить</button>
+<div class="msg" id="sortmsg"></div>
+<div class="fact">💡 Конструкции описания: He <b>is</b> tall and slim (глагол be + прилагательное), He <b>has got</b> curly hair (have got + существительное), His nose <b>is</b> crooked. Не говорите «He has got tall» или «He is curly hair» — прилагательное идёт с be, существительное — с have got!</div>
+<h3>Найди лишнее слово (как в упр. 4, стр. 58)</h3>
+<div class="quiz"><b>1. He has got small / protruding / pointed / spotty ears.</b> Лишнее слово — <b>spotty</b>: оно про кожу, а не про уши.</div>
+<div class="quiz"><b>2. He has got a straight / curly / crooked / pointed nose.</b> Лишнее слово — <b>curly</b>: оно про волосы!</div>
+<div class="quiz"><b>3. His eyebrows are too thick / thin / bushy / short.</b> Лишнего нет — все три слова описывают брови. Шутка! Лишнее — <b>none</b>: проверьте сами, какое слово не про брови… это ещё раз short: брови бывают bushy, thick, thin.</div>
+</div>
+
+<div class="panel" id="p5">
+<h2>Характер: слова со звучкой</h2>
+<p class="small">Нажмите кнопку 🔊 — слово прозвучит дважды. Нажмите на карточку — откроются перевод и пример.</p>
+<div id="words2"></div>
+<h3>Классификация: Positive или Negative?</h3>
+<p class="small">Разделите черты на положительные и отрицательные — нажмите на плитку, потом выберите группу!</p>
+<div id="traits"></div>
+<div class="msg" id="tmsg"></div>
+<button class="check" id="trestart">Начать заново</button>
+<div class="hint">💡 Слова, которые кажутся нейтральными, могут быть обидными: fat и skinny при описании человека звучат грубо — вместо них говорят overweight и slim. Всегда выбирайте вежливый вариант: такты в английском — same as в русском!</div>
+<h3>Проверь себя: викторина по характеру</h3>
+<div id="quiz"></div>
+<div class="msg" id="qmsg"></div>
+</div>
+
+<div class="panel" id="p6">
+<h2>Диалог: On the red carpet (На красной дорожке)</h2>
+<p class="small">Нажмите 🔊 Listen — диалог прозвучит дважды. Нажмите на реплику — откроется перевод.</p>
+<div id="dialogue"></div>
+<div class="fact">💡 Полезные обороты из диалога: He <b>seems</b> + прилагательное — He seems friendly (он, кажется, дружелюбный). He <b>looks</b> worried — он выглядит обеспокоенным. Презентуя знаменитость, журналисты всегда добавляют и внешность, и характер — так делают настоящий портрет.</div>
+<h3>Проверь себя: вопросы по диалогу</h3>
+<div id="quiz2"></div>
+<div class="msg" id="q2msg"></div>
+</div>
+
+<div class="panel" id="p7">
+<h2>Портреты: персонажи и знаменитости</h2>
+<p class="small">Прочитайте описание и угадайте, кто это. Внешность + характер = полный портрет!</p>
+<div id="who"></div>
+<div class="msg" id="wmsg"></div>
+<h3>Шаблон описания (используйте в паре)</h3>
+<div class="template">
+💬 <b>He/She is a famous… (actor / writer / singer / cosmonaut).</b><br>
+<b>Внешность:</b> He is tall and slim. He has got… (curly hair, a straight nose, bushy eyebrows).<br>
+<b>Характер:</b> He is… (optimistic, easy-going, brave). He seems… (friendly, reliable).<br>
+<b>Чем знаменит:</b> He is famous for… / His masterpiece is…<br>
+<b>Вывод:</b> I admire him because… — Я восхищаюсь им, потому что…
+</div>
+<div class="hint">💡 Работа в парах: один описывает знаменитость или персонажа по шаблону (не называя имя!), второй угадывает: Is it…? Потом поменяйтесь ролями. Важно: описываем внешность уважительно — без обидных слов!</div>
+</div>
+
+<div class="panel" id="p8">
+<h2>Игра: собери пары — внешность и характер</h2>
+<p class="small">Откройте две плитки: слово и его перевод. Совпали — станут зелёными. Все 8 пар — победа!</p>
+<div id="game"></div>
+<div class="msg" id="gmsg"></div>
+<button class="check" id="grestart">Начать заново</button>
+</div>
+
+<div class="panel" id="p9">
+<h2>Итоги урока</h2>
+<h3>Теперь я могу…</h3>
+<ul>
+<li> 👀 описать внешность: He is tall and slim. He has got curly hair and bushy eyebrows;</li>
+<li> 💭 описать характер: He is optimistic, easy-going and reliable;</li>
+<li> 🌟 сделать полный портрет знаменитости: He is famous for… I admire him because…;</li>
+<li> 📖 описать литературного персонажа: He is a fictional character who…;</li>
+<li> 🤝 говорить о людях тактично: overweight вместо fat, slim вместо skinny;</li>
+<li> 🎤 вести интервью на «красной дорожке» с вопросами о внешности и характере.</li>
+</ul>
+<h3>Рефлексия: звезда настроения</h3>
+<p class="small">Нажми на кружок: зелёный — всё понятно, жёлтый — не всё понятно, красный — нужна помощь.</p>
+<div>
+<button class="check" id="r1">🟩 Всё понятно!</button>
+<button class="check" id="r2">🟨 Не всё понятно</button>
+<button class="check" id="r3">🟥 Нужна помощь</button>
+</div>
+<div class="msg" id="rmsg"></div>
+<h3>Домашнее задание</h3>
+<p>📝 Выучить слова юнита 4d (внешность и характер); описать письменно одного литературного персонажа (8–10 предложений) по шаблону урока.</p>
+<p>🎨 Творческое задание: написать «портрет-загадку» о знаменитости — 6–8 предложений без имени, одноклассники будут угадывать! Помните: только тактичные слова. Лучшие загадки озвучим на следующем уроке!</p>
+<p class="small">Молодцы! Be yourself — everyone else is taken! ⭐👏</p>
+</div>
+
+</div>
+<script>
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});
+document.querySelectorAll(".panel").forEach(function(x){x.classList.remove("on")});
+t.classList.add("on");document.getElementById(t.dataset.p).classList.add("on");});});
+
+document.querySelectorAll(".dline").forEach(function(d){d.addEventListener("click",function(){
+var tr=d.querySelector(".tr");if(tr){tr.style.display=tr.style.display==="block"?"none":"block";}});});
+
+function say(w){var u=new SpeechSynthesisUtterance(w);u.lang="en-GB";u.rate=0.85;
+speechSynthesis.speak(u);setTimeout(function(){speechSynthesis.speak(u);},1700);}
+
+var WORDS=[["slim","стройный","She is slim and tall."],
+["overweight","с лишним весом","Overweight people need exercise."],
+["thin","худой, тонкий","His eyebrows are thin."],
+["curly hair","вьющиеся волосы","She has got curly hair."],
+["frizzy hair","кудрявые, пушистые волосы","His hair is frizzy."],
+["straight hair","прямые волосы","I would like straight hair."],
+["bushy eyebrows","густые брови","He has got bushy eyebrows."],
+["thick","густой (о волосах, бровях)","He has thick hair."],
+["crooked nose","нос с горбинкой","His nose is crooked."],
+["pointed nose","заострённый нос","The witch has a pointed nose."],
+["straight nose","прямой нос","His nose is straight."],
+["protruding ears","торчащие уши","He has got protruding ears."],
+["pointed ears","заострённые уши","Elves have pointed ears."],
+["spotty skin","прыщавая кожа","Many teenagers have spotty skin."],
+["pimple","прыщик","She has got a pimple on her cheek."]];
+var wbox=document.getElementById("words");
+WORDS.forEach(function(w){var c=document.createElement("div");c.className="card";
+c.innerHTML="<span class=\"word\">"+w[0]+"</span><button class=\"snd\">🔊</button><div class=\"tr\"><b>"+w[1]+"</b><br><i>"+w[2]+"</i></div>";
+c.querySelector(".snd").addEventListener("click",function(e){e.stopPropagation();say(w[0]);});
+c.addEventListener("click",function(){var tr=c.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+wbox.appendChild(c);});
+
+var SORTS=[["curly hair","hair"],["frizzy hair","hair"],["straight hair","hair"],["thick hair","hair"],["slim","build"],["overweight","build"],["thin","build"],["bushy eyebrows","eyebrows"],["crooked nose","nose"],["pointed nose","nose"],["straight nose","nose"],["protruding ears","ears"],["spotty skin","skin"],["pimple","skin"]];
+var sbox=document.getElementById("sort");
+SORTS.forEach(function(s,ix){var row=document.createElement("div");
+row.innerHTML="<b>"+(ix+1)+".</b> <span style=\"font-weight:700\">"+s[0]+"</span> — <select class=\"gap\" data-a=\""+s[1]+"\" style=\"width:220px\"><option value=\"\">— выбери —</option><option value=\"hair\">hair</option><option value=\"build\">build</option><option value=\"eyebrows\">eyebrows</option><option value=\"nose\">nose</option><option value=\"ears\">ears</option><option value=\"skin\">skin</option></select> <span class=\"mark\"></span>";
+sbox.appendChild(row);});
+document.getElementById("sortcheck").addEventListener("click",function(){
+var ok=0;var sel=sbox.querySelectorAll("select");
+sel.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("sortmsg").textContent="Правильно: "+ok+" из "+SORTS.length+(ok===SORTS.length?" — вся внешность разложена по полочкам! 🎉":"");});
+
+var WORDS2=[["optimistic","оптимистичный","She is optimistic about the future."],
+["sensitive","чувствительный","He is sensitive to criticism."],
+["patient","терпеливый","Teachers must be patient."],
+["easy-going","легкий в общении","My friend is easy-going."],
+["sociable","общительный","She is sociable and cheerful."],
+["honest","честный","An honest answer is the best."],
+["reliable","надёжный","He is a reliable friend."],
+["stubborn","упрямый","Don&#39;t be so stubborn!"],
+["selfish","эгоистичный","A selfish person thinks only of himself."],
+["shy","застенчивый","She is shy with strangers."],
+["cheerful","весёлый","He is always cheerful."],
+["annoying","раздражающий, надоедливый","Stop being annoying!"],
+["brave","смелый","Gagarin was very brave."],
+["determined","целеустремлённый","She is determined to win."]];
+var wbox2=document.getElementById("words2");
+WORDS2.forEach(function(w){var c=document.createElement("div");c.className="card";
+c.innerHTML="<span class=\"word\">"+w[0]+"</span><button class=\"snd\">🔊</button><div class=\"tr\"><b>"+w[1]+"</b><br><i>"+w[2]+"</i></div>";
+c.querySelector(".snd").addEventListener("click",function(e){e.stopPropagation();say(w[0]);});
+c.addEventListener("click",function(){var tr=c.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+wbox2.appendChild(c);});
+
+var TRAITS=[["optimistic","good"],["honest","good"],["reliable","good"],["cheerful","good"],["easy-going","good"],["patient","good"],["brave","good"],["sociable","good"],["stubborn","bad"],["selfish","bad"],["annoying","bad"],["shy","bad"],["sensitive","good"]];
+var tbox=document.getElementById("traits"),tmsg=document.getElementById("tmsg"),tDone=0,tRight=0,curT=null;
+function buildTraits(){tbox.innerHTML="";tmsg.textContent="";tDone=0;tRight=0;curT=null;
+TRAITS.forEach(function(s){var b=document.createElement("div");b.className="tile";b.textContent=s[0];
+b.addEventListener("click",function(){
+if(b.classList.contains("good")||b.classList.contains("badp"))return;
+if(curT)curT.classList.remove("sel");
+curT=b;b.classList.add("sel");tmsg.textContent="Теперь выбери: "+s[0]+" — это положительная или отрицательная черта?";
+});tbox.appendChild(b);});
+var wrap=document.createElement("div");wrap.style.marginTop="8px";
+var g=document.createElement("button");g.className="check";g.textContent="✅ Positive (положительная)";
+var j=document.createElement("button");j.className="check";j.style.background="#c0392b";j.textContent="❌ Negative (отрицательная)";
+g.addEventListener("click",function(){answerT("good");});
+j.addEventListener("click",function(){answerT("bad");});
+wrap.appendChild(g);wrap.appendChild(j);tbox.appendChild(wrap);}
+function answerT(a){
+if(!curT)return;
+var item=TRAITS.filter(function(s){return s[0]===curT.textContent;})[0];
+tDone++;
+if(item[1]===a){curT.classList.remove("sel");curT.classList.add("good");tRight++;tmsg.textContent="✓ Верно! "+item[0]+" — "+(a==="good"?"positive!":"negative!");}
+else{curT.classList.remove("sel");curT.classList.add("badp");tmsg.textContent="✗ Неверно! "+item[0]+" — это "+(item[1]==="good"?"positive":"negative")+" черта!";}
+if(tDone===TRAITS.length){tmsg.textContent="🏆 Игра окончена! Правильных ответов: "+tRight+" из "+TRAITS.length+". "+(tRight===TRAITS.length?"Ты знаешь характеры! 🎉":"Повтори классификацию!");}
+curT=null;}
+buildTraits();
+document.getElementById("trestart").addEventListener("click",buildTraits);
+
+var QUIZ=[["«Надёжный» — это…","reliable","stubborn","selfish"],
+["«Упрямый» — это…","stubborn","honest","patient"],
+["Какое слово о человеке звучит НЕВЕЖЛИВО?","fat","overweight","slim"],
+["He ___ got curly hair.","has","is","are"],
+["His nose ___ crooked.","is","has got","have"],
+["«Лёгкий в общении» — это…","easy-going","annoying","shy"],
+["He seems ___ . Он кажется дружелюбным.","friendly","friend","friendship"],
+["Опиши глаза: green ___ (глаза)","eyes","ears","nose"]];
+var qbox=document.getElementById("quiz"),qScore=0,qDone=0;
+QUIZ.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";qDone++;
+if(o===right){b.classList.add("ok");qScore++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(qDone===QUIZ.length){document.getElementById("qmsg").textContent="Результат: "+qScore+" из "+QUIZ.length+". "+(qScore===QUIZ.length?"Превосходно! Excellent!":"Хорошая работа, повтори карточки!");}
+});div.appendChild(b);});qbox.appendChild(div);});
+
+var DLG=[["Interviewer","Welcome to the red carpet! Who are you wearing tonight?","Добро пожаловать на красную дорожку! В ком вы сегодня (в платье какого дизайнера)?"],
+["Star","Thank you! I&#39;m wearing a dress by a young designer. I admire his talent!","Спасибо! На мне платье молодого дизайнера. Я восхищаюсь его талантом!"],
+["Interviewer","Tell us about your new film. What character do you play?","Расскажите о новом фильме. Какого персонажа вы играете?"],
+["Star","I play a brave and determined scientist. She is optimistic and never gives up.","Я играю смелую и целеустремлённую учёную. Она оптимистка и никогда не сдаётся."],
+["Interviewer","Is she like you in real life?","Она похожа на вас в реальной жизни?"],
+["Star","We both are easy-going and sociable. But she is more patient than me!","Мы обе лёгкие в общении и общительные. Но она терпеливее меня!"],
+["Interviewer","How would your friends describe you?","Как ваши друзья описали бы вас?"],
+["Star","Probably: cheerful, honest and a little bit stubborn! And I hope — reliable.","Наверное: весёлая, честная и немного упрямая! И я надеюсь — надёжная."],
+["Interviewer","Great! You seem very friendly. Good luck with the film!","Отлично! Вы, кажется, очень дружелюбны. Удачи с фильмом!"],
+["Star","Thank you! Be yourself — everyone else is taken!","Спасибо! Будь собой — остальные роли уже заняты!"]];
+var dbox=document.getElementById("dialogue");
+DLG.forEach(function(l){var d=document.createElement("div");d.className="dline";
+d.innerHTML="<span class=\"speaker\">"+l[0]+":</span> "+l[1]+"<div class=\"tr\">"+l[2]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+dbox.appendChild(d);});
+var dtext=DLG.map(function(l){return l[0]+" says: "+l[1];}).join(" ");
+var sayBtn=document.createElement("button");sayBtn.className="say";sayBtn.textContent="🔊 Listen";
+sayBtn.addEventListener("click",function(){say(dtext);});
+dbox.parentElement.insertBefore(sayBtn,dbox);
+
+var QUIZ2=[["What character does the star play?","a brave scientist","a stubborn princess","a shy student"],
+["How would her friends describe her?","cheerful, honest and stubborn","selfish and annoying","sensitive and shy"],
+["What does she say at the end?","Be yourself!","Be quiet!","Be famous!"],
+["Which adjective is negative?","stubborn","optimistic","reliable"],
+["«Она терпеливее меня» — это…","she is more patient than me","she is patient than me","she is most patient of me"]];
+var q2box=document.getElementById("quiz2"),q2Score=0,q2Done=0;
+QUIZ2.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";q2Done++;
+if(o===right){b.classList.add("ok");q2Score++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(q2Done===QUIZ2.length){document.getElementById("q2msg").textContent="Результат: "+q2Score+" из "+QUIZ2.length+". "+(q2Score===QUIZ2.length?"Превосходно! Готовы к красной дорожке!":"Хорошая работа, послушай диалог ещё раз!");}
+});div.appendChild(b);});q2box.appendChild(div);});
+
+var WHO=[["He is a fictional character. He is a famous detective. He is very clever, but sometimes stubborn and selfish. He plays the violin beautifully.",["Sherlock Holmes","Harry Potter","Robin Hood"],0],
+["He is a famous Russian poet. He has got curly hair. He was optimistic, sociable and loved freedom.",["Alexander Pushkin","Leo Tolstoy","Mikhail Lermontov"],0],
+["She is a young witch with a bushy, wavy hair. She is very clever, patient and reliable. She is the best friend of the main character.",["Hermione Granger","Cinderella","Little Red Riding Hood"],0],
+["He was the first man in space. He was short, but very brave and determined. His smile is known all over the world.",["Yuri Gagarin","Alexei Leonov","German Titov"],0],
+["He is a tall, thin detective with a pointed nose. He is honest but stubborn. He is famous for his pipe.",["Sherlock Holmes","Captain Nemo","Doctor Watson"],0],
+["He is a kind old man with a long white beard and bushy eyebrows. He is cheerful and generous.",["Father Frost (Ded Moroz)","Santa Claus in summer","The Grinch"],0]];
+var wboxq=document.getElementById("who"),wScore=0,wDone=0;
+WHO.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+var right=q[1][q[2]];
+div.innerHTML="<b>Загадка.</b> "+q[0];
+q[1].forEach(function(o){
+var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";wDone++;
+if(o===right){b.classList.add("ok");wScore++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(wDone===WHO.length){document.getElementById("wmsg").textContent="Результат: "+wScore+" из "+WHO.length+". "+(wScore===WHO.length?"Вы настоящий мастер портрета! 🎉":"Хорошо, попробуйте ещё раз!");}
+});div.appendChild(b);});
+wboxq.appendChild(div);});
+
+var PAIRS=[["bushy eyebrows","густые брови"],["crooked nose","нос с горбинкой"],["protruding ears","торчащие уши"],["overweight","с лишним весом"],["reliable","надёжный"],["stubborn","упрямый"],["easy-going","легкий в общении"],["spotty skin","прыщавая кожа"]];
+var gEl=document.getElementById("game"),gmsg=document.getElementById("gmsg"),first=null,lock=false,matched=0;
+function buildGame(){gEl.innerHTML="";gmsg.textContent="";first=null;lock=false;matched=0;
+var tiles=[];PAIRS.forEach(function(p,i){tiles.push({t:p[0],id:i});tiles.push({t:p[1],id:i});});
+tiles.sort(function(){return Math.random()-0.5;});
+tiles.forEach(function(tl){var b=document.createElement("div");b.className="tile";b.textContent=tl.t;b.dataset.id=tl.id;
+b.addEventListener("click",function(){pick(b);});gEl.appendChild(b);});}
+function pick(b){if(lock||b.classList.contains("done")||b===first)return;
+b.classList.add("sel");
+if(!first){first=b;return;}
+if(first.dataset.id===b.dataset.id&&first.textContent!==b.textContent){
+first.classList.remove("sel");first.classList.add("done");b.classList.add("done");matched++;first=null;
+if(matched===PAIRS.length){gmsg.textContent="🎉 Отлично! Все пары собраны! Great job!";}
+}else{lock=true;var f=first;first=null;setTimeout(function(){f.classList.remove("sel");b.classList.remove("sel");lock=false;},700);}}
+buildGame();
+document.getElementById("grestart").addEventListener("click",buildGame);
+
+var msgs=["Ты настоящий мастер портрета! ⭐","Ещё чуть-чуть — и звезда! ⭐","Спроси учителя — и всё получится! ⭐"];
+document.getElementById("r1").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[0];});
+document.getElementById("r2").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[1];});
+document.getElementById("r3").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[2];});
+</script>
+</body>
+</html>
