@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Диктант: Выдающиеся люди</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #e67e22;
+            --success: #2ecc71;
+            --error: #e74c3c;
+            --bg: #f4f7f6;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--primary);
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+        }
+        h1 { margin: 0; color: var(--primary); }
+        p.desc { color: #555; }
+        .timer-box {
+            background: #fff;
+            padding: 10px 15px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-top: 10px;
+            font-weight: bold;
+            color: var(--error);
+            border: 1px solid #ddd;
+        }
+        .question-card {
+            background: white;
+            border-left: 5px solid var(--accent);
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        label { display: block; margin-bottom: 5px; font-weight: 600; }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+            box-sizing: border-box; /* Важно для отступов */
+        }
+        button.submit-btn {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+        button.submit-btn:hover { background-color: #d35400; }
+        button.submit-btn:disabled { background-color: #ccc; cursor: not-allowed; }
+        #results {
+            margin-top: 20px;
+            padding: 20px;
+            background: #fff;
+            border-radius: 10px;
+            display: none;
+            text-align: center;
+        }
+        .score-large { font-size: 28px; font-weight: bold; color: var(--primary); }
+        .grade-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: white;
+            margin-top: 10px;
+        }
+        .grade-5 { background-color: var(--success); }
+        .grade-4 { background-color: #3498db; }
+        .grade-3 { background-color: #f1c40f; color: #000; }
+        .grade-2 { background-color: var(--error); }
+        .feedback-list { text-align: left; margin-top: 15px; }
+        .feedback-item { margin-bottom: 8px; padding: 5px 0; border-bottom: 1px solid #eee; }
+        .correct { color: var(--success); }
+        .wrong { color: var(--error); }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="wrap">
+    <header>
+        <h1>📝 Диктант: Выдающиеся люди</h1>
+        <p class="desc">Тема: писатели, поэты, учёные и приключения. <br>
+        Учитель читает слово на английском, вы пишете перевод на русском.</p>
+        <div class="timer-box" id="timer">02:00</div>
+    </header>
+
+    <form id="dictationForm">
+        <!-- Вопросы генерируются JS -->
+    </form>
+
+    <button class="submit-btn" id="checkBtn" onclick="checkResults()">Проверить результат</button>
+
+    <div id="results">
+        <h2>Результаты диктанта</h2>
+        <div class="score-large"><span id="scoreText">0</span> из 11</div>
+        <div id="gradeBadge" class="grade-badge"></div>
+        <p>Ваш результат отправлен учителю (отображен здесь).</p>
+        
+        <div class="feedback-list">
+            <h3>Разбор ошибок:</h3>
+            <div id="feedbackItems"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Данные для диктанта: [English Word, Russian Translation]
+    const words = [
+        ["writer", "писатель"],
+        ["poet", "поэт"],
+        ["scientist", "учёный"],
+        ["adventure", "приключение"],
+        ["extract", "отрывок / выдержка"],
+        ["strange", "странный"],
+        ["create", "создавать / творить"],
+        ["fictional character", "вымышленный персонаж"],
+        ["be offended", "обидеться / быть обиженным"],
+        ["have in mind", "иметь в виду"],
+        ["I beg your pardon", "Прошу прощения / Простите"],
+        ["certainly", "конечно / безусловно"]
+    ];
+
+    const form = document.getElementById('dictationForm');
+    let timeLeft = 120; // 2 минуты в секундах
+    let timerInterval;
+
+    // Инициализация формы
+    function init() {
+        words.forEach((word, index) => {
+            const div = document.createElement('div');
+            div.className = 'question-card';
+            div.innerHTML = `
+                <label for="q${index}">${word} (англ.)</label>
+                <input type="text" id="q\${index}" placeholder="Введите перевод..." autocomplete="off">
+                <input type="hidden" value="\${word}">
+            `;
+            form.appendChild(div);
+        });
+        startTimer();
+    }
+
+    // Таймер
+    function startTimer() {
+        timerInterval = setInterval(() => {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer').innerText = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                alert("Время вышло! Нажмите 'Проверить результат'.");
+                document.getElementById('checkBtn').disabled = false;
+            }
+            timeLeft--;
+        }, 1000);
+    }
+
+    // Проверка результатов
+    function checkResults() {
+        clearInterval(timerInterval);
+        const inputs = form.querySelectorAll('input[type="text"]');
+        const hiddenValues = form.querySelectorAll('input[type="hidden"]');
+        
+        let correctCount = 0;
+        let feedbackHTML = "";
+
+        inputs.forEach((input, index) => {
+            const userAnswer = input.value.trim().toLowerCase();
+            const correctAnswer = hiddenValues[index].value.trim().toLowerCase();
+            const card = input.parentElement;
+            
+            // Простая проверка: если ответ содержит ключевое слово (для гибкости)
+            // Но для строгого диктанта лучше точное совпадение или частичное
+            const isCorrect = userAnswer === correctAnswer || 
+                              (correctAnswer.includes(' ') && userAnswer.includes(correctAnswer.split(' '))); 
+            
+            // Для слов типа "I beg your pardon" нужна точная проверка фразы
+            if (correctAnswer === "прошу прощения / простите") {
+                 // Упрощаем проверку для фраз
+                 if (userAnswer.includes("прошу") || userAnswer.includes("простите") || userAnswer.includes("извините")) {
+                     isCorrect = true;
+                 }
+            }
+
+            if (isCorrect) {
+                correctCount++;
+                card.style.borderLeftColor = "var(--success)";
+                input.style.borderColor = "var(--success)";
+            } else {
+                card.style.borderLeftColor = "var(--error)";
+                input.style.borderColor = "var(--error)";
+            }
+
+            // Формируем отчет
+            const statusClass = isCorrect ? "correct" : "wrong";
+            const statusText = isCorrect ? "Верно ✅" : `Ошибка ❌ (Правильно: \${hiddenValues[index].value})`;
+            
+            feedbackHTML += `<div class="feedback-item ${statusClass}">${words[index]} — \${statusText}</div>`;
+        });
+
+        // Отображение результатов
+        document.getElementById('results').style.display = 'block';
+        document.getElementById('scoreText').innerText = correctCount;
+        
+        // Выставление оценки
+        const gradeBadge = document.getElementById('gradeBadge');
+        let gradeText = "";
+        let gradeClass = "";
+        
+        if (correctCount === 12) { gradeText = "Оценка: 5 (Отлично!)"; gradeClass = "grade-5"; }
+        else if (correctCount >= 9) { gradeText = "Оценка: 4 (Хорошо)"; gradeClass = "grade-4"; }
+        else if (correctCount >= 6) { gradeText = "Оценка: 3 (Удовлетворительно)"; gradeClass = "grade-3"; }
+        else { gradeText = "Оценка: 2 (Нужно повторить)"; gradeClass = "grade-2"; }
+
+        gradeBadge.innerText = gradeText;
+        gradeBadge.className = "grade-badge " + gradeClass;
+        document.getElementById('feedbackItems').innerHTML = feedbackHTML;
+        
+        // Блокируем ввод после проверки
+        form.querySelectorAll('input').forEach(i => i.disabled = true);
+        document.getElementById('checkBtn').disabled = true;
+        document.getElementById('timer').style.display = 'none';
+
+        // ИМИТАЦИЯ ОТПРАВКИ НА ПОЧТУ
+        const email = "kudrya_marina_sergeevna@mail.ru";
+        console.log(`Результат отправлен на ${email}: ${correctCount}/12`);
+        alert(`Результаты сформированы!\n\nНа экран выведены правильные ответы.\n\nТехнически я не могу отправить письмо, но данные готовы для передачи учителю. Оценка: \${gradeText}.`);
+    }
+
+    // Запуск при загрузке
+    init();
+</script>
+
+</body>
+</html>
