@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Английский язык, 9 класс — Famous Places: родная страна и страны изучаемого языка</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Arial,sans-serif;background:#f0f5ee;color:#1f3a26;line-height:1.55;font-size:16px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#1d5c3a,#3a8f5c 60%,#a3d9a5);color:#fff;border-radius:16px;padding:22px 24px;margin-bottom:14px;box-shadow:0 3px 10px rgba(29,92,58,.3)}
+header h1{font-size:24px;margin-bottom:6px}
+.meta{font-size:13px;opacity:.95}
+.badge{display:inline-block;background:#e2f0e2;color:#1d5c3a;font-weight:700;border-radius:20px;padding:4px 14px;font-size:13px;margin-top:8px;margin-right:6px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{border:none;background:#d6e8d8;color:#1d5c3a;padding:8px 13px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:700}
+.tab.on{background:#1d5c3a;color:#fff}
+.panel{display:none;background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 2px 8px rgba(29,92,58,.12)}
+.panel.on{display:block}
+.panel h2{color:#1d5c3a;font-size:20px;margin-bottom:10px}
+.panel h3{color:#3a8f5c;font-size:16px;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+th,td{border:1px solid #c8ddca;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#e2f0e2;color:#1d5c3a}
+.card{background:#f8fbf7;border:2px solid #d6e8d8;border-radius:11px;padding:10px 13px;margin:8px 0;cursor:pointer}
+.word{font-weight:700;color:#1d5c3a;font-size:19px}
+.snd{background:#ffd54f;border:none;border-radius:8px;padding:3px 11px;cursor:pointer;font-size:15px;margin-left:8px}
+.tr{display:none;color:#3a8f5c;margin-top:5px;font-size:14px}
+.hint{background:#fff7d6;border-left:4px solid #d09500;padding:9px 13px;border-radius:0 9px 9px 0;margin:10px 0;font-size:14px}
+.dline{background:#f8fbf7;border:2px solid #d6e8d8;border-radius:10px;padding:9px 13px;margin:6px 0;cursor:pointer;font-size:15px}
+.emo{font-size:24px;margin-right:6px}
+.quiz{margin:9px 0}
+.qbtn{display:block;width:100%;text-align:left;background:#f8fbf7;border:2px solid #c8ddca;border-radius:9px;padding:8px 12px;margin:5px 0;cursor:pointer;font-size:15px}
+.qbtn.ok{background:#d9f2d9;border-color:#4caf50}
+.qbtn.bad{background:#fde0dc;border-color:#e57373}
+.tile{display:inline-block;background:#e2f0e2;border:2px solid #7fbf8a;border-radius:9px;padding:9px 12px;margin:4px;cursor:pointer;font-size:15px;font-weight:700;min-width:100px;text-align:center;color:#1d5c3a}
+.tile.sel{background:#ffd54f;border-color:#d09500}
+.tile.done{background:#d9f2d9;border-color:#4caf50;cursor:default;opacity:.8}
+.gap{width:170px;border:1px solid #7fbf8a;border-radius:7px;padding:5px 8px;font-size:14px;margin:4px}
+.check{background:#1d5c3a;color:#fff;border:none;border-radius:9px;padding:9px 18px;cursor:pointer;font-size:15px;font-weight:700;margin-top:8px}
+.mark{font-weight:700;margin-left:6px}
+.msg{color:#2e7d32;font-weight:700;margin-top:8px;font-size:15px}
+ul{margin:6px 0 6px 22px}
+li{margin:4px 0}
+.small{font-size:13px;color:#4f6b56}
+.bank{background:#fff7d6;border:1px dashed #d0a600;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:15px;font-weight:600}
+.say{background:#ffd54f;border:none;border-radius:8px;padding:5px 13px;cursor:pointer;font-size:14px;font-weight:700;color:#1d5c3a;margin-top:6px}
+.fact{background:#e2f0e2;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:14px;color:#1d5c3a}
+.quote{background:#e2f0e2;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px;font-style:italic;color:#1d5c3a}
+.place{background:#f8fbf7;border:2px solid #d6e8d8;border-radius:12px;padding:12px 15px;margin:11px 0;cursor:pointer}
+.project{background:#fdf6ee;border:2px solid #e0c9a0;border-radius:12px;padding:12px 15px;margin:11px 0}
+.teacher{margin-top:16px;padding-top:12px;border-top:2px solid #c8ddca;font-size:14px;color:#3c5a46;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>🧭 Английский язык • 9 класс</h1>
+<div style="font-size:20px;font-weight:600">Famous Places: известные и популярные места России и стран изучаемого языка</div>
+<div class="meta">Spotlight 9 • Module 3 «See it to believe it» • Culture Corner 3, лексика путешествий • ФГОС СОО и ФРП</div>
+<div><span class="badge">⏱ 45 минут</span><span class="badge">🧳 урок-путешествие</span><span class="badge">🌍 Россия и Британия</span></div>
+</header>
+
+<div class="tabs">
+<button class="tab on" data-p="p1">Цели и задачи</button>
+<button class="tab" data-p="p2">Ход урока</button>
+<button class="tab" data-p="p3">Разминка: куда бы ты поехал?</button>
+<button class="tab" data-p="p4">Лексика: карточки</button>
+<button class="tab" data-p="p5">Знаменитые места</button>
+<button class="tab" data-p="p6">Грамматика: Past Tenses</button>
+<button class="tab" data-p="p7">Проект: реклама места</button>
+<button class="tab" data-p="p8">Квиз + игра: пары</button>
+<button class="tab" data-p="p9">Итоги</button>
+</div>
+
+<div class="panel on" id="p1">
+<h2>Цели и задачи урока</h2>
+<h3>Цель</h3>
+<p>Сформировать представление об известных и популярных местах России и стран изучаемого языка: активизировать лексику путешествий и достопримечательностей, закрепить прошедшие времена модуля 3 на фактах истории мест, подготовить рекламу известного места родной страны.</p>
+<h3>Задачи</h3>
+<ul>
+<li><b>Обучающие:</b> активизировать лексику темы «Достопримечательности» (landmark, sightseeing, tourist attraction, place of interest, castle, palace, cathedral, tower) и прилагательные описания места (picturesque, breathtaking, bustling, historic, ancient, medieval, magnificent); закрепить прошедшие времена (Past Simple, Past Continuous, Past Perfect, Past Perfect Continuous) и обороты used to/would на фактах истории мест; развивать умение описывать и рекламировать место.</li>
+<li><b>Развивающие:</b> развивать умения смыслового чтения и аудирования, языковую догадку, умение сравнивать реалии родной страны и стран изучаемого языка; навыки монолога-презентации места по плану.</li>
+<li><b>Воспитательные:</b> воспитывать любовь к родной стране и её истории, уважение к культурному наследию других народов, культуру путешественника (бережное отношение к памятникам).</li>
+</ul>
+<h3>Планируемые результаты</h3>
+<table>
+<tr><th>Предметные</th><th>Метапредметные</th><th>Личностные</th></tr>
+<tr><td>Называет достопримечательности и лексику путешествий; употребляет прилагательные описания места; рассказывает об истории мест в прошедших временах; представляет место с рекламной речью</td><td>Сравнивает места России и Британии; планирует презентацию по плану; классифицирует лексику по группам</td><td>Гордится родной страной и её знаменитыми местами; уважает наследие других стран; бережно относится к памятникам</td></tr>
+</table>
+<p class="small"><b>Оборудование:</b> компьютер/телефон с браузером, проектор (по возможности), учебник Spotlight 9 (Module 3), фото или видео достопримечательностей, «билеты путешественника».</p>
+<div class="quote">«East or west, home is best» — «В гостях хорошо, а дома лучше».</div>
+<div class="teacher">Учитель иностранного языка (английский) Марина Сергеевна К.<br>ГБОУ ХО «Подо-Калиновская школа Алешкинского района»</div>
+</div>
+
+<div class="panel" id="p2">
+<h2>Ход урока</h2>
+<table>
+<tr><th>Этап</th><th>Время</th><th>Деятельность учителя</th><th>Деятельность учеников</th></tr>
+<tr><td>Организационный момент</td><td>1 мин</td><td>Приветствует, объявляет формат «тура по двум странам»</td><td>Приветствуют учителя</td></tr>
+<tr><td>Фонетическая зарядка</td><td>2 мин</td><td>Отрабатывает звуки [l], [r] на лексике путешествий</td><td>Повторяют слова хором</td></tr>
+<tr><td>Речевая разминка</td><td>5 мин</td><td>Задаёт вопросы о путешествиях и любимых местах</td><td>Отвечают цепочкой с опорами</td></tr>
+<tr><td>Лексика: карточки</td><td>7 мин</td><td>Вводит лексику достопримечательностей со звучкой</td><td>Слушают, повторяют, сортируют</td></tr>
+<tr><td>Знаменитые места России и Британии</td><td>10 мин</td><td>Организует чтение карточек мест, сравнение стран</td><td>Читают, сопоставляют факты</td></tr>
+<tr><td>Грамматика: Past Tenses</td><td>8 мин</td><td>Разбирает таблицу на датах истории мест</td><td>Вставляют глаголы в нужной форме</td></tr>
+<tr><td>Проект: реклама места</td><td>7 мин</td><td>Разбирает план, организует работу в группах</td><td>Готовят рекламу места</td></tr>
+<tr><td>Квиз и игра «Пары»</td><td>3 мин</td><td>Инструктирует командную игру</td><td>Играют, отвечают на вопросы</td></tr>
+<tr><td>Рефлексия и домашнее задание</td><td>2 мин</td><td>Проводит рефлексию, объясняет домашку</td><td>Оценивают работу, записывают задание</td></tr>
+</table>
+<p class="small"><b>Совет учителю:</b> это второй тематический урок по модулю 3 «See it to believe it» (первый — музеи и галереи). Проект Culture Corner 3 об известном здании России здесь разворачивается в рекламу места: пусть группы выберут разные объекты — города Золотого кольца, Байкал, Петергоф, местную достопримечательность вашего района. Видео Across the Curriculum 3 и Culture Corner — на диске к учебнику.</p>
+</div>
+
+<div class="panel" id="p3">
+<h2>Разминка: куда бы ты поехал? (5 мин)</h2>
+<p class="small">Нажмите на строку — откроется опора. Отвечайте по цепочке!</p>
+<div class="dline"><span class="emo">🧳</span>1. Do you like travelling? What is the best place you have ever visited?<div class="tr">Опора: I like travelling. The best place I have ever visited is…</div></div>
+<div class="dline"><span class="emo">🏙️</span>2. What famous places are there in your region?<div class="tr">Опора: In my region there are… (museums, monuments, parks, rivers).</div></div>
+<div class="dline"><span class="emo">🇬🇧</span>3. What places in Britain would you like to visit? Why?<div class="tr">Опора: I would like to visit London Eye and Stonehenge because they are breathtaking.</div></div>
+<div class="dline"><span class="emo">📸</span>4. What do tourists usually do when they visit a new city?<div class="tr">Опора: Tourists go sightseeing, take photos, buy souvenirs, visit museums.</div></div>
+<div class="hint">💡 Сегодня — «тур по двум странам»: от Красной площади и Байкала до Биг-Бена и Стоунхенджа. Повторим лексику путешествий, прошедшие времена на датах истории мест и научимся рекламировать место, как настоящий гид!</div>
+</div>
+
+<div class="panel" id="p4">
+<h2>Лексика урока — 14 карточек со звучкой</h2>
+<p class="small">Нажмите кнопку 🔊 — слово прозвучит дважды. Нажмите на карточку — откроются перевод и пример.</p>
+<div id="words"></div>
+<h3>Сортировка: слово → группа</h3>
+<div class="bank">Группы: places (места и строения) · adjectives (описания места) · activities (что делают туристы)</div>
+<div id="sort"></div>
+<button class="check" id="sortcheck">Проверить</button>
+<div class="msg" id="sortmsg"></div>
+<div class="hint">💡 Слова-ловушки: sightseeing — осмотр достопримечательностей (действие), а sight — сама достопримечательность. Do the sights / go sightseeing — осматривать достопримечательности. Historic — исторический, важный для истории, а historical — просто связанный с историей. Помните: breathtaking — захватывающий дух, а не «ломающий дыхание»!</div>
+</div>
+
+<div class="panel" id="p5">
+<h2>Знаменитые места: Россия и Британия</h2>
+<p class="small">Нажмите на карточку — откроется перевод и подробности.</p>
+<div id="places"></div>
+<h3>Проверь себя: угадай место по описанию</h3>
+<div id="quiz"></div>
+<div class="msg" id="qmsg"></div>
+<div class="fact">💡 Сравним страны: в России — бескрайняя природа (Байкал — самое глубокое озеро мира!) и города Золотого кольца с белокаменными храмами. В Британии — древние загадки (Стоунхенджу около 5000 лет!) и средневековые замки. У каждой страны — свой «характер», и путешественник должен уметь его описать.</div>
+</div>
+
+<div class="panel" id="p6">
+<h2>Грамматика: Past Tenses — история мест в датах</h2>
+<p class="small">Нажмите на строку — откроется пояснение. Прошедшие времена модуля 3 — на фактах!</p>
+<table>
+<tr><th>Время</th><th>Формула</th><th>Пример</th></tr>
+<tr class="dline"><td>Past Simple<div class="tr">факт с датой</div></td><td>V2 / V-ed<div class="tr">was built, became</div></td><td>St Basil&#39;s Cathedral <b>was built</b> in 1561.<div class="tr">Собор Василия Блаженного был построен в 1561 году.</div></td></tr>
+<tr class="dline"><td>Past Continuous<div class="tr">процесс</div></td><td>was/were + V-ing<div class="tr">was standing</div></td><td>While we <b>were walking</b> around the Kremlin, the bells started ringing.<div class="tr">Пока мы гуляли вокруг Кремля, зазвонили колокола.</div></td></tr>
+<tr class="dline"><td>Past Perfect<div class="tr">до другого прошлого</div></td><td>had + V3<div class="tr">had appeared</div></td><td>By the time tourists came, the mystery of Stonehenge <b>had remained</b> unsolved for centuries.<div class="tr">К приходу туристов тайна Стоунхенджа оставалась неразгаданной веками.</div></td></tr>
+<tr class="dline"><td>Past Perfect Continuous<div class="tr">длительность до момента</div></td><td>had been + V-ing<div class="tr">had been searching</div></td><td>People <b>had been searching</b> for the Loch Ness monster for many years before scientists studied the lake.<div class="tr">Люди искали лох-несское чудовище много лет, прежде чем учёные исследовали озеро.</div></td></tr>
+</table>
+<h3>Обороты used to / would: как жили раньше</h3>
+<div class="dline"><span class="emo">🏰</span>Kings <b>used to live</b> in medieval castles. Guards <b>would patrol</b> the Tower of London every night.<div class="tr">used to и would — прошлые привычки. Помни: would НЕ используется с глаголами состояния — только used to!</div></div>
+<h3>Вставь глагол в правильной форме</h3>
+<div id="gaps"></div>
+<button class="check" id="gapcheck">Проверить</button>
+<div class="msg" id="gapmsg"></div>
+<div class="hint">💡 Ловушки: дата (in 1561) → Past Simple; while → Past Continuous; for many years before… → Past Perfect Continuous; былое состояние (used to be a village) — только used to, не would!</div>
+</div>
+
+<div class="panel" id="p7">
+<h2>Проект: реклама места — «Welcome to…»</h2>
+<div class="project">
+<h3>📣 План рекламы известного места (в группах)</h3>
+<p>Выберите известное место России (или вашего края) и создайте его рекламу — как будто вы гид туристического агентства:</p>
+<ul>
+<li><b>Название и место:</b> Welcome to…! It is located in…</li>
+<li><b>Чем знаменито:</b> It is famous for… It is one of the most… places in Russia.</li>
+<li><b>История:</b> It was founded / built in… (Past Simple + пассив!)</li>
+<li><b>Что делать туристам:</b> You can go sightseeing, visit…, take photos of…</li>
+<li><b>Призыв:</b> Don't miss it! It is definitely worth visiting!</li>
+</ul>
+<p class="small"><b>Модель:</b> Welcome to Lake Baikal! It is located in Siberia. It is famous for being the deepest lake in the world — over 1,600 metres deep! It was formed millions of years ago. You can take boat trips, swim in crystal-clear water and enjoy breathtaking views. Don't miss it — Baikal is definitely worth visiting!</p>
+</div>
+<h3>Собери рекламу: восстанови порядок фраз</h3>
+<div id="adparts"></div>
+<button class="check" id="adcheck">Проверить</button>
+<div class="msg" id="admsg"></div>
+<div class="hint">💡 Полезные рекламные обороты: You must visit… / Don't miss… / It is worth visiting / The views are breathtaking / A perfect place for the whole family. В истории места используй пассив: was built, was founded, was named after…</div>
+</div>
+
+<div class="panel" id="p8">
+<h2>Квиз «Тур по двум странам» + игра «Собери пары»</h2>
+<h3>Квиз: 10 вопросов (командная игра — балл за верный ответ!)</h3>
+<div id="quiz2"></div>
+<div class="msg" id="q2msg"></div>
+<h3>Игра: собери пары — лексика путешествий</h3>
+<p class="small">Откройте две плитки: слово и перевод. Совпали — станут зелёными. Все 8 пар — победа!</p>
+<div id="game"></div>
+<div class="msg" id="gmsg"></div>
+<button class="check" id="grestart">Начать заново</button>
+</div>
+
+<div class="panel" id="p9">
+<h2>Итоги урока</h2>
+<h3>Теперь я могу…</h3>
+<ul>
+<li> 🗺️ назвать достопримечательности и лексику путешествий: landmark, sightseeing, tourist attraction, castle, cathedral;</li>
+<li> 🌅 описать место прилагательными: picturesque, breathtaking, bustling, historic, magnificent;</li>
+<li> ⏱ рассказать об истории места в прошедших временах: was built in 1561, had remained unsolved;</li>
+<li> 🌍 сравнить знаменитые места России и Британии: Байкал, Золотое кольцо, Стоунхендж, Лох-Несс;</li>
+<li> 📣 прорекламировать место: Welcome to…! It is famous for… It is worth visiting!</li>
+<li> 🤝 уважать наследие разных стран: East or west, home is best!</li>
+</ul>
+<h3>Рефлексия: чемодан настроения</h3>
+<p class="small">Нажми на кружок: зелёный — всё понятно, жёлтый — не всё понятно, красный — нужна помощь.</p>
+<div>
+<button class="check" id="r1">🟩 Всё понятно!</button>
+<button class="check" id="r2">🟨 Не всё понятно</button>
+<button class="check" id="r3">🟥 Нужна помощь</button>
+</div>
+<div class="msg" id="rmsg"></div>
+<h3>Домашнее задание</h3>
+<p>📝 Выучить лексику урока; повторить таблицу прошедших времён; написать рекламу одного известного места России (6–8 предложений) по плану вкладки «Проект».</p>
+<p>🎨 Творческое задание (по желанию): сделать открытку или плакат «Welcome to my region!» — расскажи об известном месте твоего края: где находится, чем знаменито, что посмотреть. Лучшие работы украсят класс-«турагентство»!</p>
+<p class="small">Молодцы! East or west, home is best! 🧭👏</p>
+</div>
+
+</div>
+<script>
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});
+document.querySelectorAll(".panel").forEach(function(x){x.classList.remove("on")});
+t.classList.add("on");document.getElementById(t.dataset.p).classList.add("on");});});
+
+document.querySelectorAll(".dline").forEach(function(d){d.addEventListener("click",function(){
+var tr=d.querySelector(".tr");if(tr){tr.style.display=tr.style.display==="block"?"none":"block";}});});
+
+function say(w){var u=new SpeechSynthesisUtterance(w);u.lang="en-GB";u.rate=0.9;
+speechSynthesis.speak(u);setTimeout(function(){speechSynthesis.speak(u);},1700);}
+
+var WORDS=[["landmark","достопримечательность, знаковое место","The Kremlin is a famous landmark."],
+["sightseeing","осмотр достопримечательностей","Tourists enjoy sightseeing in London."],
+["tourist attraction","место, привлекающее туристов","Baikal is a major tourist attraction."],
+["place of interest","достопримечательность","Every city has places of interest."],
+["castle","замок","Edinburgh Castle is magnificent."],
+["palace","дворец","The Winter Palace is part of the Hermitage."],
+["cathedral","собор","St Basil&#39;s Cathedral is on Red Square."],
+["picturesque","живописный","The Golden Ring towns are picturesque."],
+["breathtaking","захватывающий дух","The views of Baikal are breathtaking."],
+["bustling","шумный, оживлённый","Red Square is always bustling."],
+["historic","исторический","It is a historic building."],
+["ancient","древний","Stonehenge is an ancient mystery."],
+["medieval","средневековый","The Tower is a medieval fortress."],
+["magnificent","великолепный","The fountains of Peterhof are magnificent."]];
+var wbox=document.getElementById("words");
+WORDS.forEach(function(w){var c=document.createElement("div");c.className="card";
+c.innerHTML="<span class=\"word\">"+w[0]+"</span><button class=\"snd\">🔊</button><div class=\"tr\"><b>"+w[1]+"</b><br><i>"+w[2]+"</i></div>";
+c.querySelector(".snd").addEventListener("click",function(e){e.stopPropagation();say(w[0]);});
+c.addEventListener("click",function(){var tr=c.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+wbox.appendChild(c);});
+
+var SORTS=[["castle","places"],["palace","places"],["cathedral","places"],["tower","places"],["picturesque","adjectives"],["breathtaking","adjectives"],["bustling","adjectives"],["ancient","adjectives"],["sightseeing","activities"],["take photos","activities"],["buy souvenirs","activities"]];
+var sbox=document.getElementById("sort");
+SORTS.forEach(function(s,ix){var row=document.createElement("div");
+row.innerHTML="<b>"+(ix+1)+".</b> <span style=\"font-weight:700\">"+s[0]+"</span> — <select class=\"gap\" data-a=\""+s[1]+"\" style=\"width:220px\"><option value=\"\">— выбери —</option><option value=\"places\">places</option><option value=\"adjectives\">adjectives</option><option value=\"activities\">activities</option></select> <span class=\"mark\"></span>";
+sbox.appendChild(row);});
+document.getElementById("sortcheck").addEventListener("click",function(){
+var ok=0;var sel=sbox.querySelectorAll("select");
+sel.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("sortmsg").textContent="Правильно: "+ok+" из "+SORTS.length+(ok===SORTS.length?" — чемодан собран! 🎉":"");});
+
+var PLACES=[["🇷🇺 <b>Red Square &amp; St Basil&#39;s Cathedral</b> (Москва)","Красная площадь — сердце Москвы, шумный и исторический центр страны. Собор Василия Блаженного был построен по приказу Ивана Грозного в 1561 году: девять разноцветных куполов делают его одним из самых узнаваемых соборов мира."],
+["🌊 <b>Lake Baikal</b> (Сибирь)","Байкал — самое глубокое озеро в мире: более 1600 метров! Это древнее озеро возрастом около 25 миллионов лет. Кристально чистая вода, захватывающие виды и уникальная нерпа — символ Байкала."],
+["⛲ <b>Peterhof</b> (под Санкт-Петербургом)","Петергоф — «русский Версаль»: великолепные фонтаны, дворцы и парки у Финского залива. Знаменитый фонтан «Самсон» бьёт струёй выше 20 метров!"],
+["🕌 <b>The Golden Ring</b>","Золотое кольцо — маршрут по древним городам: Суздаль, Владимир, Ростов. Белокаменные храмы и живописные пейзажи — как путешествие в Древнюю Русь."],
+["🕰️ <b>Big Ben</b> (Лондон)","Знаменитые часы на башне Вестминстерского дворца. Интересный факт: Биг-Бен — это название большого колокола внутри башни, а не самой башни! Часы идут с 1859 года."],
+["🏰 <b>The Tower of London</b>","Тауэр построил Вильгельм Завоеватель в 1078 году: крепость, тюрьма и королевская сокровищница. Здесь хранятся королевские регалии, а ворон Тауэра — легендарный страж."],
+["🪨 <b>Stonehenge</b>","Стоунхендж — древняя загадка Британии возрастом около 5000 лет. Зачем и как люди перевезли эти огромные камни — до сих пор точно неизвестно!"],
+["🐉 <b>Loch Ness</b> (Шотландия)","Лох-Несс — глубокое живописное озеро Шотландии, знаменитое своей легендой: чудовище Несси! Люди ищут его уже почти сто лет."]];
+var pbox=document.getElementById("places");
+PLACES.forEach(function(p){var d=document.createElement("div");d.className="place dline";
+d.innerHTML=p[0]+"<div class=\"tr\">"+p[1]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+pbox.appendChild(d);});
+var ptext=PLACES.map(function(p){return p[0].replace(/<[^>]+>/g,"")+": "+p[1];}).join(" ");
+var sayBtn=document.createElement("button");sayBtn.className="say";sayBtn.textContent="🔊 Listen to the facts";
+sayBtn.addEventListener("click",function(){say(ptext.replace(/🇷🇺|🌊|⛲|🕌|🕰️|🏰|🪨|🐉/g,""));});
+pbox.parentElement.insertBefore(sayBtn,pbox);
+
+var QUIZ=[["This place is famous for a monster legend.","Loch Ness","Lake Baikal","Peterhof"],
+["This cathedral was built in 1561 by order of Ivan the Terrible.","St Basil&#39;s Cathedral","Westminster Abbey","St Paul&#39;s Cathedral"],
+["It is the deepest lake in the world.","Lake Baikal","Loch Ness","Lake District"],
+["Big Ben is actually the name of…","the bell inside the tower","the tower","the street"],
+["Who built the Tower of London in 1078?","William the Conqueror","Ivan the Terrible","King Arthur"],
+["This ancient mystery is about 5,000 years old.","Stonehenge","Edinburgh Castle","The London Eye"],
+["This «Russian Versailles» is famous for its fountains.","Peterhof","Sochi","Vladivostok"],
+["The Golden Ring is a route through…","ancient Russian towns","Scottish islands","English villages"]];
+var qbox=document.getElementById("quiz"),qScore=0,qDone=0;
+QUIZ.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";qDone++;
+if(o===right){b.classList.add("ok");qScore++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(qDone===QUIZ.length){document.getElementById("qmsg").textContent="Результат: "+qScore+" из "+QUIZ.length+". "+(qScore===QUIZ.length?"Превосходно! Вы — знатоки мест! 🎉":"Хорошая работа, перечитайте карточки мест!");}
+});div.appendChild(b);});qbox.appendChild(div);});
+
+var GAPS=[["St Basil&#39;s Cathedral ___ (build) in 1561.","was built"],
+["While we ___ (walk) around the Kremlin, the bells started ringing.","were walking"],
+["By the time tourists came, the mystery of Stonehenge ___ (remain) unsolved.","had remained"],
+["People ___ (search) for Nessie for many years before scientists studied the lake.","had been searching"],
+["Kings ___ (live) in medieval castles. (used to)","used to live"],
+["Guards ___ (patrol) the Tower every night. (would)","would patrol"],
+["Baikal ___ (become) a major tourist attraction long ago.","became"],
+["While the guide ___ (tell) the legend of Nessie, everyone was listening carefully.","was telling"]];
+var gapbox=document.getElementById("gaps");
+GAPS.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox.appendChild(row);});
+document.getElementById("gapcheck").addEventListener("click",function(){
+var ok=0;var inputs=gapbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg").textContent="Правильно: "+ok+" из "+GAPS.length+(ok===GAPS.length?" — все времена и все страны пройдены! 🎉":"Подсказка: дата → Past Simple, while → Continuous, for many years before → Perfect Continuous!");});
+
+var ADPARTS=[["Don&#39;t miss it! It is definitely worth visiting!","5"],
+["Welcome to Suzdal!","1"],
+["It was founded in the 11th century and it is famous for its white-stone churches.","3"],
+["It is located in the Golden Ring, one of the most picturesque regions of Russia.","2"],
+["You can go sightseeing, visit ancient monasteries and taste local honey.","4"]];
+var adbox=document.getElementById("adparts");
+ADPARTS.forEach(function(p){var row=document.createElement("div");
+row.innerHTML=p[0]+" — <input class=\"gap\" style=\"width:60px\" data-a=\""+p[1]+"\"> <span class=\"mark\"></span>";
+adbox.appendChild(row);});
+document.getElementById("adcheck").addEventListener("click",function(){
+var ok=0;var inputs=adbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("admsg").textContent="Правильно: "+ok+" из "+ADPARTS.length+(ok===ADPARTS.length?" — реклама готова! Порядок: приветствие → место → история → что делать → призыв. 🎉":"");});
+
+var QUIZ2=[["Which word means «осмотр достопримечательностей»?","sightseeing","landmark","castle"],
+["«The views of the lake are ___» (захватывающие дух).","breathtaking","bustling","medieval"],
+["Red Square is always ___.","bustling","boring","empty"],
+["Строения-ловушка: о каком месте НЕЛЬЗЯ сказать a palace?","St Basil&#39;s Cathedral","The Winter Palace","Buckingham Palace"],
+["How old is Stonehenge?","about 5,000 years","about 500 years","about 50 years"],
+["While we ___ the castle, a guide told us its history.","were exploring","explored","explore"],
+["The Tower of London ___ in 1078.","was built","built","is building"],
+["«Место стоит посетить» — это…","It is worth visiting","It is good visiting","It is worth visit"],
+["Which country is Loch Ness in?","Scotland","England","Russia"],
+["Which proverb suits this lesson?","East or west, home is best","Bad news travels fast","Live and learn"]];
+var q2box=document.getElementById("quiz2"),q2Score=0,q2Done=0;
+QUIZ2.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";q2Done++;
+if(o===right){b.classList.add("ok");q2Score++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(q2Done===QUIZ2.length){document.getElementById("q2msg").textContent="Итог тура: "+q2Score+" из "+QUIZ2.length+". "+(q2Score>=9?"Ты — лучший гид тура! 🏆":(q2Score>=7?"Отличный путешественник!":"Пройди вкладки урока ещё раз!"));}
+});div.appendChild(b);});q2box.appendChild(div);});
+
+var PAIRS=[["landmark","достопримечательность"],["sightseeing","осмотр достопримечательностей"],["picturesque","живописный"],["ancient","древний"],["magnificent","великолепный"],["cathedral","собор"],["worth visiting","стоит посетить"],["buy souvenirs","покупать сувениры"]];
+var gEl=document.getElementById("game"),gmsg=document.getElementById("gmsg"),first=null,lock=false,matched=0;
+function buildGame(){gEl.innerHTML="";gmsg.textContent="";first=null;lock=false;matched=0;
+var tiles=[];PAIRS.forEach(function(p,i){tiles.push({t:p[0],id:i});tiles.push({t:p[1],id:i});});
+tiles.sort(function(){return Math.random()-0.5;});
+tiles.forEach(function(tl){var b=document.createElement("div");b.className="tile";b.textContent=tl.t;b.dataset.id=tl.id;
+b.addEventListener("click",function(){pick(b);});gEl.appendChild(b);});}
+function pick(b){if(lock||b.classList.contains("done")||b===first)return;
+b.classList.add("sel");
+if(!first){first=b;return;}
+if(first.dataset.id===b.dataset.id&&first.textContent!==b.textContent){
+first.classList.remove("sel");first.classList.add("done");b.classList.add("done");matched++;first=null;
+if(matched===PAIRS.length){gmsg.textContent="🎉 Отлично! Все пары собраны! Great job!";}
+}else{lock=true;var f=first;first=null;setTimeout(function(){f.classList.remove("sel");b.classList.remove("sel");lock=false;},700);}}
+buildGame();
+document.getElementById("grestart").addEventListener("click",buildGame);
+
+var msgs=["Ты — гид первого класса! 🧭","Ещё чуть-чуть — и билет в твоём кармане! 🧭","Спроси учителя — и всё получится! 🧭"];
+document.getElementById("r1").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[0];});
+document.getElementById("r2").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[1];});
+document.getElementById("r3").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[2];});
+</script>
+</body>
+</html>
