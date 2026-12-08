@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Английский язык, 11 класс — Спорт в жизни каждого человека</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Arial,sans-serif;background:#fdf2ee;color:#3d1f12;line-height:1.6;font-size:17px}
+.wrap{max-width:880px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#b32d0e,#e85d1f 60%,#f7b267);color:#fff;border-radius:16px;padding:22px 24px;margin-bottom:14px;box-shadow:0 3px 10px rgba(179,45,14,.3)}
+header h1{font-size:24px;margin-bottom:6px}
+.meta{font-size:13px;opacity:.95}
+.badge{display:inline-block;background:#fbe3d4;color:#b32d0e;font-weight:700;border-radius:20px;padding:4px 14px;font-size:13px;margin-top:8px;margin-right:6px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{border:none;background:#f5d7c4;color:#b32d0e;padding:8px 13px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:700}
+.tab.on{background:#b32d0e;color:#fff}
+.panel{display:none;background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 2px 8px rgba(179,45,14,.12)}
+.panel.on{display:block}
+.panel h2{color:#b32d0e;font-size:20px;margin-bottom:10px}
+.panel h3{color:#e85d1f;font-size:16px;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}
+th,td{border:1px solid #f0d2bd;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#fbe3d4;color:#b32d0e}
+.card{background:#fffaf6;border:2px solid #f0d2bd;border-radius:11px;padding:10px 13px;margin:8px 0;cursor:pointer}
+.word{font-weight:700;color:#b32d0e;font-size:19px}
+.snd{background:#ffd54f;border:none;border-radius:8px;padding:3px 11px;cursor:pointer;font-size:15px;margin-left:8px}
+.tr{display:none;color:#e85d1f;margin-top:5px;font-size:14px}
+.hint{background:#fff7d6;border-left:4px solid #d09500;padding:9px 13px;border-radius:0 9px 9px 0;margin:10px 0;font-size:14px}
+.dline{background:#fffaf6;border:2px solid #f0d2bd;border-radius:10px;padding:9px 13px;margin:6px 0;cursor:pointer;font-size:16px}
+.speaker{font-weight:700;color:#7a4fb0}
+.emo{font-size:24px;margin-right:6px}
+.quiz{margin:9px 0}
+.qbtn{display:block;width:100%;text-align:left;background:#fffaf6;border:2px solid #f0d2bd;border-radius:9px;padding:8px 12px;margin:5px 0;cursor:pointer;font-size:16px}
+.qbtn.ok{background:#d9f2d9;border-color:#4caf50}
+.qbtn.bad{background:#fde0dc;border-color:#e57373}
+.tile{display:inline-block;background:#fbe3d4;border:2px solid #e8a87c;border-radius:9px;padding:9px 12px;margin:4px;cursor:pointer;font-size:16px;font-weight:700;min-width:90px;text-align:center;color:#b32d0e}
+.tile.sel{background:#ffd54f;border-color:#d09500}
+.tile.done{background:#d9f2d9;border-color:#4caf50;cursor:default;opacity:.8}
+.gap{width:180px;border:1px solid #e8a87c;border-radius:7px;padding:5px 8px;font-size:15px;margin:4px}
+.check{background:#b32d0e;color:#fff;border:none;border-radius:9px;padding:9px 18px;cursor:pointer;font-size:16px;font-weight:700;margin-top:8px}
+.mark{font-weight:700;margin-left:6px}
+.msg{color:#2e7d32;font-weight:700;margin-top:8px;font-size:16px}
+ul{margin:6px 0 6px 22px}
+li{margin:4px 0}
+.small{font-size:13px;color:#8a5a3a}
+.say{background:#ffd54f;border:none;border-radius:8px;padding:5px 13px;cursor:pointer;font-size:15px;font-weight:700;color:#b32d0e;margin-top:6px}
+.fact{background:#fbe3d4;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:14px;color:#b32d0e}
+.quote{background:#fbe3d4;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:16px;font-style:italic;color:#b32d0e}
+.story{background:#fffaf6;border:2px solid #f0d2bd;border-radius:12px;padding:12px 15px;margin:11px 0}
+.plan{background:#eef4f8;border:2px solid #a9cbe8;border-radius:12px;padding:12px 15px;margin:11px 0}
+.teacher{margin-top:16px;padding-top:12px;border-top:2px solid #f0d2bd;font-size:14px;color:#7a4630;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>🏅 Английский язык • 11 класс</h1>
+<div style="font-size:20px;font-weight:600">Спорт в жизни каждого человека: риск, характер и победа над собой</div>
+<div class="meta">Spotlight 11 • Module 4 «Danger!» • Unit 4a Reading Skills (risky activities) • 4b Listening &amp; Speaking (injuries) • Word Perfect: phrasal verbs «go» • ФГОС СОО и ФРП</div>
+<div><span class="badge">⏱ 45 минут</span><span class="badge">🏃 урок-марафон</span><span class="badge">💬 дискуссия в формате ЕГЭ</span></div>
+</header>
+
+<div class="tabs">
+<button class="tab on" data-p="p1">Цели и задачи</button>
+<button class="tab" data-p="p2">Ход урока</button>
+<button class="tab" data-p="p3">Разминка: спорт и ты</button>
+<button class="tab" data-p="p4">Лексика: карточки</button>
+<button class="tab" data-p="p5">Спортивные словосочетания</button>
+<button class="tab" data-p="p6">Phrasal verbs «go»</button>
+<button class="tab" data-p="p7">Дискуссия и проект</button>
+<button class="tab" data-p="p8">Квиз + игра: пары</button>
+<button class="tab" data-p="p9">Итоги</button>
+</div>
+
+<div class="panel on" id="p1">
+<h2>Цели и задачи урока</h2>
+<h3>Цель</h3>
+<p>На материале модуля 4 «Danger!» научиться рассуждать о роли спорта в жизни человека: активизировать лексику спорта, риска и травм, отработать фразовый глагол go и словосочетания go in for / keep fit / take up, научиться аргументировать позицию «за и против» (в том числе с условными предложениями) и провести дискуссию в формате устной части ЕГЭ.</p>
+<h3>Задачи</h3>
+<ul>
+<li><b>Обучающие:</b> активизировать лексику спорта и риска (go in for, take up, keep fit, workout, competitive, spectator, risk-taker, against all odds, willpower) и лексику травм (sprain, break, bruise, stiff, hypothermia); отработать фразовый глагол go (go in for, go off, go through, go for) и зависимые предлоги; закрепить построение аргументированного монолога и диалога-рассуждения; активизировать условные предложения типов 1–3 для выражения мнения о риске.</li>
+<li><b>Развивающие:</b> развивать умения дискуссии и аргументации, чтения с извлечением информации, аудирования; умение взвешивать доводы «за и против» и делать вывод.</li>
+<li><b>Воспитательные:</b> воспитывать ценность здорового образа жизни, силу воли и умение преодолевать трудности (на примере Терри Фокса из текста модуля), ответственное отношение к риску и безопасности.</li>
+</ul>
+<h3>Планируемые результаты</h3>
+<table>
+<tr><th>Предметные</th><th>Метапредметные</th><th>Личностные</th></tr>
+<tr><td>Называет лексику спорта, риска и травм; употребляет фразовый глагол go; строит аргументы за и против с условными предложениями; ведёт дискуссию по плану</td><td>Сравнивает доводы и выстраивает вывод; планирует своё физическое развитие; работает в паре и команде</td><td>Понимает ценность спорта и здоровья; уважает смелость и силу воли; осознанно оценивает риск</td></tr>
+</table>
+<p class="small"><b>Оборудование:</b> компьютер/телефон с браузером, проектор (по возможности), учебник Spotlight 11 (Module 4, стр. 64–65), фото известных спортсменов, секундомер для разминки.</p>
+<div class="quote">«No pain, no gain» — «Без труда нет побед» (дословно: без боли нет прироста).</div>
+<div class="teacher">Учитель иностранного языка (английский) Марина Сергеевна К.<br>ГБОУ ХО «Подо-Калиновская школа Алешкинского района»</div>
+</div>
+
+<div class="panel" id="p2">
+<h2>Ход урока</h2>
+<table>
+<tr><th>Этап</th><th>Время</th><th>Деятельность учителя</th><th>Деятельность учеников</th></tr>
+<tr><td>Организационный момент</td><td>1 мин</td><td>Приветствует, объявляет «старт марафона»</td><td>Приветствуют учителя</td></tr>
+<tr><td>Фонетическая зарядка</td><td>2 мин</td><td>Отрабатывает звуки [ɜː], [sk] на лексике спорта</td><td>Повторяют слова хором</td></tr>
+<tr><td>Речевая разминка</td><td>5 мин</td><td>Спрашивает о спорте в жизни учеников</td><td>Отвечают с опорами</td></tr>
+<tr><td>Лексика: карточки</td><td>7 мин</td><td>Активизирует лексику спорта и риска со звучкой</td><td>Слушают, повторяют, сортируют</td></tr>
+<tr><td>Спортивные словосочетания</td><td>6 мин</td><td>Разбирает collocations, ведёт к практике</td><td>Собирают сочетания, заполняют пропуски</td></tr>
+<tr><td>Phrasal verbs «go»</td><td>7 мин</td><td>Разбирает фразовый глагол, создаёт проблемную ситуацию</td><td>Вставляют go в нужной форме</td></tr>
+<tr><td>Дискуссия «за и против»</td><td>8 мин</td><td>Организует дебаты об экстремальном спорте</td><td>Аргументируют с опорами и условными предложениями</td></tr>
+<tr><td>Квиз и игра «Пары»</td><td>5 мин</td><td>Инструктирует командную игру</td><td>Играют, отвечают на вопросы</td></tr>
+<tr><td>Рефлексия и домашнее задание</td><td>4 мин</td><td>Проводит рефлексию, объясняет домашку</td><td>Оценивают работу, записывают задание</td></tr>
+</table>
+<p class="small"><b>Совет учителю:</b> юнит 4a (стр. 64–65) — текст о смелом восходителе: against all odds, hypothermia, willpower, miraculously, reach the summit; в упражнении 3b — Терри Фокс, который пробежал 5 373 км с протезом, чтобы собрать деньги на исследования рака. Юнит 4b — лексика травм (sprain ankle, bruise knee, stiff neck, nagging pain). В Word Perfect модуля — фразовый глагол go: используйте его как мост к разговору о спорте (go in for sports!). Дискуссию «за и против» стройте по плану задания G (стр. 97) — это прототип устной части ЕГЭ.</p>
+</div>
+
+<div class="panel" id="p3">
+<h2>Разминка: спорт и ты (5 мин)</h2>
+<p class="small">Нажмите на строку — откроется опора. Отвечайте развёрнуто!</p>
+<div class="dline"><span class="emo">🏃</span>1. Do you go in for any sports? How often do you train?<div class="tr">Опора: I go in for… I train twice a week. / I don&#39;t do sports regularly, but I…</div></div>
+<div class="dline"><span class="emo">👁️</span>2. Do you prefer to watch sports or to take part in them? Why?<div class="tr">Опора: I prefer taking part because it keeps me fit. / I prefer watching — I&#39;m a spectator, not a competitor.</div></div>
+<div class="dline"><span class="emo">💪</span>3. Why is sport important in everyone&#39;s life?<div class="tr">Опора: Sport keeps us fit, teaches discipline and teamwork, helps us overcome difficulties.</div></div>
+<div class="dline"><span class="emo">🧗</span>4. Have you ever tried any extreme kind of sport? Would you like to?<div class="tr">Опора: I have never tried… If I had a chance, I would try… because…</div></div>
+<div class="hint">💡 Сегодня — «спортивный марафон» по модулю «Danger!»: разберём, почему люди рискуют жизнью ради адреналина, как звучит лексика травм по-английски и что спорт воспитывает в человеке. На старт!</div>
+</div>
+
+<div class="panel" id="p4">
+<h2>Лексика урока — 14 карточек со звучкой</h2>
+<p class="small">Нажмите кнопку 🔊 — слово прозвучит дважды. Нажмите на карточку — откроются перевод и пример.</p>
+<div id="words"></div>
+<h3>Сортировка: спорт, риск или травма?</h3>
+<div class="bank">Группы: sports (занятия спортом) · risk (риск и характер) · injury (травмы и состояния)</div>
+<div id="sort"></div>
+<button class="check" id="sortcheck">Проверить</button>
+<div class="msg" id="sortmsg"></div>
+<div class="hint">💡 Слова-ловушки: ache — продолжительная тупая боль (headache, toothache), pain — острая боль (excruciating pain), hurt — чаще глагол «болеть/причинять боль». Injury — повреждение, wound — рана (открытая). Sprain — вывих/растяжение, а не просто «боль»!</div>
+</div>
+
+<div class="panel" id="p5">
+<h2>Спортивные словосочетания из юнита 4a</h2>
+<p class="small">Нажмите на строку — откроется пояснение. Collocations текста модуля!</p>
+<table>
+<tr><th>Словосочетание</th><th>Перевод</th><th>Пример</th></tr>
+<tr class="dline"><td><b>against all odds</b><div class="tr">несмотря ни на что</div></td><td>когда шансы против тебя<div class="tr">из текста о восхождении</div></td><td>Against all odds, Mary managed to climb out of the deep crevasse.</td></tr>
+<tr class="dline"><td><b>reach the summit</b><div class="tr">достичь вершины</div></td><td>финал восхождения</td><td>Following a long and difficult climb, the adventurers finally reached the summit.</td></tr>
+<tr class="dline"><td><b>show willpower</b><div class="tr">проявить силу воли</div></td><td>как Терри Фокс</td><td>Terry Fox showed a great display of willpower when he ran 5,373 km.</td></tr>
+<tr class="dline"><td><b>pitch black</b><div class="tr">непроглядная тьма</div></td><td>без фонарика не видно ничего</td><td>Without any matches or torches, they remained stranded in the pitch black of the night.</td></tr>
+<tr class="dline"><td><b>a narrow escape</b><div class="tr">на волоске от гибели</div></td><td>чудом ушёл</div></td><td>He had a narrow escape when the rope snapped.</td></tr>
+<tr class="dline"><td><b>keep fit</b><div class="tr">быть в форме</div></td><td>зачем люди тренируются</td><td>I go jogging to keep fit.</td></tr>
+</table>
+<h3>Впиши словосочетание в правильной форме</h3>
+<div id="gaps"></div>
+<button class="check" id="gapcheck">Проверить</button>
+<div class="msg" id="gapmsg"></div>
+<div class="hint">💡 Ловушки: no one was killed — Miraculously (чудом)! A stiff neck — онемевшая шея от компьютера (в тексте модуля именно так!). Competitor — участник соревнований, а competition — соревнование; spectator — зритель на трибуне.</div>
+</div>
+
+<div class="panel" id="p6">
+<h2>Phrasal verbs «go»: спорт и жизнь</h2>
+<p class="small">Нажмите на строку — откроется пояснение. Word Perfect модуля 4!</p>
+<table>
+<tr><th>Фразовый глагол</th><th>Значение</th><th>Пример</th></tr>
+<tr class="dline"><td><b>go in for</b><div class="tr">заниматься (спортом, делом)</div></td><td>твой спортивный выбор</td><td>I <b>go in for</b> volleyball — I train twice a week.</td></tr>
+<tr class="dline"><td><b>go off</b><div class="tr">взрываться, срабатывать; портиться</div></td><td>будильник, сигнализация, еда</td><td>The alarm <b>went off</b> at 6 a.m. before my workout.</td></tr>
+<tr class="dline"><td><b>go through</b><div class="tr">пережить, пройти через</div></td><td>трудности и испытания</td><td>Athletes <b>go through</b> exhausting training before competitions.</td></tr>
+<tr class="dline"><td><b>go for</b><div class="tr">выбирать; go for a walk/run — отправиться</div></td><td>прогулка, пробежка</td><td>Let&#39;s <b>go for</b> a run in the park!</td></tr>
+<tr class="dline"><td><b>go up</b><div class="tr">подниматься; расти</div></td><td>цены, температура</td><td>The temperature <b>went up</b> after the marathon.</td></tr>
+<tr class="dline"><td><b>go out</b><div class="tr">выходить; погаснуть (об огне)</div></td><td>свет, костёр</td><td>The fire <b>went out</b> and we got cold.</td></tr>
+</table>
+<h3>Впиши go в нужной форме</h3>
+<div id="gaps2"></div>
+<button class="check" id="gapcheck2">Проверить</button>
+<div class="msg" id="gapmsg2"></div>
+<h3>Диалог «Тренажёрный зал» (разыграйте в парах!)</h3>
+<div class="story">
+<div class="dline"><span class="speaker">Alex:</span> Do you go in for any sport, Maria? You look really fit!<div class="tr">Ты занимаешься спортом, Мария? Выглядишь в отличной форме!</div></div>
+<div class="dline"><span class="speaker">Maria:</span> Thanks! I go in for swimming. I go for a swim three times a week.<div class="tr">Спасибо! Я занимаюсь плаванием. Плаваю три раза в неделю.</div></div>
+<div class="dline"><span class="speaker">Alex:</span> Wow! What made you take it up?<div class="tr">Вау! Что заставило тебя начать?</div></div>
+<div class="dline"><span class="speaker">Maria:</span> I went through a stressful exam year, and swimming helped me keep calm and fit.<div class="tr">Я пережила стрессовый экзаменационный год, а плавание помогло сохранять спокойствие и форму.</div></div>
+<div class="dline"><span class="speaker">Alex:</span> Great idea! If I had more willpower, I would join you!<div class="tr">Отличная мысль! Если бы у меня было больше силы воли, я бы присоединился!</div></div>
+</div>
+<div class="hint">💡 Условные предложения в рассуждении о спорте: Type 1 — реальный план: If I train regularly, I will keep fit. Type 2 — мечта: If I were a risk-taker, I would try ice climbing. Type 3 — сожаление: If I had trained harder, I would have won the race!</div>
+</div>
+
+<div class="panel" id="p7">
+<h2>Дискуссия «за и против» + проект</h2>
+<p class="small">Нажмите на строку — откроется готовый довод для вашей команды.</p>
+<div class="dline"><span class="emo">✅</span><b>ЗА экстремальный спорт:</b> It teaches to overcome fears and develop teamwork. It increases self-confidence and self-esteem. It helps people escape from daily routine and feel excitement.<div class="tr">учит преодолевать страхи, развивает командный дух, уверенность и помогает убежать от рутины</div></div>
+<div class="dline"><span class="emo">✅</span><b>ЗА классический спорт:</b> Sport educates a strong will and discipline. It teaches to stay calm in emergencies and work as a team. It gives positive self-esteem.<div class="tr">воспитывает волю и дисциплину, учит сохранять спокойствие в критической ситуации</div></div>
+<div class="dline"><span class="emo">❌</span><b>ПРОТИВ экстремального спорта:</b> It carries a great risk of being seriously injured. It requires expensive equipment and exhausting training. It can be addictive.<div class="tr">риск серьёзных травм, дорогое снаряжение, изматывающие тренировки, привыкание</div></div>
+<div class="dline"><span class="emo">⚖️</span><b>Вывод (модель):</b> Although the number of advantages is greater, the drawbacks may outweigh the benefits. It is wise to consider the risk to your health before taking up an extreme sport.<div class="tr">хотя плюсов больше, минусы могут перевесить — взвесьте риск, прежде чем начать</div></div>
+<div class="plan">
+<h3>💬 Дискуссия в формате ЕГЭ (в парах или группах)</h3>
+<p>По плану задания G (стр. 97) обсудите: <i>«What do you think about extreme activities, such as free running or ice climbing? Are they sports? Why or why not?»</i></p>
+<ul>
+<li><b>Мнение:</b> In my opinion, extreme activities… / I believe they are sports because…</li>
+<li><b>Аргумент 1:</b> Firstly, they require training, skill and courage — just like traditional sports.</li>
+<li><b>Аргумент 2:</b> Moreover, they teach people to overcome difficulties and stay calm.</li>
+<li><b>Противоположный взгляд:</b> However, some people say that… I don&#39;t agree because…</li>
+<li><b>Вывод:</b> To sum up, whether extreme or classic, sport makes us stronger — physically and mentally.</li>
+</ul>
+<p class="small"><b>Модель монолога:</b> I suppose sport is important in everyone&#39;s life. It keeps us fit, teaches discipline and helps us deal with problems. I go in for swimming twice a week, and it helps me cope with exam stress. As for extreme sports, I have never tried ice climbing — if I had a chance, I would try free running, because it develops courage. But I would always think twice before doing something really dangerous.</p>
+</div>
+<div class="fact">💡 Фразы дискуссии: I think… / In my opinion… / I agree… / I don&#39;t think so, because… / To sum up… — вводные выражения делают речь увереннее! И помните про Терри Фокса: он пробежал 5 373 км с протезом — это и есть willpower в действии.</div>
+</div>
+
+<div class="panel" id="p8">
+<h2>Квиз «Спортивный марафон» + игра «Пары»</h2>
+<h3>Квиз: 10 вопросов (командная игра — балл за верный ответ!)</h3>
+<div id="quiz"></div>
+<div class="msg" id="qmsg"></div>
+<h3>Игра: собери пары — спорт и здоровье</h3>
+<p class="small">Откройте две плитки: слово и перевод. Совпали — станут зелёными. Все 8 пар — победа!</p>
+<div id="game"></div>
+<div class="msg" id="gmsg"></div>
+<button class="check" id="grestart">Начать заново</button>
+</div>
+
+<div class="panel" id="p9">
+<h2>Итоги урока</h2>
+<h3>Теперь я могу…</h3>
+<ul>
+<li> 🏃 рассказать о спорте в своей жизни: I go in for… I train twice a week to keep fit;</li>
+<li> 💬 отличать ache, pain и hurt: a nagging pain, a headache, it hurts;</li>
+<li> 🧗 описать риск по лексике модуля: against all odds, willpower, a narrow escape, reach the summit;</li>
+<li> 🔗 использовать фразовый глагол go: go in for, go through, go for a run;</li>
+<li> ⚖️ аргументировать «за и против» с условными предложениями: If I were a risk-taker, I would…;</li>
+<li> 🏁 сделать взвешенный вывод о спорте и риске в жизни.</li>
+</ul>
+<h3>Рефлексия: финишная черта</h3>
+<p class="small">Нажми на кружок: зелёный — всё понятно, жёлтый — не всё понятно, красный — нужна помощь.</p>
+<div>
+<button class="check" id="r1">🟩 Всё понятно!</button>
+<button class="check" id="r2">🟨 Не всё понятно</button>
+<button class="check" id="r3">🟥 Нужна помощь</button>
+</div>
+<div class="msg" id="rmsg"></div>
+<h3>Домашнее задание</h3>
+<p>📝 Выучить лексику 4a–4b и фразовый глагол go; написать монолог «Sport in my life» (10–12 предложений) по плану дискуссии: мнение → аргументы → личный опыт → вывод (подготовка к Spotlight on Exams!).</p>
+<p>🎨 Творческое задание (по желанию): подготовить мини-презентацию о спортсмене, который вас вдохновляет (2–3 минуты): кто он, каким спортом занимается, какую силу воли показал. Лучшие презентации — на «Спортивной сцене» класса!</p>
+<p class="small">Молодцы! No pain, no gain! 🏅👏</p>
+</div>
+
+</div>
+<script>
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});
+document.querySelectorAll(".panel").forEach(function(x){x.classList.remove("on")});
+t.classList.add("on");document.getElementById(t.dataset.p).classList.add("on");});});
+
+document.querySelectorAll(".dline").forEach(function(d){d.addEventListener("click",function(){
+var tr=d.querySelector(".tr");if(tr){tr.style.display=tr.style.display==="block"?"none":"block";}});});
+
+function say(w){var u=new SpeechSynthesisUtterance(w);u.lang="en-GB";u.rate=0.95;
+speechSynthesis.speak(u);setTimeout(function(){speechSynthesis.speak(u);},1700);}
+
+var WORDS=[["go in for","заниматься (спортом)","I go in for volleyball."],
+["take up","начать заниматься","She took up swimming last year."],
+["keep fit","быть в форме","I jog to keep fit."],
+["workout","тренировка","A morning workout gives energy."],
+["competitive","соревновательный; конкурентный","He is very competitive — he hates losing."],
+["spectator","зритель","Thousands of spectators watched the race."],
+["risk-taker","человек, любящий риск","I am not a risk-taker, so scuba diving is not for me."],
+["willpower","сила воли","Terry Fox showed great willpower."],
+["against all odds","несмотря ни на что","Against all odds, she reached the summit."],
+["hypothermia","переохлаждение, гипотермия","The rescue worker prevented hypothermia."],
+["reach the summit","достичь вершины","They finally reached the summit."],
+["sprain","вывихнуть, растянуть","Lucy sprained her ankle while playing tennis."],
+["a narrow escape","на волоске от гибели","He had a narrow escape when the rope snapped."],
+["strenuous","изнурительный, напряжённый","Marathon training is strenuous but rewarding."]];
+var wbox=document.getElementById("words");
+WORDS.forEach(function(w){var c=document.createElement("div");c.className="card";
+c.innerHTML="<span class=\"word\">"+w[0]+"</span><button class=\"snd\">🔊</button><div class=\"tr\"><b>"+w[1]+"</b><br><i>"+w[2]+"</i></div>";
+c.querySelector(".snd").addEventListener("click",function(e){e.stopPropagation();say(w[0]);});
+c.addEventListener("click",function(){var tr=c.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+wbox.appendChild(c);});
+
+var SORTS=[["go in for sports","sports"],["take up swimming","sports"],["keep fit","sports"],["a competitive race","sports"],["a risk-taker","risk"],["against all odds","risk"],["willpower","risk"],["a narrow escape","risk"],["sprain an ankle","injury"],["hypothermia","injury"],["a stiff neck","injury"],["a nagging pain","injury"]];
+var sbox=document.getElementById("sort");
+SORTS.forEach(function(s,ix){var row=document.createElement("div");
+row.innerHTML="<b>"+(ix+1)+".</b> <span style=\"font-weight:700\">"+s[0]+"</span> — <select class=\"gap\" data-a=\""+s[1]+"\" style=\"width:220px\"><option value=\"\">— выбери —</option><option value=\"sports\">sports</option><option value=\"risk\">risk</option><option value=\"injury\">injury</option></select> <span class=\"mark\"></span>";
+sbox.appendChild(row);});
+document.getElementById("sortcheck").addEventListener("click",function(){
+var ok=0;var sel=sbox.querySelectorAll("select");
+sel.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("sortmsg").textContent="Правильно: "+ok+" из "+SORTS.length+(ok===SORTS.length?" — все слова на своих позициях! 🎉":"");});
+
+var GAPS=[["___, no one was killed. (чудесным образом)","miraculously"],
+["Mary managed to climb out of the deep crevasse ___ all ___.","against all odds"],
+["Following a long and difficult climb, the adventurers finally ___ the ___.","reached the summit"],
+["Terry Fox showed a great display of ___ when he ran 5,373 km.","willpower"],
+["Sitting still in front of a computer all day can give you a ___ neck.","stiff"],
+["The rescue worker wrapped the boy in blankets to prevent ___.","hypothermia"],
+["He had a ___ escape when the rope snapped.","narrow"],
+["Thousands of ___ watched the final match from the stands.","spectators"]];
+var gapbox=document.getElementById("gaps");
+GAPS.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0]+" <input class=\"gap\" style=\"width:190px\" data-a=\""+g[1]+"\"> <span class=\"mark\"></span>";
+gapbox.appendChild(row);});
+document.getElementById("gapcheck").addEventListener("click",function(){
+var ok=0;var inputs=gapbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+var v=i.value.trim().toLowerCase().replace(/\s+/g," ");
+if(v===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg").textContent="Правильно: "+ok+" из "+GAPS.length+(ok===GAPS.length?" — словосочетания юнита 4a покорены! 🎉":"Подсказка: miraculously, against all odds, reached the summit, willpower, stiff, hypothermia, narrow, spectators!");});
+
+var GAPS2=[["Do you ___ ___ ___ any sport? (заниматься)","go in for"],
+["The alarm ___ ___ at 6 a.m. before my workout. (сработал)","went off"],
+["Athletes ___ ___ exhausting training before competitions. (проходят через)","go through"],
+["Let&#39;s ___ ___ a run in the park! (сходить на)","go for"],
+["Milk ___ ___ quickly in hot weather. (портится)","goes off"],
+["The fire ___ ___ and we got cold. (погас)","went out"],
+["Prices ___ ___ before the big marathon. (выросли)","went up"],
+["She ___ ___ volleyball twice a week. (занимается)","goes in for"]];
+var gapbox2=document.getElementById("gaps2");
+GAPS2.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0]+" <input class=\"gap\" data-a=\""+g[1]+"\"> <span class=\"mark\"></span>";
+gapbox2.appendChild(row);});
+document.getElementById("gapcheck2").addEventListener("click",function(){
+var ok=0;var inputs=gapbox2.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+var v=i.value.trim().toLowerCase().replace(/\s+/g," ");
+if(v===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg2").textContent="Правильно: "+ok+" из "+GAPS2.length+(ok===GAPS2.length?" — фразовый глагол go как профессионал! 🎉":"Подсказка: go in for, went off, go through, go for, goes off, went out, went up, goes in for!");});
+
+var QUIZ=[["«Заниматься спортом» — это…","go in for sports","go with sports","go on sports"],
+["ache — это…","продолжительная тупая боль","острая боль","рана"],
+["Against all odds — это…","несмотря ни на что","против правил игры","на грани фола"],
+["Terry Fox пробежал 5 373 км, чтобы…","собрать деньги на исследования рака","установить мировой рекорд","стать олимпийцем"],
+["Sprain your ankle — это…","вывихнуть лодыжку","сломать палец","порезать руку"],
+["The alarm ___ at 6 a.m.","went off","went out","went up"],
+["If I were a risk-taker, I ___ ice climbing.","would try","will try","tried"],
+["If I had trained harder, I ___ the race.","would have won","would win","won"],
+["Spectator — это…","зритель","участник соревнований","тренер"],
+["Нагging pain — какой это боль?","ноющая","острая","электрическая"]];
+var qbox=document.getElementById("quiz"),qScore=0,qDone=0;
+QUIZ.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";qDone++;
+if(o===right){b.classList.add("ok");qScore++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(qDone===QUIZ.length){document.getElementById("qmsg").textContent="Итог марафона: "+qScore+" из "+QUIZ.length+". "+(qScore>=9?"Вы — чемпионы урока! 🏆":(qScore>=7?"Отличная работа!":"Пройдите вкладки урока ещё раз!"));}
+});div.appendChild(b);});qbox.appendChild(div);});
+
+var PAIRS=[["go in for sports","заниматься спортом"],["keep fit","быть в форме"],["willpower","сила воли"],["a narrow escape","на волоске от гибели"],["sprain an ankle","вывихнуть лодыжку"],["hypothermia","переохлаждение"],["a nagging pain","ноющая боль"],["spectator","зритель"]];
+var gEl=document.getElementById("game"),gmsg=document.getElementById("gmsg"),first=null,lock=false,matched=0;
+function buildGame(){gEl.innerHTML="";gmsg.textContent="";first=null;lock=false;matched=0;
+var tiles=[];PAIRS.forEach(function(p,i){tiles.push({t:p[0],id:i});tiles.push({t:p[1],id:i});});
+tiles.sort(function(){return Math.random()-0.5;});
+tiles.forEach(function(tl){var b=document.createElement("div");b.className="tile";b.textContent=tl.t;b.dataset.id=tl.id;
+b.addEventListener("click",function(){pick(b);});gEl.appendChild(b);});}
+function pick(b){if(lock||b.classList.contains("done")||b===first)return;
+b.classList.add("sel");
+if(!first){first=b;return;}
+if(first.dataset.id===b.dataset.id&&first.textContent!==b.textContent){
+first.classList.remove("sel");first.classList.add("done");b.classList.add("done");matched++;first=null;
+if(matched===PAIRS.length){gmsg.textContent="🎉 Отлично! Финишная черта пройдена! Great job!";}
+}else{lock=true;var f=first;first=null;setTimeout(function(){f.classList.remove("sel");b.classList.remove("sel");lock=false;},700);}}
+buildGame();
+document.getElementById("grestart").addEventListener("click",buildGame);
+
+var msgs=["Ты — чемпион этого марафона! 🏅","Ещё чуть-чуть до финиша — не сдавайся! 🏅","Спроси учителя — и всё получится! 🏅"];
+document.getElementById("r1").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[0];});
+document.getElementById("r2").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[1];});
+document.getElementById("r3").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[2];});
+</script>
+</body>
+</html>
