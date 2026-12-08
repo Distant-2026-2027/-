@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Английский язык, 10 класс — Schooldays & Work: обобщение</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Arial,sans-serif;background:#eef4f3;color:#173a38;line-height:1.55;font-size:16px}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#0d5c55,#2b8f80 60%,#79c9bb);color:#fff;border-radius:16px;padding:22px 24px;margin-bottom:14px;box-shadow:0 3px 10px rgba(13,92,85,.3)}
+header h1{font-size:24px;margin-bottom:6px}
+.meta{font-size:13px;opacity:.95}
+.badge{display:inline-block;background:#dff0ec;color:#0d5c55;font-weight:700;border-radius:20px;padding:4px 14px;font-size:13px;margin-top:8px;margin-right:6px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{border:none;background:#d3e6e1;color:#0d5c55;padding:8px 13px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:700}
+.tab.on{background:#0d5c55;color:#fff}
+.panel{display:none;background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 2px 8px rgba(13,92,85,.12)}
+.panel.on{display:block}
+.panel h2{color:#0d5c55;font-size:20px;margin-bottom:10px}
+.panel h3{color:#2b8f80;font-size:16px;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+th,td{border:1px solid #c4ddd6;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#dff0ec;color:#0d5c55}
+.card{background:#f7fbfa;border:2px solid #d3e6e1;border-radius:11px;padding:10px 13px;margin:8px 0;cursor:pointer}
+.word{font-weight:700;color:#0d5c55;font-size:19px}
+.snd{background:#ffd54f;border:none;border-radius:8px;padding:3px 11px;cursor:pointer;font-size:15px;margin-left:8px}
+.tr{display:none;color:#2b8f80;margin-top:5px;font-size:14px}
+.hint{background:#fff7d6;border-left:4px solid #d09500;padding:9px 13px;border-radius:0 9px 9px 0;margin:10px 0;font-size:14px}
+.dline{background:#f7fbfa;border:2px solid #d3e6e1;border-radius:10px;padding:9px 13px;margin:6px 0;cursor:pointer;font-size:15px}
+.speaker{font-weight:700;color:#b25700}
+.emo{font-size:24px;margin-right:6px}
+.quiz{margin:9px 0}
+.qbtn{display:block;width:100%;text-align:left;background:#f7fbfa;border:2px solid #c4ddd6;border-radius:9px;padding:8px 12px;margin:5px 0;cursor:pointer;font-size:15px}
+.qbtn.ok{background:#d9f2d9;border-color:#4caf50}
+.qbtn.bad{background:#fde0dc;border-color:#e57373}
+.tile{display:inline-block;background:#dff0ec;border:2px solid #79c9bb;border-radius:9px;padding:9px 12px;margin:4px;cursor:pointer;font-size:15px;font-weight:700;min-width:100px;text-align:center;color:#0d5c55}
+.tile.sel{background:#ffd54f;border-color:#d09500}
+.tile.done{background:#d9f2d9;border-color:#4caf50;cursor:default;opacity:.8}
+.gap{width:170px;border:1px solid #79c9bb;border-radius:7px;padding:5px 8px;font-size:14px;margin:4px}
+.check{background:#0d5c55;color:#fff;border:none;border-radius:9px;padding:9px 18px;cursor:pointer;font-size:15px;font-weight:700;margin-top:8px}
+.mark{font-weight:700;margin-left:6px}
+.msg{color:#2e7d32;font-weight:700;margin-top:8px;font-size:15px}
+ul{margin:6px 0 6px 22px}
+li{margin:4px 0}
+.small{font-size:13px;color:#48655f}
+.bank{background:#fff7d6;border:1px dashed #d0a600;border-radius:10px;padding:9px 12px;margin:8px 0;font-size:15px;font-weight:600}
+.say{background:#ffd54f;border:none;border-radius:8px;padding:5px 13px;cursor:pointer;font-size:14px;font-weight:700;color:#0d5c55;margin-top:6px}
+.fact{background:#dff0ec;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:14px;color:#0d5c55}
+.quote{background:#dff0ec;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:15px;font-style:italic;color:#0d5c55}
+.letter{background:#fdf8f0;border:2px solid #e8d5b0;border-radius:12px;padding:12px 15px;margin:11px 0;font-size:15px}
+.problem{background:#f3f8ff;border:2px solid #a9cbe8;border-radius:12px;padding:12px 15px;margin:11px 0}
+.teacher{margin-top:16px;padding-top:12px;border-top:2px solid #c4ddd6;font-size:14px;color:#3a5a53;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>🎓 Английский язык • 10 класс</h1>
+<div style="font-size:20px;font-weight:600">Schooldays & Work: обобщение и закрепление</div>
+<div class="meta">Spotlight 10 • Module 3 «Schooldays & Work» (стр. 45–74) • школьное образование, школьная жизнь и праздники, переписка с зарубежными сверстниками, взаимоотношения, права и обязанности старшеклассника • ФГОС СОО и ФРП</div>
+<div><span class="badge">⏱ 45 минут</span><span class="badge">🏫 урок-школьный совет</span><span class="badge">🔁 обобщение модуля</span></div>
+</header>
+
+<div class="tabs">
+<button class="tab on" data-p="p1">Цели и задачи</button>
+<button class="tab" data-p="p2">Ход урока</button>
+<button class="tab" data-p="p3">Разминка: моя школа</button>
+<button class="tab" data-p="p4">Лексика: карточки и школы</button>
+<button class="tab" data-p="p5">Грамматика: Future Forms</button>
+<button class="tab" data-p="p6">Письма: другу и работодателю</button>
+<button class="tab" data-p="p7">Права, обязанности, проблемы</button>
+<button class="tab" data-p="p8">Квиз + игра: пары</button>
+<button class="tab" data-p="p9">Итоги</button>
+</div>
+
+<div class="panel on" id="p1">
+<h2>Цели и задачи урока</h2>
+<h3>Цель</h3>
+<p>Обобщить и закрепить материал модуля 3 «Schooldays & Work»: систематизировать лексику школьного образования и школьной жизни, грамматику всех форм будущего времени, структуру личного письма зарубежному сверстнику и делового письма; обсудить права и обязанности старшеклассника, школьные проблемы и пути их решения.</p>
+<h3>Задачи</h3>
+<ul>
+<li><b>Обучающие:</b> систематизировать лексику модуля (типы школ: boarding, single-sex, co-educational, state, private, comprehensive; школьная жизнь: attend, dread, uniform, rules, extra-curricular activities; работа: skilled job, managing director, highly-qualified staff); закрепить употребление Future Simple, be going to, Future Continuous, Future Perfect, Future Perfect Continuous; закрепить структуру неформального письма другу-иностранцу и делового письма (letter of application); закрепить фразовый глагол pick и словообразование.</li>
+<li><b>Развивающие:</b> развивать умения монологической и диалогической речи, письменной речи (личное и деловое письмо), навыки сравнения и обобщения (сводные таблицы), умение предлагать решения проблем.</li>
+<li><b>Воспитательные:</b> воспитывать ответственное отношение к правам и обязанностям школьника, культуру общения со сверстниками (в т. ч. зарубежными), умение конструктивно решать конфликты.</li>
+</ul>
+<h3>Планируемые результаты</h3>
+<table>
+<tr><th>Предметные</th><th>Метапредметные</th><th>Личностные</th></tr>
+<tr><td>Называет типы школ и реалии школьной жизни; употребляет все формы будущего времени; пишет личное письмо сверстнику и деловое письмо по шаблону; обсуждает права и обязанности</td><td>Обобщает материал по таблицам; планирует письмо по структуре; предлагает решения школьных проблем; работает в паре и группе</td><td>Осознаёт свои права и обязанности; уважает одноклассников; ценит общение с зарубежными сверстниками</td></tr>
+</table>
+<p class="small"><b>Оборудование:</b> компьютер/телефон с браузером, проектор (по возможности), учебник Spotlight 10 (стр. 45–74), образцы писем, карточки типов школ.</p>
+<div class="quote">«Live and learn» — «Век живи — век учись».</div>
+<div class="teacher">Учитель иностранного языка (английский) Марина Сергеевна К.<br>ГБОУ ХО «Подо-Калиновская школа Алешкинского района»</div>
+</div>
+
+<div class="panel" id="p2">
+<h2>Ход урока</h2>
+<table>
+<tr><th>Этап</th><th>Время</th><th>Деятельность учителя</th><th>Деятельность учеников</th></tr>
+<tr><td>Организационный момент</td><td>1 мин</td><td>Приветствует, объявляет формат «школьного совета»</td><td>Приветствуют учителя</td></tr>
+<tr><td>Фонетическая зарядка</td><td>2 мин</td><td>Отрабатывает звуки /w/, /v/ на лексике школы</td><td>Повторяют слова хором</td></tr>
+<tr><td>Речевая разминка</td><td>5 мин</td><td>Задаёт вопросы о школе и праздниках</td><td>Отвечают цепочкой с опорами</td></tr>
+<tr><td>Лексика: карточки и типы школ</td><td>8 мин</td><td>Организует повторение словаря, сортировку типов школ</td><td>Повторяют слова, сортируют школы</td></tr>
+<tr><td>Грамматика: Future Forms</td><td>9 мин</td><td>Разбирает сводную таблицу, создаёт проблемную ситуацию</td><td>Вставляют глаголы в нужной форме</td></tr>
+<tr><td>Письма: другу и работодателю</td><td>9 мин</td><td>Сравнивает неформальное и деловое письмо, разбирает структуру</td><td>Собирают письмо из абзацев, пишут фрагменты</td></tr>
+<tr><td>Права, обязанности, проблемы</td><td>7 мин</td><td>Организует обсуждение, дилеммы «проблема — решение»</td><td>Высказывают мнения, предлагают решения</td></tr>
+<tr><td>Квиз и игра «Пары»</td><td>5 мин</td><td>Инструктирует командную игру</td><td>Играют, отвечают на вопросы</td></tr>
+<tr><td>Рефлексия и домашнее задание</td><td>2 мин</td><td>Проводит рефлексию, объясняет домашку</td><td>Оценивают работу, записывают задание</td></tr>
+</table>
+<p class="small"><b>Совет учителю:</b> урок обобщающий по модулю 3 — используйте перед контрольной работой. Интервью о школе из упр. 3b (стр. 50: When does school start? Do students wear a uniform?) — готовая речевая разминка. Для блока писем сравните на доске два образца: неформальное письмо другу (Lesson 3c/Workbook) и деловое письмо о приёме на работу (Writing Skills модуля 3). Текст Across the Curriculum «My Friend Needs a Teacher» пригодится для дискуссии о праве на образование.</p>
+</div>
+
+<div class="panel" id="p3">
+<h2>Разминка: моя школа (5 мин)</h2>
+<p class="small">Нажмите на вопрос — откроется опора. Отвечайте по цепочке! Это интервью из учебника (стр. 50).</p>
+<div class="dline"><span class="emo">🏫</span>1. Describe your school: What type is it? When does school start?<div class="tr">Опора: My school is a co-educational state school. School starts at 8:30 am. We study Maths, Russian, English, History…</div></div>
+<div class="dline"><span class="emo">🚌</span>2. How do you get to school? How long does it take?<div class="tr">Опора: I go to school by bus / on public transport. It takes about 20 minutes.</div></div>
+<div class="dline"><span class="emo">📋</span>3. Are there rules in your school? Are they strict? Do you have to wear a uniform?<div class="tr">Опора: Yes, there are rules, but they are not that strict. We don&#39;t have to wear a uniform. Students must respect school property.</div></div>
+<div class="dline"><span class="emo">🎉</span>4. What school festivals and holidays do you have during the year?<div class="tr">Опора: We have a Knowledge Day on September 1st, Teacher&#39;s Day, New Year party, sports competitions, the Last Bell in May.</div></div>
+<div class="hint">💡 Сегодня — обобщение всего модуля: типы школ, будущее время, письма другу и работодателю, права и обязанности старшеклассника. Готовьтесь к «школьному совету» и квизу!</div>
+</div>
+
+<div class="panel" id="p4">
+<h2>Лексика модуля — 14 карточек со звучкой (стр. 45–74)</h2>
+<p class="small">Нажмите кнопку 🔊 — слово прозвучит дважды. Нажмите на карточку — откроются перевод и пример.</p>
+<div id="words"></div>
+<h3>Сортировка: тип школы → описание</h3>
+<div class="bank">Типы: boarding school · single-sex school · co-educational school · state school · private school · comprehensive school</div>
+<div id="sort"></div>
+<button class="check" id="sortcheck">Проверить</button>
+<div class="msg" id="sortmsg"></div>
+<div class="fact">💡 Сравните системы образования (Culture Corner): в США образование compulsory с 5 до 16 лет, основные экзамены — GCSE, после 16 лет — Sixth form и A-levels. В Британии частные школы называют public schools — не путайте: British public school = частная школа! Слова-ловушки: head teacher (директор школы) ≠ headmaster (устаревшее, о мужчинах); pupil и student — оба верны, но student — чаще о старших.</div>
+</div>
+
+<div class="panel" id="p5">
+<h2>Грамматика: Future Forms — сводная таблица модуля</h2>
+<p class="small">Нажмите на строку — откроется пояснение. Это главная грамматика модуля 3!</p>
+<table>
+<tr><th>Форма</th><th>Употребление</th><th>Маркеры</th><th>Пример</th></tr>
+<tr class="dline"><td>Future Simple<div class="tr">will + V1</div></td><td>спонтанное решение; предсказание; обещание<div class="tr">решил на месте / верю в будущее</div></td><td>tomorrow, soon, I think, I&#39;m sure, probably<div class="tr">думаю, уверен, вероятно</div></td><td>Don&#39;t worry, I <b>will help</b> you with Maths.<div class="tr">Не волнуйся, я помогу тебе с математикой.</div></td></tr>
+<tr class="dline"><td>to be going to<div class="tr">собираюсь</div></td><td>план, намерение; предсказание по признакам<div class="tr">решил заранее / всё говорит об этом</div></td><td>this year, next week<div class="tr">в этом году, на следующей неделе</div></td><td>I <b>am going to study</b> Medicine at university.<div class="tr">Я собираюсь изучать медицину.</div></td></tr>
+<tr class="dline"><td>Present Continuous<div class="tr">настоящее длительное</div></td><td>личная договорённость, запись в календаре<div class="tr">план с людьми и временем</div></td><td>tonight, at 5 p.m. tomorrow<div class="tr">сегодня вечером, завтра в 5</div></td><td>I <b>am meeting</b> my tutor tomorrow at 5.<div class="tr">Я встречаюсь с куратором завтра в 5.</div></td></tr>
+<tr class="dline"><td>Present Simple<div class="tr">настоящее простое</div></td><td>расписание, программы<div class="tr">официальный график</div></td><td>время начала: The lesson starts…<div class="tr">урок начинается…</div></td><td>The exam <b>starts</b> at 9 a.m. sharp.<div class="tr">Экзамен начинается ровно в 9.</div></td></tr>
+<tr class="dline"><td>Future Continuous<div class="tr">will be + V-ing</div></td><td>действие будет в процессе в момент будущего<div class="tr">фон будущего</div></td><td>at this time tomorrow, this time next week<div class="tr">завтра в это время</div></td><td>At 10 a.m. tomorrow we <b>will be taking</b> the test.<div class="tr">Завтра в 10 мы будем писать тест.</div></td></tr>
+<tr class="dline"><td>Future Perfect<div class="tr">will have + V3</div></td><td>действие завершится к моменту в будущем<div class="tr">к какому-то времени</div></td><td>by Monday, by then, by 2026<div class="tr">к понедельнику, к тому времени</div></td><td>We <b>will have finished</b> Module 3 by Friday.<div class="tr">Мы закончим модуль 3 к пятнице.</div></td></tr>
+<tr class="dline"><td>Future Perfect Continuous<div class="tr">will have been + V-ing</div></td><td>действие будет длиться к моменту в будущем<div class="tr">как долго к моменту</div></td><td>for two hours by…<div class="tr">уже два часа к…</div></td><td>By May she <b>will have been studying</b> here for two years.<div class="tr">К маю она будет учиться здесь уже два года.</div></td></tr>
+</table>
+<h3>Вставь глагол в правильной форме будущего времени</h3>
+<div id="gaps"></div>
+<button class="check" id="gapcheck">Проверить</button>
+<div class="msg" id="gapmsg"></div>
+<h3>Выбери форму (викторина)</h3>
+<div id="quiz"></div>
+<div class="msg" id="qmsg"></div>
+<div class="hint">💡 Ловушки: after when/while/as soon as/until в придаточных времени будущее время НЕ используется — вместо will ставим Present Simple: When I <b>finish</b> school, I will… Ловушка will vs be going to: will — решил на месте, be going to — решил заранее. Экзамен «начинается» — Present Simple, это расписание!</div>
+</div>
+
+<div class="panel" id="p6">
+<h2>Письма: другу и работодателю</h2>
+<p class="small">В модуле два типа писем. Нажмите на строку — откроется пояснение.</p>
+<table>
+<tr><th>Параметр</th><th>Личное письмо / email (pen-friend)</th><th>Деловое письмо (letter of application)</th></tr>
+<tr class="dline"><td>Обращение<div class="tr">как начать</div></td><td>Dear Ann, / Hi George,<div class="tr">к знакомому по имени</div></td><td>Dear Sir/Madam,<div class="tr">имя неизвестно</div></td></tr>
+<tr class="dline"><td>Стиль<div class="tr">какой язык</div></td><td>неформальный: сокращения (I&#39;m, don&#39;t), разговорные фразы<div class="tr">like talking to a friend</div></td><td>формальный: полные формы, формальные связки (furthermore, however)<div class="tr">business language</div></td></tr>
+<tr class="dline"><td>Структура<div class="tr">план абзацев</div></td><td>1) причина письма 2) основная новость 3) вопросы другу 4) заключение<div class="tr">Dear + name → Love, + name</div></td><td>1) причина (I am writing to apply for…) 2) опыт и качества 3) готовность к собеседованию<div class="tr">Yours faithfully</div></td></tr>
+<tr class="dline"><td>Завершение<div class="tr">как подписать</div></td><td>Best wishes, / Love, + имя<div class="tr">без фамилии</div></td><td>Yours faithfully (без имени) / Yours sincerely (с именем)<div class="tr">+ полное имя</div></td></tr>
+</table>
+<h3>Собери личное письмо: восстанови порядок частей</h3>
+<div class="letter" id="letterGame">
+<p>Абзацы перепутались! Расставьте их в правильном порядке — впишите номера 1–4.</p>
+<div id="lparts"></div>
+<button class="check" id="lcheck">Проверить</button>
+<div class="msg" id="lmsg"></div>
+</div>
+<h3>Выбери: формальное или неформальное?</h3>
+<div id="quiz2"></div>
+<div class="msg" id="q2msg"></div>
+<div class="fact">💡 Шаблон личного письма сверстнику (задание формата ЕГЭ):<br><b>Dear + имя,</b><br>Пара 1: Thanks for your email. It was great to hear from you! (причина письма)<br>Пара 2: основная тема (школа, друзья, праздники) — 2–3 фразы связности (as for me, by the way, anyway)<br>Пара 3: три вопроса по теме письма (Как…? Когда…? Почему…?)<br>Пара 4: Well, I have to go now. Write back soon!<br><b>Best wishes, + имя</b> (120–140 слов) — соблюдайте объём: меньше 90 или больше 154 слов — минус баллы!</div>
+</div>
+
+<div class="panel" id="p7">
+<h2>Права, обязанности старшеклассника: проблемы и решения</h2>
+<p class="small">Нажмите на строку — откроется пояснение.</p>
+<div class="dline"><span class="emo">✅</span><b>Права:</b> You <b>may</b> choose extra-curricular activities. You <b>can</b> express your opinion at the school council.<div class="tr">Можно выбирать кружки; можно высказывать мнение в школьном совете.</div></div>
+<div class="dline"><span class="emo">📌</span><b>Обязанности:</b> You <b>must</b> respect teachers and classmates. You <b>have to</b> attend classes. You <b>should</b> keep school property safe.<div class="tr">Должны уважать учителей; обязаны посещать уроки; стоит беречь школьное имущество.</div></div>
+<div class="dline"><span class="emo">🚫</span><b>Запреты и свобода:</b> You <b>mustn&#39;t</b> cheat at exams. You <b>don&#39;t have to</b> wear a uniform.<div class="tr">Нельзя списывать — это запрет; необязательно носить форму — это отсутствие обязанности.</div></div>
+<div class="fact">💡 Разница: mustn&#39;t = запрещено, don&#39;t have to = не нужно, не обязательно. Списывать mustn&#39;t, а форму можно не надевать — don&#39;t have to!</div>
+<div class="problem">
+<h3>⚖️ Дискуссия «Problem → Solution»</h3>
+<p>Прочитайте проблему, предложите решение (по одному в паре):</p>
+<ul>
+<li><b>Problem 1:</b> Some students pick on their classmates. (некоторые дразнят одноклассников)<br><i>Решения:</i> talk to the class teacher, set up an anti-bullying club, involve parents.</li>
+<li><b>Problem 2:</b> Students feel stressed before exams.<br><i>Решения:</i> plan the timetable, take breaks, do sports, ask teachers for help.</li>
+<li><b>Problem 3:</b> Some students skip classes.<br><i>Решения:</i> make lessons more interesting with projects and debates, explain why the subject matters.</li>
+<li><b>Problem 4:</b> School rules seem too strict to some students.<br><i>Решения:</i> discuss rules at the school council, find a compromise.</li>
+</ul>
+<p class="small">Полезные обороты: I think the best solution is… / Why don&#39;t we…? / We could… / It would be a good idea to… / In my view, students should…</p>
+</div>
+<h3>Вставь pick или частицу</h3>
+<div id="gaps2"></div>
+<button class="check" id="gapcheck2">Проверить</button>
+<div class="msg" id="gapmsg2"></div>
+</div>
+
+<div class="panel" id="p8">
+<h2>Квиз «Школьный совет» + игра «Пары»</h2>
+<h3>Квиз: 10 вопросов по модулю (командная игра — балл за верный ответ!)</h3>
+<div id="quiz3"></div>
+<div class="msg" id="q3msg"></div>
+<h3>Игра: собери пары — лексика школы и работы</h3>
+<p class="small">Откройте две плитки: слово и перевод. Совпали — станут зелёными. Все 8 пар — победа!</p>
+<div id="game"></div>
+<div class="msg" id="gmsg"></div>
+<button class="check" id="grestart">Начать заново</button>
+</div>
+
+<div class="panel" id="p9">
+<h2>Итоги урока</h2>
+<h3>Теперь я могу…</h3>
+<ul>
+<li> 🏫 назвать типы школ: boarding, single-sex, co-educational, state, private, comprehensive;</li>
+<li> 🎉 рассказать о школьной жизни и праздниках: Knowledge Day, the Last Bell, school competitions;</li>
+<li> ⏱ рассказать о планах всеми формами будущего: will, be going to, Future Perfect, Future Continuous;</li>
+<li> ✉️ написать личное письмо зарубежному сверстнику по структуре (4 абзаца, 3 вопроса, 120–140 слов);</li>
+<li> 💼 написать деловое письмо: I am writing to apply for…, Yours faithfully;</li>
+<li> 🤝 обсудить права и обязанности: must, have to, mustn&#39;t, don&#39;t have to — и предложить решение школьной проблемы.</li>
+</ul>
+<h3>Рефлексия: звонок настроения</h3>
+<p class="small">Нажми на кружок: зелёный — всё понятно, жёлтый — не всё понятно, красный — нужна помощь.</p>
+<div>
+<button class="check" id="r1">🟩 Всё понятно!</button>
+<button class="check" id="r2">🟨 Не всё понятно</button>
+<button class="check" id="r3">🟥 Нужна помощь</button>
+</div>
+<div class="msg" id="rmsg"></div>
+<h3>Домашнее задание</h3>
+<p>📝 Повторить лексику и грамматику модуля 3 по таблицам урока (Workbook, модуль 3 — доработать); написать личное письмо зарубежному сверстнику о своей школе и школьном празднике (120–140 слов) по шаблону из вкладки «Письма».</p>
+<p>🎨 Творческое задание (по желанию): написать «идеальные школьные правила» (5–6 предложений) — какие права и обязанности должны быть у старшеклассника: Students must…, Students may…, They don&#39;t have to… Лучшие правила обсудим на «школьном совете» на следующем уроке!</p>
+<p class="small">Молодцы! Live and learn — век живи, век учись! 🎓👏</p>
+</div>
+
+</div>
+<script>
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});
+document.querySelectorAll(".panel").forEach(function(x){x.classList.remove("on")});
+t.classList.add("on");document.getElementById(t.dataset.p).classList.add("on");});});
+
+document.querySelectorAll(".dline").forEach(function(d){d.addEventListener("click",function(){
+var tr=d.querySelector(".tr");if(tr){tr.style.display=tr.style.display==="block"?"none":"block";}});});
+
+function say(w){var u=new SpeechSynthesisUtterance(w);u.lang="en-GB";u.rate=0.9;
+speechSynthesis.speak(u);setTimeout(function(){speechSynthesis.speak(u);},1700);}
+
+var WORDS=[["boarding school","школа-интернат","Students live at a boarding school."],
+["co-educational school","школа для мальчиков и девочек","Our school is co-educational."],
+["single-sex school","школа для одного пола","Grammar schools are often single-sex."],
+["state school","государственная школа","State schools are free."],
+["private school","частная школа","Private schools are expensive."],
+["compulsory","обязательный","Education is compulsory from 5 to 16."],
+["comprehensive","общеобразовательный (для всех способностей)","Most schools are comprehensive."],
+["vocational","профессиональный","Vocational courses prepare you for a job."],
+["extra-curricular activities","внеурочные занятия, кружки","I take part in extra-curricular activities."],
+["attend","посещать","Students must attend classes."],
+["dread","бояться, не любить (что-то делать)","I dread getting up early."],
+["head teacher","директор школы","The head teacher is in charge of the school."],
+["skilled job","квалифицированная работа","A doctor is a highly skilled job."],
+["managing director","управляющий директор","The managing director runs the business."]];
+var wbox=document.getElementById("words");
+WORDS.forEach(function(w){var c=document.createElement("div");c.className="card";
+c.innerHTML="<span class=\"word\">"+w[0]+"</span><button class=\"snd\">🔊</button><div class=\"tr\"><b>"+w[1]+"</b><br><i>"+w[2]+"</i></div>";
+c.querySelector(".snd").addEventListener("click",function(e){e.stopPropagation();say(w[0]);});
+c.addEventListener("click",function(){var tr=c.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+wbox.appendChild(c);});
+
+var SORTS=[["Students live there during the school term.","boarding"],
+["Boys and girls study together.","co-ed"],
+["Only boys or only girls study there.","single"],
+["It is free, run by the government.","state"],
+["You usually have to pay to go there.","private"],
+["A school for students of all abilities.","comprehensive"]];
+var sbox=document.getElementById("sort");
+SORTS.forEach(function(s,ix){var row=document.createElement("div");
+row.innerHTML="<b>"+(ix+1)+".</b> "+s[0]+" — <select class=\"gap\" data-a=\""+s[1]+"\" style=\"width:250px\"><option value=\"\">— выбери —</option><option value=\"boarding\">boarding school</option><option value=\"co-ed\">co-educational school</option><option value=\"single\">single-sex school</option><option value=\"state\">state school</option><option value=\"private\">private school</option><option value=\"comprehensive\">comprehensive school</option></select> <span class=\"mark\"></span>";
+sbox.appendChild(row);});
+document.getElementById("sortcheck").addEventListener("click",function(){
+var ok=0;var sel=sbox.querySelectorAll("select");
+sel.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("sortmsg").textContent="Правильно: "+ok+" из "+SORTS.length+(ok===SORTS.length?" — все типы школ различены! 🎉":"");});
+
+var GAPS=[["Don&#39;t worry, I ___ (help) you with Maths tomorrow. (спонтанное решение)","will help"],
+["I ___ (study) Medicine at university — I decided last year.","am going to study"],
+["I ___ (meet) my tutor tomorrow at 5 p.m. (договорённость)","am meeting"],
+["The exam ___ (start) at 9 a.m. sharp. (расписание)","starts"],
+["At 10 a.m. tomorrow we ___ (take) the test.","will be taking"],
+["We ___ (finish) Module 3 by Friday.","will have finished"],
+["By May she ___ (study) here for two years.","will have been studying"],
+["When I ___ (finish) school, I will take a gap year. (ловушка!)","finish"],
+["Look at those clouds! It ___ (rain) soon.","is going to rain"],
+["I&#39;m sure you ___ (pass) the exam. (предсказание)","will pass"]];
+var gapbox=document.getElementById("gaps");
+GAPS.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0].replace("___","<input class=\"gap\" data-a=\""+g[1]+"\">")+" <span class=\"mark\"></span>";
+gapbox.appendChild(row);});
+document.getElementById("gapcheck").addEventListener("click",function(){
+var ok=0;var inputs=gapbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg").textContent="Правильно: "+ok+" из "+GAPS.length+(ok===GAPS.length?" — все формы будущего покорены! 🎉":"Подсказка: by… = Future Perfect, when… = Present Simple!");});
+
+var QUIZ=[["«К завтрашнему утру я допишу эссе» — это…","will have written","will write","am writing"],
+["«Завтра в это время мы будем сдавать экзамен» — это…","will be taking","will take","take"],
+["«Урок начинается в 9» (расписание) — это…","starts","will start","is starting"],
+["After when/until в придаточном времени…","Present Simple","Future Simple","Future Perfect"],
+["«Я решил заранее пойти в мед» — это…","I am going to study Medicine","I will study Medicine","I study Medicine"],
+["«Не волнуйся, я помогу» (на месте) — это…","I will help you","I am going to help you","I help you"]];
+var qbox=document.getElementById("quiz"),qScore=0,qDone=0;
+QUIZ.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";qDone++;
+if(o===right){b.classList.add("ok");qScore++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(qDone===QUIZ.length){document.getElementById("qmsg").textContent="Результат: "+qScore+" из "+QUIZ.length+". "+(qScore===QUIZ.length?"Превосходно! Future mastered!":"Хорошая работа, повтори таблицу!");}
+});div.appendChild(b);});qbox.appendChild(div);});
+
+var LPARTS=[["Well, I have to go now. Write back soon! Best wishes, Alex","4"],
+["Dear Emma, Thanks for your email. It was great to hear from you!","1"],
+["As for school life, we have just celebrated Knowledge Day and now we are preparing for an English festival. My teachers are great, but I dread getting up early! By the way, what school holidays do you have? When does your school year start? Why did you choose your subjects?","3"],
+["You asked about my school. It is a co-educational state school and I really like it. We don&#39;t have to wear a uniform, and the rules are not that strict. I take part in extra-curricular activities — I joined the debating club!","2"]];
+var lbox=document.getElementById("lparts");
+LPARTS.forEach(function(p){var row=document.createElement("div");
+row.innerHTML=p[0]+" — <input class=\"gap\" style=\"width:60px\" data-a=\""+p[1]+"\"> <span class=\"mark\"></span>";
+lbox.appendChild(row);});
+document.getElementById("lcheck").addEventListener("click",function(){
+var ok=0;var inputs=lbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("lmsg").textContent="Правильно: "+ok+" из "+LPARTS.length+(ok===LPARTS.length?" — письмо собрано верно! Порядок: обращение → причина письма → новости и вопросы → прощание. 🎉":"");});
+
+var QUIZ2=[["«Hi George,» — это письмо…","неформальное","формальное","деловое"],
+["«Dear Sir/Madam,» — это письмо…","формальное","неформальное","другу"],
+["«I&#39;m writing to tell you about my new school» — стиль…","неформальный","формальный","научный"],
+["«I am writing to apply for the position of…» — это…","letter of application","personal email","postcard"],
+["Как подписать деловое письмо без имени адресата?","Yours faithfully","Best wishes","See you!"],
+["«Write back soon!» — это фраза…","неформального письма","делового письма","отчёта"]];
+var q2box=document.getElementById("quiz2"),q2Score=0,q2Done=0;
+QUIZ2.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";q2Done++;
+if(o===right){b.classList.add("ok");q2Score++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(q2Done===QUIZ2.length){document.getElementById("q2msg").textContent="Результат: "+q2Score+" из "+QUIZ2.length+". "+(q2Score===QUIZ2.length?"Стили писем различены! 🎉":"Хорошая работа, повтори таблицу!");}
+});div.appendChild(b);});q2box.appendChild(div);});
+
+var GAPS2=[["They always ___ on their younger classmates. (дразнят)","pick on"],
+["Mother ___s her child up whenever he cries.","pick"],
+["Everyone should be responsible ___ their decisions.","for"],
+["Who is in charge ___ the school festival?","of"],
+["He doesn&#39;t like his classmates because they always ___ on him.","pick"],
+["We are all ___ the same team this year. (предлог on)","on"]];
+var gapbox2=document.getElementById("gaps2");
+GAPS2.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0]+" <input class=\"gap\" style=\"width:110px\" data-a=\""+g[1]+"\"> <span class=\"mark\"></span>";
+gapbox2.appendChild(row);});
+document.getElementById("gapcheck2").addEventListener("click",function(){
+var ok=0;var inputs=gapbox2.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg2").textContent="Правильно: "+ok+" из "+GAPS2.length+(ok===GAPS2.length?" — фразовый глагол pick и предлоги покорены! 🎉":"");});
+
+var QUIZ3=[["Which school do students live in during the term?","boarding school","state school","comprehensive school"],
+["Education is compulsory in the UK between the ages of…","5 and 16","2 and 12","16 and 25"],
+["GCSE is…","the General Certificate of Secondary Education","a school subject","a school uniform"],
+["What do extra-curricular activities mean?","activities outside the usual school course","only Maths lessons","homework only"],
+["A person who is in charge of the school is…","the head teacher","the pupil","the janitor"],
+["«I dread getting up early» means…","I really dislike it","I love it","I do it fast"],
+["The formal closing of a business letter without a name is…","Yours faithfully","Love,","Hi!"],
+["«They will have finished the project by Friday» is…","Future Perfect","Future Continuous","Present Perfect"],
+["Students ___ cheat at exams.","mustn&#39;t","don&#39;t have to","shouldn&#39;t have to"],
+["The Last Bell is…","a school holiday in May","a broken bell","a subject"]];
+var q3box=document.getElementById("quiz3"),q3Score=0,q3Done=0;
+QUIZ3.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";q3Done++;
+if(o===right){b.classList.add("ok");q3Score++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(q3Done===QUIZ3.length){document.getElementById("q3msg").textContent="Итог совета: "+q3Score+" из "+QUIZ3.length+". "+(q3Score>=9?"Вы — золотые старшеклассники! 🏆":(q3Score>=7?"Отличный совет!":"Перечитайте вкладки урока!"));}
+});div.appendChild(b);});q3box.appendChild(div);});
+
+var PAIRS=[["boarding school","школа-интернат"],["compulsory","обязательный"],["extra-curricular activities","внеурочные занятия"],["dread","бояться, не любить"],["skilled job","квалифицированная работа"],["pick on","дразнить"],["Yours faithfully","с уважением (деловое)"],["Write back soon","ответь поскорее"]];
+var gEl=document.getElementById("game"),gmsg=document.getElementById("gmsg"),first=null,lock=false,matched=0;
+function buildGame(){gEl.innerHTML="";gmsg.textContent="";first=null;lock=false;matched=0;
+var tiles=[];PAIRS.forEach(function(p,i){tiles.push({t:p[0],id:i});tiles.push({t:p[1],id:i});});
+tiles.sort(function(){return Math.random()-0.5;});
+tiles.forEach(function(tl){var b=document.createElement("div");b.className="tile";b.textContent=tl.t;b.dataset.id=tl.id;
+b.addEventListener("click",function(){pick(b);});gEl.appendChild(b);});}
+function pick(b){if(lock||b.classList.contains("done")||b===first)return;
+b.classList.add("sel");
+if(!first){first=b;return;}
+if(first.dataset.id===b.dataset.id&&first.textContent!==b.textContent){
+first.classList.remove("sel");first.classList.add("done");b.classList.add("done");matched++;first=null;
+if(matched===PAIRS.length){gmsg.textContent="🎉 Отлично! Все пары собраны! Great job!";}
+}else{lock=true;var f=first;first=null;setTimeout(function(){f.classList.remove("sel");b.classList.remove("sel");lock=false;},700);}}
+buildGame();
+document.getElementById("grestart").addEventListener("click",buildGame);
+
+var msgs=["Ты — золотой старшеклассник! 🎓","Ещё чуть-чуть — и модуль покорён! 🎓","Спроси учителя — и всё получится! 🎓"];
+document.getElementById("r1").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[0];});
+document.getElementById("r2").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[1];});
+document.getElementById("r3").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[2];});
+</script>
+</body>
+</html>
