@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Английский язык, 3 класс — The Toy Soldier: любимые сказки моих друзей</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Arial,sans-serif;background:#eef3f8;color:#22314e;line-height:1.6;font-size:17px}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+header{background:linear-gradient(135deg,#2b3a8f,#4a63c8 60%,#9ab0f0);color:#fff;border-radius:16px;padding:22px 24px;margin-bottom:14px;box-shadow:0 3px 10px rgba(43,58,143,.3)}
+header h1{font-size:24px;margin-bottom:6px}
+.meta{font-size:13px;opacity:.95}
+.badge{display:inline-block;background:#e4eafc;color:#2b3a8f;font-weight:700;border-radius:20px;padding:4px 14px;font-size:13px;margin-top:8px;margin-right:6px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tab{border:none;background:#d5def2;color:#2b3a8f;padding:8px 13px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:700}
+.tab.on{background:#2b3a8f;color:#fff}
+.panel{display:none;background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 2px 8px rgba(43,58,143,.12)}
+.panel.on{display:block}
+.panel h2{color:#2b3a8f;font-size:20px;margin-bottom:10px}
+.panel h3{color:#4a63c8;font-size:16px;margin:14px 0 6px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}
+th,td{border:1px solid #ccd6ef;padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#e4eafc;color:#2b3a8f}
+.card{background:#f7f9fe;border:2px solid #d5def2;border-radius:11px;padding:10px 13px;margin:8px 0;cursor:pointer}
+.word{font-weight:700;color:#2b3a8f;font-size:20px}
+.snd{background:#ffd54f;border:none;border-radius:8px;padding:3px 11px;cursor:pointer;font-size:15px;margin-left:8px}
+.tr{display:none;color:#4a63c8;margin-top:5px;font-size:14px}
+.hint{background:#fff7d6;border-left:4px solid #d09500;padding:9px 13px;border-radius:0 9px 9px 0;margin:10px 0;font-size:14px}
+.dline{background:#f7f9fe;border:2px solid #d5def2;border-radius:10px;padding:9px 13px;margin:6px 0;cursor:pointer;font-size:16px}
+.speaker{font-weight:700;color:#c23b3b}
+.emo{font-size:24px;margin-right:6px}
+.quiz{margin:9px 0}
+.qbtn{display:block;width:100%;text-align:left;background:#f7f9fe;border:2px solid #ccd6ef;border-radius:9px;padding:8px 12px;margin:5px 0;cursor:pointer;font-size:16px}
+.qbtn.ok{background:#d9f2d9;border-color:#4caf50}
+.qbtn.bad{background:#fde0dc;border-color:#e57373}
+.tile{display:inline-block;background:#e4eafc;border:2px solid #8fa3e0;border-radius:9px;padding:9px 12px;margin:4px;cursor:pointer;font-size:16px;font-weight:700;min-width:90px;text-align:center;color:#2b3a8f}
+.tile.sel{background:#ffd54f;border-color:#d09500}
+.tile.done{background:#d9f2d9;border-color:#4caf50;cursor:default;opacity:.8}
+.gap{width:150px;border:1px solid #8fa3e0;border-radius:7px;padding:5px 8px;font-size:15px;margin:4px}
+.check{background:#2b3a8f;color:#fff;border:none;border-radius:9px;padding:9px 18px;cursor:pointer;font-size:16px;font-weight:700;margin-top:8px}
+.mark{font-weight:700;margin-left:6px}
+.msg{color:#2e7d32;font-weight:700;margin-top:8px;font-size:16px}
+ul{margin:6px 0 6px 22px}
+li{margin:4px 0}
+.small{font-size:13px;color:#55638a}
+.say{background:#ffd54f;border:none;border-radius:8px;padding:5px 13px;cursor:pointer;font-size:15px;font-weight:700;color:#2b3a8f;margin-top:6px}
+.fact{background:#e4eafc;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:14px;color:#2b3a8f}
+.quote{background:#e4eafc;border-radius:10px;padding:10px 14px;margin:10px 0;font-size:16px;font-style:italic;color:#2b3a8f}
+.invite{background:#fdf1f3;border:2px solid #eab4c0;border-radius:12px;padding:12px 15px;margin:11px 0}
+.teacher{margin-top:16px;padding-top:12px;border-top:2px solid #ccd6ef;font-size:14px;color:#43507a;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>🪆 Английский язык • 3 класс</h1>
+<div style="font-size:20px;font-weight:600">Любимые сказки моих друзей: The Toy Soldier — часть 4</div>
+<div class="meta">Spotlight 3 • Module 4 «Come and play!» • сказка, стр. 66–67 (68–69 в новых изданиях) • ФГОС НОО и ФРП</div>
+<div><span class="badge">⏱ 45 минут</span><span class="badge">📖 урок-сказка</span><span class="badge">🧸 игрушки и друзья</span></div>
+</header>
+
+<div class="tabs">
+<button class="tab on" data-p="p1">Цели и задачи</button>
+<button class="tab" data-p="p2">Ход урока</button>
+<button class="tab" data-p="p3">Разминка: сказки друзей</button>
+<button class="tab" data-p="p4">Новые слова</button>
+<button class="tab" data-p="p5">Читаем сказку</button>
+<button class="tab" data-p="p6">Где игрушка? On, by, in</button>
+<button class="tab" data-p="p7">Приглашение на чаепитие</button>
+<button class="tab" data-p="p8">Игры</button>
+<button class="tab" data-p="p9">Итоги</button>
+</div>
+
+<div class="panel on" id="p1">
+<h2>Цели и задачи урока</h2>
+<h3>Цель</h3>
+<p>Продолжить знакомство с английской сказкой «The Toy Soldier» («Игрушечный солдатик») — частью 4: научиться читать и понимать сказочный текст, описывать, где находятся игрушки (on, by, in), и пригласить друга на чаепитие, как это делают герои сказки.</p>
+<h3>Задачи</h3>
+<ul>
+<li><b>Обучающие:</b> ввести лексику части 4 (shelf, window, windy, come in, hear, look out, radio, tea party); закрепить героев сказки (William, Rose, Sam — the toy soldier, Bella — the ballerina, Teddy Bear); отработать предлоги места on, by, in; закрепить оборот I like playing with…; развивать умения аудирования и чтения вслух.</li>
+<li><b>Развивающие:</b> развивать умения прогнозирования по картинке, языковую догадку, память и воображение; умение понимать детали текста (где герой, что происходит).</li>
+<li><b>Воспитательные:</b> воспитывать интерес к чтению сказок и желание делиться любимыми сказками с друзьями; бережное отношение к игрушкам и книгам; доброжелательность.</li>
+</ul>
+<h3>Планируемые результаты</h3>
+<table>
+<tr><th>Предметные</th><th>Метапредметные</th><th>Личностные</th></tr>
+<tr><td>Понимает часть 4 сказки на слух и при чтении; называет игрушки и героев; употребляет on/by/in и I like playing with…; пишет короткое приглашение Can you come?</td><td>Прогнозирует сюжет по картинкам; работает в паре; находит героев по описанию места</td><td>Любит читать и рассказывать сказки друзьям; бережно относится к игрушкам</td></tr>
+</table>
+<p class="small"><b>Оборудование:</b> компьютер/телефон с браузером, проектор (по возможности), учебник Spotlight 3 (стр. 66–69), игрушечный солдатик и другие игрушки для демонстрации.</p>
+<div class="quote">«A friend in need is a friend indeed» — «Друг в беде — настоящий друг».</div>
+<div class="teacher">Учитель иностранного языка (английский) Марина Сергеевна К.<br>ГБОУ ХО «Подо-Калиновская школа Алешкинского района»</div>
+</div>
+
+<div class="panel" id="p2">
+<h2>Ход урока</h2>
+<table>
+<tr><th>Этап</th><th>Время</th><th>Деятельность учителя</th><th>Деятельность учеников</th></tr>
+<tr><td>Организационный момент</td><td>1 мин</td><td>Приветствует, объявляет «час сказки»</td><td>Приветствуют учителя</td></tr>
+<tr><td>Фонетическая зарядка</td><td>2 мин</td><td>Отрабатывает звуки [w], [r], [aɪ] на словах сказки</td><td>Повторяют слова хором</td></tr>
+<tr><td>Речевая разминка</td><td>4 мин</td><td>Спрашивает о любимых сказках друзей</td><td>Отвечают с опорами</td></tr>
+<tr><td>Мотивация и прогнозирование</td><td>4 мин</td><td>Показывает картинки стр. 66–67, просит угадать, где солдатик</td><td>Прогнозируют по картинкам</td></tr>
+<tr><td>Новая лексика</td><td>6 мин</td><td>Вводит слова сказки со звучкой</td><td>Слушают, повторяют</td></tr>
+<tr><td>Чтение сказки (часть 4)</td><td>10 мин</td><td>Организует слушание и чтение по ролям</td><td>Слушают, читают, разыгрывают</td></tr>
+<tr><td>Предлоги места on/by/in</td><td>7 мин</td><td>Разбирает правило, показывает игрушками</td><td>Выполняют задания с игрушками</td></tr>
+<tr><td>Приглашение + игры</td><td>8 мин</td><td>Разбирает шаблон приглашения, инструктирует игры</td><td>Составляют приглашение, играют</td></tr>
+<tr><td>Рефлексия и домашнее задание</td><td>3 мин</td><td>Проводит рефлексию, объясняет домашку</td><td>Оценивают работу, записывают задание</td></tr>
+</table>
+<p class="small"><b>Совет учителю:</b> сказка «The Toy Soldier» идёт по модулям частями: стр. 66–67 — часть 4 (в изданиях после 2023 года эти страницы — 68–69). Перед уроком попросите детей перечитать предыдущие части. Аудио сказки — на CD к учебнику; здесь есть встроенная озвучка. Важно не просто механическое чтение: спрашивайте, ГДЕ герой и что происходит. По окончании всех частей можно поставить спектакль!</p>
+</div>
+
+<div class="panel" id="p3">
+<h2>Разминка: любимые сказки моих друзей (4 мин)</h2>
+<p class="small">Нажмите на строку — откроется опора. Отвечайте по цепочке — как будто рассказываете другу!</p>
+<div class="dline"><span class="emo">📚</span>1. What is your favourite fairy tale?<div class="tr">Опора: My favourite fairy tale is… (The Toy Soldier / Cinderella / Kolobok).</div></div>
+<div class="dline"><span class="emo">🧸</span>2. Who is in the story? Is it a boy, a girl or a toy?<div class="tr">Опора: In my story there is a toy soldier. His name is Sam.</div></div>
+<div class="dline"><span class="emo">🤝</span>3. What is your friend&#39;s favourite fairy tale?<div class="tr">Опора: My friend&#39;s favourite fairy tale is… We like reading together!</div></div>
+<div class="dline"><span class="emo">🎲</span>4. Do you like playing with your toys? What toys do you like?<div class="tr">Опора: I like playing with my toy soldier / my doll / my teddy bear.</div></div>
+<div class="hint">💡 Сегодня — часть 4 сказки об игрушечном солдатике. Подсказка: все игрушки убрали на полку, а солдатик остался у окна… За окном — windy day! Что случится дальше? Угадайте по картинкам!</div>
+</div>
+
+<div class="panel" id="p4">
+<h2>Новые слова сказки — 10 карточек со звучкой</h2>
+<p class="small">Нажмите кнопку 🔊 — слово прозвучит дважды. Нажмите на карточку — откроются перевод и пример.</p>
+<div id="words"></div>
+<div class="hint">💡 Полезные фразы сказки: <b>come in</b> — «входи» (так зовут гостя!), <b>hear</b> — «слышать»: Sam can hear a noise — солдатик слышит шум. <b>Look out!</b> — «Осторожно!» — так кричат, когда что-то падает или летит. А <b>tea party</b> — чаепитие: toys love tea parties!</div>
+</div>
+
+<div class="panel" id="p5">
+<h2>Читаем сказку: часть 4 (стр. 66–67)</h2>
+<p class="small">Нажмите 🔊 Listen — сказка прозвучит дважды. Нажмите на реплику — откроется перевод. Читайте по ролям с выражением!</p>
+<div id="story"></div>
+<div class="fact">💡 Помни героев сказки: <b>William</b> — мальчик, <b>Rose</b> — девочка, <b>Sam</b> — игрушечный солдатик (toy soldier), <b>Bella</b> — балерина (ballerina), <b>Teddy Bear</b> — плюшевый медвежонок. Уильям и Роуз играли с игрушками, а потом игрушки убрали на полку — и остался только солдатик…</div>
+<h3>Проверь себя: вопросы по сказке</h3>
+<div id="quiz"></div>
+<div class="msg" id="qmsg"></div>
+</div>
+
+<div class="panel" id="p6">
+<h2>Грамматика: где игрушка? Предлоги on, by, in</h2>
+<p class="small">Нажмите на строку — откроется пояснение. Проверяйте на своих игрушках!</p>
+<table>
+<tr><th>Предлог</th><th>Значение</th><th>Пример</th></tr>
+<tr class="dline"><td>on<div class="tr">на (поверхности)</div></td><td>игрушка стоит НА чём-то<div class="tr">The toy is ON the shelf.</div></td><td>The teddy bear is <b>on</b> the bed.<div class="tr">Медвежонок на кровати.</div></td></tr>
+<tr class="dline"><td>by<div class="tr">у, рядом с</div></td><td>игрушка стоит РЯДОМ с чем-то<div class="tr">The soldier is BY the window.</div></td><td>Sam is <b>by</b> the window.<div class="tr">Сэм у окна.</div></td></tr>
+<tr class="dline"><td>in<div class="tr">в, внутри</div></td><td>игрушка ВНУТРИ чего-то<div class="tr">The ball is IN the box.</div></td><td>Bella is <b>in</b> the toy box.<div class="tr">Белла в коробке с игрушками.</div></td></tr>
+</table>
+<h3>Вставь предлог: on, by или in</h3>
+<div id="gaps"></div>
+<button class="check" id="gapcheck">Проверить</button>
+<div class="msg" id="gapmsg"></div>
+<div class="hint">💡 Игра с игрушками: положите игрушку на стол (on the table), у окна (by the window), в коробку (in the box) — и скажите по-английски! Ловушка: солдатик стоит У окна, а не НА окне — by the window, не on the window!</div>
+<h3>Проверь себя: викторина</h3>
+<div id="quiz2"></div>
+<div class="msg" id="q2msg"></div>
+</div>
+
+<div class="panel" id="p7">
+<h2>Письмо-приглашение: Can you come?</h2>
+<p class="small">В конце части сказки игрушки зовут гостей на tea party! Соберите своё приглашение.</p>
+<div class="invite">
+💬 <b>Шаблон приглашения (как в учебнике):</b><br>
+Dear + имя друга,<br>
+Can you come to my tea party?<br>
+It is on + день недели (on Sunday).<br>
+It is at + время (at 3 o&#39;clock).<br>
+Your friend, + твоё имя
+</div>
+<h3>Собери приглашение: восстанови порядок частей</h3>
+<div id="lparts"></div>
+<button class="check" id="lcheck">Проверить</button>
+<div class="msg" id="lmsg"></div>
+<div class="hint">💡 Порядок приглашения: 1) Dear + имя, 2) вопрос Can you come…? 3) когда и во сколько, 4) подпись Your friend. Напишите такое приглашение своему другу — и пригласите на настоящее чаепитие!</div>
+</div>
+
+<div class="panel" id="p8">
+<h2>Игры: пары и «Что слышишь?»</h2>
+<h3>Игра: собери пары</h3>
+<p class="small">Откройте две плитки: слово и его перевод. Совпали — станут зелёными. Все 8 пар — победа!</p>
+<div id="game"></div>
+<div class="msg" id="gmsg"></div>
+<button class="check" id="grestart">Начать заново</button>
+<h3>Игра: где герой сказки?</h3>
+<p class="small">Нажмите на героя, потом выберите, где он находится!</p>
+<div id="place"></div>
+<div class="msg" id="pmsg"></div>
+<button class="check" id="prestart">Начать заново</button>
+</div>
+
+<div class="panel" id="p9">
+<h2>Итоги урока</h2>
+<h3>Теперь я могу…</h3>
+<ul>
+<li> 📖 понимать часть 4 сказки «The Toy Soldier» и читать её вслух;</li>
+<li> 🔤 назвать слова: shelf, window, windy, come in, hear, look out, tea party;</li>
+<li> 🧸 назвать героев: Sam the toy soldier, Bella the ballerina, Teddy Bear, William, Rose;</li>
+<li> 📍 сказать, где игрушка: on the shelf, by the window, in the box;</li>
+<li> 🎉 написать приглашение: Dear…, Can you come to my tea party?;</li>
+<li> 💬 рассказать другу о любимой сказке: My favourite fairy tale is…</li>
+</ul>
+<h3>Рефлексия: солдатик настроения</h3>
+<p class="small">Нажми на кружок: зелёный — всё понятно, жёлтый — не всё понятно, красный — нужна помощь.</p>
+<div>
+<button class="check" id="r1">🟩 Всё понятно!</button>
+<button class="check" id="r2">🟨 Не всё понятно</button>
+<button class="check" id="r3">🟥 Нужна помощь</button>
+</div>
+<div class="msg" id="rmsg"></div>
+<h3>Домашнее задание</h3>
+<p>📝 Учебник, стр. 68, упр. 1 — выполнить в тетради; перечитать сказку вслух (стр. 66–67) и выучить новые слова.</p>
+<p>🎨 Творческое задание: расскажи другу (маме, брату или подруге) свою любимую сказку и напиши приглашение на tea party по шаблону урока: Dear…, Can you come to my tea party? It is on Sunday at 3 o&#39;clock. Your friend, … Приглашение принесём в класс — устроим настоящий праздник сказок!</p>
+<p class="small">Молодцы! A friend in need is a friend indeed! 🪆👏</p>
+</div>
+
+</div>
+<script>
+document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});
+document.querySelectorAll(".panel").forEach(function(x){x.classList.remove("on")});
+t.classList.add("on");document.getElementById(t.dataset.p).classList.add("on");});});
+
+document.querySelectorAll(".dline").forEach(function(d){d.addEventListener("click",function(){
+var tr=d.querySelector(".tr");if(tr){tr.style.display=tr.style.display==="block"?"none":"block";}});});
+
+function say(w){var u=new SpeechSynthesisUtterance(w);u.lang="en-GB";u.rate=0.8;
+speechSynthesis.speak(u);setTimeout(function(){speechSynthesis.speak(u);},1700);}
+
+var WORDS=[["shelf","полка","The toys are on the shelf."],
+["window","окно","Sam is by the window."],
+["windy","ветреный","It is a windy day!"],
+["come in","входи","Come in, please!"],
+["hear","слышать","I can hear a noise!"],
+["look out","осторожно!","Look out! The ball is coming!"],
+["radio","радио","It is not a radio, it is a bear!"],
+["tea party","чаепитие","Come to our tea party!"],
+["toy soldier","игрушечный солдатик","Sam is a toy soldier."],
+["ballerina","балерина","Bella is a ballerina."]];
+var wbox=document.getElementById("words");
+WORDS.forEach(function(w){var c=document.createElement("div");c.className="card";
+c.innerHTML="<span class=\"word\">"+w[0]+"</span><button class=\"snd\">🔊</button><div class=\"tr\"><b>"+w[1]+"</b><br><i>"+w[2]+"</i></div>";
+c.querySelector(".snd").addEventListener("click",function(e){e.stopPropagation();say(w[0]);});
+c.addEventListener("click",function(){var tr=c.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+wbox.appendChild(c);});
+
+var STORY=[["Narrator","William and Rose play with the toys every day. But today Daddy puts all the toys on the shelf — only Sam the toy soldier stays by the window.","Уильям и Роуз каждый день играют с игрушками. Но сегодня папа ставит все игрушки на полку — и только солдатик Сэм остаётся у окна."],
+["Sam","What a windy day! I can hear a noise. What is it? A radio? No! Look out!","Какой ветреный день! Я слышу шум. Что это? Радио? Нет! Осторожно!"],
+["Narrator","The window opens! The wind blows — and now the toys come in: the teddy bear, the ballerina Bella and the ball!","Окно открывается! Ветер дует — и вот игрушки возвращаются: медвежонок, балерина Белла и мячик!"],
+["Bella","Sam, come to our tea party! It is on Sunday at 3 o&#39;clock.","Сэм, приходи на наше чаепитие! Оно в воскресенье в 3 часа."],
+["Sam","A tea party? What luck! I like playing with my friends!","Чаепитие? Какая удача! Я люблю играть с моими друзьями!"],
+["Narrator","And all the toys dance and sing: friends are the best toys in the world!","И все игрушки танцуют и поют: друзья — лучшие игрушки на свете!"]];
+var sbox=document.getElementById("story");
+STORY.forEach(function(l){var d=document.createElement("div");d.className="dline";
+d.innerHTML="<span class=\"speaker\">"+l[0]+":</span> "+l[1]+"<div class=\"tr\">"+l[2]+"</div>";
+d.addEventListener("click",function(){var tr=d.querySelector(".tr");tr.style.display=tr.style.display==="block"?"none":"block";});
+sbox.appendChild(d);});
+var stext=STORY.map(function(l){return l[0]+" says: "+l[1];}).join(" ");
+var sayBtn=document.createElement("button");sayBtn.className="say";sayBtn.textContent="🔊 Listen";
+sayBtn.addEventListener("click",function(){say(stext);});
+sbox.parentElement.insertBefore(sayBtn,sbox);
+
+var QUIZ=[["Who stays by the window?","Sam, the toy soldier","Bella, the ballerina","Teddy Bear"],
+["What is the weather like?","It is a windy day","It is a sunny day","It is snowing"],
+["What can Sam hear?","a noise (шум)","a song","nothing"],
+["Where does Daddy put the toys?","on the shelf","in the box","under the bed"],
+["What do the toys invite Sam to?","a tea party","a school party","a football game"],
+["When is the tea party?","on Sunday at 3 o&#39;clock","on Monday at 9 o&#39;clock","tomorrow at 7 o&#39;clock"],
+["What does Sam like?","playing with his friends","sitting alone","the radio"]];
+var qbox=document.getElementById("quiz"),qScore=0,qDone=0;
+QUIZ.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";qDone++;
+if(o===right){b.classList.add("ok");qScore++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(qDone===QUIZ.length){document.getElementById("qmsg").textContent="Результат: "+qScore+" из "+QUIZ.length+". "+(qScore===QUIZ.length?"Превосходно! Ты знаешь сказку! 🎉":"Хорошая работа, перечитай сказку!");}
+});div.appendChild(b);});qbox.appendChild(div);});
+
+var GAPS=[["The toys are ___ the shelf.","on"],
+["Sam is ___ the window.","by"],
+["The ball is ___ the toy box.","in"],
+["The teddy bear is ___ the bed.","on"],
+["Bella is ___ the door.","by"],
+["The soldier is ___ the box now.","in"]];
+var gapbox=document.getElementById("gaps");
+GAPS.forEach(function(g){var row=document.createElement("div");
+row.innerHTML=g[0]+" <input class=\"gap\" data-a=\""+g[1]+"\"> <span class=\"mark\"></span>";
+gapbox.appendChild(row);});
+document.getElementById("gapcheck").addEventListener("click",function(){
+var ok=0;var inputs=gapbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim().toLowerCase()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("gapmsg").textContent="Правильно: "+ok+" из "+GAPS.length+(ok===GAPS.length?" — предлоги покорены! 🎉":"");});
+
+var QUIZ2=[["«Игрушки на полке» — это…","The toys are on the shelf","The toys are by the shelf","The toys are in the shelf"],
+["«Солдатик у окна» — это…","Sam is by the window","Sam is on the window","Sam is in the window"],
+["«Мяч в коробке» — это…","The ball is in the box","The ball is on the box","The ball is by the box"],
+["«Осторожно!» — это…","Look out!","Come in!","Tea party!"],
+["«Я слышу шум» — это…","I can hear a noise","I can look a noise","I can shelf a noise"]];
+var q2box=document.getElementById("quiz2"),q2Score=0,q2Done=0;
+QUIZ2.forEach(function(q){var div=document.createElement("div");div.className="quiz";
+div.innerHTML="<b>"+q[0]+"</b>";
+var right=q[1];var opts=[q[1],q[2],q[3]].sort(function(){return Math.random()-0.5;});
+opts.forEach(function(o){var b=document.createElement("button");b.className="qbtn";b.textContent=o;
+b.addEventListener("click",function(){
+if(div.dataset.done)return;div.dataset.done="1";q2Done++;
+if(o===right){b.classList.add("ok");q2Score++;}else{b.classList.add("bad");
+div.querySelectorAll(".qbtn").forEach(function(x){if(x.textContent===right)x.classList.add("ok");});}
+if(q2Done===QUIZ2.length){document.getElementById("q2msg").textContent="Результат: "+q2Score+" из "+QUIZ2.length+". "+(q2Score===QUIZ2.length?"Превосходно! Excellent!":"Хорошая работа, повтори правило!");}
+});div.appendChild(b);});q2box.appendChild(div);});
+
+var LPARTS=[["Your friend, Masha","4"],
+["Dear Tom,","1"],
+["It is on Sunday at 3 o&#39;clock.","3"],
+["Can you come to my tea party?","2"]];
+var lbox=document.getElementById("lparts");
+LPARTS.forEach(function(p){var row=document.createElement("div");
+row.innerHTML=p[0]+" — <input class=\"gap\" style=\"width:60px\" data-a=\""+p[1]+"\"> <span class=\"mark\"></span>";
+lbox.appendChild(row);});
+document.getElementById("lcheck").addEventListener("click",function(){
+var ok=0;var inputs=lbox.querySelectorAll("input");
+inputs.forEach(function(i){var m=i.parentElement.querySelector(".mark");
+if(i.value.trim()===i.dataset.a){m.textContent="✓";m.style.color="#2e7d32";ok++;}
+else{m.textContent="✗";m.style.color="#c62828";}});
+document.getElementById("lmsg").textContent="Правильно: "+ok+" из "+LPARTS.length+(ok===LPARTS.length?" — приглашение собрано верно! 🎉":"");});
+
+var PAIRS=[["shelf","полка"],["window","окно"],["windy","ветреный"],["hear","слышать"],["come in","входи"],["tea party","чаепитие"],["toy soldier","игрушечный солдатик"],["ballerina","балерина"]];
+var gEl=document.getElementById("game"),gmsg=document.getElementById("gmsg"),first=null,lock=false,matched=0;
+function buildGame(){gEl.innerHTML="";gmsg.textContent="";first=null;lock=false;matched=0;
+var tiles=[];PAIRS.forEach(function(p,i){tiles.push({t:p[0],id:i});tiles.push({t:p[1],id:i});});
+tiles.sort(function(){return Math.random()-0.5;});
+tiles.forEach(function(tl){var b=document.createElement("div");b.className="tile";b.textContent=tl.t;b.dataset.id=tl.id;
+b.addEventListener("click",function(){pick(b);});gEl.appendChild(b);});}
+function pick(b){if(lock||b.classList.contains("done")||b===first)return;
+b.classList.add("sel");
+if(!first){first=b;return;}
+if(first.dataset.id===b.dataset.id&&first.textContent!==b.textContent){
+first.classList.remove("sel");first.classList.add("done");b.classList.add("done");matched++;first=null;
+if(matched===PAIRS.length){gmsg.textContent="🎉 Отлично! Все пары собраны! Great job!";}
+}else{lock=true;var f=first;first=null;setTimeout(function(){f.classList.remove("sel");b.classList.remove("sel");lock=false;},700);}}
+buildGame();
+document.getElementById("grestart").addEventListener("click",buildGame);
+
+var PLACE=[["🪆 Sam (toy soldier)",["by the window","in the box","on the radio"],0],
+["🧸 Teddy Bear",["on the shelf","by the door","in the kitchen"],0],
+["🩰 Bella (ballerina)",["in the toy box","on the window","by the sky"],0],
+["⚽ The ball",["in the toy box","by the window","on the TV"],0]];
+var pbox=document.getElementById("place"),pmsg=document.getElementById("pmsg"),pDone=0,pRight=0,curP=null;
+function buildPlace(){pbox.innerHTML="";pmsg.textContent="";pDone=0;pRight=0;curP=null;
+PLACE.forEach(function(s){var b=document.createElement("div");b.className="tile";b.textContent=s[0];
+b.addEventListener("click",function(){
+if(b.classList.contains("done"))return;
+if(curP)curP.classList.remove("sel");
+curP=b;b.classList.add("sel");pmsg.textContent="Где "+s[0]+"? Выбери место!";
+});pbox.appendChild(b);});
+var wrap=document.createElement("div");wrap.style.marginTop="8px";
+PLACE.flatMap(function(s){return s[1];}).filter(function(v,i,a){return a.indexOf(v)===i;}).forEach(function(pl){
+var pb=document.createElement("button");pb.className="check";pb.textContent=pl;
+pb.addEventListener("click",function(){answerP(pl);});
+wrap.appendChild(pb);});
+pbox.appendChild(wrap);}
+function answerP(pl){
+if(!curP)return;
+var item=PLACE.filter(function(s){return s[0]===curP.textContent;})[0];
+pDone++;
+var right=item[1][item[2]];
+if(pl===right){curP.classList.remove("sel");curP.classList.add("done");pRight++;pmsg.textContent="✓ Верно! "+curP.textContent+" is "+pl+"!";}
+else{curP.classList.remove("sel");pmsg.textContent="✗ Неверно! "+curP.textContent+" is "+right+"! Попробуй другого героя!";return;}
+curP=null;
+if(pDone===PLACE.length){pmsg.textContent="🏆 Игра окончена! Правильных ответов: "+pRight+" из "+PLACE.length+". "+(pRight===PLACE.length?"Ты знаешь, где все игрушки! 🎉":"");}
+else{pmsg.textContent+=" Теперь выбери следующего героя!";}}
+buildPlace();
+document.getElementById("prestart").addEventListener("click",buildPlace);
+
+var msgs=["Ты — настоящий друг игрушек! 🪆","Ещё чуть-чуть — и сказка кончена! 🪆","Спроси учителя — и всё получится! 🪆"];
+document.getElementById("r1").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[0];});
+document.getElementById("r2").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[1];});
+document.getElementById("r3").addEventListener("click",function(){document.getElementById("rmsg").textContent=msgs[2];});
+</script>
+</body>
+</html>
