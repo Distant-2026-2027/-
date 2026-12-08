@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Диктант: Выдающиеся люди — 6 класс</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Arial,sans-serif;background:#f4f7f6;color:#2c3e50;line-height:1.55;font-size:17px}
+.wrap{max-width:640px;margin:20px auto;padding:20px}
+header{background:linear-gradient(135deg,#2c3e50,#4a6fa5);color:#fff;border-radius:14px;padding:20px;text-align:center;margin-bottom:16px;box-shadow:0 3px 10px rgba(44,62,80,.3)}
+header h1{font-size:22px;margin-bottom:6px}
+.meta{font-size:13px;opacity:.95}
+.teacher{font-size:13px;margin-top:10px;border-top:1px solid rgba(255,255,255,.3);padding-top:8px}
+.card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-bottom:14px}
+.modebtn{display:block;width:100%;background:#e67e22;color:#fff;border:none;border-radius:10px;padding:14px;font-size:17px;font-weight:700;cursor:pointer;margin:10px 0}
+.modebtn:hover{background:#d35400}
+.timer{position:sticky;top:0;z-index:5;background:#e74c3c;color:#fff;font-weight:800;font-size:20px;text-align:center;border-radius:10px;padding:8px;margin-bottom:12px}
+.timer.low{animation:blink .5s infinite alternate}
+@keyframes blink{from{opacity:1}to{opacity:.55}}
+.qcard{background:#fff;border-left:5px solid #e67e22;border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 2px 5px rgba(0,0,0,.06)}
+.qnum{font-weight:700;color:#888;font-size:13px}
+.rword{font-weight:700;font-size:20px;color:#2c3e50}
+input[type=text]{width:100%;padding:10px;border:2px solid #d5dbe1;border-radius:8px;font-size:17px;margin-top:8px}
+input[type=text]:focus{outline:none;border-color:#e67e22}
+.optbtn{display:block;width:100%;text-align:left;background:#f8f9fa;border:2px solid #d5dbe1;border-radius:8px;padding:10px 14px;margin-top:8px;cursor:pointer;font-size:16px}
+.optbtn:hover{background:#fdf1e4}
+.optbtn.picked{background:#e67e22;color:#fff;border-color:#d35400}
+.submit{background:#27ae60;color:#fff;border:none;border-radius:10px;padding:14px;font-size:18px;font-weight:800;cursor:pointer;width:100%;margin-top:8px}
+.submit:disabled{background:#95a5a6;cursor:not-allowed}
+#results{display:none;text-align:center}
+.scorebig{font-size:30px;font-weight:800;margin:10px 0}
+.badge{display:inline-block;padding:8px 20px;border-radius:20px;color:#fff;font-weight:800;margin:8px 0}
+.g5{background:#2ecc71}.g4{background:#3498db}.g3{background:#f1c40f;color:#222}.g2{background:#e74c3c}
+.fb{text-align:left;margin-top:14px}
+.fbi{padding:6px 0;border-bottom:1px solid #eee;font-size:15px}
+.ok{color:#27ae60}.bad{color:#e74c3c}
+.small{font-size:13px;color:#7f8c8d}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<h1>📝 Диктант: Выдающиеся люди</h1>
+<div class="meta">Писатели, поэты, учёные • Spotlight 6 • 12 слов • одна попытка • 2 минуты</div>
+<div class="teacher">Учитель иностранного языка (английский) Марина Сергеевна К.<br>ГБОУ ХО «Подо-Калиновская школа Алешкинского района»</div>
+</header>
+
+<div class="card" id="start">
+<p><b>Выбери режим диктанта:</b></p>
+<p class="small">Тебе показывают русский перевод — ты вспоминаешь английское слово. Времени 2 минуты, попытка одна!</p>
+<button class="modebtn" onclick="startGame('type')">⌨️ Впечатать слово самому (сложный режим)</button>
+<button class="modebtn" onclick="startGame('choice')">👉 Выбрать ответ из вариантов (лёгкий режим)</button>
+</div>
+
+<div id="game" style="display:none">
+<div class="timer" id="timer">02:00</div>
+<div id="questions"></div>
+<button class="submit" id="finishBtn" onclick="finish()">Завершить работу ✅</button>
+</div>
+
+<div class="card" id="results">
+<h2>Результат диктанта</h2>
+<div class="scorebig" id="scoreText"></div>
+<div class="badge" id="gradeBadge"></div>
+<p class="small">📸 Сделай скриншот этого экрана и отправь учителю!</p>
+<div class="fb"><b>Разбор ошибок:</b><div id="fbItems"></div></div>
+</div>
+
+</div>
+<script>
+var WORDS=[
+ {ru:"писатель",en:["writer"],opts:["writer","poet","scientist"]},
+ {ru:"поэт",en:["poet"],opts:["poet","writer","novelist"]},
+ {ru:"учёный",en:["scientist"],opts:["scientist","writer","explorer"]},
+ {ru:"приключение",en:["adventure"],opts:["adventure","extract","science"]},
+ {ru:"отрывок (из текста)",en:["extract"],opts:["extract","adventure","chapter"]},
+ {ru:"странный",en:["strange"],opts:["strange","strong","stupid"]},
+ {ru:"создавать",en:["create"],opts:["create","copy","collect"]},
+ {ru:"вымышленный персонаж",en:["fictional character"],opts:["fictional character","famous person","main road"]},
+ {ru:"обидеться",en:["be offended"],opts:["be offended","be happy","be late"]},
+ {ru:"иметь в виду",en:["have in mind"],opts:["have in mind","have fun","have lunch"]},
+ {ru:"Прошу прощения!",en:["i beg your pardon","beg your pardon"],opts:["I beg your pardon","Good luck!","See you!"]},
+ {ru:"конечно, безусловно",en:["certainly"],opts:["certainly","strange","suddenly"]}
+];
+var mode="",finished=false,timeLeft=120,tick=null,answers=[];
+
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+function startGame(m){
+ mode=m;
+ document.getElementById("start").style.display="none";
+ document.getElementById("game").style.display="block";
+ var box=document.getElementById("questions");
+ WORDS.forEach(function(w,ix){
+  var d=document.createElement("div");d.className="qcard";
+  var h="<div class='qnum'>Слово "+(ix+1)+" из "+WORDS.length+"</div><div class='rword'>"+w.ru+"</div>";
+  if(m==="type"){
+   h+="<input type='text' id='in"+ix+"' placeholder='Впиши английское слово...' autocomplete='off' spellcheck='false'>";
+  }else{
+   var opts=shuffle(w.opts.slice());
+   h+="<div id='in"+ix+"'>";
+   opts.forEach(function(o){
+    h+="<button class='optbtn' onclick='pickOpt("+ix+",this)'>"+o+"</button>";
+   });
+   h+="</div>";
+  }
+  d.innerHTML=h;box.appendChild(d);
+  answers[ix]=null;
+ });
+ startTimer();
+}
+
+function pickOpt(ix,btn){
+ if(finished)return;
+ var block=document.getElementById("in"+ix);
+ block.querySelectorAll(".optbtn").forEach(function(b){b.classList.remove("picked");});
+ btn.classList.add("picked");
+ answers[ix]=btn.textContent.trim();
+}
+
+function startTimer(){
+ tick=setInterval(function(){
+  var m=Math.floor(timeLeft/60),s=timeLeft%60;
+  var t=document.getElementById("timer");
+  t.textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+  if(timeLeft<=20)t.classList.add("low");
+  if(timeLeft<=0){clearInterval(tick);finish(true);}
+  timeLeft--;
+ },1000);
+}
+
+function finish(timeUp){
+ if(finished)return;
+ finished=true;
+ clearInterval(tick);
+ document.getElementById("finishBtn").disabled=true;
+ var correct=0,fb="";
+ WORDS.forEach(function(w,ix){
+  var given="";
+  if(mode==="type"){
+   given=document.getElementById("in"+ix).value.trim().toLowerCase().replace(/\s+/g," ");
+  }else{given=answers[ix]?answers[ix].trim().toLowerCase():"";}
+  var isOk=w.en.some(function(e){return e===given;});
+  if(isOk)correct++;
+  var cls=isOk?"ok":"bad";
+  fb+="<div class='fbi "+cls+"'>"+w.ru+" → <b>"+w.en[0].charAt(0).toUpperCase()+w.en[0].slice(1)+"</b> — "+(isOk?"верно ✅":"ошибка ❌ (твой ответ: "+(given||"— нет ответа")+")")+"</div>";
+  var card=document.getElementById("in"+ix).closest(".qcard");
+  card.style.borderLeftColor=isOk?"#2ecc71":"#e74c3c";
+  var inputs=card.querySelectorAll("input,button");
+  for(var k=0;k<inputs.length;k++)inputs[k].disabled=true;
+ });
+ document.getElementById("game").style.display="none";
+ var res=document.getElementById("results");res.style.display="block";
+ document.getElementById("scoreText").textContent="Правильных ответов: "+correct+" из "+WORDS.length;
+ var g,gc;
+ if(correct===12){g="Оценка: 5 (Отлично!)";gc="g5";}
+ else if(correct>=9){g="Оценка: 4 (Хорошо)";gc="g4";}
+ else if(correct>=6){g="Оценка: 3 (Удовлетворительно)";gc="g3";}
+ else{g="Оценка: 2 (Нужно повторить слова)";gc="g2";}
+ var b=document.getElementById("gradeBadge");b.textContent=g;b.className="badge "+gc;
+ document.getElementById("fbItems").innerHTML=fb;
+ if(timeUp)alert("⏰ Время вышло! Работа завершена автоматически.");
+}
+</script>
+</body>
+</html>
