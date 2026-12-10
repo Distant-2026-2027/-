@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spotlight 6: Семья, друзья, Новый год</title>
+  <style>
+    /* Базовые настройки */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f7f6;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    /* Шапка урока */
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 20px;
+      background: linear-gradient(to right, #c0392b, #e74c3c);
+      color: white;
+      border-radius: 8px;
+    }
+    
+    header h1 { margin: 0 0 10px 0; font-size: 28px; }
+    header p { margin: 0; font-size: 16px; opacity: 0.9; }
+
+    /* Вкладки (Табы) */
+    .tabs-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 20px;
+      overflow-x: auto; /* Чтобы на телефоне можно было листать */
+      padding-bottom: 5px;
+    }
+
+    .tab-btn {
+      padding: 12px 20px;
+      border: none;
+      background-color: #ddd;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: #555;
+      border-radius: 4px;
+      white-space: nowrap;
+      transition: all 0.3s ease;
+    }
+
+    .tab-btn:hover {
+      background-color: #ccc;
+    }
+
+    .tab-btn.active {
+      background-color: #c0392b;
+      color: white;
+    }
+
+    /* Панели контента */
+    .tab-content {
+      display: none; /* Скрываем все по умолчанию */
+      animation: fadeIn 0.4s;
+      min-height: 400px; /* Фиксируем высоту, чтобы контент не "прыгал" */
+      padding: 20px;
+      border: 1px solid #eee;
+      border-radius: 6px;
+      background-color: #fafafa;
+    }
+
+    .tab-content.active {
+      display: block; /* Показываем только активную */
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Стили для карточек и заданий */
+    .card {
+      background: white;
+      border-left: 5px solid #c0392b;
+      padding: 15px;
+      margin: 15px 0;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      text-align: left;
+      cursor: pointer;
+      background: #fff;
+      font-size: 16px;
+    }
+
+    .quiz-option:active {
+      background-color: #eee;
+    }
+
+    .quiz-option.correct {
+      border-color: #2ecc71;
+      background-color: #e8f8f5;
+      color: #27ae60;
+    }
+
+    .quiz-option.wrong {
+      border-color: #e74c3c;
+      background-color: #fdedec;
+      color: #c0392b;
+    }
+
+    button.check-btn {
+      background-color: #c0392b;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+      margin-top: 15px;
+    }
+    
+    button.check-btn:hover {
+      background-color: #a93226;
+    }
+
+    /* Подвал с учителем */
+    .teacher-footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 2px solid #ccc;
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+      font-weight: bold;
+    }
+
+    /* Адаптив для мобильных */
+    @media (max-width: 600px) {
+      .tabs-container { justify-content: center; }
+      .tab-btn { padding: 10px 15px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>🎄 Взаимоотношения в семье и с друзьями</h1>
+      <p>Празднуем Новый год | Spotlight 6, Module 5, 5b | ФГОС</p>
+    </header>
+
+    <!-- Кнопки вкладок -->
+    <div class="tabs-container" id="tabsMenu">
+      <button class="tab-btn active" onclick="openTab(event, 'goals')">Цели и задачи</button>
+      <button class="tab-btn" onclick="openTab(event, 'plan')">Ход урока</button>
+      <button class="tab-btn" onclick="openTab(event, 'vocab')">Лексика</button>
+      <button class="tab-btn" onclick="openTab(event, 'grammar')">Грамматика</button>
+      <button class="tab-btn" onclick="openTab(event, 'reading')">Чтение</button>
+      <button class="tab-btn" onclick="openTab(event, 'speaking')">Говорение</button>
+      <button class="tab-btn" onclick="openTab(event, 'quiz')">Квиз</button>
+      <button class="tab-btn" onclick="openTab(event, 'results')">Итоги</button>
+    </div>
+
+    <!-- Контент вкладок -->
+    
+    <!-- Вкладка 1: Цели -->
+    <div id="goals" class="tab-content active">
+      <h2>Цели и задачи урока</h2>
+      <p><strong>Цель:</strong> Научиться рассказывать о праздновании Нового года в семье и с друзьями, используя лексику и времена Present Simple / Present Continuous.</p>
+      <div class="card">
+        <strong>Задачи:</strong><br>
+        1. Освоить лексику по теме «Подготовка к празднику».<br>
+        2. Научиться различать Present Simple (привычки) и Present Continuous (действия сейчас).<br>
+        3. Отработать навыки чтения и говорения через игровые ситуации.
+      </div>
+      <div class="card">
+        <strong>Планируемые результаты:</strong><br>
+        Ученик сможет составить 5-7 предложений о том, как он празднует Новый год, правильно используя времена.
+      </div>
+    </div>
+
+    <!-- Вкладка 2: Ход урока -->
+    <div id="plan" class="tab-content">
+      <h2>Ход урока (Технологическая карта)</h2>
+      <table style="width:100%; border-collapse: collapse; margin-top: 15px;">
+        <thead>
+          <tr style="background-color: #c0392b; color: white;">
+            <th style="padding: 10px; border: 1px solid #ccc;">Этап</th>
+            <th style="padding: 10px; border: 1px solid #ccc;">Время</th>
+            <th style="padding: 10px; border: 1px solid #ccc;">Деятельность учителя</th>
+            <th style="padding: 10px; border: 1px solid #ccc;">Деятельность ученика</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding: 10px; border: 1px solid #ccc;">Оргмомент</td>
+            <td style="padding: 10px; border: 1px solid #ccc;">2 мин</td>
+            <td style="padding: 10px; border: 1px solid #ccc;">Приветствие, мотивация через картинку ёлки</td>
+            <td style="padding: 10px; border: 1px solid #ccc;">Отвечают на вопросы: "Do you like New Year?"</td>
+          </tr>
+          <tr>
+            <td style="padding: 10px; border: 1px solid #ccc;">Актуализация</td>
+            <td style="padding: 10px; border: 1px solid #ccc;">5 мин</td>
+            <td style="padding: 10px; border: 1px solid #ccc;">Мозговой штурм: "What do you do at New Year?"</td>
+            <td style="padding: 10px; border: 1px solid #ccc;">Называют знакомые слова (tree, gifts, family)</td>
+          </tr>
+          <tr>
+            <td style="padding: 10px; border: 1px solid #ccc;">Новая лексика</td>
+            <td style="padding: 10px; border: 1px solid #ccc;">8 мин</td>
+            <td style="padding: 10px; border: 1px solid #ccc;">Презентация слов с картинками/жестами</td>
+            <td style="padding: 10px; border: 1px solid #ccc;">Повторяют хором и индивидуально</td>
+          </tr>
+          <tr>
+            <td style="padding: 10px; border: 1px solid #ccc;">Практика</td>
+            <td style="padding: 10px; border: 1px solid #ccc;">20 мин</td>
+            <td style="padding: 10px; border: 1px solid #ccc;">Контроль понимания, работа в парах</td>
+            <td style="padding: 10px; border: 1px solid #ccc;">Выполняют задания, читают текст</td>
+          </tr>
+          <tr>
+            <td style="padding: 10px; border: 1px solid #ccc;">Рефлексия</td>
+            <td style="padding: 10px; border: 1px solid #ccc;">10 мин</td>
+            <td style="padding: 10px; border: 1px solid #ccc;">Подведение итогов, оценка работы</td>
+            <td style="padding: 10px; border: 1px solid #ccc;">Отвечают на вопросы, получают ДЗ</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Вкладка 3: Лексика -->
+    <div id="vocab" class="tab-content">
+      <h2>Лексика: Новый год и семья</h2>
+      <div class="card">
+        <strong>Семья и друзья:</strong> parents, grandparents, cousins, aunt, uncle, best friend, relatives.
+      </div>
+      <div class="card">
+        <strong>Действия:</strong> decorate the house, put up the tree, hang decorations, wrap gifts, make a special dish.
+      </div>
+      <div class="card">
+        <strong>Предметы:</strong> Christmas tree, star, lights, garland, gift, wrapping paper, stocking.
+      </div>
+      
+      <h3>Задание: Соотнеси действие и предмет</h3>
+      <p>Нажми на пары, чтобы проверить себя:</p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin:15px 0;">
+        <button class="quiz-option" onclick="this.style.background='#e8f8f5'; this.style.color='#27ae60'">decorate the house</button>
+        <button class="quiz-option" onclick="this.style.background='#e8f8f5'; this.style.color='#27ae60'">wrap gifts</button>
+        <button class="quiz-option" onclick="this.style.background='#e8f8f5'; this.style.color='#27ae60'">make a special dish</button>
+        <button class="quiz-option" onclick="this.style.background='#e8f8f5'; this.style.color='#27ae60'">hang decorations</button>
+      </div>
+      <button class="check-btn" onclick="alert('Отлично! Ты правильно запомнил основные действия.')">Проверить понимание</button>
+    </div>
+
+    <!-- Вкладка 4: Грамматика -->
+    <div id="grammar" class="tab-content">
+      <h2>Грамматика: Present Simple vs Present Continuous</h2>
+      <div class="card">
+        <strong>Present Simple (Простое настоящее):</strong><br>
+        Используется для привычек, традиций, фактов.<br>
+        <em>Слова-маркеры: always, usually, every year.</em><br>
+        <em>Пример: My family <u>celebrates</u> New Year at home every year.</em>
+      </div>
+      <div class="card">
+        <strong>Present Continuous (Настоящее длительное):</strong><br>
+        Используется для действий, происходящих прямо сейчас или в период вокруг праздника.<br>
+        <em>Слова-маркеры: now, at the moment, look!</em><br>
+        <em>Пример: Look! Dad <u>is putting</u> the star on the tree.</em>
+      </div>
+      
+      <h3>Мини-тренинг</h3>
+      <p>Выбери правильную форму глагола:</p>
+      <div class="quiz-option" onclick="this.classList.add('correct')">We <b>decorate</b> the house every year. (Present Simple)</div>
+      <div class="quiz-option" onclick="this.classList.add('correct')">Right now, I <b>am wrapping</b> a gift. (Present Continuous)</div>
+      <div class="quiz-option" onclick="this.classList.add('wrong')">She <b>is cooking</b> dinner every day. (Ошибка! Нужно 'cooks')</div>
+      <div class="quiz-option" onclick="this.classList.add('wrong')">They <b>watch</b> fireworks at this moment. (Ошибка! Нужно 'are watching')</div>
+    </div>
+
+    <!-- Вкладка 5: Чтение -->
+    <div id="reading" class="tab-content">
+      <h2>Чтение: "My New Year Traditions"</h2>
+      <div class="card" style="font-style: italic;">
+        Every year my family and I celebrate New Year together. We decorate the house with lights and garlands. My dad puts up the Christmas tree, and my mum and I wrap the gifts. In the evening, we have a special dinner with our relatives. We exchange gifts and make wishes. At midnight, we watch the fireworks and toast with sparkling cider. It’s my favourite holiday because I’m with my family and best friends.
+      </div>
+      <h3>Задания к тексту:</h3>
+      <ol>
+        <li>Найди в тексте 3 действия, которые происходят каждый год (Present Simple).</li>
+        <li>Найди 2 действия, которые происходят в момент рассказа (Present Continuous).</li>
+        <li>Ответь на вопрос: Why is New Year the author’s favourite holiday?</li>
+      </ol>
+      <button class="check-btn" onclick="alert('Ответы: 1) celebrate, decorate, have. 2) putting up, wrapping. 3) Because the author is with family and best friends.')">Показать ответы</button>
+    </div>
+
+    <!-- Вкладка 6: Говорение -->
+    <div id="speaking" class="tab-content">
+      <h2>Говорение: Расскажи о своём празднике</h2>
+      <div class="card">
+        <strong>План рассказа (используй эти фразы):</strong><br>
+        1. "I celebrate New Year with my ________." (family/friends)<br>
+        2. "We usually ________." (decorate the house / cook a special dish)<br>
+        3. "Right now, we ________." (are wrapping gifts / are making a cake)<br>
+        4. "I like this holiday because ________." (I love the atmosphere / I get many gifts)
+      </div>
+      <div class="card">
+        <strong>Диалог (в парах):</strong><br>
+        A: "Do you celebrate New Year with your family?"<br>
+        B: "Yes, I do. We always have a big dinner."<br>
+        A: "What are you doing right now?"<br>
+        B: "I'm helping my mum cook the salad."
+      </div>
+      <p><em>Совет учителя: Не бойся ошибаться! Главное — говорить.</em></p>
+    </div>
+
+    <!-- Вкладка 7: Квиз -->
+    <div id="quiz" class="tab-content">
+      <h2>Квиз: Проверь себя!</h2>
+      <p>Выбери правильный вариант:</p>
+      <div class="quiz-option" onclick="this.classList.add('correct')">1. We ______ the house every year. (decorate)</div>
+      <div class="quiz-option" onclick="this.classList.add('correct')">2. Look! They ______ the tree. (are decorating)</div>
+      <div class="quiz-option" onclick="this.classList.add('wrong')">3. She ______ a gift now. (buys - неверно, нужно is buying)</div>
+      <div class="quiz-option" onclick="this.classList.add('wrong')">4. I ______ my homework every day. (am doing - неверно, нужно do)</div>
+      <button class="check-btn" onclick="alert('Если у тебя 2 или больше правильных ответов — ты молодец! Если меньше — вернись к вкладке "Грамматика".')">Итог квиза</button>
+    </div>
+
+    <!-- Вкладка 8: Итоги -->
+    <div id="results" class="tab-content">
+      <h2>Итоги урока</h2>
+      <div class="card">
+        <strong>Что мы сегодня узнали:</strong><br>
+        - Новую лексику про Новый год и семью.<br>
+        - Как отличать Present Simple (привычки) от Present Continuous (сейчас).<br>
+        - Как рассказать о своих традициях на английском.
+      </div>
+      <h3>Домашнее задание:</h3>
+      <p>На выбор:</p>
+      <ol>
+        <li>Напиши 5-7 предложений о том, как ты празднуешь Новый год (используй оба времени).</li>
+        <li>Нарисуй или найди картинку "Мой новогодний стол" и подпиши 5 предметов на английском.</li>
+      </ol>
+      <div class="card" style="background-color: #fff3cd;">
+        <strong>Интересный факт:</strong> В Шотландии Новый год называют "Hogmanay", и это один из самых больших праздников в году, даже больше Рождества!
+      </div>
+    </div>
+
+    <div class="teacher-footer">
+      Учитель иностранного языка (английский): Марина Сергеевна К.<br>
+      ГБОУ ХО «Подо-Калиновская школа Алешкинского района»
+    </div>
+  </div>
+
+  <!-- Скрипт переключения вкладок -->
+  <script>
+    function openTab(evt, tabName) {
+      // 1. Скрываем все панели контента
+      var i, tabcontent, tablinks;
+      tabcontent = document.getElementsByClassName("tab-content");
+      for (i = 0; i < tabcontent.length; i++) {
+        tabcontent[i].classList.remove("active");
+      }
+      
+      // 2. Убираем класс "active" со всех кнопок
+      tablinks = document.getElementsByClassName("tab-btn");
+      for (i = 0; i < tablinks.length; i++) {
+        tablinks[i].classList.remove("active");
+      }
+      
+      // 3. Показываем текущую панель и подсвечиваем кнопку
+      document.getElementById(tabName).classList.add("active");
+      evt.currentTarget.classList.add("active");
+    }
+  </script>
+</body>
+</html>
