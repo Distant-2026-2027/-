@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Досуг и увлечения: живопись | Spotlight 9, Module 3</title>
+  <style>
+    :root {
+      --primary: #8e44ad;
+      --primary-dark: #7e3b9a;
+      --accent: #2ecc71;
+      --bg: #f5f7fa;
+      --card-bg: #ffffff;
+      --text: #333;
+      --border: #ddd;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 20px;
+      background: linear-gradient(to right, var(--primary), var(--primary-dark));
+      color: white;
+      border-radius: 8px;
+    }
+
+    header h1 { margin: 0 0 10px 0; font-size: 28px; }
+    header p { margin: 0; font-size: 16px; opacity: 0.9; }
+
+    .tabs-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+      padding-bottom: 5px;
+    }
+
+    .tab-btn {
+      padding: 12px 20px;
+      border: none;
+      background-color: #ddd;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: #555;
+      border-radius: 4px;
+      white-space: nowrap;
+      transition: all 0.3s ease;
+    }
+
+    .tab-btn:hover { background-color: #ccc; }
+    .tab-btn.active {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.4s;
+      min-height: 400px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: #fafafa;
+    }
+
+    .tab-content.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 { color: var(--primary); border-bottom: 2px solid #eee; padding-bottom: 5px; display: inline-block; }
+    h3 { color: var(--primary-dark); margin-top: 20px; }
+
+    .card {
+      background: white;
+      border-left: 5px solid var(--primary);
+      padding: 15px;
+      margin: 15px 0;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+    th, td { border: 1px solid #ddd; padding: 10px; text-align: left; vertical-align: top; }
+    th { background-color: #f8f9fa; }
+
+    .quiz-option, .pair-item {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      text-align: left;
+      cursor: pointer;
+      background: #fff;
+      font-size: 16px;
+    }
+
+    .quiz-option:active, .pair-item:active { background-color: #eee; }
+    .quiz-option.correct { border-color: var(--accent); background-color: #e8f8f5; color: var(--accent); }
+    .quiz-option.wrong { border-color: #e74c3c; background-color: #fdedec; color: #c0392b; }
+
+    button.action-btn {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+      margin-top: 15px;
+    }
+    button.action-btn:hover { background-color: var(--primary-dark); }
+
+    .sound-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      margin-right: 8px;
+      color: var(--primary);
+    }
+
+    .sort-area {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 15px 0;
+    }
+    .sort-box {
+      flex: 1 1 300px;
+      border: 1px solid #ddd;
+      padding: 10px;
+      border-radius: 5px;
+      min-height: 150px;
+    }
+    .word-tag {
+      display: inline-block;
+      background: #eee;
+      padding: 4px 8px;
+      border-radius: 4px;
+      margin: 4px;
+      cursor: move;
+    }
+
+    .teacher-footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 2px solid #ccc;
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+      font-weight: bold;
+    }
+
+    @media (max-width: 600px) {
+      .tabs-container { justify-content: center; }
+      .tab-btn { padding: 10px 15px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Досуг и увлечения: живопись</h1>
+      <p>Английский язык, 9 класс | Spotlight 9, Module 3</p>
+    </header>
+
+    <div class="tabs-container" id="tabsMenu">
+      <button class="tab-btn active" onclick="openTab(event, 'goals')">Цели и задачи</button>
+      <button class="tab-btn" onclick="openTab(event, 'plan')">Ход урока</button>
+      <button class="tab-btn" onclick="openTab(event, 'warmup')">Разминка</button>
+      <button class="tab-btn" onclick="openTab(event, 'vocab')">Лексика</button>
+      <button class="tab-btn" onclick="openTab(event, 'grammar')">Грамматика</button>
+      <button class="tab-btn" onclick="openTab(event, 'reading')">Чтение</button>
+      <button class="tab-btn" onclick="openTab(event, 'speaking')">Говорение</button>
+      <button class="tab-btn" onclick="openTab(event, 'quiz')">Квиз + игра</button>
+      <button class="tab-btn" onclick="openTab(event, 'results')">Итоги</button>
+    </div>
+
+    <!-- Вкладка 1: Цели и задачи -->
+    <div id="goals" class="tab-content active">
+      <h2>Цели и задачи урока</h2>
+      <p><strong>Цель:</strong> Обобщить и систематизировать знания по теме «Досуг и увлечения (хобби) современного подростка (живопись)» через развитие всех видов речевой деятельности (аудирование, говорение, чтение, письмо) в соответствии с требованиями ФГОС и ФРП.</p>
+
+      <div class="card">
+        <strong>Задачи:</strong><br>
+        1. <em>Лексические:</em> закрепить и активизировать лексику по теме «Хобби, живопись, материалы художника» (canvas, easel, palette, brush, watercolours, oil paints, sketch, masterpiece и др.), отработать устойчивые выражения (to be keen on, to be fond of, to be interested in, to take up, to give up).<br>
+        2. <em>Грамматические:</em> повторить и отработать употребление герундия и инфинитива после глаголов и выражений (like, enjoy, hate, stop, try, want, would like и др.) в контексте описания хобби.<br>
+        3. <em>Социокультурные:</em> познакомить с известными художниками и направлениями в искусстве, сравнить увлечения подростков в России и англоязычных странах.<br>
+        4. <em>Метапредметные:</em> развивать навыки анализа, сравнения, аргументации, планирования высказывания, работы в парах и группах.
+      </div>
+
+      <div class="card">
+        <strong>Планируемые результаты (ФГОС и ФРП):</strong><br>
+        <em>Личностные:</em> формирование интереса к искусству и культуре, осознание ценности самовыражения через творчество, развитие эстетического вкуса.<br>
+        <em>Метапредметные:</em> умение работать с информацией, сравнивать, аргументировать, планировать и представлять проект, сотрудничать в команде.<br>
+        <em>Предметные:</em> владение лексикой темы, умение строить высказывания о хобби с использованием герундия и инфинитива, написание короткого эссе (100–120 слов) о любимом виде искусства или хобби.
+      </div>
+    </div>
+
+    <!-- Вкладка 2: Ход урока -->
+    <div id="plan" class="tab-content">
+      <h2>Ход урока (45 минут)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Этап</th>
+            <th>Время</th>
+            <th>Деятельность учителя и учащихся</th>
+            <th>Результат / продукт</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. Оргмомент, мотивация</td>
+            <td>3 мин</td>
+            <td>Учитель показывает 3 картины (абстракция, пейзаж, портрет), задаёт вопрос: «What do you see? What kind of art is it? Do you like painting?»</td>
+            <td>Активация лексики, постановка проблемы</td>
+          </tr>
+          <tr>
+            <td>2. Разминка</td>
+            <td>5 мин</td>
+            <td>4 вопроса о хобби и увлечениях с опорами из модуля 3 (What do you do in your free time? What hobby would you like to try?)</td>
+            <td>Устная практика, снятие языкового барьера</td>
+          </tr>
+          <tr>
+            <td>3. Лексика</td>
+            <td>7 мин</td>
+            <td>12 карточек со звучкой, сортировка «материалы/действия/жанры», разбор ловушек (canvas ≠ canvass, paint ≠ painting)</td>
+            <td>Сформированный словарь, понимание нюансов</td>
+          </tr>
+          <tr>
+            <td>4. Грамматика</td>
+            <td>7 мин</td>
+            <td>Таблица герундий/инфинитив, 8 предложений с пропусками, разбор типичных ошибок</td>
+            <td>Отработанная грамматическая структура</td>
+          </tr>
+          <tr>
+            <td>5. Чтение</td>
+            <td>8 мин</td>
+            <td>Текст о подростке-художнике (Spotlight 9 style), 5 вопросов на понимание, поиск деталей</td>
+            <td>Навык чтения с извлечением информации</td>
+          </tr>
+          <tr>
+            <td>6. Говорение</td>
+            <td>8 мин</td>
+            <td>Мини‑диалоги в парах «Расскажи о своём хобби / Предложи попробовать новое хобби», опора на фразы из модуля</td>
+            <td>Устная практика, спонтанная речь</td>
+          </tr>
+          <tr>
+            <td>7. Квиз + игра</td>
+            <td>5 мин</td>
+            <td>Командный квиз «Art Challenge» (10 вопросов), «Собери пары» (8 пар: материал + действие)</td>
+            <td>Закрепление в игровой форме, командная работа</td>
+          </tr>
+          <tr>
+            <td>8. Итоги, рефлексия</td>
+            <td>2 мин</td>
+            <td>«Лист настроения», обсуждение результатов</td>
+            <td>Обратная связь, самооценка</td>
+          </tr>
+          <tr>
+            <td>9. Домашнее задание</td>
+            <td>2 мин</td>
+            <td>Эссе «My favourite kind of art» (100–120 слов) + коллаж/рисунок «My hobby in 3 colours»</td>
+            <td>Письменная работа, творческий проект</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="card" style="border-left-color: var(--accent);">
+        <strong>Совет учителю:</strong><br>
+        Для этапа «Чтение» используйте текст в стиле Spotlight: простой, но насыщенный лексикой модуля. Для «Говорения» подготовьте карточки с ролями (подросток, родитель, друг) и ситуациями (обсудить новое хобби, убедить попробовать рисование, рассказать о выставке). Свяжите с форматом ОГЭ: задания на выбор ответа, поиск информации, построение диалога.
+      </div>
+    </div>
+
+    <!-- Вкладка 3: Разминка -->
+    <div id="warmup" class="tab-content">
+      <h2>Разминка: 4 вопроса о хобби</h2>
+      <p>Ответьте на вопросы, используя опоры из модуля 3. Можно работать в парах.</p>
+
+      <div class="card">
+        <strong>Вопрос 1:</strong><br>
+        What do you do in your free time?<br>
+        <em>Опоры:</em> read books, listen to music, play video games, draw, paint, take photos, do sports.
+      </div>
+
+      <div class="card">
+        <strong>Вопрос 2:</strong><br>
+        What hobby would you like to try? Why?<br>
+        <em>Опоры:</em> I’d like to try painting because it’s creative / relaxing / interesting.
+      </div>
+
+      <div class="card">
+        <strong>Вопрос 3:</strong><br>
+        Do you think hobbies are important? Why?<br>
+        <em>Опоры:</em> Yes, because they help you relax / learn new things / meet people.
+      </div>
+
+      <div class="card">
+        <strong>Вопрос 4:</strong><br>
+        What hobbies are popular among teenagers in Russia?<br>
+        <em>Опоры:</em> playing video games, listening to music, doing sports, drawing, blogging.
+      </div>
+
+      <button class="action-btn" onclick="alert('Отлично! Вы активировали лексику и готовы к работе с текстом и грамматикой.')">Я ответил на все вопросы</button>
+    </div>
+
+    <!-- Вкладка 4: Лексика -->
+    <div id="vocab" class="tab-content">
+      <h2>Лексика: 12 карточек со звучкой</h2>
+      <p>Нажмите на кнопку 🔊, чтобы услышать произношение. Затем распределите слова по колонкам: «Материалы», «Действия», «Жанры».</p>
+
+      <div class="sort-area">
+        <div class="sort-box">
+          <h3>Материалы</h3>
+          <div id="materials-box"></div>
+        </div>
+        <div class="sort-box">
+          <h3>Действия</h3>
+          <div id="actions-box"></div>
+        </div>
+        <div class="sort-box">
+          <h3>Жанры</h3>
+          <div id="genres-box"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <strong>Слова для сортировки:</strong><br>
+        <span class="word-tag" draggable="true" ondragstart="drag(event)" data-word="canvas" data-cat="materials">canvas</span>
+        <span class="word-tag" draggable="true" ondragstart="drag(event)" data-word="easel" data-cat="materials">easel</span>
+        <span class="word-tag" draggable="true" ondragstart="drag(event)" data-word="palette" data-cat="materials">palette</span>
+        <span class="word-tag" draggable="true" ondragstart="drag(event)" data-word="brush" data-cat="materials">brush</span>
+        <span class="word-tag" draggable="true" ondragstart="drag(event)" data-word="watercolours" data-cat="materials">watercolours</span>
+        <span class="word-tag" draggable="true" ondragstart="drag(event)" data-word="oil paints" data-cat="materials">oil paints</span>
+        <span class="word-tag" draggable="true" ondragstart="drag(event)" data-word="sketch" data-cat="actions">sketch</span>
+        <span class="word-tag" draggable="true" ondragstart="drag(event)" data-word="paint" data-cat="actions">paint</span>
+        <span class="word-tag" draggable="true" ondragstart="drag(event)" data-word="draw" data-cat="actions">draw</span>
+        <span class="word-tag" draggable="true" ondragstart="drag(event)" data-word="mix colours" data-cat="actions">mix colours</span>
+        <span class="word-tag" draggable="true" ondragstart="drag(event)" data-word="landscape" data-cat="genres">landscape</span>
+        <span class="word-tag" draggable="true" ondragstart="drag(event)" data-word="portrait" data-cat="genres">portrait</span>
+      </div>
+
+      <div class="card" style="border-left-color: var(--accent);">
+        <strong>Ловушки (важно не путать):</strong><br>
+        <em>canvas ≠ canvass</em> (холст ≠ опрос)<br>
+        <em>paint ≠ painting</em> (красить/рисовать ≠ картина)<br>
+        <em>draw ≠ paint</em> (рисовать карандашом/тушью ≠ писать красками)
+      </div>
+
+      <button class="action-btn" onclick="alert('Отлично! Вы распределили слова и запомнили важные нюансы.')">Готово с лексикой</button>
+
+      <script>
+        function drag(ev) {
+          ev.dataTransfer.setData("text", ev.target.dataset.word);
+          ev.dataTransfer.setData("cat", ev.target.dataset.cat);
+        }
+
+        function allowDrop(ev) {
+          ev.preventDefault();
+        }
+
+        function drop(ev) {
+          ev.preventDefault();
+          var data = ev.dataTransfer.getData("text");
+          var cat = ev.dataTransfer.getData("cat");
+          var boxId = "";
+          if (cat === "materials") boxId = "materials-box";
+          else if (cat === "actions") boxId = "actions-box";
+          else if (cat === "genres") boxId = "genres-box";
+          
+          if (boxId) {
+            document.getElementById(boxId).innerHTML += `<span class="word-tag">\${data}</span> `;
+          }
+        }
+
+        document.querySelectorAll('.sort-box').forEach(box => {
+          box.addEventListener('dragover', allowDrop);
+          box.addEventListener('drop', drop);
+        });
+      </script>
+    </div>
+
+    <!-- Вкладка 5: Грамматика -->
+    <div id="grammar" class="tab-content">
+      <h2>Грамматика: герундий и инфинитив</h2>
+      <p>Повторим употребление герундия (-ing) и инфинитива (to + V) после глаголов и выражений. Это важно для описания хобби.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Структура</th>
+            <th>Пример</th>
+            <th>Перевод</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>like + -ing</td>
+            <td>I like painting landscapes.</td>
+            <td>Мне нравится рисовать пейзажи.</td>
+          </tr>
+          <tr>
+            <td>would like + to + V</td>
+            <td>I would like to try watercolours.</td>
+            <td>Я хотел бы попробовать акварель.</td>
+          </tr>
+          <tr>
+            <td>enjoy + -ing</td>
+            <td>She enjoys drawing portraits.</td>
+            <td>Ей нравится рисовать портреты.</td>
+          </tr>
+          <tr>
+            <td>want + to + V</td>
+            <td>He wants to become an artist.</td>
+            <td>Он хочет стать художником.</td>
+          </tr>
+          <tr>
+            <td>stop + -ing</td>
+            <td>Stop mixing the colours!</td>
+            <td>Перестань смешивать краски!</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="card">
+        <strong>8 предложений с пропусками:</strong><br>
+        1. I ______ (like) painting with oil paints.<br>
+        2. She ______ (enjoy) sketching in her free time.<br>
+        3. He ______ (want) to learn how to draw portraits.<br>
+        4. We ______ (would like) to visit an art gallery.<br>
+        5. They ______ (stop) using watercolours and switched to acrylics.<br>
+        6. I ______ (hate) when the paint dries too quickly.<br>
+        7. She ______ (plan) to take an art course next year.<br>
+        8. He ______ (consider) giving up painting because it’s too hard.
+      </div>
+
+      <div class="card" style="border-left-color: var(--accent);">
+        <strong>Типичные ошибки:</strong><br>
+        ❌ I like to paint → ✅ I like painting (в значении «нравится заниматься» чаще -ing)<br>
+        ❌ I want painting → ✅ I want to paint<br>
+        ❌ He enjoys to draw → ✅ He enjoys drawing
+      </div>
+
+      <button class="action-btn" onclick="alert('Отлично! Вы отработали герундий и инфинитив и готовы к чтению.')">Готово с грамматикой</button>
+    </div>
+
+    <!-- Вкладка 6: Чтение -->
+    <div id="reading" class="tab-content">
+      <h2>Чтение: подросток‑художник</h2>
+      <p>Прочитайте текст и ответьте на 5 вопросов. Текст написан в стиле Spotlight 9.</p>
+
+      <div class="card">
+        <strong>My Hobby: Painting</strong><br>
+        My name is Alex, and I’m 15 years old. My favourite hobby is painting. I started drawing when I was 7, but I really got into painting two years ago. I love using watercolours because they’re so light and bright. Sometimes I also try oil paints, but they take too long to dry!<br>
+        I usually paint in my room after school. I have a small easel and a palette with all my favourite colours. My favourite thing to paint is landscapes — I love the way the sky looks at sunset. I’ve even sold a few of my paintings at a local art fair.<br>
+        My parents support my hobby. They bought me a set of brushes for my birthday, and they’re planning to take me to an art museum next month. I’d like to become a professional artist one day, but I also enjoy painting just for fun. It helps me relax and forget about school stress.
+      </div>
+
+      <div class="card">
+        <strong>Вопросы на понимание:</strong><br>
+        1. How old is Alex?<br>
+        2. What kind of paints does he like most?<br>
+        3. Where does he usually paint?<br>
+        4. What is his favourite thing to paint?<br>
+        5. Why does he enjoy painting?
+      </div>
+
+      <button class="action-btn" onclick="alert('Отлично! Вы поняли текст и готовы к устной практике.')">Готово с чтением</button>
+    </div>
+
+    <!-- Вкладка 7: Говорение -->
+    <div id="speaking" class="tab-content">
+      <h2>Говорение: мини‑диалоги о хобби</h2>
+      <p>Работайте в парах. Используйте фразы из модуля 3 и лексику урока. Разыграйте 2 диалога.</p>
+
+      <div class="card">
+        <strong>Диалог 1: «Расскажи о своём хобби»</strong><br>
+        A: What do you do in your free time?<br>
+        B: I like painting. I’ve been doing it for two years.<br>
+        A: What kind of painting do you like?<br>
+        B: I enjoy watercolours and landscapes. What about you?<br>
+        A: I’d like to try drawing, but I’m not very good at it.<br>
+        B: You should take a class! It’s fun and not too hard.
+      </div>
+
+      <div class="card">
+        <strong>Диалог 2: «Предложи попробовать новое хобби»</strong><br>
+        A: Do you want to do something together this weekend?<br>
+        B: Sure! What do you have in mind?<br>
+        A: I was thinking we could try painting. I have some watercolours and brushes.<br>
+        B: I’ve never painted before. I’m not sure…<br>
+        A: Don’t worry! It’s easy and relaxing. We can paint a simple landscape.<br>
+        B: Okay, I’ll give it a try. It sounds interesting!
+      </div>
+
+      <div class="card" style="border-left-color: var(--accent);">
+        <strong>Полезные фразы:</strong><br>
+        I like / enjoy / love + -ing<br>
+        I’d like to try…<br>
+        You should give it a try!<br>
+        It’s fun / relaxing / interesting.<br>
+        I’ve been doing it for…
+      </div>
+
+      <button class="action-btn" onclick="alert('Отлично! Вы потренировались в устной речи и готовы к квизу.')">Готово с говорением</button>
+    </div>
+
+    <!-- Вкладка 8: Квиз + игра -->
+    <div id="quiz" class="tab-content">
+      <h2>Квиз «Art Challenge» и игра «Собери пары»</h2>
+      <p>Проверьте свои знания в командном квизе и игре на сопоставление.</p>
+
+      <div class="card">
+        <strong>Квиз (10 вопросов):</strong><br>
+        1. What do you call a person who paints pictures? (artist)<br>
+        2. What material do you use to paint with water? (watercolours)<br>
+        3. What do you put on to hold your canvas? (easel)<br>
+        4. What do you use to mix colours? (palette)<br>
+        5. What’s the word for a quick drawing? (sketch)<br>
+        6. Which structure do we use after «like»? (-ing)<br>
+        7. Which structure do we use after «would like»? (to + V)<br>
+        8. What’s the opposite of «bright colours»? (dark colours)<br>
+        9. What’s another word for «a great painting»? (masterpiece)<br>
+        10. What do you call a picture of a person? (portrait)
+      </div>
+
+      <div class="card">
+        <strong>Игра «Собери пары» (8 пар):</strong><br>
+        1. canvas — a piece of cloth for painting<br>
+        2. brush — a tool for painting<br>
+        3. palette — a board for mixing colours<br>
+        4. sketch — a quick drawing<br>
+        5. landscape — a painting of nature<br>
+        6. portrait — a painting of a person<br>
+        7. watercolours — transparent paints<br>
+        8. oil paints — thick, slow‑drying paints
+      </div>
+
+      <button class="action-btn" onclick="alert('Отлично! Вы прошли квиз и игру. Теперь вы готовы к итоговому обсуждению.')">Готово с квизом</button>
+    </div>
+
+    <!-- Вкладка 9: Итоги -->
+    <div id="results" class="tab-content">
+      <h2>Итоги урока и рефлексия</h2>
+      <p>Подведём итоги и оценим свою работу.</p>
+
+      <div class="card">
+        <strong>Что мы повторили и закрепили:</strong><br>
+        ✅ Лексика по теме «Живопись, материалы, жанры»<br>
+        ✅ Герундий и инфинитив после глаголов и выражений<br>
+        ✅ Чтение с извлечением информации<br>
+        ✅ Устная практика в диалогах<br>
+        ✅ Игровые задания для закрепления
+      </div>
+
+      <div class="card" style="border-left-color: var(--accent);">
+        <strong>Рефлексия «Лист настроения»:</strong><br>
+        🟢 Зелёный кружок: всё понятно, я могу говорить о хобби на английском.<br>
+        🟡 Жёлтый кружок: есть вопросы, нужно повторить лексику и грамматику.<br>
+        🔴 Красный кружок: нужна помощь, особенно с герундием и инфинитивом.
+      </div>
+
+      <div class="card">
+        <strong>Домашнее задание:</strong><br>
+        1. Напишите эссе «My favourite kind of art» (100–120 слов). Расскажите, какой вид искусства вам нравится, почему, пробовали ли вы заниматься этим, что хотели бы попробовать.<br>
+        2. Создайте коллаж или рисунок «My hobby in 3 colours» и подпишите на английском: «I like…», «I enjoy…», «I’d like to try…».
+      </div>
+
+      <button class="action-btn" onclick="alert('Урок завершён! Вы отлично поработали. Не забудьте выполнить домашнее задание.')">Урок завершён</button>
+    </div>
+
+    <div class="teacher-footer">
+      Учитель иностранного языка (английский): Марина Сергеевна К.<br>
+      ГБОУ ХО «Подо‑Калиновская школа Алешкинского района»
+    </div>
+
+    <script>
+      function openTab(evt, tabName) {
+        var i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) {
+          tabcontent[i].classList.remove("active");
+        }
+        tablinks = document.getElementsByClassName("tab-btn");
+        for (i = 0; i < tablinks.length; i++) {
+          tablinks[i].classList.remove("active");
+        }
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+      }
+    </script>
+  </div>
+</body>
+</html>
