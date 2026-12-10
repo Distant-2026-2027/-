@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Роль спорта в современной жизни | Spotlight 11 (9 вкладок)</title>
+  <style>
+    :root {
+      --primary: #2c3e50;
+      --accent: #e74c3c;
+      --bg: #ecf0f1;
+      --card-bg: #ffffff;
+      --text: #333;
+      --border: #bdc3c7;
+      --success: #2ecc71;
+      --warning: #f39c12;
+      --blue: #3498db;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 20px;
+      background: linear-gradient(to right, var(--primary), #34495e);
+      color: white;
+      border-radius: 8px;
+    }
+
+    header h1 { margin: 0 0 10px 0; font-size: 28px; text-transform: uppercase; letter-spacing: 1px; }
+    header p { margin: 0; font-size: 16px; opacity: 0.9; }
+
+    .tabs-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+      padding-bottom: 5px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .tab-btn {
+      padding: 12px 18px;
+      border: none;
+      background-color: #eee;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: #555;
+      border-radius: 4px;
+      white-space: nowrap;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+    }
+
+    .tab-btn:hover { background-color: #ddd; }
+    .tab-btn.active {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.4s;
+      min-height: 400px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: #fafafa;
+    }
+
+    .tab-content.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 { color: var(--primary); border-bottom: 2px solid #eee; padding-bottom: 5px; display: inline-block; margin-top: 0; }
+    h3 { color: var(--primary); margin-top: 20px; }
+
+    .card {
+      background: white;
+      border-left: 5px solid var(--primary);
+      padding: 15px;
+      margin: 15px 0;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+    th, td { border: 1px solid #ddd; padding: 10px; text-align: left; vertical-align: top; }
+    th { background-color: #f8f9fa; color: var(--primary); }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      text-align: left;
+      cursor: pointer;
+      background: #fff;
+      font-size: 16px;
+      transition: all 0.2s;
+    }
+
+    .quiz-option:active { background-color: #eee; }
+    .quiz-option.correct { border-color: var(--success); background-color: #e8f8f5; color: var(--success); }
+    .quiz-option.wrong { border-color: var(--accent); background-color: #fdf2f2; color: var(--accent); }
+
+    button.action-btn {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+      margin-top: 15px;
+    }
+    button.action-btn:hover { background-color: #34495e; }
+
+    .sound-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      margin-right: 8px;
+      color: var(--primary);
+    }
+
+    .translation-box {
+      margin-top: 10px;
+      padding: 10px;
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      display: none;
+      font-style: italic;
+      color: #856404;
+    }
+
+    .teacher-footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 2px solid #ccc;
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+      font-weight: bold;
+    }
+
+    .speaking-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 600px) {
+      .speaking-card { grid-template-columns: 1fr; }
+      .tabs-container { justify-content: center; }
+      .tab-btn { padding: 10px 15px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Роль спорта в современной жизни</h1>
+      <p>Английский язык, 11 класс | Spotlight 11, Module 4</p>
+    </header>
+
+    <div class="tabs-container" id="tabsMenu">
+      <button class="tab-btn active" onclick="openTab(event, 'goals')">Цели и задачи</button>
+      <button class="tab-btn" onclick="openTab(event, 'warmup')">Warm‑up</button>
+      <button class="tab-btn" onclick="openTab(event, 'vocab')">Лексика</button>
+      <button class="tab-btn" onclick="openTab(event, 'grammar')">Грамматика</button>
+      <button class="tab-btn" onclick="openTab(event, 'reading')">Чтение</button>
+      <button class="tab-btn" onclick="openTab(event, 'listening')">Listening</button>
+      <button class="tab-btn" onclick="openTab(event, 'speaking')">Speaking</button>
+      <button class="tab-btn" onclick="openTab(event, 'writing')">Writing</button>
+      <button class="tab-btn" onclick="openTab(event, 'exam')">Exam Practice</button>
+    </div>
+
+    <!-- Вкладка 1: Цели и задачи -->
+    <div id="goals" class="tab-content active">
+      <h2>Цели и задачи урока</h2>
+      <p><strong>Цель:</strong> Систематизировать и обобщить знания по теме «Спорт», развить навыки устной и письменной речи, чтения и аудирования в рамках подготовки к ЕГЭ.</p>
+
+      <div class="card">
+        <strong>Задачи:</strong><br>
+        1. <em>Лексические:</em> закрепить лексику по темам: виды спорта, экстремальный спорт, Олимпийские игры, спортивные достижения.<br>
+        2. <em>Грамматические:</em> отработать употребление условных предложений (Conditionals 0, 1, 2, 3) и сослагательного наклонения (I wish, If only).<br>
+        3. <em>Социокультурные:</em> сравнить отношение к спорту в России и англоязычных странах.<br>
+        4. <em>Метапредметные:</em> формирование навыков аргументации, критического мышления, работы с информацией.
+      </div>
+
+      <div class="card">
+        <strong>Планируемые результаты (ФГОС и ФРП):</strong><br>
+        <em>Личностные:</em> формирование ценности здорового образа жизни.<br>
+        <em>Метапредметные:</em> умение анализировать информацию, сравнивать, делать выводы.<br>
+        <em>Предметные:</em> владение лексикой темы, умение строить монологическое высказывание (14–15 фраз), написание эссе (200–250 слов).
+      </div>
+
+      <div class="teacher-footer">
+        Учитель иностранного языка (английский): Марина Сергеевна К.<br>
+        ГБОУ ХО "Подо-Калиновская школа Алешкинского района"
+      </div>
+    </div>
+
+    <!-- Вкладка 2: Warm-up -->
+    <div id="warmup" class="tab-content">
+      <h2>Warm‑up: Let's Get Started!</h2>
+      <p>Выберите одно из заданий, чтобы быстро активировать лексику и настроиться на тему.</p>
+
+      <div class="card">
+        <h3>Задание 1: Ассоциации</h3>
+        <p>Напишите 3 слова, которые приходят на ум при слове «SPORT». Затем составьте с каждым словом по одному предложению (можно на русском, главное — подобрать английское слово).</p>
+        <textarea rows="4" style="width:100%; padding:10px; border:1px solid #ccc;"></textarea>
+      </div>
+
+      <div class="card">
+        <h3>Задание 2: True or False (в парах)</h3>
+        <ul>
+          <li>The Olympic Games are held every two years. (F)</li>
+          <li>Chess is an Olympic sport. (F)</li>
+          <li>Extreme sports are popular among teenagers. (T)</li>
+          <li>You do athletics, you play football, you go swimming. (T)</li>
+        </ul>
+        <p>Обсудите в парах, почему утверждения верные или ложные. Используйте конструкции: <em>I think..., In my opinion..., Actually...</em></p>
+      </div>
+
+      <div class="card" style="border-left-color: var(--blue);">
+        <h3>Задание 3: Quick Poll</h3>
+        <p>Какой вид спорта вам ближе? Выберите один вариант:</p>
+        <button class="action-btn" style="background:var(--blue); margin:5px;">Team sports (football, basketball)</button>
+        <button class="action-btn" style="background:var(--warning); margin:5px;">Individual sports (tennis, athletics)</button>
+        <button class="action-btn" style="background:var(--accent); margin:5px;">Extreme sports (skateboarding, surfing)</button>
+        <button class="action-btn" style="background:var(--success); margin:5px;">I don't do sports, but I watch them</button>
+      </div>
+    </div>
+
+    <!-- Вкладка 3: Лексика -->
+    <div id="vocab" class="tab-content">
+      <h2>Лексика: виды спорта и спорт в целом</h2>
+      <p>Нажмите на кнопку 🔊, чтобы услышать произношение. Затем нажмите 👅, чтобы увидеть перевод.</p>
+
+      <div class="card">
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <div style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">
+            <button class="sound-btn" onclick="speak('athletics')">🔊</button>
+            athletics<br>
+            <button class="sound-btn" onclick="toggleTranslation(this)">👅</button>
+            <div class="translation-box">легкая атлетика</div>
+          </div>
+          <div style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">
+            <button class="sound-btn" onclick="speak('gymnastics')">🔊</button>
+            gymnastics<br>
+            <button class="sound-btn" onclick="toggleTranslation(this)">👅</button>
+            <div class="translation-box">гимнастика</div>
+          </div>
+          <div style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">
+            <button class="sound-btn" onclick="speak('rowing')">🔊</button>
+            rowing<br>
+            <button class="sound-btn" onclick="toggleTranslation(this)">👅</button>
+            <div class="translation-box">гребля</div>
+          </div>
+          <div style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">
+            <button class="sound-btn" onclick="speak('fencing')">🔊</button>
+            fencing<br>
+            <button class="sound-btn" onclick="toggleTranslation(this)">👅</button>
+            <div class="translation-box">фехтование</div>
+          </div>
+          <div style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">
+            <button class="sound-btn" onclick="speak('extreme sports')">🔊</button>
+            extreme sports<br>
+            <button class="sound-btn" onclick="toggleTranslation(this)">👅</button>
+            <div class="translation-box">экстремальные виды спорта</div>
+          </div>
+          <div style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">
+            <button class="sound-btn" onclick="speak('to break a record')">🔊</button>
+            to break a record<br>
+            <button class="sound-btn" onclick="toggleTranslation(this)">👅</button>
+            <div class="translation-box">побить рекорд</div>
+          </div>
+          <div style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">
+            <button class="sound-btn" onclick="speak('to win a medal')">🔊</button>
+            to win a medal<br>
+            <button class="sound-btn" onclick="toggleTranslation(this)">👅</button>
+            <div class="translation-box">выиграть медаль</div>
+          </div>
+          <div style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">
+            <button class="sound-btn" onclick="speak('to host the Olympics')">🔊</button>
+            to host the Olympics<br>
+            <button class="sound-btn" onclick="toggleTranslation(this)">👅</button>
+            <div class="translation-box">принимать Олимпиаду</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="border-left-color: var(--warning);">
+        <strong>Ловушки (важно не путать):</strong><br>
+        <em>play / go / do</em> с видами спорта (play football, go swimming, do gymnastics)<br>
+        <em>spectator / viewer</em> (зритель на стадионе / зритель у экрана)<br>
+        <em>team / crew / squad</em> (команда в футболе / экипаж в гребле / состав сборной)
+      </div>
+    </div>
+
+    <!-- Вкладка 4: Грамматика -->
+    <div id="grammar" class="tab-content">
+      <h2>Грамматика: Conditionals и I wish</h2>
+      <p>В контексте спорта эти структуры помогают говорить о гипотетических ситуациях, сожалениях и мечтах.</p>
+
+      <div class="card">
+        <h3>Conditionals (Условные предложения)</h3>
+        <p><strong>Type 0 (Законы, факты):</strong> If you train every day, you get stronger.<br>
+        <strong>Type 1 (Реальное будущее):</strong> If the team wins this match, they will qualify for the finals.<br>
+        <strong>Type 2 (Нереальное настоящее/будущее):</strong> If I were an Olympic athlete, I would train with the best coach in the world.<br>
+        <strong>Type 3 (Нереальное прошлое):</strong> If she hadn't injured her knee, she would have competed in the Olympics.</p>
+      </div>
+
+      <div class="card" style="border-left-color: var(--warning);">
+        <h3>I wish / If only (Сожаления)</h3>
+        <p><strong>I wish I were...</strong> (настоящее): I wish I were as fast as Usain Bolt.<br>
+        <strong>I wish I had...</strong> (прошлое): I wish I had watched the final match live.<br>
+        <strong>I wish you would...</strong> (раздражение/просьба): I wish you would stop talking during the game.</p>
+      </div>
+
+      <div class="card">
+        <h3>Практика: заполните пропуски</h3>
+        <ol>
+          <li>If the weather ______ (be) good, we will have a football match outside.</li>
+          <li>If I ______ (be) you, I would join the school basketball team.</li>
+          <li>I wish I ______ (can) run a marathon, but I'm not in good shape.</li>
+          <li>If they ______ (not lose) the last game, they would be in the championship now.</li>
+        </ol>
+        <button class="action-btn" onclick="checkGrammar()">Проверить ответы</button>
+        <p id="grammar-result" style="margin-top: 15px; font-weight: bold;"></p>
+      </div>
+    </div>
+
+    <!-- Вкладка 5: Чтение -->
+    <div id="reading" class="tab-content">
+      <h2>Чтение: История Олимпийских игр</h2>
+      <p>Прочитайте текст и ответьте на вопросы (True/False/Not stated).</p>
+
+      <div class="card">
+        <h3>The Olympic Games: A Brief History</h3>
+        <p>The modern Olympic Games began in 1896 in Athens, Greece. The idea was to bring athletes from all over the world together to compete in a spirit of friendship and fair play. Since then, the Olympics have been held every four years, with the exception of the years during the two World Wars.</p>
+        <p>The five interlocking rings of the Olympic flag represent the five continents: Africa, America, Asia, Europe, and Oceania. The colors of the rings (blue, yellow, black, green, and red) were chosen because at least one of them appears on the flag of every nation in the world.</p>
+        <p>Hosting the Olympics is a great honor for any city, but it also comes with huge financial and logistical challenges. The cost of building new stadiums and infrastructure can be enormous. However, the long-term benefits for tourism and international prestige are often seen as worth the investment.</p>
+      </div>
+
+      <div class="card" style="border-left-color: var(--accent);">
+        <h3>Вопросы:</h3>
+        <ol>
+          <li>The first modern Olympics were held in 1896. (True / False / Not stated)</li>
+          <li>The Olympic Games have never been canceled. (True / False / Not stated)</li>
+          <li>The colors of the rings were chosen randomly. (True / False / Not stated)</li>
+          <li>Hosting the Olympics is always profitable for the host city. (True / False / Not stated)</li>
+        </ol>
+        <button class="action-btn" onclick="checkReading()">Проверить ответы</button>
+        <p id="reading-result" style="margin-top: 15px; font-weight: bold;"></p>
+      </div>
+    </div>
+
+    <!-- Вкладка 6: Listening -->
+    <div id="listening" class="tab-content">
+      <h2>Listening: Match the Speakers</h2>
+      <p>Представьте, что вы слушаете интервью с 4 людьми о спорте. Соотнесите говорящего (1–4) с утверждением (A–D). Это задание в формате ЕГЭ.</p>
+
+      <div class="card">
+        <h3>Утверждения:</h3>
+        <ol>
+          <li>Speaker 1: "I love the adrenaline rush. I can't imagine doing a regular sport."</li>
+          <li>Speaker 2: "I prefer watching sports with my friends. It's a great way to spend time together."</li>
+          <li>Speaker 3: "I train every day to be the best. My goal is the Olympics."</li>
+          <li>Speaker 4: "Sports help me clear my mind and stay healthy. I do yoga and jogging."</li>
+        </ol>
+      </div>
+
+      <div class="card" style="border-left-color: var(--blue);">
+        <h3>Варианты ответов (A–D):</h3>
+        <ul>
+          <li><strong>A.</strong> This person is a professional athlete aiming for the Olympics.</li>
+          <li><strong>B.</strong> This person enjoys extreme sports for the thrill.</li>
+          <li><strong>C.</strong> This person sees sports as a way to relax and maintain health.</li>
+          <li><strong>D.</strong> This person is a sports fan who enjoys watching games with friends.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Ваши ответы:</h3>
+        <p>1 — ___ | 2 — ___ | 3 — ___ | 4 — ___</p>
+        <button class="action-btn" onclick="alert('Правильные ответы: 1-B, 2-D, 3-A, 4-C. Если у вас так — отлично! 🎉')">Проверить ответы</button>
+      </div>
+    </div>
+
+    <!-- Вкладка 7: Speaking -->
+    <div id="speaking" class="tab-content">
+      <h2>Speaking: Let's Talk About Sports</h2>
+      <p>Выберите одну из ситуаций и подготовьте 1–2 минуты монолога или диалога с партнером. Используйте лексику и грамматику из предыдущих вкладок.</p>
+
+      <div class="card">
+        <h3>Ситуация 1: Дебаты</h3>
+        <p><strong>Тема:</strong> "Extreme sports should be banned because they are too dangerous."</p>
+        <div class="speaking-card">
+          <div style="background:#e8f8f5; padding:10px;">
+            <strong>Аргументы ЗА запрет:</strong><br>
+            • High risk of injury or death.<br>
+            • Waste of money on rescue operations.<br>
+            • Bad influence on teenagers.
+          </div>
+          <div style="background:#fdf2f2; padding:10px;">
+            <strong>Аргументы ПРОТИВ запрета:</strong><br>
+            • Freedom of choice and personal challenge.<br>
+            • Adrenaline helps to overcome fears.<br>
+            • Strict safety rules minimize risks.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Ситуация 2: Интервью</h3>
+        <p><strong>Роль A (Журналист):</strong> Задайте 3 вопроса о любимом виде спорта.<br>
+        <strong>Роль B (Спортсмен):</strong> Расскажите о своем виде спорта, почему вы его выбрали, и что самое сложное.</p>
+        <p>Используйте вопросы: <em>Why do you like it? How long have you been doing it? What skills does it require?</em></p>
+      </div>
+
+      <div class="card" style="border-left-color: var(--success);">
+        <h3>Ситуация 3: Описание фото</h3>
+        <p>Опишите картинку (воображаемую): <em>Who is in the picture? What are they doing? How do they feel? What equipment do they use?</em></p>
+        <p>Пример начала: <em>In the picture, I can see a group of teenagers playing volleyball on the beach. They look very happy and energetic...</em></p>
+      </div>
+    </div>
+
+    <!-- Вкладка 8: Writing -->
+    <div id="writing" class="tab-content">
+      <h2>Writing: Essay Structure (ЕГЭ Format)</h2>
+      <p>Напишите эссе на тему: <strong>"The role of sports in the life of a modern teenager"</strong> (200–250 слов).</p>
+
+      <div class="card">
+        <h3>План эссе (5 абзацев):</h3>
+        <ol>
+          <li><strong>Introduction:</strong> Перефразируйте тему, выскажите свое мнение (тезис).</li>
+          <li><strong>Pros (2 абзаца):</strong> Приведите 2 аргумента «за» с примерами.</li>
+          <li><strong>Cons (1 абзац):</strong> Приведите 1 аргумент «против» или возможную проблему.</li>
+          <li><strong>Conclusion:</strong> Подведите итог, подтвердите свое мнение.</li>
+        </ol>
+      </div>
+
+      <div class="card" style="border-left-color: var(--blue);">
+        <h3>Полезные клише:</h3>
+        <p><strong>Для вступления:</strong> <em>Nowadays, many people believe that... / It is often argued that...</em><br>
+        <strong>Для аргументов:</strong> <em>Firstly, ... / Moreover, ... / For example, ...</em><br>
+        <strong>Для противопоставления:</strong> <em>However, some people think that... / On the other hand, ...</em><br>
+        <strong>Для заключения:</strong> <em>In conclusion, I would like to say that... / All in all, ...</em></p>
+      </div>
+
+      <div class="card" style="border-left-color: var(--success);">
+        <h3>Требования к эссе (ЕГЭ):</h3>
+        <ul>
+          <li>Объем: 200–250 слов (допустимо ±10%).</li>
+          <li>Логика и связность (используйте слова-связки).</li>
+          <li>Лексика уровня B2–C1 (избегайте простых слов вроде "good", "bad", "very").</li>
+          <li>Грамматика: минимум ошибок в временах и конструкциях.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Вкладка 9: Exam Practice -->
+    <div id="exam" class="tab-content">
+      <h2>Exam Practice: ЕГЭ Style Tasks</h2>
+      <p>Выполните задания, которые часто встречаются в ЕГЭ по английскому языку.</p>
+
+      <div class="card">
+        <h3>Задание 1: Словообразование</h3>
+        <p>Преобразуйте слово в скобках, чтобы оно грамматически и лексически подходило к тексту.</p>
+        <p>"Sport is an important part of a teenager's life. It helps to develop ______ (STRONG) and discipline. Being part of a team teaches ______ (COOPERATE) and communication skills. However, some sports can be ______ (DANGER), so safety is crucial."</p>
+        <button class="action-btn" onclick="alert('Ответы: strength, cooperation, dangerous')">Проверить ответы</button>
+      </div>
+
+      <div class="card">
+        <h3>Задание 2: Грамматика (Open Clause)</h3>
+        <p>Раскройте скобки, поставив глагол в нужную форму.</p>
+        <p>"If I ______ (be) a famous athlete, I ______ (donate) money to build sports schools in my hometown."</p>
+        <button class="action-btn" onclick="alert('Ответ: If I were a famous athlete, I would donate money...')">Проверить ответы</button>
+      </div>
+
+      <div class="card" style="border-left-color: var(--warning);">
+        <h3>Задание 3: Лексика (Collocations)</h3>
+        <p>Выберите правильное слово, чтобы получилась устойчивая фраза.</p>
+        <ul>
+          <li>______ a record (break / make / do)</li>
+          <li>______ a medal (win / get / take)</li>
+          <li>______ a team (join / enter / go to)</li>
+        </ul>
+        <button class="action-btn" onclick="alert('Ответы: break a record, win a medal, join a team')">Проверить ответы</button>
+      </div>
+    </div>
+
+    <script>
+      // Функция переключения вкладок
+      function openTab(evt, tabName) {
+        var i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) {
+          tabcontent[i].style.display = "none";
+          tabcontent[i].classList.remove("active");
+        }
+        tablinks = document.getElementsByClassName("tab-btn");
+        for (i = 0; i < tablinks.length; i++) {
+          tablinks[i].className = tablinks[i].className.replace(" active", "");
+        }
+        document.getElementById(tabName).style.display = "block";
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.className += " active";
+      }
+
+      // Функция озвучки текста
+      function speak(text) {
+        const msg = new SpeechSynthesisUtterance();
+        msg.text = text;
+        msg.lang = 'en-US';
+        msg.rate = 1;
+        window.speechSynthesis.speak(msg);
+      }
+
+      // Функция показа/скрытия перевода
+      function toggleTranslation(btn) {
+        const translationBox = btn.nextElementSibling;
+        if (translationBox.style.display === 'block') {
+          translationBox.style.display = 'none';
+        } else {
+          translationBox.style.display = 'block';
+        }
+      }
+
+      // Функция проверки грамматики
+      function checkGrammar() {
+        document.getElementById('grammar-result').innerText = "✅ Правильные ответы: 1. is, 2. were, 3. could, 4. hadn't lost. Отлично, если у вас так!";
+      }
+
+      // Функция проверки чтения
+      function checkReading() {
+        document.getElementById('reading-result').innerText = "✅ Правильные ответы: 1. True, 2. False, 3. False, 4. False. Отлично, если у вас так!";
+      }
+
+      // Функция проверки квиза
+      function checkQuiz(btn, isCorrect) {
+        if (isCorrect) {
+          btn.classList.add('correct');
+          btn.textContent += " ✅";
+        } else {
+          btn.classList.add('wrong');
+          btn.textContent += " ❌";
+        }
+        const parent = btn.parentElement;
+        const options = parent.querySelectorAll('.quiz-option');
+        options.forEach(opt => {
+          if (opt !== btn) opt.disabled = true;
+        });
+      }
+    </script>
+  </div>
+</body>
+</html>
