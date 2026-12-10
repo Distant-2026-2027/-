@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Английский язык, 2 класс — Популярная еда в России</title>
+  <style>
+    :root {
+      --primary: #d32f2f;
+      --accent: #fbc02d;
+      --bg-light: #fff3cd;
+      --bg-panel: #ffffff;
+      --text: #2c3e50;
+      --border: #ccc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, var(--bg-light) 0%, #e3f2fd 100%);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 12px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    header {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+    header h1 { font-size: 24px; margin-bottom: 6px; }
+    .meta { font-size: 13px; background: rgba(255,255,255,0.2); padding: 6px 12px; border-radius: 20px; display: inline-block; }
+    .badge { display: inline-block; background: #fff; color: var(--primary); font-weight: 700; border-radius: 20px; padding: 4px 12px; font-size: 12px; margin-top: 8px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; overflow-x: auto; padding-bottom: 8px; }
+    .tab {
+      border: none;
+      background: #e0e0e0;
+      color: #333;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .tab.on { background: var(--primary); color: #fff; }
+    .panel { display: none; background: var(--bg-panel); border-radius: 14px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .panel.on { display: block; animation: fadeIn 0.3s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    .panel h2 { color: var(--primary); font-size: 22px; margin-bottom: 12px; border-bottom: 2px solid var(--accent); padding-bottom: 8px; }
+    .panel h3 { color: var(--text); font-size: 18px; margin: 14px 0 8px; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }
+    th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
+    th { background: #f5f5f5; color: #333; }
+    .card {
+      background: #fff8e1;
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 8px 0;
+      cursor: pointer;
+      font-size: 16px;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .card:active { transform: scale(0.98); }
+    .word { font-weight: 700; color: var(--primary); font-size: 19px; }
+    .snd {
+      background: var(--accent);
+      border: none;
+      border-radius: 8px;
+      padding: 5px 12px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-left: 8px;
+      font-weight: 700;
+    }
+    .tr { display: none; color: var(--primary); margin-top: 6px; font-size: 14px; }
+    .hint {
+      background: #e3f2fd;
+      border-left: 5px solid #1976d2;
+      padding: 12px;
+      border-radius: 0 8px 8px 0;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    .dline {
+      background: #f5f5f5;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      padding: 10px;
+      margin: 6px 0;
+      cursor: pointer;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .emo { font-size: 24px; }
+    .quiz { margin: 10px 0; }
+    .qbtn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 2px solid #ccc;
+      border-radius: 9px;
+      padding: 10px;
+      margin: 6px 0;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.2s;
+    }
+    .qbtn:active { transform: scale(0.98); }
+    .qbtn.ok { background: #e8f5e9; border-color: #4caf50; }
+    .qbtn.bad { background: #ffebee; border-color: #f44336; }
+    .tile {
+      display: inline-block;
+      background: #fff3e0;
+      border: 2px solid #ff9800;
+      border-radius: 9px;
+      padding: 10px 14px;
+      margin: 4px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 700;
+      min-width: 90px;
+      text-align: center;
+      color: var(--primary);
+    }
+    .tile.sel { background: var(--accent); border-color: #f57f17; }
+    .tile.done { background: #e8f5e9; border-color: #4caf50; cursor: default; opacity: 0.8; }
+    .gap {
+      width: 140px;
+      border: 1px solid #999;
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-size: 15px;
+      margin: 4px;
+    }
+    .check {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    .msg { color: #2e7d32; font-weight: 700; margin-top: 10px; font-size: 16px; }
+    ul { margin: 8px 0 8px 24px; }
+    li { margin: 5px 0; }
+    .small { font-size: 13px; color: #555; }
+    .fact {
+      background: #fff3e0;
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 15px;
+      color: var(--primary);
+    }
+    .quote {
+      background: #f5f5f5;
+      border-radius: 10px;
+      padding: 12px;
+      margin: 12px 0;
+      font-size: 16px;
+      font-style: italic;
+      color: #333;
+    }
+    .plan {
+      background: #fce4ec;
+      border: 2px solid #ec407a;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 12px 0;
+    }
+    .teacher-foot {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 3px double var(--primary);
+      text-align: center;
+      font-size: 14px;
+      color: #333;
+      font-weight: 700;
+    }
+    .big { font-size: 26px; font-weight: 700; color: var(--primary); }
+    @media (max-width: 600px) {
+      .tabs { justify-content: space-between; }
+      .tab { flex: 1 1 auto; text-align: center; padding: 8px 10px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>🍽️ Английский язык • 2 класс</h1>
+      <div style="font-size:20px;font-weight:600">Популярная еда в России</div>
+      <div class="meta">Spotlight 2 • Module 2 • Spotlight on Russia • ФГОС НОО и ФРП</div>
+      <div>
+        <span class="badge">⏱ 40 минут</span>
+        <span class="badge">🍞 урок-кафе</span>
+        <span class="badge">🧸 игры и квиз</span>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab on" data-p="p1">Цели и задачи</button>
+      <button class="tab" data-p="p2">Ход урока</button>
+      <button class="tab" data-p="p3">Разминка</button>
+      <button class="tab" data-p="p4">Лексика</button>
+      <button class="tab" data-p="p5">Факты</button>
+      <button class="tab" data-p="p6">Говорим</button>
+      <button class="tab" data-p="p7">Проект</button>
+      <button class="tab" data-p="p8">Квиз</button>
+      <button class="tab" data-p="p9">Итоги</button>
+    </div>
+
+    <div class="panel on" id="p1">
+      <h2>Цели и задачи урока</h2>
+      <h3>Цель</h3>
+      <p>Познакомиться с популярной едой в России и научиться говорить о любимой еде на английском языке, используя конструкции I like… / Do you like…? и слова по теме «Еда».</p>
+      <h3>Задачи</h3>
+      <ul>
+        <li><b>Обучающие:</b> ввести и отработать лексику: <i>borsch, blini, pelmeni, pirozhki, kasha, bread, milk, tea, honey, jam</i>; закрепить структуры <i>I like… / I don’t like… / Do you like…? / Yes, I do. / No, I don’t.</i></li>
+        <li><b>Развивающие:</b> развивать навыки аудирования (звучание слов), говорения по опорам, чтения с опорой на картинки; тренировать память и внимание через игры.</li>
+        <li><b>Воспитательные:</b> воспитывать интерес к родной культуре и традициям питания, уважение к культуре других народов.</li>
+      </ul>
+      <h3>Планируемые результаты</h3>
+      <table>
+        <tr><th>Предметные</th><th>Метапредметные</th><th>Личностные</th></tr>
+        <tr>
+          <td>Называет популярные блюда России на английском; строит фразы I like… / Do you like…?; отвечает Yes, I do / No, I don’t.</td>
+          <td>Сравнивает русскую и английскую еду; работает с картинками-опорами; играет по правилам</td>
+          <td>Проявляет интерес к культуре своей страны; уважительно относится к традициям</td>
+        </tr>
+      </table>
+      <p class="small"><b>Оборудование:</b> компьютер/телефон с браузером, проектор (по возможности), учебник Spotlight 2 (Spotlight on Russia), картинки блюд, цветные карандаши для меню.</p>
+      <div class="quote">«Хлеб — всему голова» — русская пословица.</div>
+      <div class="teacher-foot">Учитель иностранного языка (английский) Марина Сергеевна К.<br>ГБОУ ХО «Подо-Калиновская школа Алешкинского района»</div>
+    </div>
+
+    <div class="panel" id="p2">
+      <h2>Ход урока</h2>
+      <table>
+        <tr><th>Этап</th><th>Время</th><th>Деятельность учителя</th><th>Деятельность учеников</th></tr>
+        <tr>
+          <td>Организационный момент</td>
+          <td>1 мин</td>
+          <td>Приветствует, объявляет «посещение русского кафе»</td>
+          <td>Приветствуют учителя</td>
+        </tr>
+        <tr>
+          <td>Фонетическая зарядка</td>
+          <td>2 мин</td>
+          <td>Отрабатывает звуки [b], [p], [m], [t] на новых словах</td>
+          <td>Повторяют слова хором</td>
+        </tr>
+        <tr>
+          <td>Речевая разминка</td>
+          <td>4 мин</td>
+          <td>Спрашивает, что дети любят есть на завтрак/обед</td>
+          <td>Отвечают с опорами</td>
+        </tr>
+        <tr>
+          <td>Лексика: карточки</td>
+          <td>8 мин</td>
+          <td>Вводит слова со звучкой</td>
+          <td>Слушают, повторяют, играют</td>
+        </tr>
+        <tr>
+          <td>Интересные факты</td>
+          <td>6 мин</td>
+          <td>Открывает факты о русской еде</td>
+          <td>Читают, удивляются, обсуждают</td>
+        </tr>
+        <tr>
+          <td>Говорение: I like… / Do you like…?</td>
+          <td>8 мин</td>
+          <td>Разбирает структуры, ведёт мини-диалоги</td>
+          <td>Описывают еду по опорам</td>
+        </tr>
+        <tr>
+          <td>Проект: меню кафе</td>
+          <td>5 мин</td>
+          <td>Организует работу над меню</td>
+          <td>Готовят меню о русской еде</td>
+        </tr>
+        <tr>
+          <td>Квиз и игра «Пары»</td>
+          <td>4 мин</td>
+          <td>Инструктирует игры</td>
+          <td>Играют, отвечают на вопросы</td>
+        </tr>
+        <tr>
+          <td>Рефлексия и домашнее задание</td>
+          <td>2 мин</td>
+          <td>Проводит рефлексию, объясняет домашку</td>
+          <td>Оценивают работу, записывают задание</td>
+        </tr>
+      </table>
+      <p class="small"><b>Совет учителю:</b> в Spotlight 2 модуль 2 лексика по теме «Еда» даётся вместе с конструкциями I like… / Do you like…?. Хорошо работает приём «русское кафе»: класс «приходит» в кафе, на каждом «столике» — карточка с блюдом. Слова вводите с картинками и жестами (bread — показываем ломтик, tea — делаем глоток). Используйте карточки «нравится/не нравится» (смайлики) для быстрой обратной связи.</p>
+    </div>
+
+    <div class="panel" id="p3">
+      <h2>Разминка: что мы любим? (4 мин)</h2>
+      <p class="small">Нажмите на строку — откроется опора. Отвечайте по цепочке!</p>
+      <div class="dline">
+        <span class="emo">🍞</span>1. What do you like to eat for breakfast?
+        <div class="tr">Опора: I like bread and milk. / I like kasha and honey.</div>
+      </div>
+      <div class="dline">
+        <span class="emo">🍲</span>2. What is a popular Russian soup?
+        <div class="tr">Опора: Borsch is a popular Russian soup!</div>
+      </div>
+      <div class="dline">
+        <span class="emo">🥞</span>3. Do you like blini?
+        <div class="tr">Опора: Yes, I do! I like blini with jam. / No, I don’t. I like pelmeni.</div>
+      </div>
+      <div class="dline">
+        <span class="emo">🍯</span>4. What is yummy with tea?
+        <div class="tr">Опора: Honey and jam are yummy with tea!</div>
+      </div>
+      <div class="hint">💡 Сегодня мы «пойдём» в русское кафе: узнаем, что любят есть в России, и расскажем о своей любимой еде на английском. Приготовьте «аппетит» — будет вкусно! 🍽️</div>
+    </div>
+
+    <div class="panel" id="p4">
+      <h2>Лексика урока — 10 карточек со звучкой</h2>
+      <p class="small">Нажмите кнопку 🔊 — слово прозвучит дважды. Нажмите на карточку — откроются перевод и пример.</p>
+      <div id="words"></div>
+      <h3>Игра «Угадай слово»: я показываю — ты называешь!</h3>
+      <div class="hint">💡 Как играть: учитель показывает картинку (или рисует на доске), дети хором называют слово по-английски. Потом наоборот: учитель называет слово — дети показывают «жест» (например, для borsch — ложка, для blini — круглый блинчик). Ловушки: <i>bread</i> — это не только «булка», но и «хлеб»; <i>tea</i> — в России любят чай с лимоном и сахаром.</div>
+    </div>
+
+    <div class="panel" id="p5">
+      <h2>Интересные факты: открой и удивись!</h2>
+      <p class="small">Нажмите на карточку-сюрприз — откроется факт о русской еде. Потом расскажите факт соседу по парте!</p>
+      <div id="facts"></div>
+      <div class="hint">💡 Игра «Верю — не верю»: читайте факт, дети показывают большой палец вверх (верю!) или вниз (не верю!). Самые удивительные факты можно предложить найти дома вместе с родителями.</div>
+    </div>
+
+    <div class="panel" id="p6">
+      <h2>Говорим о еде: I like… / Do you like…?</h2>
+      <p class="small">Нажмите на строку — откроется образец. Говорим по картинкам учебника!</p>
+      <table>
+        <tr><th>Структура</th><th>Перевод</th><th>Пример</th></tr>
+        <tr class="dline">
+          <td><b>I like bread.</b><div class="tr">я люблю хлеб</div></td>
+          <td>Я люблю хлеб.</td>
+          <td>I like bread and milk. Yummy!</td>
+        </tr>
+        <tr class="dline">
+          <td><b>Do you like blini?</b><div class="tr">ты любишь блины</div></td>
+          <td>Ты любишь блины?</td>
+          <td>Do you like blini? — Yes, I do! I like blini with jam.</td>
+        </tr>
+        <tr class="dline">
+          <td><b>I don’t like kasha.</b><div class="tr">я не люблю кашу</div></td>
+          <td>Я не люблю кашу.</td>
+          <td>I don’t like kasha, but I like pelmeni.</td>
+        </tr>
+        <tr class="dline">
+          <td><b>What’s your favourite food?</b><div class="tr">какая твоя любимая еда</div></td>
+          <td>Какая твоя любимая еда?</td>
+          <td>What’s your favourite food? — My favourite food is borsch!</td>
+        </tr>
+        <tr class="dline">
+          <td><b>It’s yummy!</b><div class="tr">это вкусно</div></td>
+          <td>Это вкусно!</td>
+          <td>Blini with honey are yummy! I like them very much!</td>
+        </tr>
+      </table>
+      <h3>Мини-диалог «В русском кафе» (разыграйте в парах!)</h3>
+      <div class="dline">
+        <span class="emo">👧</span>Masha: Wow! This is a Russian cafe! I like blini!
+        <div class="tr">Вау! Это русское кафе! Я люблю блины!</div>
+      </div>
+      <div class="dline">
+        <span class="emo">👦</span>Misha: I like pelmeni! Do you like pelmeni?
+        <div class="tr">Я люблю пельмени! Ты любишь пельмени?</div>
+      </div>
+      <div class="dline">
+        <span class="emo">👧</span>Masha: Yes, I do! And I like borsch too!
+        <div class="tr">Да! И я люблю борщ тоже!</div>
+      </div>
+      <div class="dline">
+        <span class="emo">👦</span>Misha: Let’s have tea with honey! It’s yummy!
+        <div class="tr">Давай попьём чай с мёдом! Это вкусно!</div>
+      </div>
+      <div class="dline">
+        <span class="emo">👧</span>Masha: Great! I like tea with honey!
+        <div class="tr">Отлично! Я люблю чай с мёдом!</div>
+      </div>
+      <h3>Впиши слово по картинке-описанию</h3>
+      <div id="gaps"></div>
+      <button class="check" id="gapcheck">Проверить</button>
+      <div class="msg" id="gapmsg"></div>
+    </div>
+
+    <div class="panel" id="p7">
+      <h2>Проект: меню русского кафе</h2>
+      <div class="plan">
+        <h3>🍽️ Делаем меню «Russian Cafe»</h3>
+        <p>Нарисуйте на листе (или в тетради) меню кафе: с одной стороны — картинки блюд, с другой — подписи по образцу:</p>
+        <ul>
+          <li><b>Строка 1:</b> Welcome to our Russian cafe!</li>
+          <li><b>Строка 2:</b> We have borsch and blini.</li>
+          <li><b>Строка 3:</b> I like pelmeni and tea with honey.</li>
+          <li><b>Строка 4:</b> Yummy! I love Russian food!</li>
+        </ul>
+        <p class="small"><b>Модель:</b> Welcome to our Russian cafe! We have borsch, blini, and pelmeni. I like blini with jam and tea with honey. Yummy! I love Russian food!</p>
+      </div>
+      <div class="fact">💡 Идеи для меню: нарисуйте 3–4 блюда (borsch, blini, pelmeni, bread), подпишите их по-английски, добавьте смайлики «вкусно» рядом. Можно сделать «карман» для карточек блюд — дети будут «заказывать» друг у друга.</div>
+    </div>
+
+    <div class="panel" id="p8">
+      <h2>Квиз и игра «Собери пары»</h2>
+      <p class="small">Выберите правильный ответ. Потом сыграйте в «Собери пары»: соедините слово и картинку (или слово и перевод).</p>
+      <div class="quiz" id="quiz"></div>
+      <button class="check" id="quizcheck">Проверить квиз</button>
+      <div class="msg" id="quizmsg"></div>
+      <div class="hint">💡 Игра «Собери пары»: раздайте карточки (слово — картинка или слово — перевод). Дети ходят по классу и ищут свою пару. Когда пара найдена — произносят фразу: <i>I like blini!</i> или <i>Do you like borsch?</i></div>
+    </div>
+
+    <div class="panel" id="p9">
+      <h2>Итоги и рефлексия</h2>
+      <h3>Что мы сегодня узнали?</h3>
+      <ul>
+        <li>Названия популярных блюд России на английском: <i>borsch, blini, pelmeni, pirozhki, kasha, bread, milk, tea, honey, jam</i>.</li>
+        <li>Как говорить о любимой еде: <i>I like… / I don’t like… / Do you like…? / Yes, I do. / No, I don’t.</i></li>
+        <li>Интересные факты о русской кухне.</li>
+      </ul>
+      <h3>Рефлексия «Чемодан впечатлений»</h3>
+      <p class="small">Предложите детям «положить» в чемодан:</p>
+      <ul>
+        <li>🧳 <b>Возьму с собой:</b> одно слово, которое запомнилось (например, <i>blini</i>).</li>
+        <li>🧳 <b>Оставлю здесь:</b> что было сложно (например, произношение <i>borsch</i>).</li>
+        <li>🧳 <b>Хочу узнать больше:</b> о каком блюде интересно узнать подробнее (например, о пельменях).</li>
+      </ul>
+      <div class="hint">💡 Домашнее задание: нарисуйте своё любимое русское блюдо и подпишите по-английски: <i>My favourite food is… It’s yummy!</i></div>
+      <div class="teacher-foot">Учитель иностранного языка (английский) Марина Сергеевна К.<br>ГБОУ ХО «Подо-Калиновская школа Алешкинского района»</div>
+    </div>
+  </div>
+
+  <script>
+    // Вкладки
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.panel');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('on'));
+        panels.forEach(p => p.classList.remove('on'));
+        tab.classList.add('on');
+        const panelId = tab.getAttribute('data-p');
+        document.getElementById(panelId).classList.add('on');
+      });
+    });
+
+    // Озвучка (заглушка — в браузере без внешних API нельзя синтезировать речь)
+    window.speak = function(word) {
+      // В реальном проекте здесь можно подключить SpeechSynthesis API
+      alert('Слово: ' + word + '. (Функция озвучки — заглушка, так как браузер не может синтезировать речь без дополнительных настроек.)');
+    };
+
+    // Лексика
+    const words = [
+      { en: 'borsch', ru: 'борщ', ex: 'I like borsch. It’s yummy!' },
+      { en: 'blini', ru: 'блины', ex: 'I like blini with jam.' },
+      { en: 'pelmeni', ru: 'пельмени', ex: 'I like pelmeni with sour cream.' },
+      { en: 'pirozhki', ru: 'пирожки', ex: 'I like pirozhki with cabbage.' },
+      { en: 'kasha', ru: 'каша', ex: 'I don’t like kasha, but I like blini.' },
+      { en: 'bread', ru: 'хлеб', ex: 'I like bread and butter.' },
+      { en: 'milk', ru: 'молоко', ex: 'I like milk. It’s good for me.' },
+      { en: 'tea', ru: 'чай', ex: 'I like tea with honey.' },
+      { en: 'honey', ru: 'мёд', ex: 'I like honey on blini.' },
+      { en: 'jam', ru: 'джем', ex: 'I like jam with bread.' }
+    ];
+    const wordsContainer = document.getElementById('words');
+    words.forEach(w => {
+      const div = document.createElement('div');
+      div.className = 'card';
+      div.innerHTML = `
+        <div>
+          <span class="word">\${w.en}</span>
+          <button class="snd" onclick="speak('\${w.en}')">🔊</button>
+        </div>
+        <div class="tr">${w.ru} — ${w.ex}</div>
+      `;
+      div.onclick = () => {
+        const tr = div.querySelector('.tr');
+        tr.style.display = tr.style.display === 'block' ? 'none' : 'block';
+      };
+      wordsContainer.appendChild(div);
+    });
+
+    // Факты
+    const facts = [
+      'Borsch is a famous Russian soup with beets — it’s red and tasty!',
+      'Blini are thin pancakes. People eat them with honey, jam, or sour cream.',
+      'Pelmeni are small dumplings with meat. They are boiled and served with butter or sour cream.',
+      'Kasha is a porridge made from grains. It’s a traditional breakfast in Russia.',
+      'In Russia, people often drink tea with honey or jam — it’s very cozy!',
+      'Pirozhki are small buns with fillings like cabbage, potatoes, or meat.'
+    ];
+    const factsContainer = document.getElementById('facts');
+    facts.forEach(f => {
+      const div = document.createElement('div');
+      div.className = 'card';
+      div.innerHTML = `<div class="emo">📜</div><div class="tr">\${f}</div>`;
+      div.onclick = () => {
+        const tr = div.querySelector('.tr');
+        tr.style.display = tr.style.display === 'block' ? 'none' : 'block';
+      };
+      factsContainer.appendChild(div);
+    });
+
+    // Пропуски
+    const gapsContainer = document.getElementById('gaps');
+    const gapData = [
+      { q: 'I like ______ with jam.', a: 'blini' },
+      { q: 'Do you like ______? — Yes, I do!', a: 'pelmeni' },
+      { q: 'My favourite food is ______. It’s yummy!', a: 'borsch' },
+      { q: 'I don’t like ______, but I like blini.', a: 'kasha' },
+      { q: 'Let’s have tea with ______.', a: 'honey' },
+      { q: 'We have ______ and bread for breakfast.', a: 'milk' }
+    ];
+    gapData.forEach(g => {
+      const div = document.createElement('div');
+      div.className = 'dline';
+      div.innerHTML = `<div>\${g.q.replace('______', `<input class="gap" value="" placeholder="впиши слово">`)}</div>`;
+      gapsContainer.appendChild(div);
+    });
+    document.getElementById('gapcheck').onclick = () => {
+      const inputs = document.querySelectorAll('.gap');
+      let correct = 0;
+      inputs.forEach((inp, i) => {
+        const val = inp.value.trim().toLowerCase();
+        if (val === gapData[i].a) {
+          correct++;
+          inp.style.borderColor = '#4caf50';
+        } else {
+          inp.style.borderColor = '#f44336';
+        }
+      });
+      const msg = document.getElementById('gapmsg');
+      msg.textContent = `Правильно: ${correct} из ${gapData.length}.`;
+      msg.style.color = correct === gapData.length ? '#2e7d32' : '#d32f2f';
+    };
+
+    // Квиз
+    const quizContainer = document.getElementById('quiz');
+    const quizData = [
+      { q: 'Как по-английски «блины»?', opts: ['bread', 'blini', 'tea'], ans: 1 },
+      { q: 'Как спросить «Ты любишь пельмени?»', opts: ['Do you like pelmeni?', 'I like pelmeni', 'Pelmeni is good'], ans: 0 },
+      { q: 'Выбери правильную фразу: «Я люблю борщ»', opts: ['I like borsch', 'I like bread', 'I like milk'], ans: 0 },
+      { q: 'Что обычно едят с чаем в России?', opts: ['bread', 'honey', 'kasha'], ans: 1 }
+    ];
+    quizData.forEach((q, i) => {
+      const div = document.createElement('div');
+      div.className = 'quiz';
+      div.innerHTML = `<div style="margin-bottom:8px"><b>\${q.q}</b></div>`;
+      q.opts.forEach((opt, j) => {
+        const btn = document.createElement('button');
+        btn.className = 'qbtn';
+        btn.textContent = opt;
+        btn.onclick = () => {
+          const isCorrect = j === q.ans;
+          btn.className = 'qbtn ' + (isCorrect ? 'ok' : 'bad');
+          // Блокируем остальные кнопки в этом вопросе
+          const allBtns = div.querySelectorAll('.qbtn');
+          allBtns.forEach(b => b.disabled = true);
+        };
+        div.appendChild(btn);
+      });
+      quizContainer.appendChild(div);
+    });
+    document.getElementById('quizcheck').onclick = () => {
+      const allBtns = document.querySelectorAll('.qbtn');
+      let correct = 0;
+      allBtns.forEach(b => {
+        if (b.classList.contains('ok')) correct++;
+      });
+      const msg = document.getElementById('quizmsg');
+      msg.textContent = `Правильно: ${correct} из ${quizData.length}.`;
+      msg.style.color = correct === quizData.length ? '#2e7d32' : '#d32f2f';
+    };
+  </script>
+</body>
+</html>
