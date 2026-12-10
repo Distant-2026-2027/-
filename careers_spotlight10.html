@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spotlight 10: Современный мир профессий</title>
+  <style>
+    :root {
+      --primary: #2c3e50;
+      --accent: #3498db;
+      --success: #27ae60;
+      --warning: #f39c12;
+      --bg: #f4f7f6;
+      --card-bg: #ffffff;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: #333;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), #34495e);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    header h1 { margin: 0 0 10px 0; font-size: 2.5rem; }
+    header p { margin: 0; opacity: 0.9; font-size: 1.2rem; }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Tabs */
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      overflow-x: auto;
+      background: var(--card-bg);
+      padding: 10px 0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      border-radius: 8px 8px 0 0;
+      margin-bottom: -10px;
+    }
+
+    .tab-btn {
+      padding: 12px 24px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 1rem;
+      color: #7f8c8d;
+      transition: all 0.3s;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover { color: var(--accent); }
+    .tab-btn.active {
+      color: white;
+      background-color: var(--primary);
+      border-radius: 4px;
+    }
+
+    /* Content Panels */
+    .tab-panel {
+      display: none;
+      background: var(--card-bg);
+      padding: 30px;
+      border-radius: 0 8px 8px 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      min-height: 400px;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 { color: var(--primary); border-bottom: 2px solid var(--accent); display: inline-block; padding-bottom: 5px; }
+    
+    .card {
+      background: #f9f9f9;
+      border-left: 5px solid var(--accent);
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 4px;
+    }
+
+    /* Quiz Styles */
+    .quiz-container {
+      max-width: 600px;
+      margin: 20px auto;
+    }
+    .quiz-option {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      cursor: pointer;
+      text-align: left;
+      background: white;
+      font-size: 1rem;
+    }
+    .quiz-option:hover { background: #f1f1f1; }
+    .quiz-option.correct {
+      border-color: var(--success);
+      background-color: #e8f8f5;
+      color: var(--success);
+    }
+    .quiz-option.wrong {
+      border-color: #e74c3c;
+      background-color: #fdedec;
+      color: #c0392b;
+    }
+
+    button.action-btn {
+      background-color: var(--accent);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1rem;
+      cursor: pointer;
+      border-radius: 5px;
+      margin-top: 15px;
+    }
+    button.action-btn:hover { background-color: #2980b9; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      margin-top: 40px;
+      font-size: 0.9rem;
+      color: #7f8c8d;
+      border-top: 2px solid #ddd;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header h1 { font-size: 1.8rem; }
+      .tab-btn { padding: 10px 16px; font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Современный мир профессий</h1>
+    <p>Spotlight 10, Module 3 | Обобщение темы</p>
+  </header>
+
+  <div class="container">
+    <nav class="tabs-nav" id="tabsMenu">
+      <button class="tab-btn active" onclick="openTab(event, 'goals')">Цели и задачи</button>
+      <button class="tab-btn" onclick="openTab(event, 'vocab')">Лексика (Spotlight 3)</button>
+      <button class="tab-btn" onclick="openTab(event, 'discussion')">Дискуссия: Выбор профессии</button>
+      <button class="tab-btn" onclick="openTab(event, 'role')">Роль английского языка</button>
+      <button class="tab-btn" onclick="openTab(event, 'quiz')">Квиз (Test Yourself)</button>
+      <button class="tab-btn" onclick="openTab(event, 'writing')">Письмо: Мои планы</button>
+    </nav>
+
+    <!-- Вкладка 1: Цели -->
+    <div id="goals" class="tab-panel active">
+      <h2>Цели и задачи урока</h2>
+      <p><strong>Цель:</strong> Систематизировать знания по теме «Профессии», развить навыки устной речи (аргументация выбора) и письма (эссе о планах на будущее), актуализировать лексику модуля 3.</p>
+      
+      <div class="card">
+        <strong>Задачи:</strong><br>
+        1. <em>Лексические:</em> повторить и закрепить лексику по теме «Профессии», «Качества», «Навыки» (из модуля 3: <em>qualifications, experience, shift work, self-employed, etc.</em>).<br>
+        2. <em>Речевые:</em> научиться аргументировать выбор профессии, обсуждать плюсы и минусы разных сфер деятельности.<br>
+        3. <em>Социокультурные:</em> осознать роль английского языка как инструмента для профессиональной реализации в современном мире.
+      </div>
+
+      <div class="card">
+        <strong>Планируемые результаты (ФГОС):</strong><br>
+        <em>Личностные:</em> формирование ответственного отношения к выбору профессии.<br>
+        <em>Метапредметные:</em> умение анализировать информацию, сравнивать варианты, делать выводы.<br>
+        <em>Предметные:</em> владение лексикой темы, умение строить монологическое высказывание (12-15 предложений) и писать эссе (140-190 слов).
+      </div>
+    </div>
+
+    <!-- Вкладка 2: Лексика -->
+    <div id="vocab" class="tab-panel">
+      <h2>Лексика: Модуль 3 (Spotlight 10)</h2>
+      <p>Вспомним ключевые слова и выражения, которые помогут нам говорить о профессиях.</p>
+
+      <div class="card">
+        <strong>Типы профессий и занятости:</strong><br>
+        <em>full-time / part-time job</em> (полная/частичная занятость),<br>
+        <em>self-employed</em> (самозанятый),<br>
+        <em>shift work</em> (работа посменно),<br>
+        <em>freelance</em> (фриланс).
+      </div>
+
+      <div class="card">
+        <strong>Требования к кандидату:</strong><br>
+        <em>qualifications</em> (квалификация/образование),<br>
+        <em>experience</em> (опыт),<br>
+        <em>skills</em> (навыки: <em>communication, teamwork, problem-solving</em>),<br>
+        <em>personal qualities</em> (личные качества: <em>reliable, hard-working, creative</em>).
+      </div>
+
+      <div class="card">
+        <strong>Фразы для обсуждения:</strong><br>
+        <em>I am good at... / I have a talent for...</em> (У меня хорошо получается...)<br>
+        <em>I am interested in... / I am passionate about...</em> (Я интересуюсь...)<br>
+        <em>The most important thing for me is...</em> (Для меня самое важное — это...)
+      </div>
+    </div>
+
+    <!-- Вкладка 3: Дискуссия -->
+    <div id="discussion" class="tab-panel">
+      <h2>Дискуссия: Проблемы выбора профессии</h2>
+      <p>В современном мире выбор профессии — это сложный процесс. Часто наши желания не совпадают с требованиями рынка или ожиданиями родителей.</p>
+
+      <div class="card">
+        <strong>Задание 1: «За и против»</strong><br>
+        Выберите одну из профессий (IT-специалист, врач, учитель, инженер, блогер) и обсудите в парах:<br>
+        1. Какие <em>qualifications</em> нужны для этой профессии?<br>
+        2. Какие <em>personal qualities</em> здесь необходимы?<br>
+        3. Какие проблемы могут возникнуть при выборе этой профессии?
+      </div>
+
+      <div class="card">
+        <strong>Задание 2: «Совет другу»</strong><br>
+        Ваш друг не может выбрать между двумя профессиями. Используйте фразы:<br>
+        <em>If I were you, I would...</em> (На твоем месте я бы...)<br>
+        <em>You should consider...</em> (Тебе стоит учесть...)<br>
+        <em>Have you thought about...?</em> (Ты думал о том, что...?)
+      </div>
+      
+      <button class="action-btn" onclick="alert('Отлично! В реальной жизни умение аргументировать свою точку зрения — это важный навык.')">Я готов к дискуссии!</button>
+    </div>
+
+    <!-- Вкладка 4: Роль английского -->
+    <div id="role" class="tab-panel">
+      <h2>Роль иностранного языка в планах на будущее</h2>
+      <p>Английский язык сегодня — это не просто школьный предмет, а необходимый инструмент для карьеры.</p>
+
+      <div class="card">
+        <strong>Где нужен английский?</strong><br>
+        <ul>
+          <li><strong>IT и технологии:</strong> документация, код, общение в международных командах.</li>
+          <li><strong>Наука и медицина:</strong> доступ к последним исследованиям и статьям.</li>
+          <li><strong>Бизнес и маркетинг:</strong> выход на международный рынок, работа с иностранными клиентами.</li>
+          <li><strong>Туризм и гостеприимство:</strong> прямое общение с туристами со всего мира.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <strong>Как английский поможет лично тебе?</strong><br>
+        Подумайте и запишите 2-3 предложения:<br>
+        <em>In my future profession, English will help me to...</em><br>
+        <em>Knowing English gives me more opportunities to...</em>
+      </div>
+
+      <div class="card" style="border-left-color: var(--warning);">
+        <strong>Важно:</strong> Даже если ваша профессия кажется не связанной с языком (например, повар или строитель), знание английского часто является преимуществом при трудоустройстве в крупные компании или при работе с импортным оборудованием.
+      </div>
+    </div>
+
+    <!-- Вкладка 5: Квиз -->
+    <div id="quiz" class="tab-panel">
+      <h2>Квиз: Test Yourself</h2>
+      <p>Проверьте, насколько хорошо вы усвоили лексику и грамматику модуля.</p>
+
+      <div class="quiz-container">
+        <div class="card">
+          <p><strong>Вопрос 1:</strong> Какое слово лучше всего подходит?<br>
+          "To be a doctor, you need a lot of ______ and years of study."</p>
+          <button class="quiz-option" onclick="checkAnswer(this, true)">qualifications</button>
+          <button class="quiz-option" onclick="checkAnswer(this, false)">experience</button>
+          <button class="quiz-option" onclick="checkAnswer(this, false)">shift work</button>
+        </div>
+
+        <div class="card">
+          <p><strong>Вопрос 2:</strong> Выберите правильную фразу для совета:<br>
+          "You want to be a journalist? ______, you should write for the school newspaper first."</p>
+          <button class="quiz-option" onclick="checkAnswer(this, false)">I think</button>
+          <button class="quiz-option" onclick="checkAnswer(this, true)">If I were you</button>
+          <button class="quiz-option" onclick="checkAnswer(this, false)">Maybe</button>
+        </div>
+
+        <div class="card">
+          <p><strong>Вопрос 3:</strong> Найдите ошибку в предложении:<br>
+          "She is wanting to become a pilot."</p>
+          <button class="quiz-option" onclick="checkAnswer(this, true)">She wants to become a pilot.</button>
+          <button class="quiz-option" onclick="checkAnswer(this, false)">She is want to become a pilot.</button>
+          <button class="quiz-option" onclick="checkAnswer(this, false)">Correct as is</button>
+        </div>
+      </div>
+      
+      <button class="action-btn" onclick="alert('Молодец! Если были ошибки — вернись к вкладке "Лексика" и повтори слова.')">Завершить квиз</button>
+    </div>
+
+    <!-- Вкладка 6: Письмо -->
+    <div id="writing" class="tab-panel">
+      <h2>Письмо: Мои планы на будущее</h2>
+      <p>Напишите небольшое эссе (140-190 слов) на тему: <em>"My Future Career Plans"</em>.</p>
+
+      <div class="card">
+        <strong>План эссе:</strong><br>
+        1. <strong>Введение (1-2 предложения):</strong> Обозначьте, что выбор профессии — важный шаг.<br>
+        2. <strong>Основная часть (3-4 абзаца):</strong><br>
+           &nbsp;&nbsp;- Какая профессия вас привлекает? Почему?<br>
+           &nbsp;&nbsp;- Какие качества и навыки у вас уже есть для этой профессии?<br>
+           &nbsp;&nbsp;- Какую роль в ваших планах играет английский язык?<br>
+        3. <strong>Заключение (1 предложение):</strong> Общий вывод о важности подготовки к будущей профессии.
+      </div>
+
+      <div class="card" style="background: #fff; border: 1px solid #ccc; padding: 10px;">
+        <strong>Пример начала:</strong><br>
+        <em>"Choosing a career is one of the most difficult decisions in life. Personally, I am interested in becoming a software developer because I enjoy solving problems and working with computers. I am good at logical thinking and mathematics, and I am currently learning programming languages. English is extremely important for a developer because most documentation and tutorials are in English. I plan to improve my language skills to read professional articles without a dictionary."</em>
+      </div>
+
+      <button class="action-btn" onclick="alert('Удачи с написанием! Ваше эссе поможет вам структурировать мысли о будущем.')">Начать писать</button>
+    </div>
+  </div>
+
+  <footer>
+    Учитель иностранного языка (английский): Марина Сергеевна К.<br>
+    ГБОУ ХО "Подо-Калиновская школа Алешкинского района"
+  </footer>
+
+  <script>
+    function openTab(evt, tabName) {
+      // Скрываем все панели
+      var i, tabcontent, tablinks;
+      tabcontent = document.getElementsByClassName("tab-panel");
+      for (i = 0; i < tabcontent.length; i++) {
+        tabcontent[i].classList.remove("active");
+      }
+
+      // Убираем активный класс у кнопок
+      tablinks = document.getElementsByClassName("tab-btn");
+      for (i = 0; i < tablinks.length; i++) {
+        tablinks[i].className = tablinks[i].className.replace(" active", "");
+      }
+
+      // Показываем текущую панель и подсвечиваем кнопку
+      document.getElementById(tabName).classList.add("active");
+      evt.currentTarget.className += " active";
+      
+      // Прокрутка к началу вкладки
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function checkAnswer(element, isCorrect) {
+      if (isCorrect) {
+        element.classList.add("correct");
+        element.textContent += " ✓";
+      } else {
+        element.classList.add("wrong");
+        element.textContent += " ✗";
+      }
+      // Блокируем остальные кнопки в этом блоке (упрощенно)
+      var parent = element.parentElement;
+      var buttons = parent.querySelectorAll(".quiz-option");
+      buttons.forEach(btn => {
+        if (btn !== element) btn.disabled = true;
+      });
+    }
+  </script>
+</body>
+</html>
