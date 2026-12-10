@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Досуг и увлечения: живопись | Spotlight 9, Module 3</title>
+  <style>
+    :root {
+      --primary: #8e44ad;
+      --primary-dark: #7e3b9a;
+      --accent: #2ecc71;
+      --bg: #f5f7fa;
+      --card-bg: #ffffff;
+      --text: #333;
+      --border: #ddd;
+      --error: #e74c3c;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 20px;
+      background: linear-gradient(to right, var(--primary), var(--primary-dark));
+      color: white;
+      border-radius: 8px;
+    }
+
+    header h1 { margin: 0 0 10px 0; font-size: 28px; }
+    header p { margin: 0; font-size: 16px; opacity: 0.9; }
+
+    .tabs-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+      padding-bottom: 5px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .tab-btn {
+      padding: 12px 20px;
+      border: none;
+      background-color: #eee;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: #555;
+      border-radius: 4px;
+      white-space: nowrap;
+      transition: all 0.3s ease;
+    }
+
+    .tab-btn:hover { background-color: #ddd; }
+    .tab-btn.active {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.4s;
+      min-height: 400px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: #fafafa;
+    }
+
+    .tab-content.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 { color: var(--primary); border-bottom: 2px solid #eee; padding-bottom: 5px; display: inline-block; }
+    h3 { color: var(--primary-dark); margin-top: 20px; }
+
+    .card {
+      background: white;
+      border-left: 5px solid var(--primary);
+      padding: 15px;
+      margin: 15px 0;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+    th, td { border: 1px solid #ddd; padding: 10px; text-align: left; vertical-align: top; }
+    th { background-color: #f8f9fa; }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      text-align: left;
+      cursor: pointer;
+      background: #fff;
+      font-size: 16px;
+      transition: all 0.2s;
+    }
+
+    .quiz-option:active { background-color: #eee; }
+    .quiz-option.correct { border-color: var(--accent); background-color: #e8f8f5; color: var(--accent); }
+    .quiz-option.wrong { border-color: var(--error); background-color: #fdedec; color: var(--error); }
+
+    button.action-btn {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+      margin-top: 15px;
+    }
+    button.action-btn:hover { background-color: var(--primary-dark); }
+
+    .sound-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      margin-right: 8px;
+      color: var(--primary);
+    }
+
+    .translation-box {
+      margin-top: 10px;
+      padding: 10px;
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      display: none; /* Скрыто по умолчанию */
+      font-style: italic;
+    }
+
+    .teacher-footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 2px solid #ccc;
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+      font-weight: bold;
+    }
+
+    @media (max-width: 600px) {
+      .tabs-container { justify-content: center; }
+      .tab-btn { padding: 10px 15px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Досуг и увлечения: живопись</h1>
+      <p>Английский язык, 9 класс | Spotlight 9, Module 3</p>
+    </header>
+
+    <div class="tabs-container" id="tabsMenu">
+      <button class="tab-btn active" onclick="openTab(event, 'goals')">Цели и задачи</button>
+      <button class="tab-btn" onclick="openTab(event, 'plan')">Ход урока</button>
+      <button class="tab-btn" onclick="openTab(event, 'warmup')">Разминка</button>
+      <button class="tab-btn" onclick="openTab(event, 'vocab')">Лексика</button>
+      <button class="tab-btn" onclick="openTab(event, 'grammar')">Грамматика</button>
+      <button class="tab-btn" onclick="openTab(event, 'quiz')">Квиз</button>
+      <button class="tab-btn" onclick="openTab(event, 'results')">Итоги</button>
+    </div>
+
+    <!-- Вкладка 1: Цели и задачи -->
+    <div id="goals" class="tab-content active">
+      <h2>Цели и задачи урока</h2>
+      <p><strong>Цель:</strong> Обобщить и систематизировать знания по теме «Досуг и увлечения (хобби) современного подростка (живопись)» через развитие всех видов речевой деятельности.</p>
+
+      <div class="card">
+        <strong>Задачи:</strong><br>
+        1. <em>Лексические:</em> закрепить лексику по теме «Хобби, живопись, материалы художника» (canvas, easel, palette, brush, watercolours, oil paints, sketch, masterpiece).<br>
+        2. <em>Грамматические:</em> отработать употребление герундия и инфинитива после глаголов (like, enjoy, want, would like).<br>
+        3. <em>Социокультурные:</em> сравнить увлечения подростков в России и англоязычных странах.<br>
+        4. <em>Метапредметные:</em> развивать навыки анализа, аргументации, работы в парах.
+      </div>
+
+      <div class="card">
+        <strong>Планируемые результаты (ФГОС и ФРП):</strong><br>
+        <em>Личностные:</em> формирование интереса к искусству, осознание ценности самовыражения.<br>
+        <em>Метапредметные:</em> умение работать с информацией, сравнивать, аргументировать.<br>
+        <em>Предметные:</em> владение лексикой темы, умение строить высказывания о хобби, написание эссе (100–120 слов).
+      </div>
+
+      <div class="teacher-footer">
+        Учитель иностранного языка (английский): Марина Сергеевна К.<br>
+        ГБОУ ХО "Подо-Калиновская школа Алешкинского района"
+      </div>
+    </div>
+
+    <!-- Вкладка 2: Ход урока -->
+    <div id="plan" class="tab-content">
+      <h2>Ход урока (45 минут)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Этап</th>
+            <th>Время</th>
+            <th>Деятельность</th>
+            <th>Результат</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. Оргмомент</td>
+            <td>3 мин</td>
+            <td>Мотивация через показ картин (абстракция, пейзаж, портрет). Вопрос: "What do you see?"</td>
+            <td>Активация лексики</td>
+          </tr>
+          <tr>
+            <td>2. Разминка</td>
+            <td>5 мин</td>
+            <td>4 вопроса о хобби с опорами (What do you do in free time? What hobby would you try?)</td>
+            <td>Устная практика</td>
+          </tr>
+          <tr>
+            <td>3. Лексика</td>
+            <td>7 мин</td>
+            <td>Изучение слов с озвучкой и переводом, сортировка по категориям</td>
+            <td>Сформированный словарь</td>
+          </tr>
+          <tr>
+            <td>4. Грамматика</td>
+            <td>7 мин</td>
+            <td>Таблица герундий/инфинитив, 8 предложений с пропусками</td>
+            <td>Отработанная структура</td>
+          </tr>
+          <tr>
+            <td>5. Чтение</td>
+            <td>8 мин</td>
+            <td>Текст о подростке-художнике, 5 вопросов на понимание</td>
+            <td>Навык чтения</td>
+          </tr>
+          <tr>
+            <td>6. Говорение</td>
+            <td>8 мин</td>
+            <td>Мини-диалоги в парах «Расскажи о хобби / Предложи новое хобби»</td>
+            <td>Спонтанная речь</td>
+          </tr>
+          <tr>
+            <td>7. Квиз</td>
+            <td>5 мин</td>
+            <td>Командный квиз «Art Challenge» (10 вопросов)</td>
+            <td>Закрепление в игре</td>
+          </tr>
+          <tr>
+            <td>8. Итоги</td>
+            <td>2 мин</td>
+            <td>Рефлексия, обсуждение результатов</td>
+            <td>Обратная связь</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Вкладка 3: Разминка -->
+    <div id="warmup" class="tab-content">
+      <h2>Разминка: 4 вопроса о хобби</h2>
+      <p>Ответьте на вопросы, используя опоры. Можно работать в парах.</p>
+
+      <div class="card">
+        <strong>Вопрос 1:</strong><br>
+        <button class="sound-btn" onclick="speak('What do you do in your free time?')">🔊</button>
+        What do you do in your free time?<br>
+        <button class="sound-btn" onclick="toggleTranslation(this)">👅</button>
+        <div class="translation-box">Чем ты занимаешься в свободное время?</div>
+        <em>Опоры:</em> read books, listen to music, play video games, draw, paint, take photos.
+      </div>
+
+      <div class="card">
+        <strong>Вопрос 2:</strong><br>
+        <button class="sound-btn" onclick="speak('What hobby would you like to try? Why?')">🔊</button>
+        What hobby would you like to try? Why?<br>
+        <button class="sound-btn" onclick="toggleTranslation(this)">👅</button>
+        <div class="translation-box">Какое хобби ты хотел бы попробовать? Почему?</div>
+        <em>Опоры:</em> I’d like to try painting because it’s creative / relaxing.
+      </div>
+
+      <div class="card">
+        <strong>Вопрос 3:</strong><br>
+        <button class="sound-btn" onclick="speak('Do you think hobbies are important? Why?')">🔊</button>
+        Do you think hobbies are important? Why?<br>
+        <button class="sound-btn" onclick="toggleTranslation(this)">👅</button>
+        <div class="translation-box">Ты думаешь, хобби важны? Почему?</div>
+        <em>Опоры:</em> Yes, because they help you relax / learn new things.
+      </div>
+
+      <div class="card">
+        <strong>Вопрос 4:</strong><br>
+        <button class="sound-btn" onclick="speak('What hobbies are popular among teenagers in Russia?')">🔊</button>
+        What hobbies are popular among teenagers in Russia?<br>
+        <button class="sound-btn" onclick="toggleTranslation(this)">👅</button>
+        <div class="translation-box">Какие хобби популярны среди подростков в России?</div>
+        <em>Опоры:</em> playing video games, listening to music, doing sports, drawing.
+      </div>
+
+      <button class="action-btn" onclick="alert('Отлично! Вы активировали лексику и готовы к работе с текстом и грамматикой.')">Я ответил на все вопросы</button>
+    </div>
+
+    <!-- Вкладка 4: Лексика -->
+    <div id="vocab" class="tab-content">
+      <h2>Лексика: слова с озвучкой и переводом</h2>
+      <p>Нажмите на кнопку 🔊, чтобы услышать произношение. Затем нажмите 👅, чтобы увидеть перевод.</p>
+
+      <div class="card">
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <div style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">
+            <button class="sound-btn" onclick="speak('canvas')">🔊</button>
+            canvas<br>
+            <button class="sound-btn" onclick="toggleTranslation(this)">👅</button>
+            <div class="translation-box">холст</div>
+          </div>
+          <div style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">
+            <button class="sound-btn" onclick="speak('easel')">🔊</button>
+            easel<br>
+            <button class="sound-btn" onclick="toggleTranslation(this)">👅</button>
+            <div class="translation-box">мольберт</div>
+          </div>
+          <div style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">
+            <button class="sound-btn" onclick="speak('palette')">🔊</button>
+            palette<br>
+            <button class="sound-btn" onclick="toggleTranslation(this)">👅</button>
+            <div class="translation-box">палитра</div>
+          </div>
+          <div style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">
+            <button class="sound-btn" onclick="speak('brush')">🔊</button>
+            brush<br>
+            <button class="sound-btn" onclick="toggleTranslation(this)">👅</button>
+            <div class="translation-box">кисть</div>
+          </div>
+          <div style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">
+            <button class="sound-btn" onclick="speak('watercolours')">🔊</button>
+            watercolours<br>
+            <button class="sound-btn" onclick="toggleTranslation(this)">👅</button>
+            <div class="translation-box">акварель</div>
+          </div>
+          <div style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">
+            <button class="sound-btn" onclick="speak('oil paints')">🔊</button>
+            oil paints<br>
+            <button class="sound-btn" onclick="toggleTranslation(this)">👅</button>
+            <div class="translation-box">масляные краски</div>
+          </div>
+          <div style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">
+            <button class="sound-btn" onclick="speak('sketch')">🔊</button>
+            sketch<br>
+            <button class="sound-btn" onclick="toggleTranslation(this)">👅</button>
+            <div class="translation-box">набросок, эскиз</div>
+          </div>
+          <div style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">
+            <button class="sound-btn" onclick="speak('masterpiece')">🔊</button>
+            masterpiece<br>
+            <button class="sound-btn" onclick="toggleTranslation(this)">👅</button>
+            <div class="translation-box">шедевр</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="border-left-color: var(--accent);">
+        <strong>Ловушки (важно не путать):</strong><br>
+        <em>canvas ≠ canvass</em> (холст ≠ опрос)<br>
+        <em>paint ≠ painting</em> (красить/рисовать ≠ картина)<br>
+        <em>draw ≠ paint</em> (рисовать карандашом ≠ писать красками)
+      </div>
+
+      <button class="action-btn" onclick="alert('Отлично! Вы выучили новые слова и знаете, как их произносить.')">Готово с лексикой</button>
+    </div>
+
+    <!-- Вкладка 5: Грамматика -->
+    <div id="grammar" class="tab-content">
+      <h2>Грамматика: герундий и инфинитив</h2>
+      <p>Повторим употребление герундия (-ing) и инфинитива (to + V) после глаголов и выражений.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Структура</th>
+            <th>Пример</th>
+            <th>Перевод</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>like + -ing</td>
+            <td>I like painting landscapes.</td>
+            <td>Мне нравится рисовать пейзажи.</td>
+          </tr>
+          <tr>
+            <td>would like + to + V</td>
+            <td>I would like to try watercolours.</td>
+            <td>Я хотел бы попробовать акварель.</td>
+          </tr>
+          <tr>
+            <td>enjoy + -ing</td>
+            <td>She enjoys drawing portraits.</td>
+            <td>Ей нравится рисовать портреты.</td>
+          </tr>
+          <tr>
+            <td>want + to + V</td>
+            <td>He wants to become an artist.</td>
+            <td>Он хочет стать художником.</td>
+          </tr>
+          <tr>
+            <td>stop + -ing</td>
+            <td>Stop mixing the colours!</td>
+            <td>Перестань смешивать краски!</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="card">
+        <strong>8 предложений с пропусками:</strong><br>
+        1. I ______ (like) painting with oil paints.<br>
+        2. She ______ (enjoy) sketching in her free time.<br>
+        3. He ______ (want) to learn how to draw portraits.<br>
+        4. We ______ (would like) to visit an art gallery.<br>
+        5. They ______ (stop) using watercolours and switched to acrylics.<br>
+        6. I ______ (hate) when the paint dries too quickly.<br>
+        7. She ______ (plan) to take an art course next year.<br>
+        8. He ______ (consider) buying a new easel.
+      </div>
+
+      <button class="action-btn" onclick="alert('Отлично! Вы повторили грамматические структуры. Теперь проверим знания в квизе.')">Готово с грамматикой</button>
+    </div>
+
+    <!-- Вкладка 6: Квиз -->
+    <div id="quiz" class="tab-content">
+      <h2>Квиз «Art Challenge»</h2>
+      <p>Выберите правильный вариант ответа. При нажатии на кнопку вы увидите, верно ли ответили.</p>
+
+      <div class="card">
+        <h3>Вопрос 1</h3>
+        <p>I ______ painting because it helps me relax.</p>
+        <button class="quiz-option" onclick="checkAnswer(this, true)">like</button>
+        <button class="quiz-option" onclick="checkAnswer(this, false)">likes</button>
+        <button class="quiz-option" onclick="checkAnswer(this, false)">to like</button>
+      </div>
+
+      <div class="card">
+        <h3>Вопрос 2</h3>
+        <p>She would like ______ a new set of brushes.</p>
+        <button class="quiz-option" onclick="checkAnswer(this, false)">buy</button>
+        <button class="quiz-option" onclick="checkAnswer(this, true)">to buy</button>
+        <button class="quiz-option" onclick="checkAnswer(this, false)">buying</button>
+      </div>
+
+      <div class="card">
+        <h3>Вопрос 3</h3>
+        <p>They enjoy ______ portraits of their friends.</p>
+        <button class="quiz-option" onclick="checkAnswer(this, false)">to draw</button>
+        <button class="quiz-option" onclick="checkAnswer(this, true)">drawing</button>
+        <button class="quiz-option" onclick="checkAnswer(this, false)">draw</button>
+      </div>
+
+      <div class="card">
+        <h3>Вопрос 4</h3>
+        <p>He wants ______ an exhibition next month.</p>
+        <button class="quiz-option" onclick="checkAnswer(this, true)">to visit</button>
+        <button class="quiz-option" onclick="checkAnswer(this, false)">visiting</button>
+        <button class="quiz-option" onclick="checkAnswer(this, false)">visit</button>
+      </div>
+
+      <button class="action-btn" onclick="alert('Вы прошли квиз! Теперь можно подвести итоги урока.')">Завершить квиз</button>
+    </div>
+
+    <!-- Вкладка 7: Итоги -->
+    <div id="results" class="tab-content">
+      <h2>Итоги урока</h2>
+      <p>Сегодня мы:</p>
+      <ul>
+        <li>Повторили лексику по теме «Живопись» (canvas, easel, palette, brush, watercolours, oil paints, sketch, masterpiece).</li>
+        <li>Отработали употребление герундия и инфинитива после глаголов like, enjoy, want, would like.</li>
+        <li>Потренировались в говорении, обсуждая свои хобби и увлечения.</li>
+        <li>Проверили знания в интерактивном квизе.</li>
+      </ul>
+
+      <div class="card">
+        <strong>Домашнее задание:</strong><br>
+        1. Написать эссе «My favourite kind of art» (100–120 слов), используя изученные грамматические структуры.<br>
+        2. Творческое задание: создать коллаж или рисунок «My hobby in 3 colours» и подписать его на английском языке.<br>
+        3. Выучить новые слова из раздела «Лексика».
+      </div>
+
+      <div class="teacher-footer">
+        Учитель иностранного языка (английский): Марина Сергеевна К.<br>
+        ГБОУ ХО "Подо-Калиновская школа Алешкинского района"
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Функция переключения вкладок
+    function openTab(evt, tabName) {
+      var i, tabcontent, tablinks;
+      tabcontent = document.getElementsByClassName("tab-content");
+      for (i = 0; i < tabcontent.length; i++) {
+        tabcontent[i].classList.remove("active");
+      }
+      tablinks = document.getElementsByClassName("tab-btn");
+      for (i = 0; i < tablinks.length; i++) {
+        tablinks[i].classList.remove("active");
+      }
+      document.getElementById(tabName).classList.add("active");
+      evt.currentTarget.classList.add("active");
+    }
+
+    // Функция озвучки (использует Web Speech API браузера)
+    function speak(text) {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = 1;
+      utterance.pitch = 1;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // Функция показа/скрытия перевода
+    function toggleTranslation(btn) {
+      const translationBox = btn.nextElementSibling;
+      if (translationBox.style.display === 'block') {
+        translationBox.style.display = 'none';
+      } else {
+        translationBox.style.display = 'block';
+      }
+    }
+
+    // Функция проверки ответа в квизе
+    function checkAnswer(btn, isCorrect) {
+      // Блокируем повторные нажатия
+      const parent = btn.parentElement;
+      const options = parent.querySelectorAll('.quiz-option');
+      options.forEach(opt => opt.disabled = true);
+
+      if (isCorrect) {
+        btn.classList.add('correct');
+        btn.textContent += ' ✅';
+      } else {
+        btn.classList.add('wrong');
+        btn.textContent += ' ❌';
+      }
+    }
+  </script>
+</body>
+</html>
