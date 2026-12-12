@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Праздники: Россия и Великобритания | Spotlight 6</title>
+  <style>
+    :root {
+      --primary: #2c3e50;
+      --accent: #e67e22;
+      --bg: #f4f7f6;
+      --card-bg: #ffffff;
+      --text: #333;
+      --border: #ddd;
+      --success: #2ecc71;
+      --warning: #f39c12;
+      --blue: #3498db;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 20px;
+      background: linear-gradient(to right, var(--primary), #34495e);
+      color: white;
+      border-radius: 8px;
+    }
+
+    header h1 { margin: 0 0 10px 0; font-size: 28px; text-transform: uppercase; letter-spacing: 1px; }
+    header p { margin: 0; font-size: 16px; opacity: 0.9; }
+
+    .tabs-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+      padding-bottom: 5px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .tab-btn {
+      padding: 12px 18px;
+      border: none;
+      background-color: #eee;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: #555;
+      border-radius: 4px;
+      white-space: nowrap;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+    }
+
+    .tab-btn:hover { background-color: #ddd; }
+    .tab-btn.active {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.4s;
+      min-height: 400px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: #fafafa;
+    }
+
+    .tab-content.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 { color: var(--primary); border-bottom: 2px solid #eee; padding-bottom: 5px; display: inline-block; margin-top: 0; }
+    h3 { color: var(--primary); margin-top: 20px; }
+
+    .card {
+      background: white;
+      border-left: 5px solid var(--primary);
+      padding: 15px;
+      margin: 15px 0;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+    th, td { border: 1px solid #ddd; padding: 10px; text-align: left; vertical-align: top; }
+    th { background-color: #f8f9fa; color: var(--primary); }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      text-align: left;
+      cursor: pointer;
+      background: #fff;
+      font-size: 16px;
+      transition: all 0.2s;
+    }
+
+    .quiz-option:active { background-color: #eee; }
+    .quiz-option.correct { border-color: var(--success); background-color: #e8f8f5; color: var(--success); }
+    .quiz-option.wrong { border-color: var(--accent); background-color: #fdf2f2; color: var(--accent); }
+
+    button.action-btn {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+      margin-top: 15px;
+    }
+    button.action-btn:hover { background-color: #34495e; }
+
+    .sound-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      margin-right: 8px;
+      color: var(--primary);
+    }
+
+    .translation-box {
+      margin-top: 10px;
+      padding: 10px;
+      background: #fff3cd;
+      border-left: 4px solid #ffc107;
+      display: none;
+      font-style: italic;
+      color: #856404;
+    }
+
+    .teacher-footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 2px solid #ccc;
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+      font-weight: bold;
+    }
+
+    .speaking-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 600px) {
+      .speaking-card { grid-template-columns: 1fr; }
+      .tabs-container { justify-content: center; }
+      .tab-btn { padding: 10px 15px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Праздники: Россия и Великобритания</h1>
+      <p>Английский язык, 6 класс | Spotlight 6, Module 5, Unit 5C</p>
+    </header>
+
+    <div class="tabs-container" id="tabsMenu">
+      <button class="tab-btn active" onclick="openTab(event, 'goals')">Цели и задачи</button>
+      <button class="tab-btn" onclick="openTab(event, 'warmup')">Warm‑up</button>
+      <button class="tab-btn" onclick="openTab(event, 'vocab')">Vocabulary</button>
+      <button class="tab-btn" onclick="openTab(event, 'reading')">Reading</button>
+      <button class="tab-btn" onclick="openTab(event, 'listening')">Listening</button>
+      <button class="tab-btn" onclick="openTab(event, 'speaking')">Speaking</button>
+      <button class="tab-btn" onclick="openTab(event, 'grammar')">Grammar</button>
+      <button class="tab-btn" onclick="openTab(event, 'quiz')">Quiz</button>
+      <button class="tab-btn" onclick="openTab(event, 'reflexion')">Reflexion</button>
+      <button class="tab-btn" onclick="openTab(event, 'homework')">Homework</button>
+    </div>
+
+    <!-- Вкладка 1: Цели и задачи -->
+    <div id="goals" class="tab-content active">
+      <h2>Цели и задачи урока</h2>
+      <p><strong>Цель:</strong> Формирование социокультурной компетенции через сравнение праздников России и Великобритании, развитие навыков чтения, аудирования, говорения и письма в рамках темы.</p>
+
+      <div class="card">
+        <strong>Задачи:</strong><br>
+        1. <em>Лексические:</em> освоить и закрепить лексику по теме «Праздники» (New Year, Christmas, Victory Day, Easter, Halloween).<br>
+        2. <em>Грамматические:</em> отработать употребление Present Simple для описания традиций и регулярных действий.<br>
+        3. <em>Социокультурные:</em> сравнить традиции празднования Нового года и Рождества в России и Великобритании.<br>
+        4. <em>Метапредметные:</em> развитие навыков сравнения, анализа информации, работы в паре.
+      </div>
+
+      <div class="card">
+        <strong>Планируемые результаты (ФГОС и ФРП):</strong><br>
+        <em>Личностные:</em> формирование уважения к культуре других стран, осознание ценности семейных и национальных традиций.<br>
+        <em>Метапредметные:</em> умение сравнивать, делать выводы, аргументировать свою точку зрения.<br>
+        <em>Предметные:</em> владение лексикой темы, умение строить монологическое высказывание (8–10 фраз), понимание основного содержания текста о праздниках.
+      </div>
+
+      <div class="teacher-footer">
+        Учитель иностранного языка (английский): Марина Сергеевна К.<br>
+        ГБОУ ХО "Подо-Калиновская школа Алешкинского района"
+      </div>
+    </div>
+
+    <!-- Вкладка 2: Warm-up -->
+    <div id="warmup" class="tab-content">
+      <h2>Warm‑up: Let's Get Started!</h2>
+      <p>Ответьте на вопросы (устно или письменно в тетради):</p>
+
+      <div class="card">
+        <h3>Вопросы для обсуждения:</h3>
+        <ul>
+          <li>What is your favourite holiday? Why?</li>
+          <li>What do you usually do on New Year's Eve?</li>
+          <li>Do you like giving presents or getting presents more? Why?</li>
+          <li>What holidays do you know in Russia? In Great Britain?</li>
+        </ul>
+      </div>
+
+      <div class="card" style="border-left-color: var(--blue);">
+        <h3>Quick Poll: Which holiday is the best?</h3>
+        <p>Выберите один вариант и объясните свой выбор (1–2 предложения):</p>
+        <button class="action-btn" style="background:var(--blue); margin:5px;">New Year (Ёлка, подарки, фейерверки)</button>
+        <button class="action-btn" style="background:var(--warning); margin:5px;">Victory Day (Парад, память, уважение)</button>
+        <button class="action-btn" style="background:var(--success); margin:5px;">Birthday (Только твой день, торт, друзья)</button>
+      </div>
+    </div>
+
+    <!-- Вкладка 3: Vocabulary -->
+    <div id="vocab" class="tab-content">
+      <h2>Vocabulary: Holidays and Traditions</h2>
+      <p>Нажмите на кнопку 🔊, чтобы услышать произношение. Затем нажмите 👅, чтобы увидеть перевод.</p>
+
+      <div class="card">
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <div style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">
+            <button class="sound-btn" onclick="speak('New Year')">🔊</button>
+            New Year<br>
+            <button class="sound-btn" onclick="toggleTranslation(this)">👅</button>
+            <div class="translation-box">Новый год</div>
+          </div>
+          <div style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">
+            <button class="sound-btn" onclick="speak('Christmas')">🔊</button>
+            Christmas<br>
+            <button class="sound-btn" onclick="toggleTranslation(this)">👅</button>
+            <div class="translation-box">Рождество</div>
+          </div>
+          <div style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">
+            <button class="sound-btn" onclick="speak('Victory Day')">🔊</button>
+            Victory Day<br>
+            <button class="sound-btn" onclick="toggleTranslation(this)">👅</button>
+            <div class="translation-box">День Победы</div>
+          </div>
+          <div style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">
+            <button class="sound-btn" onclick="speak('Easter')">🔊</button>
+            Easter<br>
+            <button class="sound-btn" onclick="toggleTranslation(this)">👅</button>
+            <div class="translation-box">Пасха</div>
+          </div>
+          <div style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">
+            <button class="sound-btn" onclick="speak('Halloween')">🔊</button>
+            Halloween<br>
+            <button class="sound-btn" onclick="toggleTranslation(this)">👅</button>
+            <div class="translation-box">Хэллоуин</div>
+          </div>
+          <div style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">
+            <button class="sound-btn" onclick="speak('to decorate the tree')">🔊</button>
+            to decorate the tree<br>
+            <button class="sound-btn" onclick="toggleTranslation(this)">👅</button>
+            <div class="translation-box">украшать ёлку</div>
+          </div>
+          <div style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">
+            <button class="sound-btn" onclick="speak('to exchange gifts')">🔊</button>
+            to exchange gifts<br>
+            <button class="sound-btn" onclick="toggleTranslation(this)">👅</button>
+            <div class="translation-box">обмениваться подарками</div>
+          </div>
+          <div style="border: 1px solid #ccc; padding: 10px; border-radius: 5px;">
+            <button class="sound-btn" onclick="speak('to have a family dinner')">🔊</button>
+            to have a family dinner<br>
+            <button class="sound-btn" onclick="toggleTranslation(this)">👅</button>
+            <div class="translation-box">устраивать семейный ужин</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Вкладка 4: Reading -->
+    <div id="reading" class="tab-content">
+      <h2>Reading: Celebrations in Russia and the UK</h2>
+      <p>Прочитайте тексты и сравните, как празднуют Новый год в России и Рождество в Великобритании.</p>
+
+      <div class="card">
+        <h3>New Year in Russia</h3>
+        <p>In Russia, New Year is the most popular holiday. People decorate their houses and put up a New Year tree. On New Year's Eve, families have a big dinner together. They watch the President's speech on TV at midnight and listen to the chimes of the Kremlin clock. After that, they exchange gifts and watch fireworks. Children believe in Ded Moroz (Father Frost) and Snegurochka (Snow Maiden).</p>
+      </div>
+
+      <div class="card" style="border-left-color: var(--blue);">
+        <h3>Christmas in the UK</h3>
+        <p>In the UK, Christmas is the main winter holiday. It is celebrated on December 25th. People decorate their homes with Christmas trees and lights. On Christmas Eve, children hang stockings near the fireplace for Santa Claus to fill with presents. On Christmas Day, families have a traditional dinner with roast turkey and Christmas pudding. They also sing carols and exchange gifts.</p>
+      </div>
+
+      <div class="card" style="border-left-color: var(--accent);">
+        <h3>Compare the holidays:</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Aspect</th>
+              <th>New Year (Russia)</th>
+              <th>Christmas (UK)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Date</td>
+              <td>January 1st</td>
+              <td>December 25th</td>
+            </tr>
+            <tr>
+              <td>Main character</td>
+              <td>Ded Moroz and Snegurochka</td>
+              <td>Santa Claus</td>
+            </tr>
+            <tr>
+              <td>Main tradition</td>
+              <td>Big family dinner, fireworks, gifts</td>
+              <td>Dinner with turkey, stockings, carols</td>
+            </tr>
+            <tr>
+              <td>Decorations</td>
+              <td>New Year tree, lights, tinsel</td>
+              <td>Christmas tree, lights, holly, mistletoe</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Вкладка 5: Listening -->
+    <div id="listening" class="tab-content">
+      <h2>Listening: Match the Sound with the Holiday</h2>
+      <p>Представьте, что вы слушаете звуки разных праздников. Соотнесите звук с праздником.</p>
+
+      <div class="card">
+        <h3>Звуки (описание):</h3>
+        <ol>
+          <li>Sound 1: The sound of fireworks and loud cheers. (____)</li>
+          <li>Sound 2: The sound of church bells and people singing carols. (____)</li>
+          <li>Sound 3: The sound of a military parade and marching band. (____)</li>
+          <li>Sound 4: The sound of cracking eggs and people saying "Christ is Risen". (____)</li>
+        </ol>
+      </div>
+
+      <div class="card" style="border-left-color: var(--blue);">
+        <h3>Праздники:</h3>
+        <ul>
+          <li><strong>A.</strong> New Year</li>
+          <li><strong>B.</strong> Christmas</li>
+          <li><strong>C.</strong> Victory Day</li>
+          <li><strong>D.</strong> Easter</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Ваши ответы:</h3>
+        <p>1 — ___ | 2 — ___ | 3 — ___ | 4 — ___</p>
+        <button class="action-btn" onclick="alert('Правильные ответы: 1-A, 2-B, 3-C, 4-D. Если у вас так — отлично! 🎉')">Проверить ответы</button>
+      </div>
+    </div>
+
+    <!-- Вкладка 6: Speaking -->
+    <div id="speaking" class="tab-content">
+      <h2>Speaking: Let's Talk About Holidays</h2>
+      <p>Работа в парах. Выберите одну из ситуаций и подготовьте диалог (6–8 реплик) или монолог (8–10 фраз).</p>
+
+      <div class="card">
+        <h3>Ситуация 1: Интервью</h3>
+        <p><strong>Роль A (Журналист):</strong> Задайте 3 вопроса о любимом празднике.<br>
+        <strong>Роль B (Собеседник):</strong> Расскажите о своём любимом празднике, почему он вам нравится, и что вы обычно делаете в этот день.</p>
+        <p>Используйте вопросы: <em>What is your favourite holiday? Why do you like it? What do you usually do on this day?</em></p>
+      </div>
+
+      <div class="card">
+        <h3>Ситуация 2: Сравнение</h3>
+        <p>Сравните Новый год в России и Рождество в Великобритании. Используйте конструкции: <em>In Russia..., In the UK..., Both countries..., However...</em></p>
+        <p>Пример начала: <em>In Russia, we celebrate New Year on January 1st. In the UK, they celebrate Christmas on December 25th. Both holidays are family holidays, but...</em></p>
+      </div>
+
+      <div class="card" style="border-left-color: var(--success);">
+        <h3>Ситуация 3: Реклама праздника</h3>
+        <p>Представьте, что вы турист. Расскажите другу, какой праздник стоит посетить в России (или в Великобритании), и почему. Используйте 5–7 предложений.</p>
+        <p>Клише: <em>You should visit Russia during New Year. It is amazing! You can see the decorated streets, try traditional food, and feel the festive atmosphere.</em></p>
+      </div>
+    </div>
+
+    <!-- Вкладка 7: Grammar -->
+    <div id="grammar" class="tab-content">
+      <h2>Grammar: Present Simple for Traditions</h2>
+      <p>Мы используем Present Simple, чтобы говорить о традициях, привычках и регулярных действиях.</p>
+
+      <div class="card">
+        <h3>Примеры:</h3>
+        <p><strong>We decorate the New Year tree every year.</strong> (Мы украшаем новогоднюю ёлку каждый год.)<br>
+        <strong>They eat turkey for Christmas dinner.</strong> (Они едят индейку на рождественский ужин.)<br>
+        <strong>Children believe in Santa Claus.</strong> (Дети верят в Санта-Клауса.)</p>
+      </div>
+
+      <div class="card" style="border-left-color: var(--warning);">
+        <h3>Правила:</h3>
+        <p>Для I/you/we/they: глагол без изменений (We celebrate).<br>
+        Для he/she/it: добавляем -s/-es (He celebrates, She believes).</p>
+      </div>
+
+      <div class="card">
+        <h3>Практика: заполните пропуски</h3>
+        <ol>
+          <li>People in Russia ______ (celebrate) New Year on January 1st.</li>
+          <li>My family ______ (have) a big dinner on New Year's Eve.</li>
+          <li>Santa Claus ______ (bring) presents to children on Christmas.</li>
+          <li>We ______ (watch) fireworks at midnight.</li>
+        </ol>
+        <button class="action-btn" onclick="checkGrammar()">Проверить ответы</button>
+        <p id="grammar-result" style="margin-top: 15px; font-weight: bold;"></p>
+      </div>
+    </div>
+
+    <!-- Вкладка 8: Quiz -->
+    <div id="quiz" class="tab-content">
+      <h2>Quiz: Test Your Knowledge</h2>
+      <p>Выберите правильный вариант ответа.</p>
+
+      <div class="card">
+        <h3>Вопрос 1: When do people celebrate Christmas in the UK?</h3>
+        <button class="quiz-option" onclick="checkQuiz(this, false)">January 1st</button>
+        <button class="quiz-option" onclick="checkQuiz(this, true)">December 25th</button>
+        <button class="quiz-option" onclick="checkQuiz(this, false)">February 14th</button>
+      </div>
+
+      <div class="card">
+        <h3>Вопрос 2: Who brings presents to children in Russia?</h3>
+        <button class="quiz-option" onclick="checkQuiz(this, true)">Ded Moroz</button>
+        <button class="quiz-option" onclick="checkQuiz(this, false)">Santa Claus</button>
+        <button class="quiz-option" onclick="checkQuiz(this, false)">The Tooth Fairy</button>
+      </div>
+
+      <div class="card">
+        <h3>Вопрос 3: What do people usually eat for Christmas dinner in the UK?</h3>
+        <button class="quiz-option" onclick="checkQuiz(this, false)">Pancakes</button>
+        <button class="quiz-option" onclick="checkQuiz(this, true)">Roast turkey</button>
+        <button class="quiz-option" onclick="checkQuiz(this, false)">Sushi</button>
+      </div>
+
+      <div class="card">
+        <h3>Вопрос 4: What do children hang near the fireplace on Christmas Eve?</h3>
+        <button class="quiz-option" onclick="checkQuiz(this, false)">New Year tree</button>
+        <button class="quiz-option" onclick="checkQuiz(this, true)">Stockings</button>
+        <button class="quiz-option" onclick="checkQuiz(this, false)">Clothes</button>
+      </div>
+    </div>
+
+    <!-- Вкладка 9: Reflexion -->
+    <div id="reflexion" class="tab-content">
+      <h2>Reflexion: Лист настроения</h2>
+      <p>Нажмите на кружок: зелёный — всё понятно, жёлтый — не всё понятно, красный — нужна помощь.</p>
+
+      <div>
+        <button class="action-btn" style="background:var(--success); margin:5px;" onclick="alert('Отлично! Рада, что всё понятно!')">🟢 Всё понятно!</button>
+        <button class="action-btn" style="background:var(--warning); margin:5px;" onclick="alert('Хорошо, давайте повторим сложные моменты.')">🟡 Не всё понятно</button>
+        <button class="action-btn" style="background:var(--accent); margin:5px;" onclick="alert('Не переживайте, мы разберём всё вместе.')">🔴 Нужна помощь</button>
+      </div>
+
+      <div class="card">
+        <h3>Что было самым интересным на уроке?</h3>
+        <textarea rows="4" style="width:100%; padding:10px; border:1px solid #ccc;"></textarea>
+      </div>
+    </div>
+
+    <!-- Вкладка 10: Homework -->
+    <div id="homework" class="tab-content">
+      <h2>Homework: Домашнее задание</h2>
+      <p>Выберите одно задание по уровню сложности:</p>
+
+      <div class="card">
+        <h3>Уровень A (базовый):</h3>
+        <p>Выучить лексику по теме «Праздники» (10–12 слов). Составить 5 предложений с новыми словами, используя Present Simple.</p>
+      </div>
+
+      <div class="card" style="border-left-color: var(--blue);">
+        <h3>Уровень B (повышенный):</h3>
+        <p>Написать мини-эссе (80–100 слов) на тему: <strong>"My Favourite Holiday"</strong>. Расскажите, какой праздник вы любите, почему, и что вы обычно делаете в этот день. Используйте Present Simple и лексику урока.</p>
+      </div>
+
+      <div class="card" style="border-left-color: var(--success);">
+        <h3>Уровень C (творческий):</h3>
+        <p>Создать мини-плакат или презентацию (на бумаге или в цифровом виде) о празднике в России или Великобритании. Включите: название, дату, 3–4 традиции, картинку (нарисуйте или найдите). Представьте свой проект классу (1–2 минуты).</p>
+      </div>
+    </div>
+
+    <script>
+      // Функция переключения вкладок
+      function openTab(evt, tabName) {
+        var i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) {
+          tabcontent[i].style.display = "none";
+          tabcontent[i].classList.remove("active");
+        }
+        tablinks = document.getElementsByClassName("tab-btn");
+        for (i = 0; i < tablinks.length; i++) {
+          tablinks[i].className = tablinks[i].className.replace(" active", "");
+        }
+        document.getElementById(tabName).style.display = "block";
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.className += " active";
+      }
+
+      // Функция озвучки текста
+      function speak(text) {
+        const msg = new SpeechSynthesisUtterance();
+        msg.text = text;
+        msg.lang = 'en-US';
+        msg.rate = 1;
+        window.speechSynthesis.speak(msg);
+      }
+
+      // Функция показа/скрытия перевода
+      function toggleTranslation(btn) {
+        const translationBox = btn.nextElementSibling;
+        if (translationBox.style.display === 'block') {
+          translationBox.style.display = 'none';
+        } else {
+          translationBox.style.display = 'block';
+        }
+      }
+
+      // Функция проверки грамматики
+      function checkGrammar() {
+        document.getElementById('grammar-result').innerText = "✅ Правильные ответы: 1. celebrate, 2. has, 3. brings, 4. watch. Отлично, если у вас так!";
+      }
+
+      // Функция проверки квиза
+      function checkQuiz(btn, isCorrect) {
+        if (isCorrect) {
+          btn.classList.add('correct');
+          btn.textContent += " ✅";
+        } else {
+          btn.classList.add('wrong');
+          btn.textContent += " ❌";
+        }
+      }
+    </script>
+  </div>
+</body>
+</html>
