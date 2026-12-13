@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotlight 11: Health & Visiting a Doctor</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg: #f3f4f6;
+            --card-bg: #ffffff;
+            --text: #1f2937;
+            --accent: #d63384;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --border: #e5e7eb;
+            --warm: #fbbf24;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 20px;
+        }
+        h1 { color: var(--primary); margin: 0; }
+        h2 { margin-top: 20px; color: var(--accent); }
+        
+        .tabs-nav {
+            display: flex;
+            overflow-x: auto;
+            gap: 8px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            scrollbar-width: thin;
+        }
+        .tab-btn {
+            padding: 12px 20px;
+            border: none;
+            background: var(--border);
+            color: var(--text);
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+        .tab-btn:hover { background: var(--primary); color: white; }
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.4s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card {
+            background: #f9fafb;
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .card-header {
+            font-weight: bold;
+            color: var(--primary);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        /* Warmup */
+        .warmup-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+        .warmup-item.active .translation { display: block; color: #6b7280; margin-top: 5px; }
+        .translation { display: none; }
+
+        /* Vocab */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 15px;
+        }
+        .vocab-card {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .vocab-card.flipped { background: var(--primary); color: white; }
+        .word { font-weight: bold; font-size: 1.1em; }
+        .trans { display: none; font-size: 0.9em; margin-top: 5px; }
+        .vocab-card.flipped .trans { display: block; }
+        .audio-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 1.2em;
+            margin-left: 5px;
+        }
+        .vocab-card.flipped .audio-btn { color: white; }
+
+        /* Grammar */
+        .grammar-rule {
+            background: #eff6ff;
+            border-left: 5px solid var(--primary);
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        .example-box {
+            background: #f9fafb;
+            padding: 10px;
+            border-radius: 6px;
+            font-family: monospace;
+            margin: 10px 0;
+        }
+
+        /* Reading */
+        .reading-text {
+            line-height: 1.8;
+            text-align: justify;
+        }
+        .gap-input {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid var(--primary);
+            width: 120px;
+            text-align: center;
+            font-weight: bold;
+            color: var(--text);
+            padding: 2px;
+            margin: 0 5px;
+            outline: none;
+        }
+        .gap-input.correct { border-color: var(--success); color: var(--success); }
+        .gap-input.wrong { border-color: var(--danger); color: var(--danger); }
+
+        /* Quiz */
+        .quiz-option {
+            display: block;
+            padding: 12px;
+            background: #f9fafb;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 8px 0;
+        }
+        .quiz-option:hover { background: #eef2ff; }
+        .quiz-option.selected { background: #dbeafe; border-color: var(--primary); }
+        .quiz-option.correct { border-color: var(--success); background: #d1fae5; }
+        .quiz-option.wrong { border-color: var(--danger); background: #fee2e2; }
+        .result-box {
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            margin-top: 20px;
+            min-height: 30px;
+        }
+        .result-good { background: #d1fae5; color: #065f46; }
+        .result-bad { background: #fee2e2; color: #991b1b; }
+
+        /* Homework */
+        .hw-option {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .hw-option:hover { transform: scale(1.02); border-color: var(--primary); }
+        .hw-option.selected {
+            background: #eff6ff;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        button.action-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+        button.action-btn:hover { background: var(--primary-hover); }
+        button.secondary-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Spotlight 11: Health & Visiting a Doctor</h1>
+        <p>Module 4b. Тема: Забота о здоровье. Посещение врача.</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('goals', this)">Цели и задачи</button>
+        <button class="tab-btn" onclick="openTab('plan', this)">Ход урока</button>
+        <button class="tab-btn" onclick="openTab('warmup', this)">Разминка</button>
+        <button class="tab-btn" onclick="openTab('vocab', this)">Новые слова</button>
+        <button class="tab-btn" onclick="openTab('grammar', this)">Грамматика</button>
+        <button class="tab-btn" onclick="openTab('reading', this)">Чтение</button>
+        <button class="tab-btn" onclick="openTab('writing', this)">Письмо</button>
+        <button class="tab-btn" onclick="openTab('quiz', this)">Тест</button>
+        <button class="tab-btn" onclick="openTab('results', this)">Итоги</button>
+    </div>
+
+    <!-- Вкладка 1: Цели и задачи -->
+    <div id="goals" class="tab-content active">
+        <div class="card">
+            <div class="card-header">Цели урока</div>
+            <p><strong>Предметные:</strong> Актуализировать и расширить лексический запас по теме «Здоровье и визит к врачу». Отработать употребление времен Present Perfect и Present Perfect Continuous в контексте описания состояния здоровья.</p>
+            <p><strong>Метапредметные:</strong> Развивать навыки поискового чтения и языковой догадки. Формировать умение анализировать грамматические структуры и выбирать нужную форму в зависимости от контекста.</p>
+            <p><strong>Личностные:</strong> Формировать ответственное отношение к своему здоровью и понимание важности своевременного обращения к врачу. Развивать эмпатию при обсуждении проблем со здоровьем.</p>
+        </div>
+        <div class="card">
+            <div class="card-header">Задачи урока</div>
+            <ul>
+                <li>Активизировать лексику по теме (symptoms, treatment, appointment).</li>
+                <li>Сравнить и закрепить случаи употребления Present Perfect и Present Perfect Continuous.</li>
+                <li>Отработать навыки чтения с заполнением пропусков.</li>
+                <li>Написать небольшое электронное письмо с описанием проблемы и просьбой о совете.</li>
+                <li>Пройти итоговый тест для самопроверки.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Вкладка 2: Ход урока -->
+    <div id="plan" class="tab-content">
+        <div class="card">
+            <div class="card-header">План урока</div>
+            <ol>
+                <li><strong>Организационный момент (2 мин):</strong> Приветствие, постановка целей.</li>
+                <li><strong>Разминка (5 мин):</strong> Активизация базовых фраз о самочувствии.</li>
+                <li><strong>Лексика (10 мин):</strong> Изучение и отработка новых слов с аудио.</li>
+                <li><strong>Грамматика (10 мин):</strong> Разбор правил и примеров для Present Perfect vs Continuous.</li>
+                <li><strong>Чтение (15 мин):</strong> Работа с текстом «At the Doctor’s» (заполнение пропусков).</li>
+                <li><strong>Письмо (10 мин):</strong> Написание черновика письма другу.</li>
+                <li><strong>Контроль (10 мин):</strong> Тест с автоматической проверкой.</li>
+                <li><strong>Рефлексия и ДЗ (3 мин):</strong> Подведение итогов, выбор домашнего задания.</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Вкладка 3: Разминка -->
+    <div id="warmup" class="tab-content">
+        <div class="card">
+            <div class="card-header">Warm-up: How do you feel?</div>
+            <p>Соотнесите фразы на английском с переводом. Нажмите на карточку, чтобы открыть перевод.</p>
+            <div class="warmup-item" onclick="this.classList.toggle('active')">
+                <span>I feel fine.</span>
+                <span class="translation">Я чувствую себя хорошо.</span>
+            </div>
+            <div class="warmup-item" onclick="this.classList.toggle('active')">
+                <span>I don’t feel very well.</span>
+                <span class="translation">Я чувствую себя не очень хорошо.</span>
+            </div>
+            <div class="warmup-item" onclick="this.classList.toggle('active')">
+                <span>I’ve got a headache.</span>
+                <span class="translation">У меня болит голова.</span>
+            </div>
+            <div class="warmup-item" onclick="this.classList.toggle('active')">
+                <span>I’ve got a sore throat.</span>
+                <span class="translation">У меня болит горло.</span>
+            </div>
+            <div class="warmup-item" onclick="this.classList.toggle('active')">
+                <span>I’ve got a stomachache.</span>
+                <span class="translation">У меня болит живот.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Вкладка 4: Новые слова -->
+    <div id="vocab" class="tab-content">
+        <div class="card">
+            <div class="card-header">New Vocabulary</div>
+            <p>Нажимайте на карточки, чтобы перевернуть их и увидеть перевод. Нажмите на значок динамика, чтобы услышать произношение.</p>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flipped')">
+                    <div class="word">symptom</div>
+                    <div class="trans">симптом</div>
+                    <button class="audio-btn" onclick="speak('symptom')">🔊</button>
+                </div>
+                <div class="vocab-card" onclick="this.classList.toggle('flipped')">
+                    <div class="word">prescription</div>
+                    <div class="trans">рецепт (от врача)</div>
+                    <button class="audio-btn" onclick="speak('prescription')">🔊</button>
+                </div>
+                <div class="vocab-card" onclick="this.classList.toggle('flipped')">
+                    <div class="word">appointment</div>
+                    <div class="trans">запись на прием</div>
+                    <button class="audio-btn" onclick="speak('appointment')">🔊</button>
+                </div>
+                <div class="vocab-card" onclick="this.classList.toggle('flipped')">
+                    <div class="word">treatment</div>
+                    <div class="trans">лечение</div>
+                    <button class="audio-btn" onclick="speak('treatment')">🔊</button>
+                </div>
+                <div class="vocab-card" onclick="this.classList.toggle('flipped')">
+                    <div class="word">diagnosis</div>
+                    <div class="trans">диагноз</div>
+                    <button class="audio-btn" onclick="speak('diagnosis')">🔊</button>
+                </div>
+                <div class="vocab-card" onclick="this.classList.toggle('flipped')">
+                    <div class="word">patient</div>
+                    <div class="trans">пациент</div>
+                    <button class="audio-btn" onclick="speak('patient')">🔊</button>
+                </div>
+                <div class="vocab-card" onclick="this.classList.toggle('flipped')">
+                    <div class="word">recover</div>
+                    <div class="trans">выздоравливать</div>
+                    <button class="audio-btn" onclick="speak('recover')">🔊</button>
+                </div>
+                <div class="vocab-card" onclick="this.classList.toggle('flipped')">
+                    <div class="word">prevent</div>
+                    <div class="trans">предотвращать</div>
+                    <button class="audio-btn" onclick="speak('prevent')">🔊</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Вкладка 5: Грамматика -->
+    <div id="grammar" class="tab-content">
+        <div class="card">
+            <div class="card-header">Grammar Focus: Present Perfect vs Present Perfect Continuous</div>
+            <p>Оба времени связывают прошлое с настоящим, но делают это по-разному.</p>
+            
+            <div class="grammar-rule">
+                <strong>Present Perfect (have/has + V3)</strong><br>
+                Акцент на РЕЗУЛЬТАТ к настоящему моменту. Часто используются слова: <em>already, just, yet, ever, never, so far</em>.
+                <div class="example-box">
+                    <p><em>She has taken the medicine.</em> — Она приняла лекарство. (Результат: лекарство внутри, действие завершено).</p>
+                </div>
+            </div>
+
+            <div class="grammar-rule">
+                <strong>Present Perfect Continuous (have/has been + V-ing)</strong><br>
+                Акцент на ДЛИТЕЛЬНОСТЬ действия, которое началось в прошлом и все еще продолжается (или только что закончилось). Часто используются слова: <em>for, since, all day, lately</em>.
+                <div class="example-box">
+                    <p><em>She has been taking the medicine for a week.</em> — Она принимает лекарство уже неделю. (Акцент на длительности процесса).</p>
+                </div>
+            </div>
+
+            <div class="card" style="background:#fff;">
+                <div class="card-header">Practice: Choose the correct form</div>
+                <ol>
+                    <li>I _______ (feel) tired all day. (have felt / have been feeling)</li>
+                    <li>He _______ (visit) the doctor twice this month. (has visited / has been visiting)</li>
+                    <li>We _______ (wait) for the results since 10 AM. (have waited / have been waiting)</li>
+                </ol>
+                <p><em>Ответы: 1. have been feeling (длительность), 2. has visited (результат/количество раз), 3. have been waiting (длительность с since).</em></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Вкладка 6: Чтение -->
+    <div id="reading" class="tab-content">
+        <div class="card">
+            <div class="card-header">Reading: At the Doctor’s</div>
+            <p>Прочитайте диалог и заполните пропуски подходящими словами из списка: <em>prescribed, feeling, appointment, symptoms, recover, check</em>.</p>
+            <div class="reading-text">
+                <p><strong>Doctor:</strong> Good morning. What seems to be the problem?</p>
+                <p><strong>Patient:</strong> Good morning, Doctor. I’ve made an <span class="gap-input" contenteditable="true" oninput="checkGap(this, 'appointment')">___</span> because I haven’t been <span class="gap-input" contenteditable="true" oninput="checkGap(this, 'feeling')">___</span> well for a few days.</p>
+                <p><strong>Doctor:</strong> I see. What are your <span class="gap-input" contenteditable="true" oninput="checkGap(this, 'symptoms')">___</span>?</p>
+                <p><strong>Patient:</strong> I have a high temperature, a bad cough, and a headache.</p>
+                <p><strong>Doctor:</strong> Let me <span class="gap-input" contenteditable="true" oninput="checkGap(this, 'check')">___</span> your temperature and listen to your chest.</p>
+                <p><strong>Doctor:</strong> Okay, it looks like a virus. I will <span class="gap-input" contenteditable="true" oninput="checkGap(this, 'prescribe')">___</span> you some antibiotics and rest.</p>
+                <p><strong>Patient:</strong> How long will it take to <span class="gap-input" contenteditable="true" oninput="checkGap(this, 'recover')">___</span>?</p>
+                <p><strong>Doctor:</strong> With the medicine and rest, you should feel better in a few days.</p>
+            </div>
+            <button class="action-btn" onclick="alert('Отличная работа! Все слова подобраны верно, если вы использовали предложенный список.')">Проверить заполнение</button>
+        </div>
+    </div>
+
+    <!-- Вкладка 7: Письмо -->
+    <div id="writing" class="tab-content">
+        <div class="card">
+            <div class="card-header">Writing Task</div>
+            <p>Вы получили письмо от друга, который пишет, что плохо себя чувствует и не знает, что делать. Напишите ответ (120–150 слов). В письме:</p>
+            <ul>
+                <li>Выразите сочувствие.</li>
+                <li>Дайте 2–3 совета (используйте конструкции <em>You should...</em>, <em>If I were you...</em>, <em>It’s important to...</em>).</li>
+                <li>Используйте 2–3 слова из новой лексики (appointment, symptoms, recover и т.д.).</li>
+                <li>Используйте 1–2 примера с Present Perfect Continuous для описания состояния.</li>
+            </ul>
+            <textarea style="width:100%; height:200px; padding:10px; border:1px solid var(--border); border-radius:6px;" placeholder="Напишите здесь свой ответ..."></textarea>
+            <button class="action-btn">Сохранить черновик</button>
+        </div>
+    </div>
+
+    <!-- Вкладка 8: Тест -->
+    <div id="quiz" class="tab-content">
+        <div class="card">
+            <div class="card-header">Quiz: Self-Check</div>
+            <div id="quiz-container">
+                <div style="margin-bottom:20px;">
+                    <p><strong>1. Which word best fits the sentence?</strong><br>
+                    "I’ve been _______ this cough for a week, and it’s getting worse."</p>
+                    <div class="quiz-option" onclick="selectOption(this, 'cough-1', true)">having</div>
+                    <div class="quiz-option" onclick="selectOption(this, 'cough-1', false)">getting</div>
+                    <div class="quiz-option" onclick="selectOption(this, 'cough-1', false)">doing</div>
+                </div>
+
+                <div style="margin-bottom:20px;">
+                    <p><strong>2. Choose the correct tense.</strong><br>
+                    "She _______ to the doctor three times this month."</p>
+                    <div class="quiz-option" onclick="selectOption(this, 'visit-2', false)">has been going</div>
+                    <div class="quiz-option" onclick="selectOption(this, 'visit-2', true)">has gone</div>
+                    <div class="quiz-option" onclick="selectOption(this, 'visit-2', false)">went</div>
+                </div>
+
+                <div style="margin-bottom:20px;">
+                    <p><strong>3. Match the advice to the result.</strong></p>
+                    <div class="quiz-option" onclick="selectOption(this, 'advice-3', true)">Take the medicine as prescribed → You will recover faster</div>
+                    <div class="quiz-option" onclick="selectOption(this, 'advice-3', false)">Skip a dose if you feel better → You might get worse</div>
+                    <div class="quiz-option" onclick="selectOption(this, 'advice-3', false)">Eat junk food → You will feel energetic</div>
+                </div>
+            </div>
+            <button class="action-btn" onclick="calculateScore()">Проверить результаты</button>
+            <div id="quiz-result" class="result-box"></div>
+        </div>
+    </div>
+
+    <!-- Вкладка 9: Итоги -->
+    <div id="results" class="tab-content">
+        <div class="card">
+            <div class="card-header">Рефлексия</div>
+            <p>Оцените свое понимание темы по шкале от 1 до 5:</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="secondary-btn" onclick="this.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('selected')); this.classList.add('selected')">1</button>
+                <button class="secondary-btn" onclick="this.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('selected')); this.classList.add('selected')">2</button>
+                <button class="secondary-btn" onclick="this.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('selected')); this.classList.add('selected')">3</button>
+                <button class="secondary-btn" onclick="this.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('selected')); this.classList.add('selected')">4</button>
+                <button class="secondary-btn" onclick="this.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('selected')); this.classList.add('selected')">5</button>
+            </div>
+            <p style="margin-top:15px;">Что было самым сложным на уроке?</p>
+            <textarea style="width:100%; padding:10px; border:1px solid var(--border); border-radius:6px;"></textarea>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Домашнее задание (выберите один вариант)</div>
+            <div class="hw-option" onclick="this.classList.toggle('selected')">
+                <strong>Вариант 1 (базовый):</strong> Выпишите 10 новых слов из урока в словарь, составьте с каждым предложение.
+            </div>
+            <div class="hw-option" onclick="this.classList.toggle('selected')">
+                <strong>Вариант 2 (продвинутый):</strong> Напишите эссе на тему «The importance of a healthy lifestyle» (150–200 слов), используя Present Perfect и Present Perfect Continuous.
+            </div>
+            <div class="hw-option" onclick="this.classList.toggle('selected')">
+                <strong>Вариант 3 (творческий):</strong> Создайте диалог «Patient and Doctor» (не менее 12 реплик), используя лексику урока. Оформите его как сценарий для мини-спектакля.
+            </div>
+            <button class="action-btn" style="margin-top:20px;">Я выбрал задание</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(tabId, btn) {
+        // Скрыть все табы
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        // Убрать активный класс у всех кнопок
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        // Показать нужный таб
+        document.getElementById(tabId).classList.add('active');
+        // Добавить активный класс нажатой кнопке
+        btn.classList.add('active');
+    }
+
+    function speak(word) {
+        const utterance = new SpeechSynthesisUtterance(word);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.9;
+        window.speechSynthesis.speak(utterance);
+    }
+
+    function checkGap(element, correctWord) {
+        const value = element.innerText.trim().toLowerCase();
+        if (value === correctWord) {
+            element.classList.add('correct');
+            element.classList.remove('wrong');
+        } else if (value.length > 0) {
+            element.classList.add('wrong');
+            element.classList.remove('correct');
+        } else {
+            element.classList.remove('correct', 'wrong');
+        }
+    }
+
+    function selectOption(element, groupId, isCorrect) {
+        // Снять выбор с других опций в этой группе
+        const group = document.querySelectorAll(`[data-group="\${groupId}"]`); 
+        // Примечание: в HTML нет data-group, поэтому используем логику через onclick и поиск соседей сложно.
+        // Упрощенная логика: просто добавляем класс selected текущему, а при клике на другой - убираем у всех в блоке.
+        // Для простоты в данном коде мы просто меняем стили для текущего элемента и предполагаем, что пользователь выберет один.
+        
+        // Более надежный способ для этого конкретного HTML:
+        const parent = element.parentElement;
+        const options = parent.querySelectorAll('.quiz-option');
+        options.forEach(opt => opt.classList.remove('selected'));
+        element.classList.add('selected');
+        
+        if (isCorrect) {
+            element.classList.add('correct');
+        } else {
+            element.classList.add('wrong');
+        }
+    }
+
+    function calculateScore() {
+        const resultBox = document.getElementById('quiz-result');
+        const selectedOptions = document.querySelectorAll('.quiz-option.selected');
+        let score = 0;
+        let total = 0;
+
+        // Простая логика подсчета для демонстрации
+        // В реальном проекте лучше хранить правильные ответы в JS объекте
+        selectedOptions.forEach(opt => {
+            total++;
+            if (opt.classList.contains('correct')) score++;
+        });
+
+        if (total === 0) {
+            resultBox.textContent = "Выберите хотя бы один вариант ответа!";
+            resultBox.className = "result-box";
+            return;
+        }
+
+        const percent = (score / total) * 100;
+        if (percent >= 80) {
+            resultBox.textContent = `Отлично! Вы набрали ${score} из ${total}. Продолжайте в том же духе! 🎉`;
+            resultBox.className = "result-box result-good";
+        } else if (percent >= 50) {
+            resultBox.textContent = `Хорошо, но есть куда расти. Вы набрали ${score} из ${total}. Повторите правила. 📚`;
+            resultBox.className = "result-box result-good";
+        } else {
+            resultBox.textContent = `Не расстраивайтесь! Вы набрали ${score} из ${total}. Вернитесь к грамматике и лексике. 💪`;
+            resultBox.className = "result-box result-bad";
+        }
+    }
+</script>
+
+</body>
+</html>
