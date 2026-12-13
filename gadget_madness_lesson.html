@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gadget Madness | Spotlight 7, Module 5b</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #3498db;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --bg: #f4f7f9;
+            --white: #ffffff;
+            --card-bg: #ffffff;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        header {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary), #34495e);
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        h1 { margin: 0; font-size: 1.8rem; }
+        h2 { color: var(--primary); border-bottom: 2px solid #eee; padding-bottom: 5px; display: inline-block; }
+        
+        /* Навигация */
+        .tabs-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+        .tab-btn {
+            padding: 10px 15px;
+            border: none;
+            background: #ddd;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+        .tab-btn:hover { background: #ccc; }
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Контент вкладок */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            background: #fafafa;
+        }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Карточки */
+        .card {
+            background: var(--card-bg);
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* Лексика: сетка карточек */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 10px;
+        }
+        .vocab-card {
+            background: #f8f9fa;
+            padding: 10px;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+        }
+        .vocab-card.flipped {
+            background: var(--accent);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Формы и кнопки */
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        .quiz-option {
+            display: block;
+            padding: 10px;
+            background: #f9f9f9;
+            border: 1px solid #eee;
+            cursor: pointer;
+            margin: 5px 0;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+        .quiz-option:hover { background: #f0f0f0; }
+        .quiz-option.correct { border-color: var(--success); background: #eafaf1; }
+        .quiz-option.wrong { border-color: var(--danger); background: #fdedec; }
+
+        button.action-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        button.action-btn:hover { background: #34495e; }
+
+        .feedback {
+            margin-top: 10px;
+            font-weight: bold;
+            min-height: 24px;
+        }
+        .feedback.success { color: var(--success); }
+        .feedback.error { color: var(--danger); }
+
+        /* Диалог */
+        .dialog-box {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 5px solid var(--accent);
+        }
+        .dialog-line { margin: 8px 0; }
+        .dialog-speaker { font-weight: bold; color: var(--primary); }
+
+        /* Таблица */
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: var(--primary); color: white; }
+
+        /* Итоговый блок */
+        .final-result {
+            text-align: center;
+            padding: 20px;
+            background: #fff3cd;
+            border: 2px dashed #ffc107;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        /* Для разминки и слов */
+        .vocab-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .word-en { font-weight: bold; color: var(--primary); }
+        .word-ru { color: #777; display: none; }
+        .word-row.open .word-ru { display: block; }
+        .btn-toggle { cursor: pointer; color: var(--accent); font-weight: bold; }
+
+        @media (max-width: 600px) {
+            .tabs-nav { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Gadget Madness</h1>
+        <p>Spotlight 7, Module 5b. Тема: гаджеты и виртуальные питомцы</p>
+    </header>
+
+    <div class="tabs-nav" id="tabsMenu">
+        <button class="tab-btn active" onclick="openTab(event, 'goals')">Цели и план</button>
+        <button class="tab-btn" onclick="openTab(event, 'warmup')">Разминка</button>
+        <button class="tab-btn" onclick="openTab(event, 'vocab')">Лексика</button>
+        <button class="tab-btn" onclick="openTab(event, 'grammar')">Грамматика</button>
+        <button class="tab-btn" onclick="openTab(event, 'dialog')">Диалог</button>
+        <button class="tab-btn" onclick="openTab(event, 'game')">Игра</button>
+        <button class="tab-btn" onclick="openTab(event, 'results')">Итоги</button>
+    </div>
+
+    <!-- ВКЛАДКА 1: Цели и план -->
+    <div id="goals" class="tab-content active">
+        <h2>Цели и план урока</h2>
+        <p>Сегодня мы:</p>
+        <ul>
+            <li>Выучим и закрепим лексику по теме «Гаджеты» (gadget, tablet, laptop, robot pet, e-book device и др.).</li>
+            <li>Научимся различать и правильно использовать Future Simple (will) и be going to.</li>
+            <li>Прочитаем и разберём диалог про виртуального питомца (стр. 48 учебника).</li>
+            <li>Потренируемся аргументировать своё мнение (за/против виртуальных питомцев).</li>
+        </ul>
+        <p>В конце урока ты сможешь уверенно говорить о гаджетах, планах и предсказаниях на английском.</p>
+        <div style="margin-top: 20px; text-align: center;">
+            <button class="action-btn" onclick="openTab(event, 'warmup')">Начать разминку</button>
+        </div>
+    </div>
+
+    <!-- ВКЛАДКА 2: Разминка -->
+    <div id="warmup" class="tab-content">
+        <h2>Разминка</h2>
+        <p>Ответь на вопросы, используя слова из списка ниже. Можешь открывать перевод, если нужно.</p>
+        <div class="card">
+            <div class="vocab-row word-row" onclick="toggleWord(this)">
+                <span class="word-en">Which gadget do you use most often?</span>
+                <span class="word-ru">Каким гаджетом ты пользуешься чаще всего?</span>
+                <span class="btn-toggle">▼</span>
+            </div>
+            <input type="text" id="wu1" placeholder="I use a ... most often.">
+        </div>
+        <div class="card">
+            <div class="vocab-row word-row" onclick="toggleWord(this)">
+                <span class="word-en">What do you use your smartphone for?</span>
+                <span class="word-ru">Для чего ты используешь свой смартфон?</span>
+                <span class="btn-toggle">▼</span>
+            </div>
+            <input type="text" id="wu2" placeholder="I use my smartphone to ...">
+        </div>
+        <div class="card">
+            <div class="vocab-row word-row" onclick="toggleWord(this)">
+                <span class="word-en">Do you think a virtual pet is a good idea?</span>
+                <span class="word-ru">Ты думаешь, виртуальный питомец — это хорошая идея?</span>
+                <span class="btn-toggle">▼</span>
+            </div>
+            <input type="text" id="wu3" placeholder="I think ...">
+        </div>
+        <button class="action-btn" onclick="checkWarmup()">Проверить</button>
+        <div id="wuFeedback" class="feedback"></div>
+    </div>
+
+    <!-- ВКЛАДКА 3: Лексика -->
+    <div id="vocab" class="tab-content">
+        <h2>Лексика: гаджеты и действия</h2>
+        <p>Нажимай на карточки, чтобы увидеть перевод. Собери все пары.</p>
+        <div class="vocab-grid" id="vocabGrid">
+            <!-- Карточки генерируются JS -->
+        </div>
+        <div id="vocabFeedback" class="feedback"></div>
+    </div>
+
+    <!-- ВКЛАДКА 4: Грамматика -->
+    <div id="grammar" class="tab-content">
+        <h2>Грамматика: Future Simple (will) vs be going to</h2>
+        <p>Выбери правильную форму глагола в каждом предложении.</p>
+        <div class="card">
+            <p><strong>1.</strong> It’s hot in here. I _______ the window. <br>
+            <select id="g1"><option value="">Выбери</option><option value="will close">will close</option><option value="am going to close">am going to close</option></select>
+            </p>
+            <p><strong>2.</strong> Look at the sky! It _______ rain. <br>
+            <select id="g2"><option value="">Выбери</option><option value="will">will</option><option value="is going to">is going to</option></select>
+            </p>
+            <p><strong>3.</strong> She _______ a doctor when she grows up. <br>
+            <select id="g3"><option value="">Выбери</option><option value="will be">will be</option><option value="is going to be">is going to be</option></select>
+            </p>
+            <p><strong>4.</strong> They _______ a new gadget next week. <br>
+            <select id="g4"><option value="">Выбери</option><option value="will buy">will buy</option><option value="are going to buy">are going to buy</option></select>
+            </p>
+            <p><strong>5.</strong> I think he _______ the exam. <br>
+            <select id="g5"><option value="">Выбери</option><option value="will pass">will pass</option><option value="is going to pass">is going to pass</option></select>
+            </p>
+            <button class="action-btn" onclick="checkGrammar()">Проверить</button>
+            <div id="gFeedback" class="feedback"></div>
+        </div>
+    </div>
+
+    <!-- ВКЛАДКА 5: Диалог -->
+    <div id="dialog" class="tab-content">
+        <h2>Диалог: «Virtual Pet» (стр. 48)</h2>
+        <p>Восстанови правильный порядок реплик диалога. Перетаскивай строки мышкой или нажимай кнопки «Вверх/Вниз».</p>
+        <div class="dialog-box" id="dialogBox">
+            <!-- Реплики генерируются JS -->
+        </div>
+        <button class="action-btn" onclick="checkDialog()">Проверить порядок</button>
+        <div id="dFeedback" class="feedback"></div>
+    </div>
+
+    <!-- ВКЛАДКА 6: Игра -->
+    <div id="game" class="tab-content">
+        <h2>Игра: «За/Против виртуальных питомцев»</h2>
+        <p>Выбери сторону и приведи 2–3 аргумента, используя лексику и грамматику урока.</p>
+        <div class="card">
+            <h3>За виртуальных питомцев (For)</h3>
+            <ul>
+                <li>You don’t need to clean up after them.</li>
+                <li>They don’t need a vet.</li>
+                <li>You can take them anywhere (in your gadget).</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Против виртуальных питомцев (Against)</h3>
+            <ul>
+                <li>They can’t show you affection.</li>
+                <li>They don’t protect you.</li>
+                <li>They are expensive to keep (batteries, updates).</li>
+            </ul>
+        </div>
+        <p>Попробуй составить 2 предложения от своего лица:</p>
+        <input type="text" id="game1" placeholder="I think a virtual pet is ... because ...">
+        <input type="text" id="game2" placeholder="I will / I’m going to ...">
+        <button class="action-btn" onclick="checkGame()">Проверить идеи</button>
+        <div id="gameFeedback" class="feedback"></div>
+    </div>
+
+    <!-- ВКЛАДКА 7: Итоги -->
+    <div id="results" class="tab-content">
+        <h2>Итоги урока</h2>
+        <p>Что ты сегодня узнал?</p>
+        <div class="card">
+            <h3>Лексика</h3>
+            <p>Ты выучил слова: gadget, tablet, laptop, robot pet, e-book device, digital camera, MP3 player, headphones, smartphone.</p>
+            <p>А также фразы: surf the Net, take a picture, press a button, store music files, clean up after a pet.</p>
+        </div>
+        <div class="card">
+            <h3>Грамматика</h3>
+            <p><strong>Future Simple (will)</strong> — для спонтанных решений и предсказаний на основе мнения: <em>I’ll open the window. I think he will pass the exam.</em></p>
+            <p><strong>Be going to</strong> — для планов и предсказаний на основе фактов: <em>She’s going to be a doctor. Look at the sky — it’s going to rain.</em></p>
+        </div>
+        <div class="final-result">
+            <p>Ты отлично поработал! Теперь ты можешь уверенно говорить о гаджетах и планах на будущее.</p>
+            <p>Домашнее задание: напиши 60–80 слов «My favourite gadget» с использованием 2 предложений в Future Simple и 2 в be going to.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Переключение вкладок
+    function openTab(evt, tabName) {
+        const contents = document.querySelectorAll('.tab-content');
+        const buttons = document.querySelectorAll('.tab-btn');
+        contents.forEach(el => el.classList.remove('active'));
+        buttons.forEach(el => el.classList.remove('active'));
+        document.getElementById(tabName).classList.add('active');
+        evt.currentTarget.classList.add('active');
+    }
+
+    // Переключение перевода в разминке
+    function toggleWord(element) {
+        element.classList.toggle('open');
+    }
+
+    // Проверка разминки
+    function checkWarmup() {
+        const v1 = document.getElementById('wu1').value.trim().toLowerCase();
+        const v2 = document.getElementById('wu2').value.trim().toLowerCase();
+        const v3 = document.getElementById('wu3').value.trim().toLowerCase();
+        const fb = document.getElementById('wuFeedback');
+        let score = 0;
+        if (v1.includes('smartphone') || v1.includes('tablet') || v1.includes('laptop')) score++;
+        if (v2.includes('call') || v2.includes('text') || v2.includes('photo') || v2.includes('game')) score++;
+        if (v3.includes('yes') || v3.includes('no') || v3.includes('good') || v3.includes('bad')) score++;
+        if (score === 3) {
+            fb.className = 'feedback success';
+            fb.textContent = 'Отлично! Все ответы хорошие.';
+        } else {
+            fb.className = 'feedback error';
+            fb.textContent = 'Есть недочёты. Попробуй добавить больше деталей и использовать слова из урока.';
+        }
+    }
+
+    // Лексика: карточки
+    const vocabPairs = [
+        { en: 'gadget', ru: 'гаджет' },
+        { en: 'tablet', ru: 'планшет' },
+        { en: 'laptop', ru: 'ноутбук' },
+        { en: 'robot pet', ru: 'робот-питомец' },
+        { en: 'e-book device', ru: 'устройство для чтения электронных книг' },
+        { en: 'digital camera', ru: 'цифровой фотоаппарат' },
+        { en: 'MP3 player', ru: 'MP3-плеер' },
+        { en: 'headphones', ru: 'наушники' },
+        { en: 'smartphone', ru: 'смартфон' },
+        { en: 'button', ru: 'кнопка' }
+    ];
+    const vocabGrid = document.getElementById('vocabGrid');
+    vocabPairs.forEach(pair => {
+        const card = document.createElement('div');
+        card.className = 'vocab-card';
+        card.textContent = pair.en;
+        card.onclick = () => {
+            card.classList.toggle('flipped');
+            card.textContent = card.classList.contains('flipped') ? pair.ru : pair.en;
+        };
+        vocabGrid.appendChild(card);
+    });
+
+    // Проверка грамматики
+    function checkGrammar() {
+        const answers = {
+            g1: 'will close',
+            g2: 'is going to',
+            g3: 'will be',
+            g4: 'are going to buy',
+            g5: 'will pass'
+        };
+        let score = 0;
+        Object.keys(answers).forEach(key => {
+            const val = document.getElementById(key).value;
+            if (val === answers[key]) score++;
+        });
+        const fb = document.getElementById('gFeedback');
+        if (score === 5) {
+            fb.className = 'feedback success';
+            fb.textContent = 'Отлично! Все ответы верны.';
+        } else {
+            fb.className = 'feedback error';
+            fb.textContent = `Есть ошибки. Ты набрал \${score}/5. Вспомни: will — для решений и предсказаний; be going to — для планов и фактов.`;
+        }
+    }
+
+    // Диалог: реплики
+    const dialogLines = [
+        { id: 1, text: 'Chris: Hey, Bridget! Where are you going?' },
+        { id: 2, text: 'Bridget: Hi, Chris. I’m on my way to buy a virtual pet.' },
+        { id: 3, text: 'Chris: What are you talking about? What is a virtual pet?' },
+        { id: 4, text: 'Bridget: Well, my mum says I can’t have a real dog, so I’m going to get a computerised one.' },
+        { id: 5, text: 'Chris: A computerised dog?' },
+        { id: 6, text: 'Bridget: Yes, I’m going to buy a puppy, name it, feed it, and train it. All I have to do is press buttons on the gadget.' },
+        { id: 7, text: 'Chris: So when your virtual dog is hungry, you press a button that shows you are feeding it?' },
+        { id: 8, text: 'Bridget: Exactly! There’s a button for walking it as well. It will be like having a real dog because I have to take care of it every day.' },
+        { id: 9, text: 'Chris: Oh, come on! It won’t be like a real pet because it won’t show you any affection!' },
+        { id: 10, text: 'Bridget: Well… You have a point there. Still, I like the idea.' }
+    ];
+    const dialogBox = document.getElementById('dialogBox');
+    dialogLines.forEach(line => {
+        const div = document.createElement('div');
+        div.className = 'dialog-line';
+        div.draggable = true;
+        div.textContent = line.text;
+        div.dataset.id = line.id;
+        div.on dragstart = (e) => e.dataTransfer.setData('text', div.dataset.id);
+        div.on dragover = (e) => e.preventDefault();
+        div.on drop = (e) => {
+            e.preventDefault();
+            const target = e.target.closest('.dialog-line');
+            if (target) {
+                const targetId = target.dataset.id;
+                const draggedId = e.dataTransfer.getData('text');
+                const dragged = document.querySelector(`.dialog-line[data-id="\${draggedId}"]`);
+                const targetEl = document.querySelector(`.dialog-line[data-id="\${targetId}"]`);
+                const parent = dialogBox;
+                parent.insertBefore(dragged, targetEl.nextSibling);
+            }
+        };
+        dialogBox.appendChild(div);
+    });
+
+    // Проверка диалога
+    function checkDialog() {
+        const lines = Array.from(document.querySelectorAll('.dialog-line'));
+        const order = lines.map(el => parseInt(el.dataset.id));
+        const isCorrect = order.every((val, idx) => val === idx + 1);
+        const fb = document.getElementById('dFeedback');
+        if (isCorrect) {
+            fb.className = 'feedback success';
+            fb.textContent = 'Порядок реплик верный! Ты хорошо понял диалог.';
+        } else {
+            fb.className = 'feedback error';
+            fb.textContent = 'Порядок реплик нарушен. Перечитай диалог на стр. 48 и попробуй снова.';
+        }
+    }
+
+    // Проверка игры
+    function checkGame() {
+        const v1 = document.getElementById('game1').value.trim();
+        const v2 = document.getElementById('game2').value.trim();
+        const fb = document.getElementById('gameFeedback');
+        if (v1.length > 10 && (v1.includes('will') || v1.includes('going to'))) {
+            fb.className = 'feedback success';
+            fb.textContent = 'Хорошая идея! Ты использовал лексику и грамматику урока.';
+        } else {
+            fb.className = 'feedback error';
+            fb.textContent = 'Попробуй добавить больше деталей и использовать will или be going to.';
+        }
+    }
+</script>
+
+</body>
+</html>
