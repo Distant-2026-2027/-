@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gadget Madness | Spotlight 7</title>
+    <style>
+        :root {
+            --bg-color: #1a1f2a;
+            --card-bg: #2a3140;
+            --accent: #00d2ff;
+            --accent-dark: #00a8cc;
+            --text-main: #ffffff;
+            --text-secondary: #b8c2d4;
+            --success: #4ade80;
+            --error: #f87171;
+            --tab-bg: #2a3140;
+            --tab-active: #00d2ff;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        header {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(0,210,255,0.2);
+        }
+        h1 { margin: 0; font-size: 2rem; letter-spacing: 2px; }
+        h2 { color: var(--accent); border-bottom: 2px solid rgba(0,210,255,0.3); padding-bottom: 5px; }
+        h3 { color: var(--accent); }
+
+        .tabs-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+        .tab-btn {
+            padding: 12px 18px;
+            border: none;
+            background: var(--tab-bg);
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .tab-btn:hover { background: #3b4357; color: var(--text-main); }
+        .tab-btn.active { background: var(--tab-active); color: #0f172a; box-shadow: 0 0 15px rgba(0,210,255,0.4); }
+
+        .tab-content { display: none; padding: 15px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); }
+        .tab-content.active { display: block; }
+
+        .card {
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+        .vocab-card {
+            background: rgba(255,255,255,0.1);
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .vocab-card:hover { transform: scale(1.05); }
+        .vocab-card.flipped { background: var(--accent); color: #0f172a; }
+
+        input[type="text"], textarea, select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            background: rgba(0,0,0,0.3);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+            font-size: 16px;
+            box-sizing: border-box;
+            margin-top: 5px;
+        }
+        input:focus, textarea:focus, select:focus { border-color: var(--accent); outline: none; }
+        select option { color: #000; }
+
+        .quiz-option {
+            display: block;
+            padding: 12px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            cursor: pointer;
+            margin: 8px 0;
+            border-radius: 6px;
+        }
+        .quiz-option:hover { background: rgba(255,255,255,0.1); }
+        .quiz-option.correct { border-color: var(--success); background: rgba(74,222,128,0.15); }
+        .quiz-option.wrong { border-color: var(--error); background: rgba(248,113,113,0.15); }
+
+        button.action-btn {
+            background: var(--accent);
+            color: #0f172a;
+            border: none;
+            padding: 12px 24px;
+            cursor: pointer;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+        button.action-btn:hover { background: var(--accent-dark); }
+
+        .feedback { margin-top: 15px; font-weight: bold; min-height: 24px; text-align: center; }
+        .feedback.success { color: var(--success); }
+        .feedback.error { color: var(--error); }
+
+        .dialog-line {
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 6px;
+            border-left: 3px solid var(--accent);
+            cursor: pointer;
+        }
+        .dialog-line .speaker { font-weight: bold; color: var(--accent); }
+        .dialog-line .translation { display: none; color: var(--text-secondary); font-style: italic; margin-top: 5px; }
+        .dialog-line.open .translation { display: block; }
+        .dialog-line .tr-hint { color: var(--accent); font-size: 0.85em; }
+        .dialog-line.open .tr-hint { display: none; }
+
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { border: 1px solid rgba(255,255,255,0.15); padding: 10px; text-align: left; }
+        th { background-color: rgba(0,210,255,0.2); color: var(--accent); }
+
+        .rule-box {
+            background: rgba(0,210,255,0.08);
+            border: 1px dashed var(--accent);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .rule-box b { color: var(--accent); }
+
+        .final-result {
+            text-align: center;
+            padding: 20px;
+            background: rgba(74,222,128,0.15);
+            border: 2px solid var(--success);
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Gadget Madness</h1>
+        <p>Spotlight 7, Module 5b. Тема: гаджеты и виртуальные питомцы</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('goals', this)">Цели и план</button>
+        <button class="tab-btn" onclick="openTab('warmup', this)">Разминка</button>
+        <button class="tab-btn" onclick="openTab('vocab', this)">Лексика</button>
+        <button class="tab-btn" onclick="openTab('grammar', this)">Грамматика</button>
+        <button class="tab-btn" onclick="openTab('dialog', this)">Диалог</button>
+        <button class="tab-btn" onclick="openTab('game', this)">Игра</button>
+        <button class="tab-btn" onclick="openTab('results', this)">Итоги</button>
+    </div>
+
+    <!-- ЦЕЛИ И ПЛАН -->
+    <div id="goals" class="tab-content active">
+        <h2>Цели и план урока</h2>
+        <p>Сегодня мы:</p>
+        <ul>
+            <li>Выучим лексику по теме «Гаджеты»: <em>gadget, tablet, laptop, robot pet, e-book device</em> и другие.</li>
+            <li>Научимся различать и использовать <b>Future Simple (will)</b> и <b>be going to</b>.</li>
+            <li>Прочитаем и разберём диалог про виртуального питомца (стр. 48).</li>
+            <li>Поучимся аргументировать своё мнение: за и против виртуальных питомцев.</li>
+        </ul>
+        <div style="text-align:center; margin-top:20px;">
+            <button class="action-btn" onclick="openTab('warmup', document.querySelectorAll('.tab-btn')[1])">Начать разминку</button>
+        </div>
+    </div>
+
+    <!-- РАЗМИНКА -->
+    <div id="warmup" class="tab-content">
+        <h2>Разминка</h2>
+        <p>Ответь на вопросы. Нажми на вопрос, чтобы увидеть перевод.</p>
+        <div class="card">
+            <div class="dialog-line" onclick="this.classList.toggle('open')">
+                <span class="speaker">1.</span> Which gadget do you use most often?
+                <div class="translation">Каким гаджетом ты пользуешься чаще всего?</div>
+            </div>
+            <input type="text" id="wu1" placeholder="I use a ... most often.">
+        </div>
+        <div class="card">
+            <div class="dialog-line" onclick="this.classList.toggle('open')">
+                <span class="speaker">2.</span> What do you use your smartphone for?
+                <div class="translation">Для чего ты используешь свой смартфон?</div>
+            </div>
+            <input type="text" id="wu2" placeholder="I use my smartphone to ...">
+        </div>
+        <div class="card">
+            <div class="dialog-line" onclick="this.classList.toggle('open')">
+                <span class="speaker">3.</span> Do you think a virtual pet is a good idea? Why?
+                <div class="translation">Ты считаешь виртуального питомца хорошей идеей? Почему?</div>
+            </div>
+            <input type="text" id="wu3" placeholder="I think ... because ...">
+        </div>
+        <button class="action-btn" onclick="checkWarmup()">Проверить</button>
+        <div id="wuFeedback" class="feedback"></div>
+    </div>
+
+    <!-- ЛЕКСИКА -->
+    <div id="vocab" class="tab-content">
+        <h2>Новые слова</h2>
+        <p>Нажимай на карточки, чтобы увидеть перевод. Постарайся запомнить все слова.</p>
+        <div class="vocab-grid" id="vocabGrid"></div>
+        <div class="card" style="margin-top:20px;">
+            <h3>Полезные фразы</h3>
+            <ul>
+                <li>press a button — нажать кнопку</li>
+                <li>take care of — заботиться о</li>
+                <li>feed a pet — кормить питомца</li>
+                <li>show affection — проявлять любовь/нежность</li>
+                <li>computerised — компьютеризированный</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ГРАММАТИКА -->
+    <div id="grammar" class="tab-content">
+        <h2>Грамматика: Future Simple (will) vs be going to</h2>
+
+        <div class="rule-box">
+            <h3>Теория</h3>
+            <p><b>Future Simple (will + глагол)</b> используем, когда:</p>
+            <ul>
+                <li>решение принято <b>прямо сейчас</b>, в момент речи: <em>It’s hot in here. I’ll open the window.</em></li>
+                <li>делаем <b>предсказание на основе мнения</b>: <em>I think he will pass the exam.</em></li>
+                <li>даём <b>обещание</b> или предложение помощи: <em>I’ll help you with your homework.</em></li>
+            </ul>
+            <p><b>Be going to (am/is/are going to + глагол)</b> используем, когда:</p>
+            <ul>
+                <li>действие <b>запланировано заранее</b>: <em>I’m going to buy a new tablet next week.</em></li>
+                <li>делаем <b>предсказание на основе фактов</b> (то, что уже видно): <em>Look at the sky! It’s going to rain.</em></li>
+            </ul>
+        </div>
+
+        <table>
+            <thead>
+                <tr><th></th><th>will</th><th>be going to</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><b>Форма</b></td><td>will + V1 (I’ll go)</td><td>am/is/are going to + V1</td></tr>
+                <tr><td><b>Решение</b></td><td>спонтанное, сейчас</td><td>план, заранее</td></tr>
+                <tr><td><b>Предсказание</b></td><td>по мнению (I think…)</td><td>по фактам, признакам</td></tr>
+                <tr><td><b>Пример</b></td><td>I’ll open the window.</td><td>It’s going to rain.</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Практика</h3>
+        <p>Выбери правильную форму. После проверки появится пояснение к каждому предложению.</p>
+        <div class="card">
+            <p><strong>1.</strong> It’s hot in here. I _______ the window. <br>
+            <select id="g1">
+                <option value="">Выбери вариант</option>
+                <option value="will close">will close</option>
+                <option value="am going to close">am going to close</option>
+            </select>
+            <div class="translation" id="g1exp" style="display:none; color: var(--text-secondary); font-size:0.9em;">Подсказка: решение принято прямо сейчас, в момент речи — значит, will close. «Жарко, открою окно».</div>
+            </p>
+
+            <p><strong>2.</strong> Look at the sky! It _______ rain. <br>
+            <select id="g2">
+                <option value="">Выбери вариант</option>
+                <option value="will">will</option>
+                <option value="is going to">is going to</option>
+            </select>
+            <div class="translation" id="g2exp" style="display:none; color: var(--text-secondary); font-size:0.9em;">Подсказка: тучи уже видны — это факт, а не мнение. Значит, is going to rain.</div>
+            </p>
+
+            <p><strong>3.</strong> She _______ a doctor when she grows up. <br>
+            <select id="g3">
+                <option value="">Выбери вариант</option>
+                <option value="will be">will be</option>
+                <option value="is going to be">is going to be</option>
+            </select>
+            <div class="translation" id="g3exp" style="display:none; color: var(--text-secondary); font-size:0.9em;">Подсказка: она давно решила стать врачом — это план на будущее. Значит, is going to be.</div>
+            </p>
+
+            <p><strong>4.</strong> They _______ a new gadget next week. <br>
+            <select id="g4">
+                <option value="">Выбери вариант</option>
+                <option value="will buy">will buy</option>
+                <option value="are going to buy">are going to buy</option>
+            </select>
+            <div class="translation" id="g4exp" style="display:none; color: var(--text-secondary); font-size:0.9em;">Подсказка: покупка запланирована на определённое время (next week). Значит, are going to buy.</div>
+            </p>
+
+            <p><strong>5.</strong> I think he _______ the exam. <br>
+            <select id="g5">
+                <option value="">Выбери вариант</option>
+                <option value="will pass">will pass</option>
+                <option value="is going to pass">is going to pass</option>
+            </select>
+            <div class="translation" id="g5exp" style="display:none; color: var(--text-secondary); font-size:0.9em;">Подсказка: I think… — сигнал мнения, а не фактов. Значит, will pass.</div>
+            </p>
+
+            <button class="action-btn" onclick="checkGrammar()">Проверить</button>
+            <div id="gFeedback" class="feedback"></div>
+        </div>
+    </div>
+
+    <!-- ДИАЛОГ -->
+    <div id="dialog" class="tab-content">
+        <h2>Диалог: «Virtual Pet» (стр. 48)</h2>
+        <p>Прочитай диалог. <b>Нажми на любую реплику</b>, чтобы увидеть перевод.</p>
+        <div class="dialog-box" id="dialogBox"></div>
+        <div class="card" style="margin-top:20px;">
+            <h3>Вопросы на понимание</h3>
+            <p>1. Why does Bridget want a virtual pet?<br>
+            2. What does Chris think about virtual pets?<br>
+            3. What do you have to do to take care of a virtual pet?</p>
+        </div>
+    </div>
+
+    <!-- ИГРА -->
+    <div id="game" class="tab-content">
+        <h2>Игра: «За/Против виртуальных питомцев»</h2>
+        <p>Выбери сторону и приведи 2–3 аргумента, используя слова и грамматику урока.</p>
+        <div class="card">
+            <h3>Аргументы FOR (за)</h3>
+            <ul>
+                <li>You don’t need to clean up after them.</li>
+                <li>They don’t need a vet.</li>
+                <li>You can take them anywhere — they live in your gadget.</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Аргументы AGAINST (против)</h3>
+            <ul>
+                <li>They can’t show you affection.</li>
+                <li>They don’t protect you.</li>
+                <li>A real pet is a real friend.</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Твои предложения</h3>
+            <p>Составь 2 предложения от своего лица. Во втором обязательно используй <b>will</b> или <b>be going to</b>.</p>
+            <input type="text" id="game1" placeholder="I think a virtual pet is ... because ...">
+            <input type="text" id="game2" placeholder="I will ... / I am going to ...">
+            <button class="action-btn" onclick="checkGame()">Проверить идеи</button>
+            <div id="gameFeedback" class="feedback"></div>
+        </div>
+    </div>
+
+    <!-- ИТОГИ -->
+    <div id="results" class="tab-content">
+        <h2>Итоги урока</h2>
+        <div class="card">
+            <h3>Что мы узнали</h3>
+            <p><b>Лексика:</b> gadget, tablet, laptop, robot pet, e-book device, digital camera, MP3 player, headphones, smartphone, button.</p>
+            <p><b>Грамматика:</b> will — спонтанные решения, обещания и предсказания по мнению; be going to — планы и предсказания по фактам.</p>
+        </div>
+        <div class="final-result">
+            <p>Ты отлично поработал! Теперь ты умеешь говорить о гаджетах и планах на будущее.</p>
+            <p><b>Домашнее задание:</b> напиши 60–80 слов «My favourite gadget». Используй 2 предложения с will и 2 с be going to.</p>
+        </div>
+        <div class="card">
+            <h3>Рефлексия</h3>
+            <p>Как ты оцениваешь свою работу?</p>
+            <ul>
+                <li>👍 — Всё было понятно, я справился!</li>
+                <li>👌 — Были трудности, но я старался.</li>
+                <li>🤔 — Было сложно, нужна помощь.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ===== Вкладки =====
+    function openTab(tabId, btn) {
+        var contents = document.querySelectorAll('.tab-content');
+        for (var i = 0; i < contents.length; i++) contents[i].classList.remove('active');
+        var buttons = document.querySelectorAll('.tab-btn');
+        for (var j = 0; j < buttons.length; j++) buttons[j].classList.remove('active');
+        document.getElementById(tabId).classList.add('active');
+        if (btn) btn.classList.add('active');
+        window.scrollTo(0, 0);
+    }
+
+    // ===== Разминка =====
+    function checkWarmup() {
+        var v1 = document.getElementById('wu1').value.toLowerCase();
+        var v2 = document.getElementById('wu2').value.toLowerCase();
+        var v3 = document.getElementById('wu3').value.toLowerCase();
+        var fb = document.getElementById('wuFeedback');
+        var score = 0;
+        if (v1.indexOf('smartphone') >= 0 || v1.indexOf('tablet') >= 0 || v1.indexOf('laptop') >= 0) score++;
+        if (v2.indexOf('call') >= 0 || v2.indexOf('text') >= 0 || v2.indexOf('photo') >= 0 || v2.indexOf('game') >= 0 || v2.indexOf('music') >= 0) score++;
+        if (v3.length > 15) score++;
+        if (score === 3) {
+            fb.className = 'feedback success';
+            fb.textContent = 'Отлично! Все ответы хорошие.';
+        } else {
+            fb.className = 'feedback error';
+            fb.textContent = 'Есть недочёты. Отвечай полными предложениями со словами из урока.';
+        }
+    }
+
+    // ===== Лексика =====
+    var vocabPairs = [
+        { en: 'gadget', ru: 'гаджет' },
+        { en: 'tablet', ru: 'планшет' },
+        { en: 'laptop', ru: 'ноутбук' },
+        { en: 'robot pet', ru: 'робот-питомец' },
+        { en: 'e-book device', ru: 'электронная книга' },
+        { en: 'digital camera', ru: 'цифровой фотоаппарат' },
+        { en: 'MP3 player', ru: 'MP3-плеер' },
+        { en: 'headphones', ru: 'наушники' },
+        { en: 'smartphone', ru: 'смартфон' },
+        { en: 'button', ru: 'кнопка' }
+    ];
+    var vocabGrid = document.getElementById('vocabGrid');
+    for (var k = 0; k < vocabPairs.length; k++) {
+        (function(pair) {
+            var card = document.createElement('div');
+            card.className = 'vocab-card';
+            card.textContent = pair.en;
+            var flipped = false;
+            card.onclick = function() {
+                flipped = !flipped;
+                card.classList.toggle('flipped', flipped);
+                card.textContent = flipped ? pair.ru : pair.en;
+            };
+            vocabGrid.appendChild(card);
+        })(vocabPairs[k]);
+    }
+
+    // ===== Грамматика =====
+    var grammarAnswers = { g1: 'will close', g2: 'is going to', g3: 'is going to be', g4: 'are going to buy', g5: 'will pass' };
+    var grammarExplanations = {
+        g1: '1. will close — решение принято в момент речи («жарко, открою»).',
+        g2: '2. is going to — предсказание на основе факта (видны тучи).',
+        g3: '3. is going to be — осознанный план на будущее.',
+        g4: '4. are going to buy — запланированная покупка (next week).',
+        g5: '5. will pass — предсказание на основе мнения (I think).'
+    };
+
+    function checkGrammar() {
+        var score = 0;
+        var mistakes = [];
+        for (var key in grammarAnswers) {
+            var val = document.getElementById(key).value;
+            if (val === grammarAnswers[key]) {
+                score++;
+                document.getElementById(key + 'exp').style.display = 'block';
+            } else if (val !== '') {
+                mistakes.push(key);
+            }
+        }
+        var fb = document.getElementById('gFeedback');
+        if (score === 5) {
+            fb.className = 'feedback success';
+            fb.textContent = 'Отлично! 5 из 5. Все формы выбраны верно.';
+        } else {
+            fb.className = 'feedback error';
+            var msg = 'Правильных ответов: ' + score + ' из 5. ';
+            if (mistakes.length > 0) {
+                msg += 'Проверь предложения № ' + mistakes.join(', № ') + '. ';
+            }
+            msg += 'Правило: will — спонтанное решение или предсказание по мнению; be going to — план или предсказание по фактам.';
+            fb.textContent = msg;
+        }
+    }
+
+    // ===== Диалог с переводом =====
+    var dialogLines = [
+        { sp: 'Chris', en: 'Hey, Bridget! Where are you going?', ru: 'Привет, Бриджит! Куда ты идёшь?' },
+        { sp: 'Bridget', en: 'Hi, Chris. I’m on my way to buy a virtual pet.', ru: 'Привет, Крис. Я как раз иду покупать виртуального питомца.' },
+        { sp: 'Chris', en: 'What are you talking about? What is a virtual pet?', ru: 'О чём ты? Что такое виртуальный питомец?' },
+        { sp: 'Bridget', en: 'Well, my mum says I can’t have a real dog, so I’m going to get a computerised one.', ru: 'Ну, мама говорит, что у меня не может быть настоящей собаки, поэтому я собираюсь завести компьютеризированную.' },
+        { sp: 'Chris', en: 'A computerised dog?', ru: 'Компьютеризированную собаку?' },
+        { sp: 'Bridget', en: 'Yes! I’m going to name it, feed it and train it. All I have to do is press buttons on the gadget.', ru: 'Да! Я дам ей имя, буду кормить и дрессировать её. Всё, что мне нужно делать, — нажимать кнопки на гаджете.' },
+        { sp: 'Chris', en: 'So when your virtual dog is hungry, you press a button that shows you are feeding it?', ru: 'То есть когда твой виртуальный пёс голоден, ты нажимаешь кнопку, которая показывает, что ты его кормишь?' },
+        { sp: 'Bridget', en: 'Exactly! It will be like having a real dog because I have to take care of it every day.', ru: 'Именно! Это будет как настоящая собака, потому что мне придётся заботиться о ней каждый день.' },
+        { sp: 'Chris', en: 'Oh, come on! It won’t be like a real pet because it won’t show you any affection!', ru: 'Да ладно тебе! Это не будет как настоящий питомец, потому что он не проявит к тебе никакой нежности!' },
+        { sp: 'Bridget', en: 'Well… You have a point there. Still, I like the idea.', ru: 'Хм… Тут ты прав. И всё же мне нравится эта идея.' }
+    ];
+
+    var dialogBox = document.getElementById('dialogBox');
+    for (var d = 0; d < dialogLines.length; d++) {
+        (function(line) {
+            var div = document.createElement('div');
+            div.className = 'dialog-line';
+            div.innerHTML = '<span class="speaker">' + line.sp + ':</span> ' + line.en +
+                ' <span class="tr-hint">▼ перевод</span>' +
+                '<div class="translation">' + line.ru + '</div>';
+            div.onclick = function() { div.classList.toggle('open'); };
+            dialogBox.appendChild(div);
+        })(dialogLines[d]);
+    }
+
+    // ===== Игра =====
+    function checkGame() {
+        var v1 = document.getElementById('game1').value.trim();
+        var v2 = document.getElementById('game2').value.trim();
+        var fb = document.getElementById('gameFeedback');
+        if (v1.length > 10 && (v2.toLowerCase().indexOf('will') >= 0 || v2.toLowerCase().indexOf('going to') >= 0)) {
+            fb.className = 'feedback success';
+            fb.textContent = 'Отличные аргументы! Ты использовал лексику и грамматику урока.';
+        } else if (v1.length <= 10) {
+            fb.className = 'feedback error';
+            fb.textContent = 'Напиши своё мнение подробнее — минимум одно полное предложение.';
+        } else {
+            fb.className = 'feedback error';
+            fb.textContent = 'Во втором предложении используй will или be going to.';
+        }
+    }
+</script>
+
+</body>
+</html>
