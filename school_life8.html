@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotlight 8: School Life & Internet</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg: #f3f4f6;
+            --card-bg: #ffffff;
+            --text: #1f2937;
+            --accent: #ec4899;
+            --success: #10b981;
+            --danger: #ef4444;
+            --border: #e5e7eb;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 20px;
+        }
+        h1 { color: var(--primary); margin: 0; }
+        h2 { margin-top: 20px; border-left: 5px solid var(--accent); padding-left: 10px; }
+
+        .tabs-nav { display: flex; overflow-x: auto; gap: 8px; margin-bottom: 20px; padding-bottom: 10px; }
+        .tab-btn {
+            padding: 10px 20px;
+            border: none;
+            background: var(--border);
+            color: var(--text);
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+        .tab-btn:hover { background: var(--primary); color: white; }
+        .tab-btn.active { background: var(--primary); color: white; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .card {
+            background: #f9fafb;
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        input[type="text"], textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            margin-top: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        .action-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+        .action-btn:hover { background: var(--primary-hover); }
+        .secondary-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; }
+        .vocab-card {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .vocab-card:hover { transform: translateY(-3px); }
+        .vocab-card.flipped { background: var(--primary); color: white; }
+        .vocab-card .word { font-weight: bold; font-size: 1.1em; }
+        .vocab-card .trans { display: none; font-size: 0.9em; margin-top: 5px; }
+        .vocab-card.flipped .trans { display: block; }
+        .audio-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 1.2em;
+        }
+        .vocab-card.flipped .audio-btn { color: white; }
+
+        .dialogue-line {
+            background: #fff;
+            border-left: 4px solid var(--accent);
+            padding: 12px;
+            margin: 10px 0;
+            cursor: pointer;
+            border-radius: 0 8px 8px 0;
+        }
+        .speaker { font-weight: bold; color: var(--primary); }
+        .translation { display: none; color: #6b7280; margin-top: 5px; font-style: italic; }
+        .dialogue-line.open .translation { display: block; }
+
+        .quiz-option {
+            display: block;
+            padding: 12px;
+            background: #f9fafb;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px 0;
+        }
+        .quiz-option:hover { background: #eef2ff; }
+        .quiz-option.correct { border-color: var(--success); background: #d1fae5; }
+        .quiz-option.wrong { border-color: var(--danger); background: #fee2e2; }
+
+        .result-box {
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            margin-top: 15px;
+            min-height: 24px;
+        }
+        .result-good { background: #d1fae5; color: #065f46; }
+        .result-bad { background: #fee2e2; color: #991b1b; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Spotlight 8: School Life &amp; Internet</h1>
+        <p>Module 4, Unit 4e. Тема: Школа, школьная жизнь, использование интернета.</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('goals', this)">Цели и задачи</button>
+        <button class="tab-btn" onclick="openTab('plan', this)">Ход урока</button>
+        <button class="tab-btn" onclick="openTab('warmup', this)">Разминка</button>
+        <button class="tab-btn" onclick="openTab('vocab', this)">Новые слова</button>
+        <button class="tab-btn" onclick="openTab('grammar', this)">Грамматика</button>
+        <button class="tab-btn" onclick="openTab('reading', this)">Чтение</button>
+        <button class="tab-btn" onclick="openTab('writing', this)">Письмо</button>
+        <button class="tab-btn" onclick="openTab('quiz', this)">Игра / Тест</button>
+        <button class="tab-btn" onclick="openTab('results', this)">Итоги и ДЗ</button>
+    </div>
+
+    <!-- 1. Цели и задачи -->
+    <div id="goals" class="tab-content active">
+        <h2>Цели и задачи урока</h2>
+        <div class="card">
+            <p><strong>Цель:</strong> развитие навыков чтения, письма и устной речи по теме «Школа и интернет».</p>
+            <p><strong>Задачи:</strong></p>
+            <ul>
+                <li>Освоить лексику по теме (cyberbullying, online safety, digital footprint).</li>
+                <li>Научиться различать и использовать <b>Present Perfect</b> и <b>Present Perfect Continuous</b>.</li>
+                <li>Отработать навык написания письма с советами (Letter of Advice) по образцу юнита 4e.</li>
+                <li>Развить критическое мышление при анализе текстов о безопасности в сети.</li>
+            </ul>
+        </div>
+        <button class="action-btn" onclick="openTab('plan', document.querySelectorAll('.tab-btn')[1])">Далее: Ход урока</button>
+    </div>
+
+    <!-- 2. Ход урока -->
+    <div id="plan" class="tab-content">
+        <h2>Ход урока</h2>
+        <div class="card">
+            <ol>
+                <li><strong>Оргмомент (3 мин):</strong> приветствие, постановка целей.</li>
+                <li><strong>Разминка (5 мин):</strong> обсуждение вопросов об использовании интернета в школе.</li>
+                <li><strong>Лексика (10 мин):</strong> новые слова с озвучкой, тренировка произношения.</li>
+                <li><strong>Грамматика (10 мин):</strong> Present Perfect vs Present Perfect Continuous.</li>
+                <li><strong>Чтение (10 мин):</strong> текст о безопасности в сети, ответы на вопросы.</li>
+                <li><strong>Письмо (10 мин):</strong> советы в формате письма (как письмо Клэр из учебника).</li>
+                <li><strong>Контроль (7 мин):</strong> тест с самопроверкой.</li>
+                <li><strong>Рефлексия и ДЗ (5 мин):</strong> итоги, задание на выбор.</li>
+            </ol>
+        </div>
+        <button class="action-btn" onclick="openTab('warmup', document.querySelectorAll('.tab-btn')[2])">Начать разминку</button>
+    </div>
+
+    <!-- 3. Разминка -->
+    <div id="warmup" class="tab-content">
+        <h2>Разминка</h2>
+        <p>Ответь на вопросы. Нажми на вопрос, чтобы увидеть перевод и пример ответа.</p>
+        <div class="card">
+            <div class="dialogue-line" onclick="this.classList.toggle('open')">
+                <span class="speaker">Q1:</span> How do you use the internet for your school projects?
+                <div class="translation">Как ты используешь интернет для школьных проектов? Пример: I use the internet to find information for my presentations.</div>
+            </div>
+            <input type="text" id="wu1" placeholder="My answer...">
+        </div>
+        <div class="card">
+            <div class="dialogue-line" onclick="this.classList.toggle('open')">
+                <span class="speaker">Q2:</span> Have you ever faced any problems online?
+                <div class="translation">Сталкивался ли ты с проблемами в интернете? Пример: Yes, I once saw some mean comments on a video I liked.</div>
+            </div>
+            <input type="text" id="wu2" placeholder="My answer...">
+        </div>
+        <div class="card">
+            <div class="dialogue-line" onclick="this.classList.toggle('open')">
+                <span class="speaker">Q3:</span> What rules should teenagers follow to stay safe online?
+                <div class="translation">Каких правил должны придерживаться подростки в сети? Пример: They should never share passwords or talk to strangers.</div>
+            </div>
+            <input type="text" id="wu3" placeholder="My answer...">
+        </div>
+        <button class="action-btn" onclick="checkWarmup()">Проверить</button>
+        <div id="wuResult" class="result-box"></div>
+        <button class="secondary-btn" onclick="openTab('vocab', document.querySelectorAll('.tab-btn')[3])">К лексике</button>
+    </div>
+
+    <!-- 4. Новые слова -->
+    <div id="vocab" class="tab-content">
+        <h2>Новая лексика</h2>
+        <p>Нажми на карточку — увидишь перевод. Нажми на значок динамика — услышишь слово.</p>
+        <div class="vocab-grid" id="vocabGrid"></div>
+        <button class="secondary-btn" onclick="openTab('grammar', document.querySelectorAll('.tab-btn')[4])">К грамматике</button>
+    </div>
+
+    <!-- 5. Грамматика -->
+    <div id="grammar" class="tab-content">
+        <h2>Грамматика: Present Perfect vs Present Perfect Continuous</h2>
+        <div class="card">
+            <h3>Теория</h3>
+            <table style="width:100%; border-collapse: collapse;">
+                <tr>
+                    <th style="padding:10px; border:1px solid var(--border);">Present Perfect (have/has + V3)</th>
+                    <th style="padding:10px; border:1px solid var(--border);">Present Perfect Continuous (have/has been + V-ing)</th>
+                </tr>
+                <tr>
+                    <td style="padding:10px; border:1px solid var(--border); vertical-align: top;">
+                        <ul>
+                            <li>Есть результат: <em>I have written the essay.</em> (эссе готово)</li>
+                            <li>Жизненный опыт: <em>She has been to London.</em></li>
+                            <li>Маркеры: already, just, yet, never, ever.</li>
+                        </ul>
+                    </td>
+                    <td style="padding:10px; border:1px solid var(--border); vertical-align: top;">
+                        <ul>
+                            <li>Действие длилось до момента речи: <em>I have been writing the essay for 2 hours.</em></li>
+                            <li>Видимый результат процесса: <em>He is tired — he has been running.</em></li>
+                            <li>Маркеры: for, since, all day, recently.</li>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="card">
+            <h3>Практика</h3>
+            <p>1. I _______ (study) for the test all evening. I'm so tired!</p>
+            <select id="g1"><option value="">Выбери</option><option value="have studied">have studied</option><option value="have been studying">have been studying</option></select>
+            <p>2. She _______ (never/use) this online platform before.</p>
+            <select id="g2"><option value="">Выбери</option><option value="has never used">has never used</option><option value="has never been using">has never been using</option></select>
+            <p>3. They _______ (work) on the project since Monday.</p>
+            <select id="g3"><option value="">Выбери</option><option value="have worked">have worked</option><option value="have been working">have been working</option></select>
+            <p>4. I _______ (just/finish) my online homework.</p>
+            <select id="g4"><option value="">Выбери</option><option value="have just finished">have just finished</option><option value="have just been finishing">have just been finishing</option></select>
+            <p>5. How long _______ you _______ (use) this tablet?</p>
+            <select id="g5"><option value="">Выбери</option><option value="have ... used">have ... used</option><option value="have ... been using">have ... been using</option></select>
+            <button class="action-btn" onclick="checkGrammar()">Проверить</button>
+            <div id="gResult" class="result-box"></div>
+        </div>
+        <button class="secondary-btn" onclick="openTab('reading', document.querySelectorAll('.tab-btn')[5])">К чтению</button>
+    </div>
+
+    <!-- 6. Чтение -->
+    <div id="reading" class="tab-content">
+        <h2>Чтение: Safety Online</h2>
+        <div class="card">
+            <blockquote style="border-left: 5px solid var(--primary); padding-left: 15px;">
+                "The internet is a powerful tool for learning, but it also has risks. Many students have been using social media since they were ten years old. They have been sharing photos and personal information without thinking about the consequences. Cyberbullying has become a serious problem in schools. If you have been feeling unsafe online, you should tell a teacher or a parent immediately. Remember: your digital footprint stays forever."
+            </blockquote>
+        </div>
+        <div class="card">
+            <h3>Ответь на вопросы</h3>
+            <p>1. Why is the internet considered powerful?</p>
+            <input type="text" id="r1" placeholder="Answer in English...">
+            <p>2. What problem has become serious in schools?</p>
+            <input type="text" id="r2" placeholder="Answer in English...">
+            <p>3. What should you do if you feel unsafe online?</p>
+            <input type="text" id="r3" placeholder="Answer in English...">
+            <button class="action-btn" onclick="checkReading()">Проверить</button>
+            <div id="rResult" class="result-box"></div>
+        </div>
+        <button class="secondary-btn" onclick="openTab('writing', document.querySelectorAll('.tab-btn')[6])">К письму</button>
+    </div>
+
+    <!-- 7. Письмо -->
+    <div id="writing" class="tab-content">
+        <h2>Письмо: Giving Advice</h2>
+        <div class="card">
+            <p>Как в письме Клэр из учебника: прочитай письмо друга и дай советы. Используй конструкции из рамки: <em>If I were you, I'd...; You should...; Why don't you...?; It might be a good idea to...</em></p>
+            <p><strong>Письмо друга:</strong> <em>"Hi! I've been chatting with someone online, and now they're asking for my password and photos. I feel scared. What should I do?"</em></p>
+            <textarea id="letter" rows="8" placeholder="Dear ... , If I were you, I'd ... You should ... Write back soon, ..."></textarea>
+            <button class="action-btn" onclick="checkLetter()">Сохранить черновик</button>
+            <div id="lResult" class="result-box"></div>
+        </div>
+        <button class="secondary-btn" onclick="openTab('quiz', document.querySelectorAll('.tab-btn')[7])">К тесту</button>
+    </div>
+
+    <!-- 8. Игра / Тест -->
+    <div id="quiz" class="tab-content">
+        <h2>Тест: проверь себя</h2>
+        <div class="card">
+            <p><strong>1.</strong> Какое время нужно здесь: «I _______ English since 2020»?</p>
+            <div class="quiz-option" data-q="q1" data-ok="0">have been learning</div>
+            <div class="quiz-option" data-q="q1" data-ok="1">learn</div>
+            <div class="quiz-option" data-q="q1" data-ok="2">am learning</div>
+        </div>
+        <div class="card">
+            <p><strong>2.</strong> Как сказать «Я уже сделал домашнее задание»?</p>
+            <div class="quiz-option" data-q="q2" data-ok="1">I do my homework.</div>
+            <div class="quiz-option" data-q="q2" data-ok="0">I have already done my homework.</div>
+            <div class="quiz-option" data-q="q2" data-ok="2">I am doing my homework.</div>
+        </div>
+        <div class="card">
+            <p><strong>3.</strong> Что означает «cyberbullying»?</p>
+            <div class="quiz-option" data-q="q3" data-ok="1">Помощь в интернете</div>
+            <div class="quiz-option" data-q="q3" data-ok="2">Обучение онлайн</div>
+            <div class="quiz-option" data-q="q3" data-ok="0">Травля в интернете</div>
+        </div>
+        <div class="card">
+            <p><strong>4.</strong> Выбери корректную конструкцию совета:</p>
+            <div class="quiz-option" data-q="q4" data-ok="0">If I were you, I'd tell a teacher.</div>
+            <div class="quiz-option" data-q="q4" data-ok="1">If I am you, I will tell a teacher.</div>
+            <div class="quiz-option" data-q="q4" data-ok="2">If I was you, I told a teacher.</div>
+        </div>
+        <div class="card">
+            <p><strong>5.</strong> «Digital footprint» — это…</p>
+            <div class="quiz-option" data-q="q5" data-ok="1">цифровой отпечаток пальца</div>
+            <div class="quiz-option" data-q="q5" data-ok="0">след, который ты оставляешь в интернете</div>
+            <div class="quiz-option" data-q="q5" data-ok="2">настройки компьютера</div>
+        </div>
+        <button class="action-btn" onclick="calculateScore()">Узнать результат</button>
+        <div id="scoreResult" class="result-box"></div>
+        <button class="secondary-btn" onclick="openTab('results', document.querySelectorAll('.tab-btn')[8])">К итогам</button>
+    </div>
+
+    <!-- 9. Итоги -->
+    <div id="results" class="tab-content">
+        <h2>Итоги урока</h2>
+        <div class="card">
+            <h3>Что мы сегодня изучили</h3>
+            <ul>
+                <li><b>Лексика:</b> cyberbullying, online safety, digital footprint, privacy settings, reliable source и др.</li>
+                <li><b>Грамматика:</b> Present Perfect — результат и опыт; Present Perfect Continuous — длительность и процесс.</li>
+                <li><b>Письмо:</b> структура письма-совета (opening remarks — advice and results — closing remarks), конструкции If I were you..., You should...</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Рефлексия</h3>
+            <p>Выбери, как ты оцениваешь свою работу:</p>
+            <ul>
+                <li>👍 — Всё было понятно, я справился со всеми заданиями!</li>
+                <li>👌 — Были трудности, но я старался.</li>
+                <li>🤔 — Было сложно, нужна помощь учителя.</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Домашнее задание (на выбор)</h3>
+            <ol>
+                <li><strong>Базовый уровень:</strong> выпиши 10 новых слов из урока и составь с каждым по одному предложению в Present Perfect.</li>
+                <li><strong>Средний уровень:</strong> напиши пост (50–70 слов) для школьного блога «How I use the internet for school» — минимум 3 слова из новой лексики и 2 предложения в Present Perfect Continuous.</li>
+                <li><strong>Продвинутый уровень:</strong> напиши письмо-совет (100–120 слов) другу, у которого проблемы в сети, по плану из учебника (Dear... — advice and results — Yours, ...). Используй не менее 2 конструкций из рамки 4e.</li>
+            </ol>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Вкладки
+    function openTab(tabId, btn) {
+        var contents = document.querySelectorAll('.tab-content');
+        for (var i = 0; i < contents.length; i++) contents[i].classList.remove('active');
+        var buttons = document.querySelectorAll('.tab-btn');
+        for (var j = 0; j < buttons.length; j++) buttons[j].classList.remove('active');
+        document.getElementById(tabId).classList.add('active');
+        if (btn) btn.classList.add('active');
+        window.scrollTo(0, 0);
+    }
+
+    // Озвучка
+    function speak(text) {
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = 0.9;
+        window.speechSynthesis.speak(u);
+    }
+
+    // Лексика (без шаблонных строк — только конкатенация)
+    var vocabData = [
+        { en: 'cyberbullying', ru: 'кибербуллинг, травля в интернете' },
+        { en: 'online safety', ru: 'безопасность в интернете' },
+        { en: 'digital footprint', ru: 'цифровой след' },
+        { en: 'social media', ru: 'социальные сети' },
+        { en: 'password', ru: 'пароль' },
+        { en: 'privacy settings', ru: 'настройки конфиденциальности' },
+        { en: 'stranger', ru: 'незнакомец' },
+        { en: 'report abuse', ru: 'сообщить о нарушении' },
+        { en: 'reliable source', ru: 'надёжный источник' },
+        { en: 'download', ru: 'скачивать' }
+    ];
+
+    var vocabGrid = document.getElementById('vocabGrid');
+    for (var k = 0; k < vocabData.length; k++) {
+        (function(item) {
+            var card = document.createElement('div');
+            card.className = 'vocab-card';
+
+            var btn = document.createElement('button');
+            btn.className = 'audio-btn';
+            btn.textContent = '🔊';
+            btn.onclick = function(e) {
+                e.stopPropagation();
+                speak(item.en);
+            };
+
+            var word = document.createElement('div');
+            word.className = 'word';
+            word.textContent = item.en;
+
+            var trans = document.createElement('div');
+            trans.className = 'trans';
+            trans.textContent = item.ru;
+
+            card.appendChild(btn);
+            card.appendChild(word);
+            card.appendChild(trans);
+            card.onclick = function() {
+                card.classList.toggle('flipped');
+            };
+            vocabGrid.appendChild(card);
+        })(vocabData[k]);
+    }
+
+    // Разминка
+    function checkWarmup() {
+        var v1 = document.getElementById('wu1').value.toLowerCase();
+        var v2 = document.getElementById('wu2').value.toLowerCase();
+        var v3 = document.getElementById('wu3').value.toLowerCase();
+        var fb = document.getElementById('wuResult');
+        var score = 0;
+        if (v1.length > 15) score++;
+        if (v2.length > 10) score++;
+        if (v3.indexOf('should') >= 0 || v3.length > 20) score++;
+        if (score === 3) {
+            fb.className = 'result-box result-good';
+            fb.textContent = 'Отлично! Все ответы развёрнутые.';
+        } else {
+            fb.className = 'result-box result-bad';
+            fb.textContent = 'Отвечай полными предложениями. Нажми на вопрос, чтобы увидеть пример ответа.';
+        }
+    }
+
+    // Грамматика
+    var grammarAnswers = { g1: 'have been studying', g2: 'has never used', g3: 'have been working', g4: 'have just finished', g5: 'have ... been using' };
+    function checkGrammar() {
+        var score = 0;
+        var wrong = [];
+        for (var key in grammarAnswers) {
+            if (document.getElementById(key).value === grammarAnswers[key]) score++;
+            else if (document.getElementById(key).value !== '') wrong.push(key.replace('g', '№ '));
+        }
+        var fb = document.getElementById('gResult');
+        if (score === 5) {
+            fb.className = 'result-box result-good';
+            fb.textContent = 'Отлично! 5 из 5.';
+        } else {
+            fb.className = 'result-box result-bad';
+            fb.textContent = 'Правильных: ' + score + '/5. ' + (wrong.length ? 'Проверь задания ' + wrong.join(', ') + '. ' : '') + 'Правило: have been + V-ing — длительность (for, since, all evening); have + V3 — результат (just, already, never).';
+        }
+    }
+
+    // Чтение
+    function checkReading() {
+        var r1 = document.getElementById('r1').value.toLowerCase();
+        var r2 = document.getElementById('r2').value.toLowerCase();
+        var r3 = document.getElementById('r3').value.toLowerCase();
+        var fb = document.getElementById('rResult');
+        var score = 0;
+        if (r1.indexOf('learning') >= 0 || r1.indexOf('tool') >= 0) score++;
+        if (r2.indexOf('cyberbullying') >= 0) score++;
+        if (r3.indexOf('teacher') >= 0 || r3.indexOf('parent') >= 0 || r3.indexOf('tell') >= 0) score++;
+        if (score === 3) {
+            fb.className = 'result-box result-good';
+            fb.textContent = 'Молодец! Ты хорошо понял текст.';
+        } else {
+            fb.className = 'result-box result-bad';
+            fb.textContent = 'Перечитай текст. Ответы: 1. It is a powerful tool for learning. 2. Cyberbullying. 3. Tell a teacher or a parent.';
+        }
+    }
+
+    // Письмо
+    function checkLetter() {
+        var v = document.getElementById('letter').value.toLowerCase();
+        var fb = document.getElementById('lResult');
+        var hasAdvice = v.indexOf('should') >= 0 || v.indexOf('were you') >= 0 || v.indexOf("don't you") >= 0 || v.indexOf('good idea') >= 0;
+        if (v.length > 60 && hasAdvice) {
+            fb.className = 'result-box result-good';
+            fb.textContent = 'Черновик сохранён! В письме есть конструкция совета. Учитель проверит оформление и орфографию.';
+        } else if (v.length <= 60) {
+            fb.className = 'result-box result-bad';
+            fb.textContent = 'Текст короткий. Напиши 3–4 предложения с советами.';
+        } else {
+            fb.className = 'result-box result-bad';
+            fb.textContent = 'Используй конструкцию совета: If I were you, I\'d... / You should... / Why don\'t you...?';
+        }
+    }
+
+    // Тест
+    var quizAnswers = {};
+    var options = document.querySelectorAll('.quiz-option');
+    for (var o = 0; o < options.length; o++) {
+        (function(el) {
+            el.onclick = function() {
+                var q = el.getAttribute('data-q');
+                var group = document.querySelectorAll('.quiz-option[data-q="' + q + '"]');
+                for (var m = 0; m < group.length; m++) group[m].classList.remove('correct', 'wrong');
+                if (el.getAttribute('data-ok') === '0') {
+                    el.classList.add('correct');
+                    quizAnswers[q] = true;
+                } else {
+                    el.classList.add('wrong');
+                    quizAnswers[q] = false;
+                }
+            };
+        })(options[o]);
+    }
+
+    function calculateScore() {
+        var total = 0;
+        var correct = 0;
+        for (var q in quizAnswers) {
+            total++;
+            if (quizAnswers[q]) correct++;
+        }
+        var fb = document.getElementById('scoreResult');
+        if (total < 5) {
+            fb.className = 'result-box result-bad';
+            fb.textContent = 'Ответь на все 5 вопросов (сейчас выбрано ' + total + ').';
+            return;
+        }
+        if (correct === 5) {
+            fb.className = 'result-box result-good';
+            fb.textContent = 'Идеально! 5 из 5. Ты отлично усвоил тему.';
+        } else {
+            fb.className = 'result-box result-bad';
+            fb.textContent = 'Правильных ответов: ' + correct + '/5. Повтори теорию в вкладке «Грамматика» и попробуй снова.';
+        }
+    }
+</script>
+
+</body>
+</html>
