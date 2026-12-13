@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контроль знаний: Досуг, хобби, ЗОЖ | 5 класс</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #3498db;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --bg: #f4f7f9;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: #333;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary), #34495e);
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        h1 { margin: 0; font-size: 1.8rem; }
+        h2 { color: var(--primary); border-bottom: 2px solid #eee; padding-bottom: 5px; display: inline-block; }
+        
+        /* Навигация */
+        .tabs-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .tab-btn {
+            padding: 10px 15px;
+            border: none;
+            background: #ddd;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover { background: #ccc; }
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Контент вкладок */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            background: #fafafa;
+        }
+
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Карточки заданий */
+        .card {
+            background: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* Элементы форм */
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        .quiz-option {
+            display: block;
+            padding: 10px;
+            background: #f9f9f9;
+            border: 1px solid #eee;
+            cursor: pointer;
+            margin: 5px 0;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .quiz-option:hover { background: #f0f0f0; }
+        .quiz-option.correct { border-color: var(--success); background: #eafaf1; }
+        .quiz-option.wrong { border-color: var(--danger); background: #fdedec; }
+
+        button.action-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        button.action-btn:hover { background: #2980b9; }
+
+        .feedback {
+            margin-top: 10px;
+            font-weight: bold;
+            min-height: 24px;
+        }
+        .feedback.success { color: var(--success); }
+        .feedback.error { color: var(--danger); }
+
+        /* Таблица */
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: var(--primary); color: white; }
+
+        /* Итоговый блок */
+        .final-result {
+            text-align: center;
+            padding: 20px;
+            background: #fff3cd;
+            border: 2px dashed #ffc107;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .tabs-nav { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Урок контроля знаний</h1>
+        <p>5 класс. Темы: Досуг и хобби. Здоровый образ жизни.</p>
+    </header>
+
+    <div class="tabs-nav" id="tabsMenu">
+        <button class="tab-btn active" onclick="openTab(event, 'intro')">Вступление</button>
+        <button class="tab-btn" onclick="openTab(event, 'vocab')">Лексика</button>
+        <button class="tab-btn" onclick="openTab(event, 'grammar')">Грамматика</button>
+        <button class="tab-btn" onclick="openTab(event, 'reading')">Чтение</button>
+        <button class="tab-btn" onclick="openTab(event, 'writing')">Письмо</button>
+        <button class="tab-btn" onclick="openTab(event, 'results')">Итоги</button>
+    </div>
+
+    <!-- ВКЛАДКА 1: Вступление -->
+    <div id="intro" class="tab-content active">
+        <h2>Цель контроля</h2>
+        <p>Сегодня мы проверим, как ты умеешь:</p>
+        <ul>
+            <li>Использовать слова по темам «Хобби» и «ЗОЖ».</li>
+            <li>Правильно строить предложения во времени Present Simple.</li>
+            <li>Понимать текст на слух и чтение.</li>
+            <li>Писать короткое сообщение о себе.</li>
+        </ul>
+        <p>Нажимай на вкладки сверху, чтобы переходить к заданиям. Удачи!</p>
+        <div style="margin-top: 20px; text-align: center;">
+            <button class="action-btn" onclick="openTab(event, 'vocab')">Начать проверку лексики</button>
+        </div>
+    </div>
+
+    <!-- ВКЛАДКА 2: Лексика -->
+    <div id="vocab" class="tab-content">
+        <h2>Задание 1. Выбери правильный перевод</h2>
+        <p>Соотнеси английское слово с русским переводом. Выбери вариант в каждом списке.</p>
+        <div class="card">
+            <p><strong>1.</strong> sport — 
+                <select id="v1"><option value="">Выбери вариант</option><option value="еда">еда</option><option value="спорт">спорт</option><option value="книга">книга</option></select>
+            </p>
+            <p><strong>2.</strong> breakfast — 
+                <select id="v2"><option value="">Выбери вариант</option><option value="ужин">ужин</option><option value="завтрак">завтрак</option><option value="обед">обед</option></select>
+            </p>
+            <p><strong>3.</strong> book — 
+                <select id="v3"><option value="">Выбери вариант</option><option value="фильм">фильм</option><option value="книга">книга</option><option value="игра">игра</option></select>
+            </p>
+            <p><strong>4.</strong> bedtime — 
+                <select id="v4"><option value="">Выбери вариант</option><option value="время завтрака">время завтрака</option><option value="время сна">время сна</option><option value="время обеда">время обеда</option></select>
+            </p>
+            <p><strong>5.</strong> film — 
+                <select id="v5"><option value="">Выбери вариант</option><option value="фильм">фильм</option><option value="песня">песня</option><option value="картина">картина</option></select>
+            </p>
+            <button class="action-btn" onclick="checkVocab()">Проверить</button>
+            <div id="vFeedback" class="feedback"></div>
+        </div>
+
+        <h2>Задание 2. Найди лишнее слово</h2>
+        <p>В каждой строке одно слово не подходит по теме. Найди его и выбери в списке.</p>
+        <div class="card">
+            <p><strong>A.</strong> football, basketball, <select id="ex1"><option value="">Выбери лишнее</option><option value="apple">apple</option><option value="football">football</option><option value="basketball">basketball</option></select>, tennis</p>
+            <p><strong>B.</strong> sleep, rest, <select id="ex2"><option value="">Выбери лишнее</option><option value="sleep">sleep</option><option value="run">run</option><option value="rest">rest</option></select>, bedtime</p>
+            <p><strong>C.</strong> book, magazine, <select id="ex3"><option value="">Выбери лишнее</option><option value="book">book</option><option value="computer">computer</option><option value="magazine">magazine</option></select>, story</p>
+            <p><em>Подсказка: A — еда, B — отдых, C — чтение.</em></p>
+            <button class="action-btn" onclick="checkExtra()">Проверить</button>
+            <div id="exFeedback" class="feedback"></div>
+        </div>
+    </div>
+
+    <!-- ВКЛАДКА 3: Грамматика -->
+    <div id="grammar" class="tab-content">
+        <h2>Задание 1. Раскрой скобки (Present Simple)</h2>
+        <p>Используй глаголы в правильной форме. Помни про окончание -s/-es для he/she/it.</p>
+        <div class="card">
+            <p>1. I _______ (like) to read books in the evening. <input type="text" id="g1" style="width: 100px;"></p>
+            <p>2. She _______ (play) volleyball every Saturday. <input type="text" id="g2" style="width: 100px;"></p>
+            <p>3. They _______ (not/eat) fast food. <input type="text" id="g3" style="width: 150px;"></p>
+            <p>4. He _______ (go) to bed at 9 p.m. <input type="text" id="g4" style="width: 100px;"></p>
+            <p>5. We _______ (watch) cartoons on Sundays. <input type="text" id="g5" style="width: 100px;"></p>
+            <button class="action-btn" onclick="checkGrammar()">Проверить</button>
+            <div id="gFeedback" class="feedback"></div>
+        </div>
+
+        <h2>Задание 2. Построй вопрос</h2>
+        <p>Составь вопрос из слов. Напиши его в поле.</p>
+        <div class="card">
+            <p><strong>Слова:</strong> Do / you / like / sport?</p>
+            <input type="text" id="q1" style="width: 300px;">
+            <p><strong>Слова:</strong> Does / he / eat / vegetables?</p>
+            <input type="text" id="q2" style="width: 300px;">
+            <button class="action-btn" onclick="checkQuestions()">Проверить</button>
+            <div id="qFeedback" class="feedback"></div>
+        </div>
+    </div>
+
+    <!-- ВКЛАДКА 4: Чтение -->
+    <div id="reading" class="tab-content">
+        <h2>Текст: «Мой день и мои увлечения»</h2>
+        <div class="card">
+            <p>Hi! My name is Alex. I am 11 years old. I live in a small town. I have a healthy lifestyle. Every morning I do morning exercises and eat a good breakfast with porridge and fruit. I think it is very important to start the day well.</p>
+            <p>After school, I usually play football with my friends. It is my favourite hobby. Sometimes I read adventure books or watch films about space. I don’t like eating junk food like chips or burgers, and I never drink cola. I go to bed at 9:30 p.m. because I need to rest for school.</p>
+            <p>What about you? Do you have any hobbies? Do you eat healthy food?</p>
+        </div>
+
+        <h2>Задание. Ответь на вопросы по тексту (True / False / Not Stated)</h2>
+        <div class="card">
+            <p>1. Alex is 10 years old. <br>
+            <select id="r1"><option value="">Выбери</option><option>True</option><option>False</option><option>Not Stated</option></select>
+            </p>
+            <p>2. Alex eats porridge for breakfast. <br>
+            <select id="r2"><option value="">Выбери</option><option>True</option><option>False</option><option>Not Stated</option></select>
+            </p>
+            <p>3. His favourite hobby is drawing. <br>
+            <select id="r3"><option value="">Выбери</option><option>True</option><option>False</option><option>Not Stated</option></select>
+            </p>
+            <p>4. He drinks cola every day. <br>
+            <select id="r4"><option value="">Выбери</option><option>True</option><option>False</option><option>Not Stated</option></select>
+            </p>
+            <p>5. He goes to bed at 10 p.m. <br>
+            <select id="r5"><option value="">Выбери</option><option>True</option><option>False</option><option>Not Stated</option></select>
+            </p>
+            <button class="action-btn" onclick="checkReading()">Проверить</button>
+            <div id="rFeedback" class="feedback"></div>
+        </div>
+    </div>
+
+    <!-- ВКЛАДКА 5: Письмо -->
+    <div id="writing" class="tab-content">
+        <h2>Задание. Напиши письмо другу (60–80 слов)</h2>
+        <p>Представь, что ты пишешь письмо своему другу из Англии. Расскажи о себе по плану:</p>
+        <ol>
+            <li>Как тебя зовут и сколько тебе лет.</li>
+            <li>Какие у тебя хобби (2–3 увлечения).</li>
+            <li>Что ты обычно делаешь в свободное время.</li>
+            <li>Что ты ешь, чтобы быть здоровым (или что стараешься не есть).</li>
+            <li>Во сколько ты ложишься спать.</li>
+        </ol>
+        <div class="card">
+            <p><strong>Начало письма:</strong> "Hi [Name], My name is [Your Name]. I am [age] years old..."</p>
+            <textarea id="letter" rows="10" placeholder="Напиши здесь своё письмо..."></textarea>
+            <p><em>Совет: используй слова из предыдущих заданий и время Present Simple.</em></p>
+            <button class="action-btn" onclick="saveLetter()">Сохранить черновик</button>
+            <p id="letterStatus" style="margin-top: 10px; font-style: italic;"></p>
+        </div>
+        <div class="card">
+            <h3>Критерии оценки письма (для учителя)</h3>
+            <table>
+                <thead><tr><th>Критерий</th><th>Баллы</th><th>Описание</th></tr></thead>
+                <tbody>
+                    <tr><td>Решение коммуникативной задачи</td><td>3</td><td>Все пункты плана раскрыты, есть обращение и прощание.</td></tr>
+                    <tr><td>Лексика и грамматика</td><td>3</td><td>Используются слова по теме, ошибки не мешают пониманию.</td></tr>
+                    <tr><td>Организация текста</td><td>2</td><td>Текст логичен, есть абзацы, слова-связки (and, but, because).</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ВКЛАДКА 6: Итоги -->
+    <div id="results" class="tab-content">
+        <h2>Твои результаты</h2>
+        <div class="final-result">
+            <h3 id="resTitle">Результаты контроля</h3>
+            <p id="resDesc">Здесь появится твой общий результат после выполнения всех заданий.</p>
+            <p><strong>Лексика (перевод):</strong> <span id="resV1">0/5</span></p>
+            <p><strong>Лексика (лишнее слово):</strong> <span id="resV2">0/3</span></p>
+            <p><strong>Грамматика:</strong> <span id="resG">0/7</span></p>
+            <p><strong>Чтение:</strong> <span id="resR">0/5</span></p>
+            <p><strong>Письмо:</strong> <span id="resW">Не проверено (оценивает учитель)</span></p>
+            <button class="action-btn" onclick="calculateTotal()">Подсчитать итог</button>
+        </div>
+        <div class="card">
+            <h3>Рефлексия</h3>
+            <p>Выбери, как ты оцениваешь свою работу на уроке:</p>
+            <div style="display: flex; gap: 20px; margin-top: 10px;">
+                <div style="text-align: center;">
+                    <div style="width: 50px; height: 50px; background: var(--success); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer;" title="Отлично">👍</div>
+                    <p>Я справился со всеми заданиями!</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="width: 50px; height: 50px; background: var(--warning); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer;" title="Нормально">👌</div>
+                    <p>Были трудности, но я старался.</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="width: 50px; height: 50px; background: var(--danger); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer;" title="Сложно">🤔</div>
+                    <p>Мне было очень трудно, нужна помощь.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer style="text-align: center; margin-top: 20px; color: #777; font-size: 0.9em;">
+        Урок контроля по английскому языку для 5 класса. Соответствует ФГОС и ФРП.
+    </footer>
+</div>
+
+<script>
+    // Переключение вкладок
+    function openTab(evt, tabName) {
+        var i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].style.display = "none";
+        }
+        tablinks = document.getElementsByClassName("tab-btn");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].className = tablinks[i].className.replace(" active", "");
+        }
+        document.getElementById(tabName).style.display = "block";
+        evt.currentTarget.className += " active";
+    }
+
+    // Проверка лексики (перевод)
+    function checkVocab() {
+        var v1 = document.getElementById('v1').value;
+        var v2 = document.getElementById('v2').value;
+        var v3 = document.getElementById('v3').value;
+        var v4 = document.getElementById('v4').value;
+        var v5 = document.getElementById('v5').value;
+        var feedback = document.getElementById('vFeedback');
+        var score = 0;
+
+        if (v1 === 'спорт') score++;
+        if (v2 === 'завтрак') score++;
+        if (v3 === 'книга') score++;
+        if (v4 === 'время сна') score++;
+        if (v5 === 'фильм') score++;
+
+        if (score === 5) {
+            feedback.className = 'feedback success';
+            feedback.textContent = 'Отлично! Все слова переведены верно.';
+            document.getElementById('resV1').textContent = score + '/5';
+        } else {
+            feedback.className = 'feedback error';
+            feedback.textContent = 'Есть ошибки. Попробуй еще раз.';
+        }
+    }
+
+    // Проверка лишнего слова
+    function checkExtra() {
+        var ex1 = document.getElementById('ex1').value;
+        var ex2 = document.getElementById('ex2').value;
+        var ex3 = document.getElementById('ex3').value;
+        var feedback = document.getElementById('exFeedback');
+        var score = 0;
+
+        if (ex1 === 'apple') score++;
+        if (ex2 === 'run') score++;
+        if (ex3 === 'computer') score++;
+
+        if (score === 3) {
+            feedback.className = 'feedback success';
+            feedback.textContent = 'Отлично! Все лишние слова найдены.';
+            document.getElementById('resV2').textContent = score + '/3';
+        } else {
+            feedback.className = 'feedback error';
+            feedback.textContent = 'Есть ошибки. Перечитай подсказки под заданиями.';
+        }
+    }
+
+    // Проверка грамматики
+    function checkGrammar() {
+        var g1 = document.getElementById('g1').value.trim().toLowerCase();
+        var g2 = document.getElementById('g2').value.trim().toLowerCase();
+        var g3 = document.getElementById('g3').value.trim().toLowerCase();
+        var g4 = document.getElementById('g4').value.trim().toLowerCase();
+        var g5 = document.getElementById('g5').value.trim().toLowerCase();
+        var feedback = document.getElementById('gFeedback');
+        var score = 0;
+
+        if (g1 === 'like') score++;
+        if (g2 === 'plays') score++;
+        if (g3 === 'don\'t eat' || g3 === 'do not eat') score++;
+        if (g4 === 'goes') score++;
+        if (g5 === 'watch') score++;
+
+        if (score === 5) {
+            feedback.className = 'feedback success';
+            feedback.textContent = 'Отлично! Грамматика в порядке.';
+            document.getElementById('resG').textContent = score + '/5';
+        } else {
+            feedback.className = 'feedback error';
+            feedback.textContent = 'Есть ошибки. Обрати внимание на окончание -s для he/she/it и на отрицание с do/does.';
+        }
+    }
+
+    // Проверка вопросов
+    function checkQuestions() {
+        var q1 = document.getElementById('q1').value.trim();
+        var q2 = document.getElementById('q2').value.trim();
+        var feedback = document.getElementById('qFeedback');
+        var score = 0;
+
+        if (q1.toLowerCase() === 'do you like sport?' || q1.toLowerCase() === 'do you like sports?') score++;
+        if (q2.toLowerCase() === 'does he eat vegetables?') score++;
+
+        if (score === 2) {
+            feedback.className = 'feedback success';
+            feedback.textContent = 'Вопросы составлены правильно!';
+            var currentG = parseInt(document.getElementById('resG').textContent.split('/'));
+            document.getElementById('resG').textContent = (currentG + score) + '/7';
+        } else {
+            feedback.className = 'feedback error';
+            feedback.textContent = 'Проверь порядок слов в вопросе и вспомогательный глагол (Do/Does).';
+        }
+    }
+
+    // Проверка чтения
+    function checkReading() {
+        var r1 = document.getElementById('r1').value;
+        var r2 = document.getElementById('r2').value;
+        var r3 = document.getElementById('r3').value;
+        var r4 = document.getElementById('r4').value;
+        var r5 = document.getElementById('r5').value;
+        var feedback = document.getElementById('rFeedback');
+        var score = 0;
+
+        if (r1 === 'False') score++;
+        if (r2 === 'True') score++;
+        if (r3 === 'False') score++;
+        if (r4 === 'False') score++;
+        if (r5 === 'False') score++;
+
+        if (score === 5) {
+            feedback.className = 'feedback success';
+            feedback.textContent = 'Ты отлично понял текст!';
+            document.getElementById('resR').textContent = score + '/5';
+        } else {
+            feedback.className = 'feedback error';
+            feedback.textContent = 'Перечитай текст внимательнее. Обрати внимание на детали (возраст, время сна, любимые занятия).';
+        }
+    }
+
+    // Сохранение письма
+    function saveLetter() {
+        var text = document.getElementById('letter').value;
+        if (text.length > 0) {
+            document.getElementById('letterStatus').textContent = 'Черновик сохранен! Учитель проверит это задание отдельно.';
+            document.getElementById('letterStatus').style.color = 'green';
+        } else {
+            document.getElementById('letterStatus').textContent = 'Письмо пустое. Напиши хотя бы несколько предложений.';
+            document.getElementById('letterStatus').style.color = 'red';
+        }
+    }
+
+    // Подсчет общего результата
+    function calculateTotal() {
+        var v1 = parseInt(document.getElementById('resV1').textContent.split('/'));
+        var v2 = parseInt(document.getElementById('resV2').textContent.split('/'));
+        var g = parseInt(document.getElementById('resG').textContent.split('/'));
+        var r = parseInt(document.getElementById('resR').textContent.split('/'));
+        var total = v1 + v2 + g + r;
+        var max = 5 + 3 + 7 + 5; // 20 баллов
+
+        var title = document.getElementById('resTitle');
+        var desc = document.getElementById('resDesc');
+
+        if (total >= 17) {
+            title.textContent = 'Отличная работа!';
+            desc.textContent = 'Ты показал высокий уровень знаний по темам "Хобби" и "ЗОЖ". Продолжай в том же духе!';
+            title.style.color = 'green';
+        } else if (total >= 12) {
+            title.textContent = 'Хороший результат!';
+            desc.textContent = 'Ты хорошо справился, но есть темы, которые стоит повторить (например, грамматику или лексику).';
+            title.style.color = 'orange';
+        } else {
+            title.textContent = 'Нужно постараться!';
+            desc.textContent = 'Не расстраивайся, это только контроль. Повтори слова по темам и правила Present Simple.';
+            title.style.color = 'red';
+        }
+    }
+</script>
+
+</body>
+</html>
