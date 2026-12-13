@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gadget Madness | Spotlight 7</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #3498db;
+            --success: #2ecc71;
+            --danger: #e74c3c;
+            --bg: #f4f7f9;
+            --white: #ffffff;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        h1, h2, h3 { color: var(--primary); }
+        .section {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            background: #fafafa;
+        }
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+        }
+        .vocab-card {
+            background: white;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: center;
+        }
+        .vocab-card.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+        .quiz-option {
+            display: block;
+            padding: 10px;
+            background: #f9f9f9;
+            border: 1px solid #eee;
+            cursor: pointer;
+            margin: 5px 0;
+            border-radius: 4px;
+        }
+        .quiz-option:hover { background: #f0f0f0; }
+        .quiz-option.correct { border-color: var(--success); background: #eafaf1; }
+        .quiz-option.wrong { border-color: var(--danger); background: #fdedec; }
+        button.action-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        button.action-btn:hover { background: #34495e; }
+        .feedback {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .feedback.success { color: var(--success); }
+        .feedback.error { color: var(--danger); }
+        .dialog-box {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 5px solid var(--accent);
+        }
+        .dialog-line { margin: 8px 0; }
+        .dialog-speaker { font-weight: bold; color: var(--primary); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Gadget Madness | Spotlight 7, Module 5b</h1>
+    <p>Интерактивный тренажёр: лексика, грамматика, диалог.</p>
+
+    <!-- ЛЕКСИКА -->
+    <div class="section">
+        <h2>1. Лексика: гаджеты</h2>
+        <p>Нажми на карточки, чтобы увидеть перевод. Собери все пары.</p>
+        <div class="vocab-grid" id="vocabGrid">
+            <!-- Карточки генерируются JS -->
+        </div>
+        <div id="vocabFeedback" class="feedback"></div>
+    </div>
+
+    <!-- ГРАММАТИКА -->
+    <div class="section">
+        <h2>2. Грамматика: will vs be going to</h2>
+        <p>Выбери правильную форму глагола.</p>
+        <div id="grammarQuiz">
+            <!-- Вопросы генерируются JS -->
+        </div>
+        <button class="action-btn" onclick="checkGrammar()">Проверить</button>
+        <div id="grammarFeedback" class="feedback"></div>
+    </div>
+
+    <!-- ДИАЛОГ -->
+    <div class="section">
+        <h2>3. Диалог: Virtual Pet</h2>
+        <p>Восстанови диалог, перетаскивая реплики в правильном порядке.</p>
+        <div class="dialog-box" id="dialogBox">
+            <!-- Реплики генерируются JS -->
+        </div>
+        <button class="action-btn" onclick="checkDialog()">Проверить порядок</button>
+        <div id="dialogFeedback" class="feedback"></div>
+    </div>
+</div>
+
+<script>
+    // Лексика: пары слов
+    const vocabPairs = [
+        { en: 'gadget', ru: 'гаджет' },
+        { en: 'tablet', ru: 'планшет' },
+        { en: 'laptop', ru: 'ноутбук' },
+        { en: 'headphones', ru: 'наушники' },
+        { en: 'digital camera', ru: 'цифровой фотоаппарат' },
+        { en: 'smartphone', ru: 'смартфон' },
+        { en: 'e-book device', ru: 'устройство для чтения электронных книг' },
+        { en: 'MP3 player', ru: 'MP3-плеер' }
+    ];
+
+    // Грамматика: вопросы
+    const grammarQuestions = [
+        { q: 'I’m cold. I _______ the window. (close)', options: ['will close', 'am going to close'], answer: 'will close' },
+        { q: 'She _______ a doctor when she grows up. (be)', options: ['will be', 'is going to be'], answer: 'will be' },
+        { q: 'Look at the sky! It _______ rain. (rain)', options: ['will', 'is going to'], answer: 'is going to' },
+        { q: 'They _______ a new gadget next week. (buy)', options: ['will buy', 'are going to buy'], answer: 'are going to buy' },
+        { q: 'I think he _______ the exam. (pass)', options: ['will pass', 'is going to pass'], answer: 'will pass' }
+    ];
+
+    // Диалог: реплики
+    const dialogLines = [
+        { id: 1, text: 'Chris: Hey, Bridget! Where are you going?' },
+        { id: 2, text: 'Bridget: Hi, Chris. I’m on my way to buy a virtual pet.' },
+        { id: 3, text: 'Chris: What are you talking about? What is a virtual pet?' },
+        { id: 4, text: 'Bridget: Well, my mum says I can’t have a real dog, so I’m going to get a computerised one.' },
+        { id: 5, text: 'Chris: A computerised dog?' },
+        { id: 6, text: 'Bridget: Yes, I’m going to buy a puppy, name it, feed it, and train it. All I have to do is press buttons on the gadget.' },
+        { id: 7, text: 'Chris: So when your virtual dog is hungry, you press a button that shows you are feeding it?' },
+        { id: 8, text: 'Bridget: Exactly! There’s a button for walking it as well. It will be like having a real dog because I have to take care of it every day.' },
+        { id: 9, text: 'Chris: Oh, come on! It won’t be like a real pet because it won’t show you any affection!' },
+        { id: 10, text: 'Bridget: Well… You have a point there. Still, I like the idea.' }
+    ];
+
+    // Инициализация лексики
+    const vocabGrid = document.getElementById('vocabGrid');
+    vocabPairs.forEach(pair => {
+        const card = document.createElement('div');
+        card.className = 'vocab-card';
+        card.textContent = pair.en;
+        card.onclick = () => {
+            card.classList.toggle('active');
+            card.textContent = card.classList.contains('active') ? pair.ru : pair.en;
+        };
+        vocabGrid.appendChild(card);
+    });
+
+    // Инициализация грамматики
+    const grammarQuiz = document.getElementById('grammarQuiz');
+    grammarQuestions.forEach((q, index) => {
+        const html = `
+            <div class="quiz-option" onclick="selectOption(this, 'g${index}', '${q.answer}')">\${q.options}</div>
+            <div class="quiz-option" onclick="selectOption(this, 'g${index}', '${q.answer}')">\${q.options}</div>
+            <input type="hidden" id="g\${index}" value="">
+        `;
+        const qDiv = document.createElement('div');
+        qDiv.innerHTML = `<p><strong>${index + 1}.</strong> ${q.q}</p>` + html;
+        grammarQuiz.appendChild(qDiv);
+    });
+
+    // Инициализация диалога
+    const dialogBox = document.getElementById('dialogBox');
+    dialogLines.forEach(line => {
+        const div = document.createElement('div');
+        div.className = 'dialog-line';
+        div.draggable = true;
+        div.textContent = line.text;
+        div.dataset.id = line.id;
+        div.on dragstart = (e) => e.dataTransfer.setData('text', div.dataset.id);
+        div.on dragover = (e) => e.preventDefault();
+        div.on drop = (e) => {
+            e.preventDefault();
+            const target = e.target.closest('.dialog-line');
+            if (target) {
+                const targetId = target.dataset.id;
+                const draggedId = e.dataTransfer.getData('text');
+                const dragged = document.querySelector(`.dialog-line[data-id="\${draggedId}"]`);
+                const targetEl = document.querySelector(`.dialog-line[data-id="\${targetId}"]`);
+                const parent = dialogBox;
+                parent.insertBefore(dragged, targetEl.nextSibling);
+            }
+        };
+        dialogBox.appendChild(div);
+    });
+
+    // Логика выбора ответа
+    function selectOption(element, inputId, correctValue) {
+        const options = element.parentElement.querySelectorAll('.quiz-option');
+        options.forEach(opt => opt.classList.remove('correct', 'wrong'));
+        element.classList.add('correct');
+        document.getElementById(inputId).value = correctValue;
+    }
+
+    // Проверка грамматики
+    function checkGrammar() {
+        let score = 0;
+        grammarQuestions.forEach((q, index) => {
+            const val = document.getElementById(`g\${index}`).value;
+            if (val === q.answer) score++;
+        });
+        const fb = document.getElementById('grammarFeedback');
+        if (score === grammarQuestions.length) {
+            fb.className = 'feedback success';
+            fb.textContent = 'Отлично! Все ответы верны.';
+        } else {
+            fb.className = 'feedback error';
+            fb.textContent = `Есть ошибки. Ты набрал ${score}/${grammarQuestions.length}. Повтори правила: will — для спонтанных решений и предсказаний; be going to — для планов и предсказаний на основе фактов.`;
+        }
+    }
+
+    // Проверка диалога
+    function checkDialog() {
+        const lines = Array.from(document.querySelectorAll('.dialog-line'));
+        const order = lines.map(el => parseInt(el.dataset.id));
+        const isCorrect = order.every((val, idx) => val === idx + 1);
+        const fb = document.getElementById('dialogFeedback');
+        if (isCorrect) {
+            fb.className = 'feedback success';
+            fb.textContent = 'Порядок реплик верный! Ты хорошо понял диалог.';
+        } else {
+            fb.className = 'feedback error';
+            fb.textContent = 'Порядок реплик нарушен. Перечитай диалог на стр. 48 и попробуй снова.';
+        }
+    }
+</script>
+
+</body>
+</html>
