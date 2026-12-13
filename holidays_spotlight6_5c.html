@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Праздники в России и Великобритании | Spotlight 6, Module 5, Unit 5c</title>
+<style>
+:root{--primary:#2c3e50;--accent:#e67e22;--bg:#f4f7f6;--card:#fff;--text:#333;--border:#ddd;--ok:#2ecc71;--bad:#e74c3c;--blue:#3498db;--warn:#f39c12}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.6}
+.container{max-width:1000px;margin:0 auto;background:var(--card);padding:20px;border-radius:8px;box-shadow:0 4px 6px rgba(0,0,0,.1)}
+header{text-align:center;margin-bottom:25px;padding:20px;background:linear-gradient(to right,var(--primary),#34495e);color:#fff;border-radius:8px}
+header h1{margin:0 0 8px;font-size:26px;letter-spacing:1px}
+header p{margin:0;opacity:.9}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:20px}
+.tab-btn{padding:12px 16px;border:none;background:#eee;cursor:pointer;font-size:13px;font-weight:600;color:#555;border-radius:4px;white-space:nowrap;transition:.3s;text-transform:uppercase}
+.tab-btn:hover{background:#ddd}
+.tab-btn.active{background:var(--primary);color:#fff}
+.tab-content{display:none;animation:fadeIn .4s;min-height:400px;padding:20px;border:1px solid var(--border);border-radius:6px;background:#fafafa}
+.tab-content.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+h2{color:var(--primary);border-bottom:2px solid #eee;padding-bottom:5px;margin-top:0}
+h3{color:var(--primary);margin-top:18px}
+.card{background:#fff;border-left:5px solid var(--primary);padding:15px;margin:15px 0;box-shadow:0 2px 4px rgba(0,0,0,.05)}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid #ddd;padding:8px;text-align:left;vertical-align:top}
+th{background:#f8f9fa;color:var(--primary)}
+.input-group{margin:14px 0}
+input[type=text]{padding:10px;border:1px solid #ccc;border-radius:4px;font-size:16px;min-width:260px}
+textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:4px;font-size:15px}
+.check-btn{background:var(--blue);color:#fff;border:none;padding:9px 18px;cursor:pointer;border-radius:4px;font-size:15px;margin:8px 6px 0 8px}
+.check-btn:hover{background:#2980b9}
+.action-btn{background:var(--primary);color:#fff;border:none;padding:12px 24px;font-size:16px;cursor:pointer;border-radius:5px;margin-top:12px}
+.action-btn:hover{background:#34495e}
+.feedback{margin-top:6px;font-weight:bold;min-height:22px}
+.feedback.ok{color:var(--ok)}
+.feedback.bad{color:var(--bad)}
+.sound-btn{background:#eef;border:none;cursor:pointer;font-size:16px;margin:0 6px;padding:4px 8px;border-radius:4px}
+.tr-box{margin-top:8px;padding:8px 12px;background:#fff3cd;border-left:4px solid #ffc107;display:none;font-style:italic;color:#856404}
+.words{display:flex;flex-wrap:wrap;gap:10px}
+.word-card{border:1px solid #ccc;padding:10px 14px;border-radius:6px;background:#fff;min-width:190px}
+.support{background:#eaf4fd;border-left:4px solid var(--blue);padding:10px 14px;margin:8px 0;cursor:pointer;border-radius:4px}
+.support .tr-box{cursor:default}
+.teacher-footer{margin-top:40px;padding-top:20px;border-top:2px solid #ccc;text-align:center;font-size:14px;color:#666;font-weight:bold}
+.result-box{margin-top:12px;padding:14px;border-radius:6px;font-weight:bold;font-size:17px;display:none}
+#scoreGood{background:#e8f8f5;color:#27ae60;border:2px solid var(--ok)}
+#scoreMid{background:#fef5e7;color:#e67e22;border:2px solid var(--warn)}
+#scoreBad{background:#fdf2f2;color:#c0392b;border:2px solid var(--bad)}
+.quiz-option{display:block;width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:5px;text-align:left;cursor:pointer;background:#fff;font-size:16px}
+.quiz-option.correct{border-color:var(--ok);background:#e8f8f5}
+.quiz-option.wrong{border-color:var(--bad);background:#fdf2f2}
+.quiz-block{border-bottom:1px dashed #ccc;padding-bottom:10px;margin-bottom:10px}
+.mood-btn{border:none;padding:14px 22px;border-radius:6px;color:#fff;font-size:16px;cursor:pointer;margin:6px}
+@media(max-width:600px){.tab-btn{padding:9px 12px;font-size:12px}input[type=text]{min-width:180px;width:100%}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>Праздники в России и Великобритании</h1>
+<p>Английский язык, 6 класс | Spotlight 6, Module 5, Unit 5c | Тема: «Родная страна и страна изучаемого языка (праздники)»</p>
+</header>
+
+<div class="tabs" id="tabsMenu">
+<button class="tab-btn active" onclick="openTab(event,'goals')">Цели и задачи</button>
+<button class="tab-btn" onclick="openTab(event,'plan')">Ход урока</button>
+<button class="tab-btn" onclick="openTab(event,'warmup')">Разминка</button>
+<button class="tab-btn" onclick="openTab(event,'vocab')">Новые слова</button>
+<button class="tab-btn" onclick="openTab(event,'grammar')">Грамматика</button>
+<button class="tab-btn" onclick="openTab(event,'reading')">Чтение</button>
+<button class="tab-btn" onclick="openTab(event,'speaking')">Говорение и письмо</button>
+<button class="tab-btn" onclick="openTab(event,'test')">Тест-игра</button>
+<button class="tab-btn" onclick="openTab(event,'final')">Итоги</button>
+</div>
+
+<!-- 1. Цели и задачи -->
+<div id="goals" class="tab-content active">
+<h2>Цели и задачи урока</h2>
+<div class="card"><strong>Тема урока:</strong> Родная страна и страна (страны) изучаемого языка: праздники.<br>
+<strong>УМК:</strong> Spotlight 6 (Английский в фокусе), Module 5, Unit 5c.<br>
+<strong>Формулировка по ФРП:</strong> «Родная страна и страна (страны) изучаемого языка: культурные особенности (национальные праздники, традиции, обычаи)».</div>
+
+<div class="card">
+<strong>Цель:</strong> формирование социокультурной компетенции через знакомство с традициями проведения основных национальных праздников России и Великобритании; развитие умений устной и письменной речи по теме.<br><br>
+<strong>Задачи:</strong><br>
+1. <em>Лексические:</em> освоить и употреблять в речи клише по теме праздников: <em>to light bonfires, to set off fireworks, to have street parades, to dress up, to exchange gifts, to cook special food, to decorate the house, to have a family dinner</em>.<br>
+2. <em>Грамматические:</em> отработать употребление Present Simple для описания традиций и привычных действий.<br>
+3. <em>Говорение:</em> вести диалог-расспрос о праздниках (до 5 реплик с каждой стороны), строить монолог-описание (7–8 фраз).<br>
+4. <em>Письмо:</em> написать короткое поздравление с праздником (до 70 слов).<br>
+5. <em>Социокультурные:</em> кратко представлять некоторые культурные явления родной страны и страны изучаемого языка (национальные праздники, традиции).
+</div>
+
+<div class="card">
+<strong>Планируемые результаты:</strong><br>
+<em>Личностные:</em> уважение к культуре своей страны и стран изучаемого языка, ценность семейных традиций.<br>
+<em>Метапредметные:</em> умение сравнивать, делать выводы, работать в паре, оценивать свой результат.<br>
+<em>Предметные:</em> владение лексикой темы; понимание текста о праздниках; умение рассказать о празднике в России и в Великобритании; написание короткого поздравления.
+</div>
+
+<div class="teacher-footer">Учитель иностранного языка (английский): Марина Сергеевна К.<br>ГБОУ ХО «Подо-Калиновская школа Алешкинского района»</div>
+</div>
+
+<!-- 2. Ход урока -->
+<div id="plan" class="tab-content">
+<h2>Ход урока (45 минут)</h2>
+<table>
+<thead><tr><th>Этап</th><th>Время</th><th>Что делаем</th><th>Вкладка</th></tr></thead>
+<tbody>
+<tr><td>1. Организационный момент</td><td>3 мин</td><td>Приветствие, тема и цель урока, настрой на работу.</td><td>«Цели и задачи»</td></tr>
+<tr><td>2. Разминка</td><td>5 мин</td><td>Беседа по вопросам о любимых праздниках с опорами-подсказками.</td><td>«Разминка»</td></tr>
+<tr><td>3. Новая лексика</td><td>8 мин</td><td>Знакомство с фразами по ФРП: слушаем произношение 🔊, открываем перевод 👅, повторяем хором.</td><td>«Новые слова»</td></tr>
+<tr><td>4. Грамматика</td><td>7 мин</td><td>Present Simple для описания традиций; упражнение с самопроверкой.</td><td>«Грамматика»</td></tr>
+<tr><td>5. Чтение</td><td>8 мин</td><td>Тексты о праздниках России и Великобритании (с переводом), задания на понимание.</td><td>«Чтение»</td></tr>
+<tr><td>6. Говорение и письмо</td><td>8 мин</td><td>Диалог-расспрос в парах, монолог о празднике; составляем поздравление.</td><td>«Говорение и письмо»</td></tr>
+<tr><td>7. Тест-игра</td><td>4 мин</td><td>Тест с самопроверкой и подсчётом баллов.</td><td>«Тест-игра»</td></tr>
+<tr><td>8. Итоги и рефлексия</td><td>2 мин</td><td>Оцениваем себя, выбираем домашнее задание.</td><td>«Итоги»</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- 3. Разминка -->
+<div id="warmup" class="tab-content">
+<h2>Разминка: отвечаем по опорам</h2>
+<p>Прочитай вопрос, посмотри на опору и ответь устно. Нажми на опору, чтобы увидеть её перевод. 👇</p>
+
+<div class="card">
+<div class="input-group"><strong>1. What holidays do you know in Russia?</strong><br><em>Какие праздники ты знаешь в России?</em>
+<div class="support" onclick="toggleTr(this)">Опора: New Year, Victory Day, Easter, Maslenitsa…<div class="tr-box">Новый год, День Победы, Пасха, Масленица…</div></div></div>
+
+<div class="input-group"><strong>2. What is your favourite holiday?</strong><br><em>Какой у тебя любимый праздник?</em>
+<div class="support" onclick="toggleTr(this)">Опора: My favourite holiday is … because it is fun / interesting / delicious.<div class="tr-box">Мой любимый праздник — … , потому что это весело / интересно / вкусно.</div></div></div>
+
+<div class="input-group"><strong>3. How do you celebrate New Year in Russia?</strong><br><em>Как отмечают Новый год в России?</em>
+<div class="support" onclick="toggleTr(this)">Опора: We decorate the house. We have a family dinner. We set off fireworks.<div class="tr-box">Мы украшаем дом. Мы устраиваем семейный ужин. Мы запускаем фейерверки.</div></div></div>
+
+<div class="input-group"><strong>4. What do you know about Christmas in Great Britain?</strong><br><em>Что ты знаешь о Рождестве в Великобритании?</em>
+<div class="support" onclick="toggleTr(this)">Опора: People decorate the Christmas tree. Children hang stockings. They eat roast turkey.<div class="tr-box">Люди украшают рождественскую ёлку. Дети вешают чулки. Они едят запечённую индейку.</div></div></div>
+
+<div class="input-group"><strong>5. Do you like giving presents or getting presents?</strong><br><em>Тебе больше нравится дарить подарки или получать?</em>
+<div class="support" onclick="toggleTr(this)">Опора: I like giving/ getting presents because…<div class="tr-box">Мне нравится дарить / получать подарки, потому что…</div></div></div>
+</div>
+</div>
+
+<!-- 4. Новые слова -->
+<div id="vocab" class="tab-content">
+<h2>Новые слова и фразы</h2>
+<p>Нажми 🔊 — услышишь произношение, нажми 👅 — увидишь перевод. Повтори каждую фразу вслух 3 раза.</p>
+<div class="card">
+<div class="words">
+<div class="word-card"><button class="sound-btn" onclick="speak('celebrate')">🔊</button>celebrate<button class="sound-btn" onclick="toggleTr(this)">👅</button><div class="tr-box">праздновать</div></div>
+<div class="word-card"><button class="sound-btn" onclick="speak('a festival')">🔊</button>a festival<button class="sound-btn" onclick="toggleTr(this)">👅</button><div class="tr-box">фестиваль, праздник</div></div>
+<div class="word-card"><button class="sound-btn" onclick="speak('a tradition')">🔊</button>a tradition<button class="sound-btn" onclick="toggleTr(this)">👅</button><div class="tr-box">традиция</div></div>
+<div class="word-card"><button class="sound-btn" onclick="speak('to decorate the house')">🔊</button>to decorate the house<button class="sound-btn" onclick="toggleTr(this)">👅</button><div class="tr-box">украшать дом</div></div>
+<div class="word-card"><button class="sound-btn" onclick="speak('to have a family dinner')">🔊</button>to have a family dinner<button class="sound-btn" onclick="toggleTr(this)">👅</button><div class="tr-box">устраивать семейный ужин</div></div>
+<div class="word-card"><button class="sound-btn" onclick="speak('to exchange gifts')">🔊</button>to exchange gifts<button class="sound-btn" onclick="toggleTr(this)">👅</button><div class="tr-box">обмениваться подарками</div></div>
+<div class="word-card"><button class="sound-btn" onclick="speak('to set off fireworks')">🔊</button>to set off fireworks<button class="sound-btn" onclick="toggleTr(this)">👅</button><div class="tr-box">запускать фейерверки</div></div>
+<div class="word-card"><button class="sound-btn" onclick="speak('to light bonfires')">🔊</button>to light bonfires<button class="sound-btn" onclick="toggleTr(this)">👅</button><div class="tr-box">зажигать костры</div></div>
+<div class="word-card"><button class="sound-btn" onclick="speak('to have street parades')">🔊</button>to have street parades<button class="sound-btn" onclick="toggleTr(this)">👅</button><div class="tr-box">проводить уличные парады</div></div>
+<div class="word-card"><button class="sound-btn" onclick="speak('to dress up')">🔊</button>to dress up<button class="sound-btn" onclick="toggleTr(this)">👅</button><div class="tr-box">наряжаться в костюмы</div></div>
+<div class="word-card"><button class="sound-btn" onclick="speak('to cook special food')">🔊</button>to cook special food<button class="sound-btn" onclick="toggleTr(this)">👅</button><div class="tr-box">готовить особые блюда</div></div>
+<div class="word-card"><button class="sound-btn" onclick="speak('Victory Day')">🔊</button>Victory Day<button class="sound-btn" onclick="toggleTr(this)">👅</button><div class="tr-box">День Победы</div></div>
+</div>
+</div>
+<div class="card" style="border-left-color:var(--warn)">
+<strong>Обрати внимание:</strong> эти словосочетания взяты из федеральной рабочей программы для 6 класса по теме праздников — они пригодятся и в чтении, и в говорении, и в поздравлении. 🎯
+</div>
+</div>
+
+<!-- 5. Грамматика -->
+<div id="grammar" class="tab-content">
+<h2>Грамматика: Present Simple для традиций</h2>
+<div class="card">
+<strong>Когда мы говорим о традициях, мы используем Present Simple:</strong><br>
+• People <strong>celebrate</strong> New Year on 1st January. — Люди празднуют Новый год 1 января.<br>
+• British people <strong>eat</strong> roast turkey at Christmas. — Британцы едят запечённую индейку на Рождество.<br>
+• Children <strong>believe</strong> in Santa Claus. — Дети верят в Санта-Клауса.<br><br>
+<strong>Правило:</strong> с I / you / we / they — глагол без изменений (We celebrate).<br>
+С he / she / it — добавляем <strong>-s / -es</strong> (He celebrates, She watches, My family has).<br>
+<strong>Вопрос:</strong> Do / Does + подлежащее + глагол? — Do people celebrate this holiday? Does she decorate the house?
+</div>
+<div class="card" style="border-left-color:var(--blue)">
+<strong>Задание:</strong> впиши глагол в правильной форме и нажми «Проверить».
+<div class="input-group">1. People in Russia ______ (celebrate) New Year in January. <input type="text" id="g1"><button class="check-btn" onclick="check('g1','celebrate','gb1')">Проверить</button><div id="gb1" class="feedback"></div></div>
+<div class="input-group">2. My family ______ (have) a big dinner on New Year's Eve. <input type="text" id="g2"><button class="check-btn" onclick="check('g2','has','gb2')">Проверить</button><div id="gb2" class="feedback"></div></div>
+<div class="input-group">3. Santa Claus ______ (bring) presents to children. <input type="text" id="g3"><button class="check-btn" onclick="check('g3','brings','gb3')">Проверить</button><div id="gb3" class="feedback"></div></div>
+<div class="input-group">4. British people ______ (light) bonfires on Bonfire Night. <input type="text" id="g4"><button class="check-btn" onclick="check('g4','light','gb4')">Проверить</button><div id="gb4" class="feedback"></div></div>
+<div class="input-group">5. ______ people decorate streets for Maslenitsa? (Do / Does) <input type="text" id="g5"><button class="check-btn" onclick="check('g5','do','gb5')">Проверить</button><div id="gb5" class="feedback"></div></div>
+</div>
+</div>
+
+<!-- 6. Чтение -->
+<div id="reading" class="tab-content">
+<h2>Чтение: праздники двух стран</h2>
+<div class="card">
+<h3>New Year in Russia 🎄</h3>
+<p>In Russia, New Year is the most popular holiday. People decorate their houses and put up a New Year tree. On New Year's Eve, families have a big dinner together. At midnight, they watch fireworks in the sky. Children believe in Ded Moroz (Father Frost) and Snegurochka (Snow Maiden).</p>
+<p><em>Нажми на кнопку, чтобы увидеть перевод:</em> <button class="check-btn" onclick="toggleTr(this)">RU 🌐</button><div class="tr-box">В России Новый год — самый популярный праздник. Люди украшают свои дома и ставят новогоднюю ёлку. В канун Нового года семьи устраивают большой ужин. В полночь они любуются фейерверками в небе. Дети верят в Деда Мороза и Снегурочку.</div></p>
+</div>
+<div class="card" style="border-left-color:var(--blue)">
+<h3>Christmas in Great Britain 🎅</h3>
+<p>In Great Britain, people celebrate Christmas on 25th December. They decorate their homes with Christmas trees and lights. On Christmas Eve, children hang stockings near the fireplace. Santa Claus brings presents at night. On Christmas Day, families have a traditional dinner with roast turkey. People also exchange gifts and sing Christmas carols.</p>
+<p><em>Нажми на кнопку, чтобы увидеть перевод:</em> <button class="check-btn" onclick="toggleTr(this)">RU 🌐</button><div class="tr-box">В Великобритании люди празднуют Рождество 25 декабря. Они украшают дома рождественскими ёлками и гирляндами. В канун Рождества дети вешают чулки у камина. Ночью Санта-Клаус приносит подарки. В день Рождества семьи устраивают традиционный ужин с запечённой индейкой. Люди обмениваются подарками и поют рождественские гимны.</div></p>
+</div>
+<div class="card" style="border-left-color:var(--accent)">
+<h3>Задание: прочитай тексты и впиши ответы</h3>
+<div class="input-group">1. What holiday do people in Russia celebrate on 1st January? (с английского текста) <input type="text" id="r1"><button class="check-btn" onclick="checkLike('r1','new year','rb1')">Проверить</button><div id="rb1" class="feedback"></div></div>
+<div class="input-group">2. When do British people celebrate Christmas? (дата словами: 25th December) <input type="text" id="r2"><button class="check-btn" onclick="checkLike('r2','25th december','rb2')">Проверить</button><div id="rb2" class="feedback"></div></div>
+<div class="input-group">3. What do children hang near the fireplace in Britain? <input type="text" id="r3"><button class="check-btn" onclick="checkLike('r3','stockings','rb3')">Проверить</button><div id="rb3" class="feedback"></div></div>
+<div class="input-group">4. Who brings presents to Russian children? <input type="text" id="r4"><button class="check-btn" onclick="checkLike('r4','ded moroz','rb4')">Проверить</button><div id="rb4" class="feedback"></div></div>
+</div>
+</div>
+
+<!-- 7. Говорение и письмо -->
+<div id="speaking" class="tab-content">
+<h2>Говорение и письмо</h2>
+<div class="card">
+<h3>Задание 1: диалог-расспрос (в парах, до 5 реплик с каждой стороны)</h3>
+<p><strong>Ученик A:</strong> What is your favourite holiday? — How do you celebrate it? — What do you cook? — Do you exchange gifts? — Do you watch fireworks?<br>
+<strong>Ученик B:</strong> отвечает, опираясь на фразы из вкладки «Новые слова». Затем меняйтесь ролями!</p>
+</div>
+<div class="card" style="border-left-color:var(--blue)">
+<h3>Задание 2: монолог о празднике (7–8 фраз)</h3>
+<p>Расскажи о празднике в России или в Великобритании по плану:<br>
+1. The name of the holiday. 2. When people celebrate it. 3. What people decorate. 4. What people cook. 5. What people do together. 6. What children like about it. 7. Why you like it.</p>
+<div class="support" onclick="toggleTr(this)">Опора: This holiday is called … People celebrate it in … They decorate … They cook … They set off fireworks / exchange gifts / have a family dinner. I like this holiday because …<div class="tr-box">Этот праздник называется … Люди празднуют его в … Они украшают … Они готовят … Они запускают фейерверки / обмениваются подарками / устраивают семейный ужин. Мне нравится этот праздник, потому что…</div></div>
+</div>
+<div class="card" style="border-left-color:var(--ok)">
+<h3>Задание 3: короткое поздравление (до 70 слов)</h3>
+<p>Напиши поздравление с любимым праздником для друга из Великобритании. Используй опору:</p>
+<div class="support" onclick="toggleTr(this)">Dear … , Happy … ! How are you? I hope you have a wonderful day. In Russia, we … (decorate / cook / exchange gifts). I wish you happiness and health! Your …<div class="tr-box">Дорогой … , с праздником … ! Как у тебя дела? Надеюсь, у тебя будет замечательный день. В России мы … (украшаем / готовим / обмениваемся подарками). Желаю тебе счастья и здоровья! Твой …</div></div>
+<textarea rows="5" placeholder="Напиши поздравление здесь..."></textarea>
+</div>
+</div>
+
+<!-- 8. Тест-игра -->
+<div id="test" class="tab-content">
+<h2>Тест-игра: проверь свои знания! 🎯</h2>
+<p>Ответь на 8 вопросов. После нажатия «Проверить всё» появится твой результат. За 7–8 правильных ответов — отлично, 5–6 — хорошо, 4 и меньше — повтори вкладки «Новые слова» и «Грамматика».</p>
+<div class="card">
+<div class="quiz-block"><strong>1. Как по-английски «запускать фейерверки»?</strong>
+<div class="input-group"><input type="text" id="q1"><button class="check-btn" onclick="checkLike('q1','set off fireworks','qb1')">Проверить</button><div id="qb1" class="feedback"></div></div></div>
+<div class="quiz-block"><strong>2. Выбери правильное слово: People ______ gifts on holidays.</strong>
+<button class="quiz-option" onclick="pick(this,'q2',1)">exchange</button>
+<button class="quiz-option" onclick="pick(this,'q2',0)">exchanges</button>
+<div id="q2" style="display:none">1</div><div id="qb2" class="feedback"></div></div>
+<div class="quiz-block"><strong>3. Кто приносит подарки детям в Великобритании на Рождество?</strong>
+<button class="quiz-option" onclick="pick(this,'q3',0)">Ded Moroz</button>
+<button class="quiz-option" onclick="pick(this,'q3',1)">Santa Claus</button>
+<button class="quiz-option" onclick="pick(this,'q3',0)">Snegurochka</button>
+<div id="q3" style="display:none">0</div><div id="qb3" class="feedback"></div></div>
+<div class="quiz-block"><strong>4. Когда британцы празднуют Рождество?</strong>
+<button class="quiz-option" onclick="pick(this,'q4',0)">1st January</button>
+<button class="quiz-option" onclick="pick(this,'q4',1)">25th December</button>
+<button class="quiz-option" onclick="pick(this,'q4',0)">9th May</button>
+<div id="q4" style="display:none">0</div><div id="qb4" class="feedback"></div></div>
+<div class="quiz-block"><strong>5. Впиши нужную форму: My family ______ (cook) special food on holidays.</strong>
+<div class="input-group"><input type="text" id="q5"><button class="check-btn" onclick="check('q5','cooks','qb5')">Проверить</button><div id="qb5" class="feedback"></div></div></div>
+<div class="quiz-block"><strong>6. Что делают на Масленице?</strong>
+<button class="quiz-option" onclick="pick(this,'q6',1)">cook pancakes and have street parades</button>
+<button class="quiz-option" onclick="pick(this,'q6',0)">hang stockings near the fireplace</button>
+<div id="q6" style="display:none">0</div><div id="qb6" class="feedback"></div></div>
+<div class="quiz-block"><strong>7. Переведи: «украшать дом».</strong>
+<div class="input-group"><input type="text" id="q7"><button class="check-btn" onclick="checkLike('q7','decorate the house','qb7')">Проверить</button><div id="qb7" class="feedback"></div></div></div>
+<div class="quiz-block"><strong>8. Выбери верный вопрос.</strong>
+<button class="quiz-option" onclick="pick(this,'q8',0)">Do people celebrate this holiday?</button>
+<button class="quiz-option" onclick="pick(this,'q8',1)">Does people celebrates this holiday?</button>
+<div id="q8" style="display:none">0</div><div id="qb8" class="feedback"></div></div>
+<button class="action-btn" onclick="showResult()">Проверить всё и показать результат</button>
+<div id="scoreGood" class="result-box">🎉 Отлично! </div>
+<div id="scoreMid" class="result-box">👍 Хорошо! </div>
+<div id="scoreBad" class="result-box">💪 Повтори материал! </div>
+</div>
+</div>
+
+<!-- 9. Итоги -->
+<div id="final" class="tab-content">
+<h2>Итоги урока</h2>
+<div class="card">
+<h3>Рефлексия 🌈</h3>
+<p>Выбери цвет своего настроения:</p>
+<button class="mood-btn" style="background:var(--ok)" onclick="alert('Отлично! Рада, что урок был полезным! 😊')">🟢 Всё понятно и интересно</button>
+<button class="mood-btn" style="background:var(--warn)" onclick="alert('Хорошо! На следующем уроке повторим сложное. 😊')">🟡 Было интересно, но не всё понятно</button>
+<button class="mood-btn" style="background:var(--bad)" onclick="alert('Спасибо за честность! Помогу разобраться. 😊')">🔴 Нужна помощь</button>
+<p>Что тебе больше всего запомнилось на уроке? Напиши 1–2 предложения:</p>
+<textarea rows="3" placeholder="Напиши здесь..."></textarea>
+</div>
+<div class="card" style="border-left-color:var(--blue)">
+<h3>Домашнее задание — на выбор ✅</h3>
+<p><strong>Вариант 1 (базовый):</strong> выучить 8 фраз из вкладки «Новые слова» и составить с ними 5 предложений в Present Simple.</p>
+<p><strong>Вариант 2 (повышенный):</strong> написать монолог (7–8 фраз) о любимом празднике по плану из вкладки «Говорение и письмо».</p>
+<p><strong>Вариант 3 (творческий):</strong> сделать открытку-поздравление (нарисованный или цифровой плакат) с праздником России или Великобритании и 3–4 фразами на английском.</p>
+<p><em>Совет: достаточно выбрать ОДИН вариант — выбирай по силам! 🍀</em></p>
+</div>
+<div class="card" style="border-left-color:var(--ok)">
+<strong>Сегодня ты узнал(а):</strong> как называются и как отмечаются праздники России и Великобритании; как описать традиции в Present Simple; как написать короткое поздравление. Молодцы! 👏</div>
+</div>
+
+<script>
+function openTab(evt, tabName){
+  document.querySelectorAll('.tab-content').forEach(function(t){t.classList.remove('active');});
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
+  document.getElementById(tabName).classList.add('active');
+  evt.currentTarget.classList.add('active');
+}
+function speak(text){
+  try{
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang='en-US'; u.rate=0.95;
+    window.speechSynthesis.speak(u);
+  }catch(e){alert('Произношение: '+text);}
+}
+function toggleTr(el){
+  var box = el.querySelector ? el.querySelector('.tr-box') : null;
+  if(!box){ box = el.nextElementSibling; }
+  if(!box) return;
+  box.style.display = (box.style.display==='block') ? 'none' : 'block';
+}
+function norm(s){return s.trim().toLowerCase().replace(/\s+/g,' ');}
+function check(id,answer,fbId){
+  var v = document.getElementById(id).value;
+  var fb = document.getElementById(fbId);
+  if(norm(v)===answer){fb.textContent='Верно! ✅';fb.className='feedback ok';remember(true);}
+  else{fb.textContent='Неверно. Правильный ответ: '+answer+' ❌';fb.className='feedback bad';remember(false);}
+}
+function checkLike(id,answer,fbId){
+  var v = document.getElementById(id).value;
+  var fb = document.getElementById(fbId);
+  if(norm(v)===answer){fb.textContent='Верно! ✅';fb.className='feedback ok';remember(true);}
+  else{fb.textContent='Почти! Попробуй ещё раз или сверься с текстом. Правильный ответ: '+answer+' ❌';fb.className='feedback bad';remember(false);}
+}
+function pick(btn,id,correct){
+  var val = document.getElementById(id);
+  val.textContent = String(correct);
+  var fb = document.getElementById(id+'b');
+  if(correct===1){btn.classList.add('correct');fb.textContent='Верно! ✅';fb.className='feedback ok';remember(true);}
+  else{btn.classList.add('wrong');fb.textContent='Неверно ❌';fb.className='feedback bad';remember(false);}
+}
+function remember(ok){ window._score = window._score||[]; window._score.push(ok?1:0); }
+function showResult(){
+  var score = (window._score||[]).reduce(function(a,b){return a+b;},0);
+  document.getElementById('scoreGood').style.display='none';
+  document.getElementById('scoreMid').style.display='none';
+  document.getElementById('scoreBad').style.display='none';
+  var total = Math.max(window._score?window._score.length:0, 8);
+  var box;
+  if(score>=7) box=document.getElementById('scoreGood');
+  else if(score>=5) box=document.getElementById('scoreMid');
+  else box=document.getElementById('scoreBad');
+  box.textContent = box.textContent.replace(/\s*\(.+?\)$/,'') + ' Твой результат: ' + score + ' из ' + total + '.';
+  box.style.display='block';
+}
+</script>
+</div>
+</body>
+</html>
