@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный урок, 9 класс: Art & Hobbies. Направления живописи (Spotlight 9)</title>
+<style>
+    :root {
+        --primary: #1a237e;
+        --accent: #c9a227;
+        --success: #2e7d32;
+        --danger: #b71c1c;
+        --bg: #f5f3ee;
+        --card: #ffffff;
+        --light: #dcd8cc;
+        --text: #2b2b33;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 980px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(26,35,126,0.2); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.6em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 10px 16px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #e8e2cf; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 20px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #fdfcf9; border: 2px dashed var(--light); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .warm-item { background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .warm-item:hover { border-color: var(--accent); }
+    .warm-item .tr { display: none; color: #8a6d00; font-weight: 600; margin-top: 4px; }
+    .warm-item.open .tr { display: block; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(26,35,126,0.2); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; font-size: 1.02em; }
+    .t { display: none; margin-top: 4px; font-size: 0.88em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.2em; margin-top: 4px; }
+
+    .rule { background: #fdf9ee; border-left: 5px solid var(--accent); padding: 12px 15px; border-radius: 6px; margin-bottom: 12px; }
+    .ex { background: #fff; border-radius: 8px; padding: 8px 12px; margin-top: 8px; font-size: 1.02em; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 300px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 190px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .quiz-q { margin-bottom: 18px; }
+    .opt { display: block; padding: 10px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+    .opt:hover { border-color: var(--accent); }
+    .opt.sel { border-color: var(--primary); background: #e8eaf6; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .result-box { display: none; margin-top: 15px; padding: 15px; border-radius: 12px; text-align: center; font-size: 1.15em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fdf6e0; color: #9c7a00; border: 2px solid #d4af37; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .big-btn:hover { background: #a8861b; }
+
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #e8eaf6; box-shadow: 0 0 0 3px rgba(26,35,126,0.15); }
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: #d4af37; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🎨 Art & Hobbies: Мир увлечений современного подростка. Направления живописи</h1>
+        <p class="subtitle">Интерактивный урок английского языка • 9 класс • УМК Spotlight 9, Module 5 «Art & Literature» (ФГОС, ФРП)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">🗺 Ход урока</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">⚡ Разминка</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">✏️ Грамматика</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">📖 Чтение</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">💬 Развитие речи</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🎮 Игра‑тест</button>
+        <button class="tab-btn" onclick="openTab('t9', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока</div>
+            <p><b>Предметные:</b> освоить лексику модуля по теме «Искусство и живопись» (painting styles: realism, impressionism, cubism, surrealism, pop art; genres: portrait, landscape, still life); научиться описывать картину по плану (foreground, background, colours) и выражать предположения с помощью модальных глаголов <i>must / may / might / could / can't</i>; развивать навыки словообразования (re-, dis-, over-, under-, -ing/-ed).</p>
+            <p><b>Метапредметные:</b> развивать умение анализировать визуальную информацию, формулировать и аргументировать мнение, работать в паре и группе, оценивать свои результаты.</p>
+            <p><b>Личностные:</b> воспитывать эстетический вкус и уважение к творчеству, интерес к живописи как способу самовыражения подростка, готовность к расширению кругозора.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Задачи урока</div>
+            <ul>
+                <li>Выучить слова по теме «Направления живописи».</li>
+                <li>Научиться описывать картину: <i>The painting depicts... In the foreground we can see...</i></li>
+                <li>Выражать предположения: <i>It must be a landscape. It can't be Pop Art.</i></li>
+                <li>Рассказать о живописи как о своём хобби.</li>
+                <li>Проверить себя в игре‑тесте и получить результат.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. ХОД УРОКА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">План урока (45 минут)</div>
+            <ol>
+                <li><b>Организационный момент</b> — приветствие, обсуждение увлечений класса (3 мин).</li>
+                <li><b>Разминка</b> — «Do you have a creative hobby?» (5 мин).</li>
+                <li><b>Новая лексика</b> — карточки со стилями и жанрами живописи, игра «Угадай стиль» (8 мин).</li>
+                <li><b>Грамматика</b> — модальные глаголы предположения, прилагательные -ing/-ed (7 мин).</li>
+                <li><b>Чтение</b> — текст о подростке-художнике, описание картины (8 мин).</li>
+                <li><b>Развитие речи</b> — описание картины и обсуждение хобби в парах (5 мин).</li>
+                <li><b>Игра‑тест</b> — самопроверка с баллами (6 мин).</li>
+                <li><b>Итоги</b> — рефлексия, домашнее задание на выбор (3 мин).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 3. РАЗМИНКА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚡ Warm-up: нажми на фразу — увидишь перевод!</div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>What is your hobby?</b><div class="tr">Какое у тебя хобби?</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>I'm really into painting.</b><div class="tr">Я очень увлекаюсь живописью.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>This masterpiece was painted by a famous artist.</b><div class="tr">Этот шедевр написал известный художник.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>It must be an impressionist painting.</b><div class="tr">Должно быть, это картина импрессиониста.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>I find art relaxing.</b><div class="tr">Я считаю искусство расслабляющим.</div></div>
+            <p style="color:#888; font-size:0.9em;">💡 Прочитай каждую фразу вслух, потом открой перевод. Обсудите в парах: какое хобби объединяет вас, а какое — нет?</p>
+        </div>
+    </div>
+
+    <!-- 4. НОВЫЕ СЛОВА -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Новые слова: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">portrait</div><div class="t">портрет</div><button class="spk" onclick="speak(event,'portrait')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">landscape</div><div class="t">пейзаж</div><button class="spk" onclick="speak(event,'landscape')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">seascape</div><div class="t">морской пейзаж</div><button class="spk" onclick="speak(event,'seascape')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">still life</div><div class="t">натюрморт</div><button class="spk" onclick="speak(event,'still life')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">realism</div><div class="t">реализм</div><button class="spk" onclick="speak(event,'realism')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">impressionism</div><div class="t">импрессионизм</div><button class="spk" onclick="speak(event,'impressionism')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">cubism</div><div class="t">кубизм</div><button class="spk" onclick="speak(event,'cubism')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">surrealism</div><div class="t">сюрреализм</div><button class="spk" onclick="speak(event,'surrealism')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">pop art</div><div class="t">поп-арт</div><button class="spk" onclick="speak(event,'pop art')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">masterpiece</div><div class="t">шедевр</div><button class="spk" onclick="speak(event,'masterpiece')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">canvas</div><div class="t">холст, полотно</div><button class="spk" onclick="speak(event,'canvas')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">exhibit</div><div class="t">выставлять (на выставке)</div><button class="spk" onclick="speak(event,'exhibit')">🔊</button></div>
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Игра «Эксперт по стилям»: учитель описывает картину — <i>geometric shapes, bright colours of everyday objects</i> — класс называет стиль по-английски!</p>
+        </div>
+    </div>
+
+    <!-- 5. ГРАММАТИКА -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Грамматика модуля: высказываем предположения об искусстве</div>
+            <div class="rule"><b>1. Модальные глаголы предположения (modals of deduction).</b> Когда мы уверенно догадываемся, что за картина перед нами:<br>
+                🔵 <b>must be</b> — должно быть (уверен на 90%+): <i>It <b>must be</b> a portrait — I can see a person's face.</i><br>
+                🔵 <b>may / might / could be</b> — возможно: <i>It <b>might be</b> a landscape.</i><br>
+                🔵 <b>can't be</b> — точно не (уверенно исключаем): <i>It <b>can't be</b> Pop Art — the colours are too dark!</i><br>
+                ⚠️ После этих глаголов — инфинитив без <i>to</i>: <i>It must <b>be</b></i>, а не ~~must to be~~.</div>
+            <div class="rule"><b>2. Прилагательные с -ing / -ed.</b><br>
+                <i>The exhibition is <b>exciting</b></i> (какой? — впечатляющий) <i>→ I am <b>excited</b></i> (каков я? — я в восторге).<br>
+                Ещё примеры: <i>boring / bored, relaxing / relaxed, amazing / amazed</i>.<br>
+                ⚠️ <i>-ing</i> описывает сам предмет, <i>-ed</i> — наши чувства!</div>
+            <div class="rule"><b>3. Словообразование: re-, dis-, over-, under-.</b><br>
+                <i>paint → <b>re</b>paint (перекрасить)</i>, <i>agree → <b>dis</b>agree</i>, <i>estimate → <b>over</b>estimate (переоценить)</i>, <i>estimate → <b>under</b>estimate (недооценить)</i>.</div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Впиши слово, ответ появится сразу</div>
+                <div class="qrow"><label>1. Look at those bright colours of soup cans — it <b>________</b> be Pop Art!</label><input type="text" oninput="check(this,'must')" placeholder="?"></div>
+                <div class="qrow"><label>2. This picture is very realistic, so it <b>________</b> be Surrealism.</label><input type="text" oninput="check(this,"can't")" placeholder="?"></div>
+                <div class="qrow"><label>3. I can't see the details clearly, but it <b>________</b> be a landscape. (возможно)</label><input type="text" oninput="check(this,'might')" placeholder="?"></div>
+                <div class="qrow"><label>4. The guided tour is really <b>________</b>! (интересный)</label><input type="text" oninput="check(this,'interesting')" placeholder="?"></div>
+                <div class="qrow"><label>5. I was deeply <b>________</b> by the impressionist gallery. (впечатлён)</label><input type="text" oninput="check(this,'impressed')" placeholder="?"></div>
+                <div class="qrow"><label>6. We decided to <b>________</b>paint the whole canvas from scratch. (снова)</label><input type="text" oninput="check(this,'re')" placeholder="?"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. ЧТЕНИЕ -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">📖 Reading: хобби, которое изменило взгляд на мир</div>
+            <p><b>My hobby is painting</b></p>
+            <p>When I'm not doing homework, I spend most of my free time painting. It started two years ago, when my aunt gave me a set of watercolours. At first, I could only draw simple still lifes — apples, cups and vases. But soon I discovered portrait painting, and now my friends often ask me to paint them!</p>
+            <p>Last month I visited the Tretyakov Gallery. I saw wonderful landscapes by Levitan — the picture depicts a quiet country scene. In the foreground, a small path takes up the left side of the painting; in the background there is open countryside. The colours are mostly green and blue in natural shades, and the painting looks very realistic. It must be one of the masterpieces of Russian realism!</p>
+            <p>I'm also interested in impressionism. I admire the way impressionist artists show light and movement. I find painting <b>relaxing</b>, and after a hard school day it makes me feel <b>relaxed</b>. Who knows? Maybe one day my own works will be exhibited in a real gallery!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Проверь понимание: закончи предложения!</div>
+            <div class="qrow"><label>1. The author's hobby started when the aunt gave him/her a set of <b>________</b>.</label><input type="text" oninput="check(this,'watercolours')" placeholder="?"></div>
+            <div class="qrow"><label>2. The author saw wonderful <b>________</b> by Levitan in the Tretyakov Gallery.</label><input type="text" oninput="check(this,'landscapes')" placeholder="?"></div>
+            <div class="qrow"><label>3. The path in the picture takes up the <b>________</b> side.</label><input type="text" oninput="check(this,'left')" placeholder="?"></div>
+            <div class="qrow"><label>4. The author admires the way impressionists show light and <b>________</b>.</label><input type="text" oninput="check(this,'movement')" placeholder="?"></div>
+        </div>
+    </div>
+
+    <!-- 7. РАЗВИТИЕ РЕЧИ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">💬 Speaking: опиши картину по плану</div>
+            <p>Используй готовую схему описания (как в учебнике, упр. 8–10, с. 55):</p>
+            <div class="ex"><b>The style of the painting is</b> <i>(realism / impressionism...)</i></div>
+            <div class="ex"><b>The genre is</b> <i>(a landscape / a portrait / a still life...)</i></div>
+            <div class="ex"><b>This picture shows...</b> / <b>In the background there is...</b> / <b>In the foreground...</b></div>
+            <div class="ex"><b>The colours are mostly...</b> The picture looks very <i>(realistic / bright / mysterious)</i></div>
+            <div class="ex"><b>It must / might / can't be</b> ... because ...</div>
+        </div>
+        <div class="card">
+            <div class="card-title">Работа в парах: диалог «В галерее»</div>
+            <p><b>A:</b> Look at this picture! What do you think it is?<br>
+               <b>B:</b> It must be a landscape — I can see trees and a river.<br>
+               <b>A:</b> Really? I think it might be an impressionist painting. Look at the soft colours!<br>
+               <b>B:</b> Good point. And it can't be Cubism — there are no geometric shapes.<br>
+               <b>A:</b> Right! By the way, do you find painting relaxing as a hobby?<br>
+               <b>B:</b> Absolutely! I'm really into it too.</p>
+            <p style="color:#888; font-size:0.9em;">💡 Обсудите другую «картину» — опишите её по плану и выскажите 2–3 предположения.</p>
+        </div>
+    </div>
+
+    <!-- 8. ИГРА-ТЕСТ -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎮 Игра: проверь себя! (5 вопросов, 1 балл за каждый)</div>
+            <div class="quiz-q"><b>1. «Натюрморт» по-английски:</b>
+                <div class="opt" onclick="pick(this,false)">seascape</div>
+                <div class="opt" onclick="pick(this,false)">genre scene</div>
+                <div class="opt" onclick="pick(this,true)">still life</div>
+            </div>
+            <div class="quiz-q"><b>2. I can see geometric shapes and cubes. It ______ Cubism.</b>
+                <div class="opt" onclick="pick(this,false)">can't be</div>
+                <div class="opt" onclick="pick(this,true)">must be</div>
+                <div class="opt" onclick="pick(this,false)">might not be</div>
+            </div>
+            <div class="quiz-q"><b>3. The art lesson was boring, so I felt ______.</b>
+                <div class="opt" onclick="pick(this,true)">bored</div>
+                <div class="opt" onclick="pick(this,false)">boring</div>
+                <div class="opt" onclick="pick(this,false)">bore</div>
+            </div>
+            <div class="quiz-q"><b>4. «Направления живописи, где обычные предметы (суповые банки, комиксы) становятся героями картин» — это:</b>
+                <div class="opt" onclick="pick(this,false)">realism</div>
+                <div class="opt" onclick="pick(this,true)">pop art</div>
+                <div class="opt" onclick="pick(this,false)">impressionism</div>
+            </div>
+            <div class="quiz-q"><b>5. «Шедевр» по-английски:</b>
+                <div class="opt" onclick="pick(this,false)">canvas</div>
+                <div class="opt" onclick="pick(this,false)">carving</div>
+                <div class="opt" onclick="pick(this,true)">masterpiece</div>
+            </div>
+            <button class="big-btn" onclick="countQuiz()">Узнать результат!</button>
+            <div class="result-box" id="quizRes"></div>
+        </div>
+    </div>
+
+    <!-- 9. ИТОГИ -->
+    <div id="t9" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Рефлексия «Светофор»</div>
+            <p>Как ты понял(а) тему урока? Поставь звёзды!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:#8a6d00; font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я умею описывать картины и называть стили: <i>yes / a little</i></li>
+                <li>Самым интересным на уроке было ________</li>
+                <li>Мне нужно ещё потренировать ________</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «Мой обзор картины»:</b> выбери любую картину (репродукцию) и опиши её по плану из урока: стиль, жанр, foreground/background, цвета, 5–6 предложений.</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Моё хобби»:</b> напиши эссе (8–10 предложений) о своём увлечении, использовав прилагательные -ing/-ed и слова модуля (exhibit, masterpiece и др.).</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «Виртуальная экскурсия»:</b> «прогуляйся» по онлайн-галерее (например, Третьяковской) и запиши 5 предложений о картинах с модальными глаголами <i>must be / might be / can't be</i>.</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-US';
+        u.rate = 0.9;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        if (v === ans) { el.classList.remove('bad'); el.classList.add('good'); }
+        else if (v === '') { el.classList.remove('good','bad'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    function pick(el, isRight) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+    function countQuiz() {
+        var rights = document.querySelectorAll('.opt.right.sel').length;
+        var box = document.getElementById('quizRes');
+        box.style.display = 'block';
+        if (rights === 5) { box.className = 'result-box r-good'; box.textContent = '🏆 Блестяще! 5 из 5 — ты настоящий искусствовед!'; }
+        else if (rights >= 3) { box.className = 'result-box r-mid'; box.textContent = '👍 Хорошо! ' + rights + ' из 5. Повтори разделы «Слова» и «Грамматика».'; }
+        else { box.className = 'result-box r-bad'; box.textContent = '💪 Не сдавайся! ' + rights + ' из 5. Вернись к карточкам со словами и попробуй снова!'; }
+    }
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Отлично! Всё понял(а) — супер! 🌟';
+        else if (n >= 3) m.textContent = 'Хорошо! Но чуть-чуть ещё потренируемся.';
+        else m.textContent = 'Ничего страшного! Спроси учителя — и всё получится.';
+    }
+</script>
+</body>
+</html>
