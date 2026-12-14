@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Контроль: Современный мир профессий (Spotlight 10)</title>
+<style>
+    :root {
+        --primary: #2c3e50; --accent: #3498db; --success: #27ae60;
+        --danger: #c0392b; --warning: #f39c12; --bg: #f4f7f6;
+        --card: #ffffff; --light: #ecf0f1;
+    }
+    body { font-family: 'Segoe UI', Tahoma, sans-serif; background: var(--bg); color: var(--primary); margin: 0; padding: 20px; }
+    .container { max-width: 950px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    h1 { font-size: 1.5em; margin: 0 0 5px; }
+    .subtitle { color: #7f8c8d; margin-top: 0; }
+    .topbar { display: flex; flex-wrap: wrap; gap: 15px; justify-content: space-between; align-items: center; margin: 15px 0; }
+    .timer { background: #fff; border: 2px solid var(--danger); border-radius: 8px; padding: 8px 20px; text-align: center; }
+    .timer .time { font-size: 1.6em; font-weight: bold; color: var(--danger); font-family: monospace; }
+    .scorebar { background: var(--light); border-radius: 6px; padding: 10px 15px; font-size: 1.05em; text-align: center; }
+    .tabs-nav { display: flex; gap: 6px; margin-bottom: 0; overflow-x: auto; }
+    .tab-btn { padding: 12px 18px; border: 1px solid var(--light); border-bottom: none; background: var(--light); cursor: pointer; font-weight: 600; border-radius: 8px 8px 0 0; white-space: nowrap; }
+    .tab-btn:hover { background: #d0d8dc; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+    .tab-content { display: none; border: 1px solid var(--light); padding: 20px; border-radius: 0 8px 8px 8px; background: #fdfdfd; }
+    .tab-content.active { display: block; }
+    .task-title { font-weight: bold; color: var(--accent); margin-bottom: 8px; font-size: 1.1em; }
+    .points { font-size: 0.85em; color: #7f8c8d; font-weight: normal; }
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .qrow label { flex: 1 1 320px; min-width: 260px; }
+    .qrow input[type="text"], .qrow select { flex: 0 1 240px; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 1em; }
+    .fb { font-size: 0.85em; font-weight: bold; min-width: 110px; }
+    .fb.ok { color: var(--success); }
+    .fb.no { color: var(--danger); }
+    input.good, select.good { border-color: var(--success) !important; background: #eafaf1; }
+    input.bad, select.bad { border-color: var(--danger) !important; background: #fdedec; }
+    textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-family: inherit; font-size: 1em; }
+    .hint { background: #eef6fc; border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 4px; font-size: 0.95em; margin-bottom: 15px; }
+    .final-btn { display: block; width: 100%; background: var(--success); color: #fff; border: none; padding: 16px; font-size: 1.15em; font-weight: bold; border-radius: 8px; cursor: pointer; margin-top: 20px; }
+    .final-btn:hover { background: #1e8449; }
+    .results-section { display: none; margin-top: 25px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border: 1px solid #d5dbdb; padding: 10px 12px; text-align: left; font-size: 0.95em; }
+    th { background: var(--primary); color: #fff; }
+    tr:nth-child(even) td { background: #f8f9f9; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 12px; color: #fff; font-size: 0.85em; font-weight: bold; }
+    .b-green { background: var(--success); }
+    .b-yellow { background: var(--warning); color: #333; }
+    .b-red { background: var(--danger); }
+    .final-grade { text-align: center; margin-top: 15px; }
+    .final-grade .mark { font-size: 2em; font-weight: bold; }
+    .rec { color: #555; text-align: center; max-width: 700px; margin: 10px auto 0; }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>Контрольная работа: Современный мир профессий</h1>
+    <p class="subtitle">Spotlight 10, Module 3. Проблемы выбора профессии. Роль иностранного языка в планах на будущее.</p>
+
+    <div class="topbar">
+        <div class="timer">
+            <div style="font-size:0.8em;">Осталось времени</div>
+            <div class="time" id="timerText">20:00</div>
+        </div>
+        <div class="scorebar">Текущий балл: <b id="liveScore">0</b> из <b>21</b></div>
+    </div>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="switchTab('tabLex', this)">Лексика (10)</button>
+        <button class="tab-btn" onclick="switchTab('tabWF', this)">Словообразование (3)</button>
+        <button class="tab-btn" onclick="switchTab('tabCol', this)">Словосочетания (4)</button>
+        <button class="tab-btn" onclick="switchTab('tabWr', this)">Письмо (4)</button>
+    </div>
+
+    <!-- ВКЛАДКА 1: ЛЕКСИКА -->
+    <div id="tabLex" class="tab-content active">
+        <div class="task-title">Задание 1. Лексика: job / work / career / profession / occupation <span class="points">(макс. 10 баллов, по 1 за ответ)</span></div>
+        <div class="hint">Подсказка: <b>job</b> — конкретная работа (часто временная), <b>work</b> — работа как процесс/деятельность, <b>career</b> — карьера (путь на годы), <b>profession</b> — профессия, требующая образования, <b>occupation</b> — род занятий (в документах).</div>
+        <div class="qrow"><label>1. Teaching is a respected <b>________</b> that requires years of study.</label><input type="text" id="q1"><span class="fb" id="fb1"></span></div>
+        <div class="qrow"><label>2. She is building a successful <b>________</b> in marketing.</label><input type="text" id="q2"><span class="fb" id="fb2"></span></div>
+        <div class="qrow"><label>3. I hate my <b>________</b> — it is boring and stressful.</label><input type="text" id="q3"><span class="fb" id="fb3"></span></div>
+        <div class="qrow"><label>4. He is looking for full-time <b>________</b> in construction.</label><input type="text" id="q4"><span class="fb" id="fb4"></span></div>
+        <div class="qrow"><label>5. Write your current <b>________</b> in this form, please.</label><input type="text" id="q5"><span class="fb" id="fb5"></span></div>
+        <div class="qrow"><label>6. Medicine is a noble <b>________</b>.</label><input type="text" id="q6"><span class="fb" id="fb6"></span></div>
+        <div class="qrow"><label>7. I have too much <b>________</b> to do this weekend.</label><input type="text" id="q7"><span class="fb" id="fb7"></span></div>
+        <div class="qrow"><label>8. She found a temporary <b>________</b> at a cafe for the summer.</label><input type="text" id="q8"><span class="fb" id="fb8"></span></div>
+        <div class="qrow"><label>9. His <b>________</b> started in a small office and ended as CEO.</label><input type="text" id="q9"><span class="fb" id="fb9"></span></div>
+        <div class="qrow"><label>10. It is hard to find well-paid <b>________</b> in a small town.</label><input type="text" id="q10"><span class="fb" id="fb10"></span></div>
+    </div>
+
+    <!-- ВКЛАДКА 2: СЛОВООБРАЗОВАНИЕ -->
+    <div id="tabWF" class="tab-content">
+        <div class="task-title">Задание 2. Словообразование <span class="points">(макс. 3 балла, по 1 за ответ)</span></div>
+        <div class="hint">Подсказка: обращай внимание на суффиксы <b>-tion, -ity, -ment</b> и приставку <b>un-</b>.</div>
+        <div class="qrow"><label>11. He sent his <b>________</b> form to five companies. (APPLY)</label><input type="text" id="q11"><span class="fb" id="fb11"></span></div>
+        <div class="qrow"><label>12. Her <b>________</b> to work under pressure is impressive. (ABLE)</label><input type="text" id="q12"><span class="fb" id="fb12"></span></div>
+        <div class="qrow"><label>13. There is a high level of <b>________</b> among young people here. (EMPLOY)</label><input type="text" id="q13"><span class="fb" id="fb13"></span></div>
+    </div>
+
+    <!-- ВКЛАДКА 3: СЛОВОСОЧЕТАНИЯ -->
+    <div id="tabCol" class="tab-content">
+        <div class="task-title">Задание 3. Устойчивые словосочетания <span class="points">(макс. 4 балла, по 1 за ответ)</span></div>
+        <div class="hint">Подсказка: make / do / take / have — каждый глагол сочетается только с одним вариантом.</div>
+        <div class="qrow"><label>14. make ...</label>
+            <select id="q14"><option value="">-- выберите --</option><option value="a living">a living</option><option value="research">research</option><option value="a course">a course</option><option value="qualifications">qualifications</option></select><span class="fb" id="fb14"></span></div>
+        <div class="qrow"><label>15. do ...</label>
+            <select id="q15"><option value="">-- выберите --</option><option value="a living">a living</option><option value="research">research</option><option value="a course">a course</option><option value="qualifications">qualifications</option></select><span class="fb" id="fb15"></span></div>
+        <div class="qrow"><label>16. take ...</label>
+            <select id="q16"><option value="">-- выберите --</option><option value="a living">a living</option><option value="research">research</option><option value="a course">a course</option><option value="qualifications">qualifications</option></select><span class="fb" id="fb16"></span></div>
+        <div class="qrow"><label>17. have ...</label>
+            <select id="q17"><option value="">-- выберите --</option><option value="a living">a living</option><option value="research">research</option><option value="a course">a course</option><option value="qualifications">qualifications</option></select><span class="fb" id="fb17"></span></div>
+    </div>
+
+    <!-- ВКЛАДКА 4: ПИСЬМО -->
+    <div id="tabWr" class="tab-content">
+        <div class="task-title">Задание 4. Письменное высказывание <span class="points">(макс. 4 балла)</span></div>
+        <div class="hint">Напиши 4–5 предложений. Обязательно используй слова <b>important</b>, <b>career / job / future</b>, <b>language</b>. Проверь объём: не менее 40 слов.</div>
+        <p><b>Why is learning a foreign language important for your future career?</b></p>
+        <textarea id="q18" rows="7" placeholder="In my opinion, learning a foreign language is important because..."></textarea>
+    </div>
+
+    <button class="final-btn" id="finishBtn" onclick="finalizeResults()">Завершить работу и показать результаты</button>
+
+    <!-- ИТОГОВАЯ ТАБЛИЦА -->
+    <div class="results-section" id="resultsSection">
+        <h2 style="text-align:center;">Итоговые результаты</h2>
+        <table>
+            <thead>
+                <tr><th>Задание</th><th>Формат</th><th>Макс. балл</th><th>Набрано</th><th>Освоение темы</th></tr>
+            </thead>
+            <tbody id="resultsBody"></tbody>
+            <tfoot>
+                <tr><th colspan="2">ИТОГО</th><th>21</th><th id="cellTotal">0</th><th id="cellPercent">0%</th></tr>
+            </tfoot>
+        </table>
+        <div class="final-grade">
+            <div class="mark" id="finalMark">—</div>
+            <div id="finalLabel"></div>
+        </div>
+        <p class="rec" id="finalRec"></p>
+    </div>
+</div>
+
+<script>
+    // ---------- Ответы ----------
+    var answers = {
+        q1: 'profession', q2: 'career', q3: 'job', q4: 'work', q5: 'occupation',
+        q6: 'profession', q7: 'work', q8: 'job', q9: 'career', q10: 'work',
+        q11: 'application', q12: 'ability', q13: 'unemployment',
+        q14: 'a living', q15: 'research', q16: 'a course', q17: 'qualifications'
+    };
+    var maxTotal = 21;
+
+    // ---------- Вкладки ----------
+    function switchTab(tabId, btn) {
+        var tabs = document.querySelectorAll('.tab-content');
+        for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
+        var btns = document.querySelectorAll('.tab-btn');
+        for (var j = 0; j < btns.length; j++) btns[j].classList.remove('active');
+        document.getElementById(tabId).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    // ---------- Живая проверка полей ----------
+    function recalcAll() {
+        var score = 0;
+        for (var id in answers) {
+            var el = document.getElementById(id);
+            var fb = document.getElementById('fb' + id.slice(1));
+            var val = (el.value || '').trim().toLowerCase();
+            if (val === answers[id]) {
+                score++;
+                el.classList.remove('bad'); el.classList.add('good');
+                if (fb) { fb.className = 'fb ok'; fb.textContent = 'Верно! +1'; }
+            } else if (val !== '') {
+                el.classList.remove('good'); el.classList.add('bad');
+                if (fb) { fb.className = 'fb no'; fb.textContent = 'Пока неверно'; }
+            } else {
+                el.classList.remove('good'); el.classList.remove('bad');
+                if (fb) { fb.className = 'fb'; fb.textContent = ''; }
+            }
+        }
+        document.getElementById('liveScore').textContent = score;
+        return score;
+    }
+
+    var fields = document.querySelectorAll('#tabLex input, #tabWF input, #tabCol select');
+    for (var k = 0; k < fields.length; k++) {
+        fields[k].addEventListener('input', recalcAll);
+        fields[k].addEventListener('change', recalcAll);
+    }
+
+    // ---------- Балл за письмо ----------
+    function writingScore() {
+        var t = document.getElementById('q18').value.toLowerCase();
+        var words = t.split(/\s+/).filter(Boolean).length;
+        var s = 0;
+        if (words >= 40) s++;
+        if (t.indexOf('important') >= 0 || t.indexOf('necessary') >= 0) s++;
+        if (t.indexOf('job') >= 0 || t.indexOf('career') >= 0 || t.indexOf('future') >= 0) s++;
+        if (t.indexOf('language') >= 0 || t.indexOf('english') >= 0) s++;
+        return Math.min(s, 4);
+    }
+
+    // ---------- Таймер ----------
+    var timeLeft = 20 * 60;
+    var finished = false;
+    var timerId = setInterval(function () {
+        var m = Math.floor(timeLeft / 60);
+        var s = timeLeft % 60;
+        document.getElementById('timerText').textContent = m + ':' + (s < 10 ? '0' : '') + s;
+        if (timeLeft <= 0) { clearInterval(timerId); document.getElementById('timerText').textContent = '0:00'; finalizeResults(); }
+        timeLeft--;
+    }, 1000);
+
+    // ---------- Итоги ----------
+    function sectionScore(ids) {
+        var got = 0;
+        for (var i = 0; i < ids.length; i++) {
+            var el = document.getElementById(ids[i]);
+            var val = (el.value || '').trim().toLowerCase();
+            if (val === answers[ids[i]]) got++;
+        }
+        return got;
+    }
+
+    function badgeFor(percent) {
+        if (percent >= 80) return ['b-green', 'Освоено'];
+        if (percent >= 50) return ['b-yellow', 'Есть пробелы'];
+        return ['b-red', 'Нужно повторить'];
+    }
+
+    function addRow(body, name, format, max, got) {
+        var percent = max > 0 ? Math.round(got / max * 100) : 0;
+        var b = badgeFor(percent);
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td>' + name + '</td><td>' + format + '</td><td>' + max + '</td><td><b>' + got + '</b></td>' +
+            '<td><span class="badge ' + b[0] + '">' + b[1] + ' (' + percent + '%)</span></td>';
+        body.appendChild(tr);
+    }
+
+    function finalizeResults() {
+        if (finished) return;
+        finished = true;
+        clearInterval(timerId);
+
+        var lexIds = ['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10'];
+        var wfIds = ['q11','q12','q13'];
+        var colIds = ['q14','q15','q16','q17'];
+
+        var lex = sectionScore(lexIds);
+        var wf = sectionScore(wfIds);
+        var col = sectionScore(colIds);
+        var wr = writingScore();
+        var total = lex + wf + col + wr;
+
+        recalcAll(); // подсветить все поля по последнему состоянию
+        document.getElementById('liveScore').textContent = total;
+
+        var body = document.getElementById('resultsBody');
+        body.innerHTML = '';
+        addRow(body, 'Задание 1. Лексика', '10 предложений', 10, lex);
+        addRow(body, 'Задание 2. Словообразование', '3 предложения', 3, wf);
+        addRow(body, 'Задание 3. Словосочетания', '4 выбора', 4, col);
+        addRow(body, 'Задание 4. Письменное высказывание', '4–5 предложений', 4, wr);
+
+        document.getElementById('cellTotal').textContent = total;
+        var percent = Math.round(total / maxTotal * 100);
+        document.getElementById('cellPercent').textContent = percent + '%';
+
+        var mark, label, rec;
+        if (percent >= 85) {
+            mark = '5'; label = 'Отлично!';
+            rec = 'Ты уверенно различаешь job / work / career / profession, знаешь collocations и умеешь аргументировать письменно. Следующий шаг — расширять словарь по теме Career Paths (Module 3b).';
+        } else if (percent >= 70) {
+            mark = '4'; label = 'Хорошо!';
+            rec = 'Хороший результат. Основные пробелы, скорее всего, в тонкостях job vs work и в словообразовании (-tion, -ity). Повтори таблицу суффиксов из Module 3.';
+        } else if (percent >= 50) {
+            mark = '3'; label = 'Удовлетворительно.';
+            rec = 'Базовая лексика освоена, но нужно повторить устойчивые словосочетания make/do/take/have и правила словообразования. Разбери ошибки по таблице выше.';
+        } else {
+            mark = '2'; label = 'Нужно повторить тему.';
+            rec = 'Вернись к Module 3 учебника Spotlight 10: лексика по профессиям (с. 48–52) и упражнения на словообразование. Работа выполнима — просто нужна подготовка.';
+        }
+
+        document.getElementById('finalMark').textContent = mark;
+        document.getElementById('finalLabel').textContent = label + ' Балл: ' + total + ' из 21 (' + percent + '%)';
+        document.getElementById('finalRec').textContent = rec;
+        document.getElementById('resultsSection').style.display = 'block';
+        document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+
+        var els = document.querySelectorAll('input, select, textarea, button');
+        for (var i = 0; i < els.length; i++) els[i].disabled = true;
+    }
+</script>
+</body>
+</html>
