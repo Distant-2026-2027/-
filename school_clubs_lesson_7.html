@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный урок, 7 класс: School clubs and after-school activities (Spotlight 7)</title>
+<style>
+    :root {
+        --primary: #00695c;
+        --accent: #ff8f00;
+        --success: #2e7d32;
+        --danger: #d84315;
+        --bg: #f1f8f6;
+        --card: #ffffff;
+        --light: #cfe8e2;
+        --text: #33333f;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 960px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(0,105,92,0.18); }
+    header { text-align: center; border-bottom: 4px dotted var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.6em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 10px 16px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #9fd2c7; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 20px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #fbfefc; border: 2px dashed var(--light); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .warm-item { background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .warm-item:hover { border-color: var(--accent); }
+    .warm-item .tr { display: none; color: var(--accent); font-weight: 600; margin-top: 4px; }
+    .warm-item.open .tr { display: block; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(0,105,92,0.2); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; font-size: 1.02em; }
+    .t { display: none; margin-top: 4px; font-size: 0.9em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.2em; margin-top: 4px; }
+
+    .rule { background: #fff8ee; border-left: 5px solid var(--accent); padding: 12px 15px; border-radius: 6px; margin-bottom: 12px; }
+    .ex { background: #fff; border-radius: 8px; padding: 8px 12px; margin-top: 8px; font-size: 1.02em; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 300px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 180px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fbe9e7; }
+
+    .quiz-q { margin-bottom: 18px; }
+    .opt { display: block; padding: 10px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+    .opt:hover { border-color: var(--accent); }
+    .opt.sel { border-color: var(--primary); background: #e0f2f1; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fbe9e7; }
+
+    .result-box { display: none; margin-top: 15px; padding: 15px; border-radius: 12px; text-align: center; font-size: 1.15em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fbe9e7; color: var(--danger); border: 2px solid var(--danger); }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .big-btn:hover { background: #e07800; }
+
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #e0f2f1; box-shadow: 0 0 0 3px rgba(0,105,92,0.15); }
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: #ffb400; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🏫 School Clubs: Школа, школьная жизнь и внеурочные занятия</h1>
+        <p class="subtitle">Интерактивный урок английского языка • 7 класс • тема ФРП + грамматика Spotlight 7, Module 5 «What the future holds» (ФГОС, ФРП)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">🗺 Ход урока</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">⚡ Разминка</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">✏️ Грамматика</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">📖 Чтение</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">💬 Развитие речи</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🎮 Игра‑тест</button>
+        <button class="tab-btn" onclick="openTab('t9', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока</div>
+            <p><b>Предметные:</b> освоить лексику по теме «Школа, школьные клубы и внеурочные занятия» (join a club, take part in, attend, member и др.); научиться рассказывать о своих планах и приглашать в клуб с помощью <i>be going to / will</i>; использовать Zero и First Conditional в ситуациях школьной жизни; активизировать фразовый глагол <b>look</b> (look forward to, look for).</p>
+            <p><b>Метапредметные:</b> развивать умение планировать своё свободное время и учебную деятельность, извлекать информацию из афиш и объявлений, аргументировать своё мнение.</p>
+            <p><b>Личностные:</b> воспитывать активную жизненную позицию, умение работать в команде, интерес к разнообразным видам деятельности (спорт, творчество, волонтёрство).</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Задачи урока</div>
+            <ul>
+                <li>Выучить слова по теме «Клубы и внеурочные занятия».</li>
+                <li>Научиться говорить о планах: <i>I'm going to join the drama club.</i></li>
+                <li>Использовать условные предложения: <i>If you join the choir, you will sing at the concert.</i></li>
+                <li>Прочитать объявления школьных клубов и понять их.</li>
+                <li>Пригласить друга в клуб и убедить его: <i>Will you come with me?</i></li>
+                <li>Проверить себя в игре‑тесте и получить результат.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. ХОД УРОКА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">План урока (45 минут)</div>
+            <ol>
+                <li><b>Организационный момент</b> — приветствие, вопросы о настроении и свободном времени (3 мин).</li>
+                <li><b>Разминка</b> — обсуждение «What do you do after school?» (5 мин).</li>
+                <li><b>Новая лексика</b> — карточки с озвучкой, игра «Угадай клуб по жесту» (8 мин).</li>
+                <li><b>Грамматика</b> — be going to / will, Zero и First Conditional, фразовый глагол look (7 мин).</li>
+                <li><b>Чтение</b> — объявления школьных клубов, соотнесение (8 мин).</li>
+                <li><b>Развитие речи</b> — ролевой диалог «Приглашение в клуб» (5 мин).</li>
+                <li><b>Игра‑тест</b> — самопроверка с баллами (6 мин).</li>
+                <li><b>Итоги</b> — рефлексия «Светофор», домашнее задание на выбор (3 мин).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 3. РАЗМИНКА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚡ Warm-up: нажми на фразу — увидишь перевод!</div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>What do you do after school?</b><div class="tr">Что ты делаешь после школы?</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>I'm going to join the chess club.</b><div class="tr">Я собираюсь записаться в шахматный клуб.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Let's join the football team together!</b><div class="tr">Давай вместе запишемся в футбольную команду!</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>I look forward to the school concert.</b><div class="tr">Я жду с нетерпением школьный концерт.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>How often do you attend the drama club?</b><div class="tr">Как часто ты посещаешь драмкружок?</div></div>
+            <p style="color:#888; font-size:0.9em;">💡 Прочитай каждую фразу вслух по-английски, потом открой перевод. Обсудите в парах: что каждый из вас делает после уроков?</p>
+        </div>
+    </div>
+
+    <!-- 4. НОВЫЕ СЛОВА -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Новые слова: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">join</div><div class="t">присоединяться, записываться</div><button class="spk" onclick="speak(event,'join')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">take part in</div><div class="t">принимать участие в</div><button class="spk" onclick="speak(event,'take part in')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">attend</div><div class="t">посещать</div><button class="spk" onclick="speak(event,'attend')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">member</div><div class="t">участник, член (клуба)</div><button class="spk" onclick="speak(event,'member')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">team</div><div class="t">команда</div><button class="spk" onclick="speak(event,'team')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">drama club</div><div class="t">театральный (драматический) кружок</div><button class="spk" onclick="speak(event,'drama club')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">choir</div><div class="t">хор</div><button class="spk" onclick="speak(event,'choir')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">volunteer</div><div class="t">волонтёр, доброволец</div><button class="spk" onclick="speak(event,'volunteer')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">school newspaper</div><div class="t">школьная газета</div><button class="spk" onclick="speak(event,'school newspaper')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">look forward to</div><div class="t">с нетерпением ждать</div><button class="spk" onclick="speak(event,'look forward to')">🔊</button></div>
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Игра для класса: один ученик показывает жестом свой клуб (играет в шахматы, поёт, репетирует спектакль) — остальные угадывают клуб по-английски!</p>
+        </div>
+    </div>
+
+    <!-- 5. ГРАММАТИКА -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Грамматика модуля 5: говорим о планах и последствиях</div>
+            <div class="rule"><b>1. Be going to — планы и намерения.</b> Если решение уже принято:<br>
+                <i>I <b>am going to join</b> the drama club this year.</i> — Я собираюсь записаться в драмкружок в этом году.<br>
+                <i>We <b>are going to take part in</b> the school concert.</i> — Мы собираемся участвовать в школьном концерте.</div>
+            <div class="rule"><b>2. Will — обещания и приглашения.</b><br>
+                <i>I <b>will help</b> you with the newspaper.</i> — Я помогу тебе с газетой.<br>
+                <i><b>Will you come</b> with me to the art club?</i> — Ты пойдёшь со мной в художественный кружок?</div>
+            <div class="rule"><b>3. Zero и First Conditional.</b><br>
+                Zero (общий факт): <i>If you <b>join</b> our team, you <b>make</b> new friends.</i> — Если ты вступаешь в нашу команду, ты находишь новых друзей.<br>
+                First (реальное будущее): <i>If you <b>join</b> the choir, you <b>will sing</b> at the concert.</i> — Если вступишь в хор, будешь петь на концерте.<br>
+                ⚠️ После <b>if</b> никогда не ставим <b>will</b>!</div>
+            <div class="rule"><b>4. Фразовый глагол look.</b><br>
+                <i>look for</i> — искать: <i>I'm looking for new club members.</i><br>
+                <i>look forward to + V-ing</i> — ждать с нетерпением: <i>I look forward to performing on stage.</i></div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Впиши слово, ответ появится сразу</div>
+                <div class="qrow"><label>1. I'm going to <b>________</b> the chess club. (записаться в)</label><input type="text" oninput="check(this,'join')" placeholder="?"></div>
+                <div class="qrow"><label>2. We <b>________</b> going to take part in the concert. (быть)</label><input type="text" oninput="check(this,'are')" placeholder="?"></div>
+                <div class="qrow"><label>3. If you join our team, you <b>________</b> make new friends. (Zero Conditional)</label><input type="text" oninput="check(this,'will')" placeholder="?"></div>
+                <div class="qrow"><label>4. If you join the choir, you <b>________</b> sing at the concert. (First Conditional)</label><input type="text" oninput="check(this,'will')" placeholder="?"></div>
+                <div class="qrow"><label>5. <b>________</b> you come with me to the art club?</label><input type="text" oninput="check(this,'will')" placeholder="?"></div>
+                <div class="qrow"><label>6. I look forward to <b>________</b> (perform) on stage.</label><input type="text" oninput="check(this,'performing')" placeholder="?"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. ЧТЕНИЕ -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">📖 Reading: объявления школьных клубов</div>
+            <p>📌 <b>Drama Club — Step on Stage!</b><br>
+            Do you like acting? Come to Room 12 every Wednesday at 3 p.m. We are going to perform a real play in May! New members are welcome!</p>
+            <p>📌 <b>School Newspaper — "Green Page"</b><br>
+            Are you good at writing? Join our team! We meet on Fridays. If you join us, you will write about school events and interview interesting people.</p>
+            <p>📌 <b>Volunteer Club — Help Others!</b><br>
+            Do you want to help animals and elderly people? We visit the animal shelter twice a month. A true friend makes the world better!</p>
+            <p>📌 <b>Football Team — Be a Champion!</b><br>
+            Trainings: Monday and Thursday, 4 p.m. If it rains, we will train in the gym. Bring your trainers!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Проверь понимание: закончи предложения!</div>
+            <div class="qrow"><label>1. The Drama Club meets every <b>________</b>.</label><input type="text" oninput="check(this,'wednesday')" placeholder="день недели"></div>
+            <div class="qrow"><label>2. The school newspaper club meets on <b>________</b>.</label><input type="text" oninput="check(this,'fridays')" placeholder="день недели"></div>
+            <div class="qrow"><label>3. The Volunteer Club helps <b>________</b> and elderly people.</label><input type="text" oninput="check(this,'animals')" placeholder="кого?"></div>
+            <div class="qrow"><label>4. If it rains, the football team will train in the <b>________</b>.</label><input type="text" oninput="check(this,'gym')" placeholder="где?"></div>
+        </div>
+    </div>
+
+    <!-- 7. РАЗВИТИЕ РЕЧИ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">💬 Speaking: расскажи о своих планах</div>
+            <p>Закончи предложения вслух (можно опираться на подсказки):</p>
+            <div class="ex">After school I'm going to <i>(join the chess club / play football / attend the choir...)</i></div>
+            <div class="ex">This year I want to take part in <i>(the school concert / the volunteer project...)</i></div>
+            <div class="ex">I look forward to <i>(meeting my friends / performing on stage...)</i></div>
+            <div class="ex">If I join the drama club, I <i>(will make new friends / will learn to act...)</i></div>
+        </div>
+        <div class="card">
+            <div class="card-title">Ролевой диалог: «Приглашение в клуб»</div>
+            <p><b>A:</b> Hi! What are you going to do after school this year?<br>
+               <b>B:</b> I'm going to join the school newspaper. I'm good at writing.<br>
+               <b>A:</b> Great! Will you help me write an article?<br>
+               <b>B:</b> Sure! By the way, do you want to come with me on Friday?<br>
+               <b>A:</b> Why not? I look forward to it!</p>
+            <p style="color:#888; font-size:0.9em;">💡 Поменяйтесь ролями и разыграйте диалог ещё раз, но про другой клуб!</p>
+        </div>
+    </div>
+
+    <!-- 8. ИГРА-ТЕСТ -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎮 Игра: проверь себя! (5 вопросов, 1 балл за каждый)</div>
+            <div class="quiz-q"><b>1. «Принимать участие в» по-английски:</b>
+                <div class="opt" onclick="pick(this,false)">look after</div>
+                <div class="opt" onclick="pick(this,true)">take part in</div>
+                <div class="opt" onclick="pick(this,false)">put on</div>
+            </div>
+            <div class="quiz-q"><b>2. I ______ join the football team next year.</b> (план)
+                <div class="opt" onclick="pick(this,false)">will</div>
+                <div class="opt" onclick="pick(this,true)">am going to</div>
+                <div class="opt" onclick="pick(this,false)">go</div>
+            </div>
+            <div class="quiz-q"><b>3. If you ______ the choir, you will sing at the concert.</b>
+                <div class="opt" onclick="pick(this,false)">will join</div>
+                <div class="opt" onclick="pick(this,true)">join</div>
+                <div class="opt" onclick="pick(this,false)">joined</div>
+            </div>
+            <div class="quiz-q"><b>4. I'm looking forward to ______ you at the club.</b>
+                <div class="opt" onclick="pick(this,false)">see</div>
+                <div class="opt" onclick="pick(this,true)">seeing</div>
+                <div class="opt" onclick="pick(this,false)">saw</div>
+            </div>
+            <div class="quiz-q"><b>5. «Хор» по-английски:</b>
+                <div class="opt" onclick="pick(this,false)">team</div>
+                <div class="opt" onclick="pick(this,false)">gym</div>
+                <div class="opt" onclick="pick(this,true)">choir</div>
+            </div>
+            <button class="big-btn" onclick="countQuiz()">Узнать результат!</button>
+            <div class="result-box" id="quizRes"></div>
+        </div>
+    </div>
+
+    <!-- 9. ИТОГИ -->
+    <div id="t9" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Рефлексия «Светофор»</div>
+            <p>Как ты понял(а) тему урока? Поставь звёзды!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:var(--accent); font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я умею рассказывать о своих школьных планах: <i>yes / a little</i></li>
+                <li>Самым интересным на уроке было ________</li>
+                <li>Мне нужно ещё потренировать ________</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «Афиша клуба»:</b> придумай и оформи объявление о новом школьном клубе на английском (название, чем занимаемся, когда встречаемся, приглашение).</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Мой план»:</b> напиши 5–6 предложений о своих внеурочных планах с <i>be going to</i> и одним предложением с <i>If... will...</i></div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «Интервью»:</b> спроси двух одноклассников, какие клубы они выбрали, и запиши ответы по-английски с фразами <i>join / take part in</i>.</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-US';
+        u.rate = 0.9;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        if (v === ans) { el.classList.remove('bad'); el.classList.add('good'); }
+        else if (v === '') { el.classList.remove('good','bad'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    function pick(el, isRight) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+    function countQuiz() {
+        var rights = document.querySelectorAll('.opt.right.sel').length;
+        var box = document.getElementById('quizRes');
+        box.style.display = 'block';
+        if (rights === 5) { box.className = 'result-box r-good'; box.textContent = '🏆 Отлично! 5 из 5 — ты настоящий звезда клубной жизни!'; }
+        else if (rights >= 3) { box.className = 'result-box r-mid'; box.textContent = '👍 Неплохо! ' + rights + ' из 5. Загляни ещё раз в «Слова» и «Грамматику»!'; }
+        else { box.className = 'result-box r-bad'; box.textContent = '💪 Не сдавайся! ' + rights + ' из 5. Повтори правило про if и will и попробуй снова!'; }
+    }
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Отлично! Всё понял(а) — супер! 🌟';
+        else if (n >= 3) m.textContent = 'Хорошо! Но чуть-чуть ещё потренируемся.';
+        else m.textContent = 'Ничего страшного! Спроси учителя — и всё получится.';
+    }
+</script>
+</body>
+</html>
