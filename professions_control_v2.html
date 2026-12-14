@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контроль: Современный мир профессий (Spotlight 10)</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #3498db;
+            --success: #27ae60;
+            --danger: #c0392b;
+            --warning: #f39c12;
+            --bg: #f4f7f6;
+            --card: #ffffff;
+            --light-gray: #ecf0f1;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg); color: var(--primary); margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: var(--card); padding: 30px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1, h2, h3 { color: var(--primary); text-align: center; }
+        h2 { border-bottom: 2px solid var(--accent); padding-bottom: 10px; margin-top: 30px; }
+        
+        /* Timer Styles */
+        .timer-container { text-align: center; margin: 20px 0; padding: 15px; background: #fff; border: 2px solid var(--danger); border-radius: 8px; }
+        .timer-display { font-size: 2em; font-weight: bold; color: var(--danger); font-family: monospace; }
+        
+        /* Score Board */
+        .score-board { text-align: center; font-size: 1.2em; margin: 20px 0; padding: 15px; background: var(--light-gray); border-radius: 8px; }
+        .score-value { font-weight: bold; color: var(--primary); }
+
+        /* Task Blocks */
+        .task-block { margin-bottom: 30px; padding: 20px; border: 1px solid #ddd; border-radius: 8px; background: #fafafa; }
+        .task-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .task-points { font-weight: bold; color: var(--accent); }
+        
+        .question-row { margin-bottom: 15px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+        .q-label { font-weight: bold; width: 35%; min-width: 200px; }
+        
+        /* Inputs & Selects */
+        input[type="text"], select { padding: 8px; border: 1px solid #ccc; border-radius: 4px; width: 60%; box-sizing: border-box; }
+        select { cursor: pointer; }
+        
+        /* Buttons */
+        .action-group { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 15px; }
+        button.check-btn { background-color: var(--accent); color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; flex: 1; min-width: 120px; }
+        button.check-btn:hover { background-color: #2980b9; }
+        button.check-btn:disabled { background-color: #ccc; cursor: not-allowed; }
+        button.final-btn { background-color: var(--success); width: 100%; padding: 15px; font-size: 1.2em; margin-top: 20px; }
+
+        /* Feedback */
+        .feedback-box { margin-top: 10px; padding: 10px; border-radius: 5px; font-weight: bold; display: none; }
+        .fb-correct { background-color: #d5f5e3; color: var(--success); border: 1px solid var(--success); }
+        .fb-wrong { background-color: #fadbd8; color: var(--danger); border: 1px solid var(--danger); }
+
+        /* Results */
+        .results-final { margin-top: 30px; padding: 20px; border-radius: 10px; text-align: center; display: none; }
+        .grade-A { background-color: #d5f5e3; color: var(--success); border: 2px solid var(--success); }
+        .grade-B { background-color: #fff3cd; color: var(--warning); border: 2px solid var(--warning); }
+        .grade-C { background-color: #f8d7da; color: var(--danger); border: 2px solid var(--danger); }
+        
+        .criteria-list { text-align: left; margin-top: 20px; padding-left: 20px; text-align: left; }
+        .criteria-list li { margin-bottom: 8px; line-height: 1.5; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Контрольная работа</h1>
+    <p style="text-align: center; color: #7f8c8d;">Тема: Современный мир профессий. Проблемы выбора. Роль языка.</p>
+    
+    <div class="timer-container">
+        <div class="timer-display" id="timerText">20:00</div>
+        <div style="font-size: 0.9em; color: #555;">Время на выполнение работы</div>
+    </div>
+
+    <div class="score-board">
+        Текущий счет: <span id="currentScore" class="score-value">0</span> из <span id="maxScore" class="score-value">15</span>
+    </div>
+
+    <form id="quizForm">
+        <!-- Task 1: Vocabulary -->
+        <div class="task-block">
+            <div class="task-header">
+                <h3>Задание 1. Лексика: Выбор слова</h3>
+                <span class="task-points">Макс. 4 балла</span>
+            </div>
+            <p>Вставьте подходящее слово: <strong>job, profession, career, work</strong>.</p>
+            
+            <div class="question-row">
+                <span class="q-label">1. Being a doctor is a respected ________.</span>
+                <input type="text" id="q1" oninput="validateInput(this, 'profession', 'fb1')">
+                <div id="fb1" class="feedback-box"></div>
+            </div>
+            <div class="question-row">
+                <span class="q-label">2. She started her ________ as a junior clerk.</span>
+                <input type="text" id="q2" oninput="validateInput(this, 'career', 'fb2')">
+                <div id="fb2" class="feedback-box"></div>
+            </div>
+            <div class="question-row">
+                <span class="q-label">3. I need a part-time ________ to pay for books.</span>
+                <input type="text" id="q3" oninput="validateInput(this, 'job', 'fb3')">
+                <div id="fb3" class="feedback-box"></div>
+            </div>
+            <div class="question-row">
+                <span class="q-label">4. He hates his ________ because it's stressful.</span>
+                <input type="text" id="q4" oninput="validateInput(this, 'job', 'fb4')">
+                <div id="fb4" class="feedback-box"></div>
+            </div>
+        </div>
+
+        <!-- Task 2: Word Formation -->
+        <div class="task-block">
+            <div class="task-header">
+                <h3>Задание 2. Словообразование</h3>
+                <span class="task-points">Макс. 3 балла</span>
+            </div>
+            <p>Образуйте нужную часть речи от слова в скобках.</p>
+            
+            <div class="question-row">
+                <span class="q-label">5. Finding good ________ is difficult. (EMPLOY)</span>
+                <input type="text" id="q5" oninput="validateInput(this, 'employment', 'fb5')">
+                <div id="fb5" class="feedback-box"></div>
+            </div>
+            <div class="question-row">
+                <span class="q-label">6. He sent his ________ form. (APPLY)</span>
+                <input type="text" id="q6" oninput="validateInput(this, 'application', 'fb6')">
+                <div id="fb6" class="feedback-box"></div>
+            </div>
+            <div class="question-row">
+                <span class="q-label">7. Her ________ to work long hours. (ABLE)</span>
+                <input type="text" id="q7" oninput="validateInput(this, 'ability', 'fb7')">
+                <div id="fb7" class="feedback-box"></div>
+            </div>
+        </div>
+
+        <!-- Task 3: Collocations (Fixed with Selects) -->
+        <div class="task-block">
+            <div class="task-header">
+                <h3>Задание 3. Устойчивые словосочетания</h3>
+                <span class="task-points">Макс. 4 балла</span>
+            </div>
+            <p>Выберите правильное окончание фразы из списка.</p>
+            
+            <div class="question-row">
+                <span class="q-label">8. make ________</span>
+                <select id="q8" onchange="validateSelect(this, 'a living', 'fb8')">
+                    <option value="">-- выберите --</option>
+                    <option value="a living">a living</option>
+                    <option value="research">research</option>
+                    <option value="a course">a course</option>
+                    <option value="qualifications">qualifications</option>
+                </select>
+                <div id="fb8" class="feedback-box"></div>
+            </div>
+            <div class="question-row">
+                <span class="q-label">9. do ________</span>
+                <select id="q9" onchange="validateSelect(this, 'research', 'fb9')">
+                    <option value="">-- выберите --</option>
+                    <option value="a living">a living</option>
+                    <option value="research">research</option>
+                    <option value="a course">a course</option>
+                    <option value="qualifications">qualifications</option>
+                </select>
+                <div id="fb9" class="feedback-box"></div>
+            </div>
+            <div class="question-row">
+                <span class="q-label">10. take ________</span>
+                <select id="q10" onchange="validateSelect(this, 'a course', 'fb10')">
+                    <option value="">-- выберите --</option>
+                    <option value="a living">a living</option>
+                    <option value="research">research</option>
+                    <option value="a course">a course</option>
+                    <option value="qualifications">qualifications</option>
+                </select>
+                <div id="fb10" class="feedback-box"></div>
+            </div>
+            <div class="question-row">
+                <span class="q-label">11. have ________</span>
+                <select id="q11" onchange="validateSelect(this, 'qualifications', 'fb11')">
+                    <option value="">-- выберите --</option>
+                    <option value="a living">a living</option>
+                    <option value="research">research</option>
+                    <option value="a course">a course</option>
+                    <option value="qualifications">qualifications</option>
+                </select>
+                <div id="fb11" class="feedback-box"></div>
+            </div>
+        </div>
+
+        <!-- Task 4: Writing -->
+        <div class="task-block">
+            <div class="task-header">
+                <h3>Задание 4. Письмо</h3>
+                <span class="task-points">Макс. 4 балла</span>
+            </div>
+            <p>Ответьте на вопрос (3-4 предложения): <strong>Why is learning a foreign language important for your future career?</strong></p>
+            <textarea id="q12" rows="5" placeholder="Напишите ваш ответ здесь..."></textarea>
+            <div class="action-group">
+                <button type="button" class="check-btn" onclick="checkWriting()">Проверить черновик</button>
+            </div>
+            <div id="fb12" class="feedback-box"></div>
+        </div>
+
+        <button type="button" class="final-btn" onclick="finalizeResults()">Завершить работу и получить оценку</button>
+    </form>
+
+    <div id="resultsBox" class="results-final"></div>
+</div>
+
+<script>
+    // --- Timer Logic ---
+    let timeLeft = 20 * 60; 
+    const totalTime = timeLeft;
+    const timerElement = document.getElementById('timerText');
+    
+    const timerInterval = setInterval(() => {
+        let minutes = Math.floor(timeLeft / 60);
+        let seconds = timeLeft % 60;
+        seconds = seconds < 10 ? '0' + seconds : seconds;
+        timerElement.textContent = `${minutes}:${seconds}`;
+        
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            timerElement.textContent = "Время вышло!";
+            timerElement.style.color = "var(--danger)";
+            finalizeResults();
+        }
+        timeLeft--;
+    }, 1000);
+
+    // --- Scoring Logic ---
+    let currentScore = 0;
+    const maxPossibleScore = 15;
+    const checkedTasks = new Set(); // To prevent double counting
+
+    function updateScore() {
+        document.getElementById('currentScore').textContent = currentScore;
+    }
+
+    // Validation for Text Inputs
+    function validateInput(element, correctAnswer, feedbackId) {
+        const userInput = element.value.trim().toLowerCase();
+        const feedbackBox = document.getElementById(feedbackId);
+        const taskId = element.id;
+        
+        // If already checked and correct, don't change score
+        if (checkedTasks.has(taskId)) return;
+
+        if (userInput === correctAnswer) {
+            feedbackBox.className = 'feedback-box fb-correct';
+            feedbackBox.textContent = "Верно! +1 балл.";
+            currentScore++;
+            checkedTasks.add(taskId);
+            updateScore();
+            element.style.borderColor = "var(--success)";
+        } else if (userInput !== "") {
+            feedbackBox.className = 'feedback-box fb-wrong';
+            feedbackBox.textContent = "Ошибка. Попробуйте еще раз.";
+            element.style.borderColor = "var(--danger)";
+        } else {
+            feedbackBox.style.display = 'none';
+            element.style.borderColor = "#ccc";
+        }
+    }
+
+    // Validation for Selects
+    function validateSelect(element, correctAnswer, feedbackId) {
+        const userInput = element.value;
+        const feedbackBox = document.getElementById(feedbackId);
+        const taskId = element.id;
+
+        if (checkedTasks.has(taskId)) return;
+
+        if (userInput === correctAnswer) {
+            feedbackBox.className = 'feedback-box fb-correct';
+            feedbackBox.textContent = "Верно! +1 балл.";
+            currentScore++;
+            checkedTasks.add(taskId);
+            updateScore();
+            element.style.borderColor = "var(--success)";
+        } else if (userInput !== "") {
+            feedbackBox.className = 'feedback-box fb-wrong';
+            feedbackBox.textContent = "Неверно. Выберите другой вариант.";
+            element.style.borderColor = "var(--danger)";
+        } else {
+            feedbackBox.style.display = 'none';
+            element.style.borderColor = "#ccc";
+        }
+    }
+
+    // Writing Check (Heuristic)
+    function checkWriting() {
+        const text = document.getElementById('q12').value.toLowerCase();
+        const feedbackBox = document.getElementById('fb12');
+        
+        if (text.length === 0) {
+            feedbackBox.className = 'feedback-box fb-wrong';
+            feedbackBox.textContent = "Текст пуст. Напишите хотя бы 3 предложения.";
+            feedbackBox.style.display = 'block';
+            return;
+        }
+
+        let score = 0;
+        if (text.length > 60) score++; // Length
+        if (text.includes('important') || text.includes('necessary')) score++; // Key word 1
+        if (text.includes('job') || text.includes('career') || text.includes('future')) score++; // Key word 2
+        if (text.includes('english') || text.includes('language')) score++; // Key word 3
+
+        if (score >= 3) {
+            feedbackBox.className = 'feedback-box fb-correct';
+            feedbackBox.textContent = "Хороший черновик! Тема раскрыта.";
+        } else {
+            feedbackBox.className = 'feedback-box fb-wrong';
+            feedbackBox.textContent = "Ответ неполный. Добавьте аргументы про важность языка для работы.";
+        }
+        feedbackBox.style.display = 'block';
+    }
+
+    // Final Results
+    function finalizeResults() {
+        const resultsBox = document.getElementById('resultsBox');
+        const percentage = (currentScore / maxPossibleScore) * 100;
+        
+        resultsBox.style.display = 'block';
+        
+        let gradeClass = '';
+        let gradeText = '';
+        let criteriaHtml = '';
+
+        if (percentage >= 85) {
+            gradeClass = 'grade-A';
+            gradeText = 'Оценка: 5 (Отлично)';
+            criteriaHtml = `
+                <li><strong>Лексика и грамматика:</strong> Вы отлично различаете слова job/profession/career и правильно образуете слова.</li>
+                <li><strong>Словосочетания:</strong> Вы уверенно используете устойчивые фразы (collocations).</li>
+                <li><strong>Письмо:</strong> Ваш ответ логичен, содержит аргументы и соответствует объему.</li>
+                <li><strong>Рекомендация:</strong> Продолжайте расширять словарный запас по теме "Career Paths".</li>
+            `;
+        } else if (percentage >= 70) {
+            gradeClass = 'grade-B';
+            gradeText = 'Оценка: 4 (Хорошо)';
+            criteriaHtml = `
+                <li><strong>Лексика:</strong> Вы знаете основные слова, но допустили 1-2 ошибки в нюансах (например, job vs work).</li>
+                <li><strong>Словообразование:</strong> В целом правило соблюдено, но стоит повторить суффиксы -tion, -ity.</li>
+                <li><strong>Письмо:</strong> Идея понятна, но можно добавить больше деталей или примеров.</li>
+                <li><strong>Рекомендация:</strong> Повторите тему "Collocations with make/do/take/have".</li>
+            `;
+        } else {
+            gradeClass = 'grade-C';
+            gradeText = 'Оценка: 3 (Удовлетворительно)';
+            criteriaHtml = `
+                <li><strong>Пробелы в лексике:</strong> Требуется выучить базовую лексику по теме профессий.</li>
+                <li><strong>Грамматика/Словообразование:</strong> Обратите внимание на формирование существительных от глаголов.</li>
+                <li><strong>Письмо:</strong> Ответ слишком краткий или не раскрывает тему полностью.</li>
+                <li><strong>Рекомендация:</strong> Вернитесь к модулю 3 в учебнике Spotlight 10 и выполните упражнения на словообразование.</li>
+            `;
+        }
+
+        resultsBox.className = 'results-final ' + gradeClass;
+        resultsBox.innerHTML = `
+            <h2>\${gradeText}</h2>
+            <div class="score-board" style="margin-top: 0; background: transparent; border: none;">
+                Итоговый результат: <span class="score-value" style="font-size: 1.5em;">${currentScore} из ${maxPossibleScore}</span> (\${Math.round(percentage)}%)
+            </div>
+            <h3>Критерии оценивания и рекомендации:</h3>
+            <ul class="criteria-list">
+                \${criteriaHtml}
+            </ul>
+            <p style="margin-top: 20px; font-size: 0.9em; color: #555;">
+                *Оценка за письменную часть в этом тесте носит рекомендательный характер. Учитель оценит её индивидуально при проверке тетради.
+            </p>
+        `;
+        
+        // Disable all inputs
+        document.querySelectorAll('input, textarea, select, button').forEach(el => el.disabled = true);
+    }
+</script>
+
+</body>
+</html>
