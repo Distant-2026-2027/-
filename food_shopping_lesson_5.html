@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный урок, 5 класс: Food and Drink. Покупки (Spotlight 5, Module 9)</title>
+<style>
+    :root {
+        --primary: #e65100;
+        --accent: #2e7d32;
+        --success: #2e7d32;
+        --danger: #c62828;
+        --bg: #fff7ef;
+        --card: #ffffff;
+        --light: #ffe0b2;
+        --text: #33333f;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 960px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(230,81,0,0.15); }
+    header { text-align: center; border-bottom: 4px dotted var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.6em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 10px 16px; border: none; background: var(--light); color: #a04000; cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #ffd199; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 20px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #fffaf5; border: 2px dashed var(--light); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .warm-item { background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .warm-item:hover { border-color: var(--accent); }
+    .warm-item .tr { display: none; color: var(--accent); font-weight: 600; margin-top: 4px; }
+    .warm-item.open .tr { display: block; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(230,81,0,0.2); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; font-size: 1.02em; }
+    .t { display: none; margin-top: 4px; font-size: 0.9em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.2em; margin-top: 4px; }
+
+    .rule { background: #f2f9f1; border-left: 5px solid var(--accent); padding: 12px 15px; border-radius: 6px; margin-bottom: 12px; }
+    .ex { background: #fff; border-radius: 8px; padding: 8px 12px; margin-top: 8px; font-size: 1.02em; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 300px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 170px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .quiz-q { margin-bottom: 18px; }
+    .opt { display: block; padding: 10px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+    .opt:hover { border-color: var(--accent); }
+    .opt.sel { border-color: var(--primary); background: #fff2e2; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .result-box { display: none; margin-top: 15px; padding: 15px; border-radius: 12px; text-align: center; font-size: 1.15em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .big-btn:hover { background: #1b5e20; }
+
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #fff2e2; box-shadow: 0 0 0 3px rgba(230,81,0,0.15); }
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: #f0b429; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🛒 Food and Drink: Покупаем продукты!</h1>
+        <p class="subtitle">Интерактивный урок английского языка • 5 класс • УМК Spotlight 5, Module 9, Unit 9a «Food and drink» (ФГОС, ФРП: покупки, продукты питания)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">🗺 Ход урока</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">⚡ Разминка</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">✏️ Грамматика</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">📖 Чтение</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">💬 Развитие речи</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🎮 Игра‑тест</button>
+        <button class="tab-btn" onclick="openTab('t9', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока</div>
+            <p><b>Предметные:</b> освоить лексику юнита 9a по теме «Еда и напитки» (bread, cheese, butter, eggs, rice, chicken, fish, onion, meat, cabbage, cereal, garlic, tomatoes, jam, ice cream, cake, chocolate, sugar, milk, juice и др.); научиться различать исчисляемые и неисчисляемые существительные; отработать some/any, much/many и вопросы How much/How many; говорить о покупках продуктов.</p>
+            <p><b>Метапредметные:</b> развивать умение классифицировать (исчисляемое/неисчисляемое, полезное/вредное), извлекать информацию из текста, работать в паре, проверять себя.</p>
+            <p><b>Личностные:</b> воспитывать культуру здорового питания и бережное отношение к деньгам, умение планировать покупки.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Задачи урока</div>
+            <ul>
+                <li>Выучить слова по теме «Продукты».</li>
+                <li>Различать countable и uncountable nouns: <i>an apple, but sugar.</i></li>
+                <li>Использовать some/any: <i>We have got some bread. We haven't got any milk.</i></li>
+                <li>Задавать вопросы: <i>How many eggs? How much sugar?</i></li>
+                <li>Составить список покупок и «сходить в магазин» по-английски.</li>
+                <li>Проверить себя в игре‑тесте.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. ХОД УРОКА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">План урока (45 минут)</div>
+            <ol>
+                <li><b>Организационный момент</b> — приветствие, беседа «Что мы едим на завтрак?» (3 мин).</li>
+                <li><b>Разминка</b> — фразы о продуктах и покупках (5 мин).</li>
+                <li><b>Новая лексика</b> — карточки с озвучкой, игра «Что в холодильнике?» (8 мин).</li>
+                <li><b>Грамматика</b> — countable/uncountable, some/any, much/many (7 мин).</li>
+                <li><b>Чтение</b> — список покупок и текст «At the supermarket» (8 мин).</li>
+                <li><b>Развитие речи</b> — диалог «В магазине» (5 мин).</li>
+                <li><b>Игра‑тест</b> — самопроверка с баллами (6 мин).</li>
+                <li><b>Итоги</b> — рефлексия, домашнее задание на выбор (3 мин).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 3. РАЗМИНКА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚡ Warm-up: нажми на фразу — увидишь перевод!</div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Let's make a shopping list!</b><div class="tr">Давай составим список покупок!</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>We have got some bread, but we haven't got any milk.</b><div class="tr">У нас есть хлеб, но нет молока.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>How many apples do you want?</b><div class="tr">Сколько яблок ты хочешь?</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>How much sugar do you need?</b><div class="tr">Сколько тебе нужно сахара?</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>I love chocolate, but it isn't very healthy.</b><div class="tr">Я люблю шоколад, но он не очень полезный.</div></div>
+            <p style="color:#888; font-size:0.9em;">💡 Прочитай каждую фразу вслух, потом открой перевод. Обсудите в парах: что обычно покупает ваша семья?</p>
+        </div>
+    </div>
+
+    <!-- 4. НОВЫЕ СЛОВА -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Новые слова: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">bread</div><div class="t">хлеб</div><button class="spk" onclick="speak(event,'bread')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">cheese</div><div class="t">сыр</div><button class="spk" onclick="speak(event,'cheese')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">butter</div><div class="t">масло</div><button class="spk" onclick="speak(event,'butter')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">sugar</div><div class="t">сахар</div><button class="spk" onclick="speak(event,'sugar')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">rice</div><div class="t">рис</div><button class="spk" onclick="speak(event,'rice')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">chicken</div><div class="t">курица, курятина</div><button class="spk" onclick="speak(event,'chicken')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">cabbage</div><div class="t">капуста</div><button class="spk" onclick="speak(event,'cabbage')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">onion</div><div class="t">лук</div><button class="spk" onclick="speak(event,'onion')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">garlic</div><div class="t">чеснок</div><button class="spk" onclick="speak(event,'garlic')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">grapes</div><div class="t">виноград</div><button class="spk" onclick="speak(event,'grapes')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">jam</div><div class="t">джем, варенье</div><button class="spk" onclick="speak(event,'jam')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">cereal</div><div class="t">хлопья, сухой завтрак</div><button class="spk" onclick="speak(event,'cereal')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">mineral water</div><div class="t">минеральная вода</div><button class="spk" onclick="speak(event,'mineral water')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">ice cream</div><div class="t">мороженое</div><button class="spk" onclick="speak(event,'ice cream')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">a carton of milk</div><div class="t">пакет молока</div><button class="spk" onclick="speak(event,'a carton of milk')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">a bar of chocolate</div><div class="t">плитка шоколада</div><button class="spk" onclick="speak(event,'a bar of chocolate')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">a jar of jam</div><div class="t">баночка джема</div><button class="spk" onclick="speak(event,'a jar of jam')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">a bottle of juice</div><div class="t">бутылка сока</div><button class="spk" onclick="speak(event,'a bottle of juice')">🔊</button></div>
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Игра «Что в холодильнике?»: один ученик загадывает продукт, класс задаёт вопросы <i>Is it sweet? Is it a drink?</i> и отгадывает по-английски!</p>
+        </div>
+    </div>
+
+    <!-- 5. ГРАММАТИКА -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Грамматика юнита 9a: сколько и чего у нас есть?</div>
+            <div class="rule"><b>1. Исчисляемые и неисчисляемые существительные (Countable / Uncountable).</b><br>
+                🔵 Countable — можно посчитать: <i>an apple, two eggs, ten bananas.</i><br>
+                🔵 Uncountable — посчитать нельзя: <i>sugar, milk, bread, cheese, water, rice, butter.</i><br>
+                ⚠️ Проверка: если можно сказать «одно, два, три» — исчисляемое!</div>
+            <div class="rule"><b>2. Some / Any.</b> Используем с неисчисляемыми и во мн. числе:<br>
+                🔵 <b>Some</b> — в утверждениях: <i>We have got <b>some</b> bread and <b>some</b> milk.</i><br>
+                🔵 <b>Any</b> — в вопросах и отрицаниях: <i>Have we got <b>any</b> cheese? — No, we haven't got <b>any</b> cheese.</i></div>
+            <div class="rule"><b>3. Much / Many.</b><br>
+                🔵 <b>Many</b> — с исчисляемыми: <i>How <b>many</b> apples are there?</i><br>
+                🔵 <b>Much</b> — с неисчисляемыми: <i>How <b>much</b> sugar is there?</i></div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Впиши слово, ответ появится сразу</div>
+                <div class="qrow"><label>1. We have got ______ eggs. (несколько)</label><input type="text" oninput="check(this,'some')" placeholder="?"></div>
+                <div class="qrow"><label>2. We haven't got ______ milk. (в отрицании)</label><input type="text" oninput="check(this,'any')" placeholder="?"></div>
+                <div class="qrow"><label>3. How ______ tomatoes are there? (исчисляемое!)</label><input type="text" oninput="check(this,'many')" placeholder="?"></div>
+                <div class="qrow"><label>4. How ______ sugar do you want?</label><input type="text" oninput="check(this,'much')" placeholder="?"></div>
+                <div class="qrow"><label>5. Is there ______ cheese in the fridge?</label><input type="text" oninput="check(this,'any')" placeholder="?"></div>
+                <div class="qrow"><label>6. There is ______ juice in the bottle.</label><input type="text" oninput="check(this,'some')" placeholder="?"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. ЧТЕНИЕ -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">📖 Reading: At the Supermarket</div>
+            <p><b>Shopping Day</b></p>
+            <p>It is Saturday, and Anna and her mum are at the supermarket. They have got a shopping list: some bread, some cheese, a carton of milk, a jar of jam, some tomatoes, a kilo of rice, some onions and a bar of chocolate.</p>
+            <p>First, they take bread and cheese from the bakery. Then Anna takes two bottles of juice and some mineral water. «How much sugar do we need, Mum?» — «Not much, we have got some at home». In the fruit section, Anna chooses five apples, some grapes and a pineapple. «Can we buy some ice cream, please?» — «Yes, but only one box!»</p>
+            <p>At home, Anna helps her mum. They make sandwiches with bread, cheese and some butter. For dessert there is ice cream with jam. Yummy!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Проверь понимание!</div>
+            <div class="qrow"><label>1. They take bread and cheese from the <b>________</b>.</label><input type="text" oninput="check(this,'bakery')" placeholder="?"></div>
+            <div class="qrow"><label>2. Anna takes two <b>________</b> of juice.</label><input type="text" oninput="check(this,'bottles')" placeholder="?"></div>
+            <div class="qrow"><label>3. In the fruit section Anna chooses five <b>________</b> and a pineapple.</label><input type="text" oninput="check(this,'apples')" placeholder="?"></div>
+            <div class="qrow"><label>4. At home they make sandwiches with bread, cheese and some <b>________</b>.</label><input type="text" oninput="check(this,'butter')" placeholder="?"></div>
+        </div>
+    </div>
+
+    <!-- 7. РАЗВИТИЕ РЕЧИ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">💬 Speaking: мой список покупок</div>
+            <p>Закончи предложения вслух (с опорой на подсказки):</p>
+            <div class="ex">We have got <i>(some bread / some eggs / two apples...)</i></div>
+            <div class="ex">We haven't got <i>(any milk / any cheese / any juice...)</i></div>
+            <div class="ex">How much <i>(sugar / butter / milk...)</i> do we need?</div>
+            <div class="ex">How many <i>(bananas / tomatoes / eggs...)</i> do we need?</div>
+            <div class="ex">My favourite food is <i>(pizza / ice cream / strawberries...)</i></div>
+        </div>
+        <div class="card">
+            <div class="card-title">Ролевой диалог: «В магазине»</div>
+            <p><b>Shop assistant:</b> Good morning! Can I help you?<br>
+               <b>Customer:</b> Yes, please. I want a carton of milk and some cheese.<br>
+               <b>Shop assistant:</b> Anything else?<br>
+               <b>Customer:</b> How much is the chocolate?<br>
+               <b>Shop assistant:</b> It's 90 roubles. Would you like some juice?<br>
+               <b>Customer:</b> Yes, two bottles, please. How many eggs are there in this box?<br>
+               <b>Shop assistant:</b> Ten. That's 350 roubles altogether.<br>
+               <b>Customer:</b> Thank you very much!</p>
+            <p style="color:#888; font-size:0.9em;">💡 Поменяйтесь ролями и «купите» другие продукты из списка!</p>
+        </div>
+    </div>
+
+    <!-- 8. ИГРА-ТЕСТ -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎮 Игра: проверь себя! (5 вопросов, 1 балл за каждый)</div>
+            <div class="quiz-q"><b>1. Какое слово НЕисчисляемое?</b>
+                <div class="opt" onclick="pick(this,false)">banana</div>
+                <div class="opt" onclick="pick(this,false)">egg</div>
+                <div class="opt" onclick="pick(this,true)">sugar</div>
+            </div>
+            <div class="quiz-q"><b>2. We haven't got ______ milk.</b>
+                <div class="opt" onclick="pick(this,false)">some</div>
+                <div class="opt" onclick="pick(this,true)">any</div>
+                <div class="opt" onclick="pick(this,false)">many</div>
+            </div>
+            <div class="quiz-q"><b>3. How ______ tomatoes are there?</b>
+                <div class="opt" onclick="pick(this,true)">many</div>
+                <div class="opt" onclick="pick(this,false)">much</div>
+                <div class="opt" onclick="pick(this,false)">any</div>
+            </div>
+            <div class="quiz-q"><b>4. «Бутылка сока» по-английски:</b>
+                <div class="opt" onclick="pick(this,false)">a jar of juice</div>
+                <div class="opt" onclick="pick(this,true)">a bottle of juice</div>
+                <div class="opt" onclick="pick(this,false)">a bar of juice</div>
+            </div>
+            <div class="quiz-q"><b>5. Is there ______ cheese? — Yes, there is ______.</b>
+                <div class="opt" onclick="pick(this,false)">some / any</div>
+                <div class="opt" onclick="pick(this,true)">any / some</div>
+                <div class="opt" onclick="pick(this,false)">many / much</div>
+            </div>
+            <button class="big-btn" onclick="countQuiz()">Узнать результат!</button>
+            <div class="result-box" id="quizRes"></div>
+        </div>
+    </div>
+
+    <!-- 9. ИТОГИ -->
+    <div id="t9" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Рефлексия «Светофор»</div>
+            <p>Как ты понял(а) тему урока? Поставь звёзды!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:var(--accent); font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я умею «делать покупки» по-английски: <i>yes / a little</i></li>
+                <li>Самым интересным на уроке было ________</li>
+                <li>Мне нужно ещё потренировать ________</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «Список покупок»:</b> напиши список из 8 продуктов для семейного праздника. Рядом с каждым — how much или how many: <i>How much butter? How many apples?</i></div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Мой холодильник»:</b> напиши 6 предложений, что есть и чего нет у вас дома, используя some и any.</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «Диалог в магазине»:</b> запиши диалог покупателя и продавца (6–8 реплик) с фразами из урока: <i>Can I help you? How much is it?</i></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-US';
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        if (v === ans) { el.classList.remove('bad'); el.classList.add('good'); }
+        else if (v === '') { el.classList.remove('good','bad'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    function pick(el, isRight) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+    function countQuiz() {
+        var rights = document.querySelectorAll('.opt.right.sel').length;
+        var box = document.getElementById('quizRes');
+        box.style.display = 'block';
+        if (rights === 5) { box.className = 'result-box r-good'; box.textContent = '🏆 Отлично! 5 из 5 — ты настоящий мастер покупок!'; }
+        else if (rights >= 3) { box.className = 'result-box r-mid'; box.textContent = '👍 Неплохо! ' + rights + ' из 5. Загляни ещё раз в «Слова» и «Грамматику»!'; }
+        else { box.className = 'result-box r-bad'; box.textContent = '💪 Не сдавайся! ' + rights + ' из 5. Повтори some/any и much/many!'; }
+    }
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Отлично! Всё понял(а) — супер! 🌟';
+        else if (n >= 3) m.textContent = 'Хорошо! Но чуть-чуть ещё потренируемся.';
+        else m.textContent = 'Ничего страшного! Спроси учителя — и всё получится.';
+    }
+</script>
+</body>
+</html>
