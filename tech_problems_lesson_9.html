@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный урок, 9 класс: Технологии: проблемы (Spotlight 9, Module 4)</title>
+<style>
+    :root {
+        --primary: #283593;
+        --accent: #00acc1;
+        --success: #2e7d32;
+        --danger: #c62828;
+        --bg: #f2f4fb;
+        --card: #ffffff;
+        --light: #d3d8f0;
+        --text: #2b2b33;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 980px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(40,53,147,0.18); }
+    header { text-align: center; border-bottom: 4px dotted var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.6em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 10px 16px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #b6bfe8; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 20px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #fbfbfe; border: 2px dashed var(--light); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .warm-item { background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .warm-item:hover { border-color: var(--accent); }
+    .warm-item .tr { display: none; color: #00768a; font-weight: 600; margin-top: 4px; }
+    .warm-item.open .tr { display: block; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(40,53,147,0.2); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; font-size: 1.0em; }
+    .t { display: none; margin-top: 4px; font-size: 0.87em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.2em; margin-top: 4px; }
+
+    .rule { background: #f0fafc; border-left: 5px solid var(--accent); padding: 12px 15px; border-radius: 6px; margin-bottom: 12px; }
+    .ex { background: #fff; border-radius: 8px; padding: 8px 12px; margin-top: 8px; font-size: 1.02em; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 300px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 200px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .quiz-q { margin-bottom: 18px; }
+    .opt { display: block; padding: 10px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+    .opt:hover { border-color: var(--accent); }
+    .opt.sel { border-color: var(--primary); background: #e8ebfa; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .result-box { display: none; margin-top: 15px; padding: 15px; border-radius: 12px; text-align: center; font-size: 1.15em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .big-btn:hover { background: #0087a3; }
+
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #e8ebfa; box-shadow: 0 0 0 3px rgba(40,53,147,0.15); }
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: #00acc1; }
+
+    .laws { background: #f4f7ff; border: 2px solid var(--light); border-radius: 10px; padding: 12px 15px; }
+    .laws li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🤖 Technology: Where Are the Robots? Технологии и их проблемы</h1>
+        <p class="subtitle">Интерактивный урок английского языка • 9 класс • УМК Spotlight 9, Module 4 «Technology», Unit 4a Reading & Vocabulary (ФГОС, ФРП)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">🗺 Ход урока</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">⚡ Разминка</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">✏️ Грамматика</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">📖 Чтение</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">💬 Развитие речи</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🎮 Игра‑тест</button>
+        <button class="tab-btn" onclick="openTab('t9', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока</div>
+            <p><b>Предметные:</b> освоить лексику модуля 4 по теме «Технологии и их проблемы» (robot, artificial intelligence, perform a task, overcome a problem, break down и др.); прочитать текст «Where Are the Robots?» с извлечением нужной информации; отработать способы выражения будущего (Future Simple, be going to, Future Continuous, Future Perfect); научиться вести диалог о проблемах с техникой (troubleshooting).</p>
+            <p><b>Метапредметные:</b> развивать умение прогнозировать содержание текста по заголовку, восстанавливать связность текста, аргументировать мнение о технологиях и оценивать их роль в жизни подростка.</p>
+            <p><b>Личностные:</b> воспитывать ответственное отношение к использованию технологий, критическое мышление к прогнозам будущего, умение решать бытовые проблемы спокойно и рационально.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Задачи урока</div>
+            <ul>
+                <li>Выучить слова по теме «Роботы и технологии».</li>
+                <li>Научиться говорить о будущем техники: <i>By 2050 robots will have become part of our homes.</i></li>
+                <li>Различать способы выражения будущего и выбирать форму по контексту.</li>
+                <li>Использовать фразовый глагол <i>break</i> (break down, break out of...).</li>
+                <li>Вести диалог о поломке гаджета: <i>What's up? — I've got a problem with my computer.</i></li>
+                <li>Проверить себя в игре‑тесте.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. ХОД УРОКА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">План урока (45 минут)</div>
+            <ol>
+                <li><b>Организационный момент</b> — приветствие, обсуждение гаджетов в жизни класса (3 мин).</li>
+                <li><b>Разминка</b> — прогнозы и проблемы технологий (5 мин).</li>
+                <li><b>Новая лексика</b> — карточки с озвучкой, игра «Что умеет робот?» (8 мин).</li>
+                <li><b>Грамматика</b> — будущие времена, фразовый глагол break (7 мин).</li>
+                <li><b>Чтение</b> — «Where Are the Robots?», восстановление текста, ответы на вопросы (8 мин).</li>
+                <li><b>Развитие речи</b> — диалог «Проблемы с гаджетом» (5 мин).</li>
+                <li><b>Игра‑тест</b> — самопроверка с баллами (6 мин).</li>
+                <li><b>Итоги</b> — рефлексия, домашнее задание на выбор (3 мин).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 3. РАЗМИНКА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚡ Warm-up: нажми на фразу — увидишь перевод!</div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Technology makes our life easier.</b><div class="tr">Технологии делают нашу жизнь проще.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>My laptop broke down again!</b><div class="tr">Мой ноутбук снова сломался!</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>In the future, robots will do the housework.</b><div class="tr">В будущем роботы будут делать работу по дому.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Scientists have not yet overcome this problem.</b><div class="tr">Учёные ещё не решили эту проблему.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>I've got a problem with my computer.</b><div class="tr">У меня проблема с компьютером.</div></div>
+            <p style="color:#888; font-size:0.9em;">💡 Прочитай каждую фразу вслух, потом открой перевод. Обсудите в парах: какая техника чаще всего подводит вас и что вы при этом делаете?</p>
+        </div>
+    </div>
+
+    <!-- 4. НОВЫЕ СЛОВА -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Новые слова: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">household robot</div><div class="t">домашний робот</div><button class="spk" onclick="speak(event,'household robot')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">artificial brain</div><div class="t">искусственный мозг</div><button class="spk" onclick="speak(event,'artificial brain')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">intelligence</div><div class="t">интеллект, рассудок</div><button class="spk" onclick="speak(event,'intelligence')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">consciousness</div><div class="t">сознание</div><button class="spk" onclick="speak(event,'consciousness')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">accuracy</div><div class="t">точность</div><button class="spk" onclick="speak(event,'accuracy')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">perform a task</div><div class="t">выполнять задание</div><button class="spk" onclick="speak(event,'perform a task')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">cater for our needs</div><div class="t">удовлетворять наши потребности</div><button class="spk" onclick="speak(event,'cater for our needs')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">overcome a problem</div><div class="t">преодолеть проблему</div><button class="spk" onclick="speak(event,'overcome a problem')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">become a reality</div><div class="t">стать реальностью</div><button class="spk" onclick="speak(event,'become a reality')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">vacuum the carpets</div><div class="t">пылесосить ковры</div><button class="spk" onclick="speak(event,'vacuum the carpets')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">do the ironing</div><div class="t">гладить (бельё)</div><button class="spk" onclick="speak(event,'do the ironing')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">make decisions</div><div class="t">принимать решения</div><button class="spk" onclick="speak(event,'make decisions')">🔊</button></div>
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Игра для класса: учитель называет способности робота по-английски — класс ставит «+», если роботы это уже умеют, «−», если пока нет. Сверьтесь с текстом на следующем шаге!</p>
+        </div>
+    </div>
+
+    <!-- 5. ГРАММАТИКА -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Грамматика модуля 4: способы выражения будущего + фразовый глагол break</div>
+            <div class="rule"><b>1. Future Simple (will).</b> Прогнозы, обещания, спонтанные решения:<br>
+                <i>Don't worry, I <b>will help</b> you with your computer.</i> — Не волнуйся, я помогу.<br>
+                <i>Look at those clouds — it <b>is going to rain</b>.</i> — план/предсказание по признакам: <b>be going to</b>.</div>
+            <div class="rule"><b>2. Future Continuous (will be + V-ing).</b> Действие в процессе в определённый момент будущего:<br>
+                <i>This time next week I <b>will be flying</b> to Sochi.</i> — В это время на следующей неделе я буду лететь.<br>
+                Также — вежливый вопрос о планах: <i><b>Will you be using</b> the laptop tonight?</i></div>
+            <div class="rule"><b>3. Future Perfect (will have + V3).</b> Действие завершится к моменту в будущем. Маркеры: <b>by</b>, <b>by the time</b>, <b>by then</b>:<br>
+                <i>By 2050 robots <b>will have become</b> part of our homes.</i></div>
+            <div class="rule"><b>4. Future Perfect Continuous (will have been + V-ing).</b> Длительность до момента в будущем (маркеры: <b>by... for...</b>):<br>
+                <i>By 11 o'clock I <b>will have been surfing</b> the Net for four hours.</i></div>
+            <div class="rule"><b>5. Фразовый глагол break.</b><br>
+                <i>break down</i> — сломаться (о технике): <i>My printer <b>broke down</b>.</i><br>
+                <i>break into</i> — вломиться: <i>Someone <b>broke into</b> the house.</i><br>
+                <i>break out of</i> — выбраться из: <i>The dog <b>broke out of</b> the cage.</i><br>
+                <i>break out</i> — начаться внезапно (о пожаре, войне): <i>The fire <b>broke out</b>.</i><br>
+                <i>break up</i> — расстаться: <i>They <b>broke up</b> last week.</i></div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Впиши слово, ответ появится сразу</div>
+                <div class="qrow"><label>1. This time next week I ______ ______ to Madrid. (fly — Future Continuous)</label><input type="text" oninput="check(this,'will be flying')" placeholder="?"></div>
+                <div class="qrow"><label>2. By 11 o'clock I ______ ______ ______ the Net for four hours. (surf — Future Perfect Continuous, 3 слова)</label><input type="text" oninput="check(this,'will have been surfing')" placeholder="?"></div>
+                <div class="qrow"><label>3. Look at the clouds! It ______ ______ to rain. (2 слова)</label><input type="text" oninput="check(this,'is going')" placeholder="?"></div>
+                <div class="qrow"><label>4. My robot vacuum ______ down again yesterday. (break)</label><input type="text" oninput="check(this,'broke')" placeholder="?"></div>
+                <div class="qrow"><label>5. Someone ______ ______ our school website last night. (break, 2 слова)</label><input type="text" oninput="check(this,'broke into')" placeholder="?"></div>
+                <div class="qrow"><label>6. By the end of the year he ______ ______ his new gadget for six months. (work on — Future Perfect Continuous, 3 слова)</label><input type="text" oninput="check(this,'will have been working')" placeholder="?"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. ЧТЕНИЕ -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">📖 Reading 1. Where Are the Robots? (по тексту учебника, с. 58–59)</div>
+            <div class="laws"><b>The Three Laws of Robotics by Isaac Asimov:</b>
+                <ol>
+                    <li>A robot may not injure a human being or, through inaction, allow a human being to come to harm.</li>
+                    <li>A robot must obey orders given by human beings except where such orders would conflict with the First Law.</li>
+                    <li>A robot must protect its own existence as long as such protection does not conflict with the First or Second Law.</li>
+                </ol>
+            </div>
+            <p>Writers of science fiction have imagined robots doing housework and taking care of humans. However, the reality is different. Today, we have robots that are able to perform one task only — for example, vacuum the carpets or mow the lawn. Scientists have not yet overcome the problem of how to give a robot intelligence. To build a robot that can think like a human, experts must study the human brain and try to create an artificial one. This is a difficult task: robots can show accuracy, but they cannot understand figurative speech, emotions or make real decisions. Experts are divided as to when household robots will become a reality in every home. One thing is sure — Honda has already built a robot called ASIMO that can climb stairs!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">📖 Reading 2. Технологии: проблемы современного подростка</div>
+            <p><b>My Life with Technology</b></p>
+            <p>Like most teenagers, I spend a lot of time with gadgets. My laptop is my best friend and my worst enemy at the same time. Last week it broke down in the middle of my project, and I lost two hours of work. My robot vacuum usually does the housework, but sometimes it gets stuck under the sofa — and then it "decides" to cry for help in a very loud voice!</p>
+            <p>Technology has many problems: screens freeze, the Internet is slow, batteries die at the worst moment. But I believe that by the time I leave school, gadgets will have become much smarter, and this time next year I will be doing my homework with the help of an AI assistant. Who knows? Maybe in ten years a robot will be catering for all our needs — from cooking dinner to walking the dog!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Проверь понимание!</div>
+            <div class="qrow"><label>1. According to the First Law, a robot may not <b>________</b> a human being.</label><input type="text" oninput="check(this,'injure')" placeholder="?"></div>
+            <div class="qrow"><label>2. Today's robots can perform <b>________</b> task only. (how many?)</label><input type="text" oninput="check(this,'one')" placeholder="?"></div>
+            <div class="qrow"><label>3. Honda has built a robot called <b>________</b> that can climb stairs.</label><input type="text" oninput="check(this,'asimo')" placeholder="?"></div>
+            <div class="qrow"><label>4. The author's laptop <b>________</b> down in the middle of a project.</label><input type="text" oninput="check(this,'broke')" placeholder="?"></div>
+        </div>
+    </div>
+
+    <!-- 7. РАЗВИТИЕ РЕЧИ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">💬 Speaking: прогнозы о технологиях</div>
+            <p>Закончи предложения вслух (с опорой на подсказки):</p>
+            <div class="ex">By 2050 robots <i>(will have become / will be doing...) </i>...</div>
+            <div class="ex">This time next year I <i>(will be studying online / will be using an AI assistant...)</i></div>
+            <div class="ex">I think scientists <i>(will overcome / are going to solve)</i> the problem of artificial intelligence, because ...</div>
+            <div class="ex">The biggest problem with technology today is <i>(broken devices / slow Internet / screen time...)</i></div>
+        </div>
+        <div class="card">
+            <div class="card-title">Ролевой диалог: «Проблемы с гаджетом» (troubleshooting)</div>
+            <p><b>A:</b> What's up? You look stressed.<br>
+               <b>B:</b> I've got a problem with my computer. The cursor sticks in the same place!<br>
+               <b>A:</b> Does the screen freeze too?<br>
+               <b>B:</b> Yes! I'm going to write my project on it tomorrow.<br>
+               <b>A:</b> I'll try to help. Restart it — and call me again if you still have a problem.<br>
+               <b>B:</b> Thanks, Paul. You're a life-saver!</p>
+            <p style="color:#888; font-size:0.9em;">💡 Поменяйтесь ролями, придумайте другую поломку (телефон, принтер, робот-пылесос) и разыграйте диалог снова.</p>
+        </div>
+    </div>
+
+    <!-- 8. ИГРА-ТЕСТ -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎮 Игра: проверь себя! (5 вопросов, 1 балл за каждый)</div>
+            <div class="quiz-q"><b>1. Look at those clouds! It ______ rain.</b>
+                <div class="opt" onclick="pick(this,false)">will</div>
+                <div class="opt" onclick="pick(this,true)">is going to</div>
+                <div class="opt" onclick="pick(this,false)">will have</div>
+            </div>
+            <div class="quiz-q"><b>2. This time next week I ______ the new robot exhibition.</b>
+                <div class="opt" onclick="pick(this,false)">will visit</div>
+                <div class="opt" onclick="pick(this,false)">will have visited</div>
+                <div class="opt" onclick="pick(this,true)">will be visiting</div>
+            </div>
+            <div class="quiz-q"><b>3. По законам Азимова, робот не должен:</b>
+                <div class="opt" onclick="pick(this,false)">obey human orders</div>
+                <div class="opt" onclick="pick(this,true)">injure a human being</div>
+                <div class="opt" onclick="pick(this,false)">protect its existence</div>
+            </div>
+            <div class="quiz-q"><b>4. My printer ______ down again — it doesn't work!</b>
+                <div class="opt" onclick="pick(this,true)">broke</div>
+                <div class="opt" onclick="pick(this,false)">broke up</div>
+                <div class="opt" onclick="pick(this,false)">broke out</div>
+            </div>
+            <div class="quiz-q"><b>5. «Преодолеть проблему» по-английски:</b>
+                <div class="opt" onclick="pick(this,false)">cater for a problem</div>
+                <div class="opt" onclick="pick(this,false)">perform a problem</div>
+                <div class="opt" onclick="pick(this,true)">overcome a problem</div>
+            </div>
+            <button class="big-btn" onclick="countQuiz()">Узнать результат!</button>
+            <div class="result-box" id="quizRes"></div>
+        </div>
+    </div>
+
+    <!-- 9. ИТОГИ -->
+    <div id="t9" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Рефлексия «Светофор»</div>
+            <p>Как ты понял(а) тему урока? Поставь звёзды!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:#00768a; font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я умею говорить о будущем технологий: <i>yes / a little</i></li>
+                <li>Самым интересным на уроке было ________</li>
+                <li>Мне нужно ещё потренировать ________</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «Эссе-прогноз»:</b> напиши эссе (8–10 предложений) «Технологии в моей жизни: возможности и проблемы» — используй минимум три будущих времени (will, be going to, Future Continuous или Future Perfect).</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Жалоба в сервис»:</b> напиши короткое письмо в сервисный центр о поломке гаджета: что случилось, когда, что ты уже сделал(а) — используй фразы troubleshooting из урока.</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «Робот мечты»:</b> придумай своего робота-помощника: нарисуй и опиши по-английски (5–6 предложений), какие задачи он будет выполнять и какие проблемы решит.</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-US';
+        u.rate = 0.9;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        if (v === ans) { el.classList.remove('bad'); el.classList.add('good'); }
+        else if (v === '') { el.classList.remove('good','bad'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    function pick(el, isRight) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+    function countQuiz() {
+        var rights = document.querySelectorAll('.opt.right.sel').length;
+        var box = document.getElementById('quizRes');
+        box.style.display = 'block';
+        if (rights === 5) { box.className = 'result-box r-good'; box.textContent = '🏆 Блестяще! 5 из 5 — ты настоящий техноэксперт!'; }
+        else if (rights >= 3) { box.className = 'result-box r-mid'; box.textContent = '👍 Хорошо! ' + rights + ' из 5. Загляни ещё раз в «Слова» и «Грамматику»!'; }
+        else { box.className = 'result-box r-bad'; box.textContent = '💪 Не сдавайся! ' + rights + ' из 5. Повтори будущие времена и попробуй снова!'; }
+    }
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Отлично! Всё понял(а) — супер! 🌟';
+        else if (n >= 3) m.textContent = 'Хорошо! Но чуть-чуть ещё потренируемся.';
+        else m.textContent = 'Ничего страшного! Спроси учителя — и всё получится.';
+    }
+</script>
+</body>
+</html>
