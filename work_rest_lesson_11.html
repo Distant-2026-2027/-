@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный урок, 11 класс: Режим труда и отдыха (Spotlight 11, Module 4, 4c)</title>
+<style>
+    :root {
+        --primary: #2f4f7f;
+        --accent: #e8963e;
+        --success: #2e7d32;
+        --danger: #b3403a;
+        --bg: #f4f5f8;
+        --card: #ffffff;
+        --light: #d9deea;
+        --text: #2b2b33;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 980px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(47,79,127,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.6em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 10px 16px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #c2cbe4; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 20px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #fbfbfd; border: 2px dashed var(--light); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .warm-item { background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .warm-item:hover { border-color: var(--accent); }
+    .warm-item .tr { display: none; color: #b06a1e; font-weight: 600; margin-top: 4px; }
+    .warm-item.open .tr { display: block; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(47,79,127,0.2); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; font-size: 1.0em; }
+    .t { display: none; margin-top: 4px; font-size: 0.87em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.2em; margin-top: 4px; }
+
+    .rule { background: #fdf6ee; border-left: 5px solid var(--accent); padding: 12px 15px; border-radius: 6px; margin-bottom: 12px; }
+    .ex { background: #fff; border-radius: 8px; padding: 8px 12px; margin-top: 8px; font-size: 1.02em; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 300px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 210px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .quiz-q { margin-bottom: 18px; }
+    .opt { display: block; padding: 10px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+    .opt:hover { border-color: var(--accent); }
+    .opt.sel { border-color: var(--primary); background: #e9edf7; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .result-box { display: none; margin-top: 15px; padding: 15px; border-radius: 12px; text-align: center; font-size: 1.15em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .big-btn:hover { background: #c67a24; }
+
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #e9edf7; box-shadow: 0 0 0 3px rgba(47,79,127,0.15); }
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: #e8963e; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #eee; padding: 8px 10px; text-align: left; font-size: 0.95em; }
+    th { background: var(--primary); color: #fff; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>⏰ Work Hard, Rest Well: Режим труда и отдыха</h1>
+        <p class="subtitle">Интерактивный урок английского языка • 11 класс • УМК Spotlight 11, Module 4, Unit 4c (ФГОС, ФРП)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">🗺 Ход урока</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">⚡ Разминка</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">✏️ Грамматика</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">📖 Чтение</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">💬 Развитие речи</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🎮 Игра‑тест</button>
+        <button class="tab-btn" onclick="openTab('t9', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока</div>
+            <p><b>Предметные:</b> освоить лексику по теме «Режим труда и отдыха» (work-life balance, routine, workload, deadline, burnout, take a break, unwind, recharge и др.); закрепить грамматику юнита 4c — страдательный залог и каузативную форму (have/get something done); научиться обсуждать режим дня, продуктивность и отдых, давать советы по организации труда и отдыха.</p>
+            <p><b>Метапредметные:</b> развивать умение планировать своё время, извлекать информацию из текста, аргументировать позицию, работать в паре, анализировать собственные привычки.</p>
+            <p><b>Личностные:</b> формировать осознанное отношение к режиму труда и отдыха, ценность здоровья и умение заботиться о себе в период подготовки к экзаменам.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Задачи урока</div>
+            <ul>
+                <li>Выучить слова и словосочетания по теме «Труд и отдых».</li>
+                <li>Закрепить Passive Voice в реальном контексте: <i>The report was finished on time.</i></li>
+                <li>Освоить каузатив: <i>I had my essay checked. We got our flat cleaned while we were away.</i></li>
+                <li>Говорить о своём режиме: работа — отдых — сон — спорт.</li>
+                <li>Составить личный план баланса труда и отдыха.</li>
+                <li>Проверить себя в игре‑тесте.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. ХОД УРОКА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">План урока (45 минут)</div>
+            <ol>
+                <li><b>Организационный момент</b> — приветствие, беседа «Как вы себя чувствуете в разгар учебного года?» (3 мин).</li>
+                <li><b>Разминка</b> — фразы о труде и отдыхе (5 мин).</li>
+                <li><b>Новая лексика</b> — карточки с озвучкой, сортировка «Работа — Отдых» (8 мин).</li>
+                <li><b>Грамматика</b> — Passive Voice (повторение) и каузатив have/get something done (7 мин).</li>
+                <li><b>Чтение</b> — «Work Hard, Rest Well» и «The Exam Season Survival Plan» (8 мин).</li>
+                <li><b>Развитие речи</b> — диалог «Советы студенту» и план баланса (5 мин).</li>
+                <li><b>Игра‑тест</b> — самопроверка с баллами (6 мин).</li>
+                <li><b>Итоги</b> — рефлексия, домашнее задание на выбор (3 мин).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 3. РАЗМИНКА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚡ Warm-up: нажми на фразу — увидишь перевод!</div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>All work and no play makes Jack a dull boy.</b><div class="tr">Работа без отдыха Джека делает скучным (пословица: не всё работа).</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>I need to recharge my batteries before the exams.</b><div class="tr">Мне нужно подзарядиться перед экзаменами.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Sticking to a healthy routine helps me stay productive.</b><div class="tr">Соблюдение здорового режима помогает мне оставаться продуктивным.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>I was so tired that I had my room cleaned for me.</b><div class="tr">Я так устал, что для меня убрали комнату.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Work-life balance is the key to success.</b><div class="tr">Баланс между работой и отдыхом — ключ к успеху.</div></div>
+            <p style="color:#888; font-size:0.9em;">💡 Прочитай каждую фразу вслух, потом открой перевод. Обсудите в парах: что вы делаете, когда чувствуете усталость от учёбы?</p>
+        </div>
+    </div>
+
+    <!-- 4. НОВЫЕ СЛОВА -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Новые слова: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">work-life balance</div><div class="t">баланс работы и отдыха</div><button class="spk" onclick="speak(event,'work-life balance')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">routine</div><div class="t">режим, распорядок дня</div><button class="spk" onclick="speak(event,'routine')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">workload</div><div class="t">нагрузка, объём работы</div><button class="spk" onclick="speak(event,'workload')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">deadline</div><div class="t">крайний срок</div><button class="spk" onclick="speak(event,'deadline')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">burnout</div><div class="t">выгорание</div><button class="spk" onclick="speak(event,'burnout')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">overtime</div><div class="t">сверхурочная работа</div><button class="spk" onclick="speak(event,'overtime')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">leisure</div><div class="t">досуг</div><button class="spk" onclick="speak(event,'leisure')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">take a break</div><div class="t">сделать перерыв</div><button class="spk" onclick="speak(event,'take a break')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">unwind</div><div class="t">расслабиться, отдохнуть</div><button class="spk" onclick="speak(event,'unwind')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">recharge your batteries</div><div class="t">подзарядиться, восстановить силы</div><button class="spk" onclick="speak(event,'recharge your batteries')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">stick to a schedule</div><div class="t">придерживаться расписания</div><button class="spk" onclick="speak(event,'stick to a schedule')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">productive</div><div class="t">продуктивный</div><button class="spk" onclick="speak(event,'productive')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">procrastinate</div><div class="t">откладывать дела</div><button class="spk" onclick="speak(event,'procrastinate')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">get enough sleep</div><div class="t">высыпаться</div><button class="spk" onclick="speak(event,'get enough sleep')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">take up a hobby</div><div class="t">начать заниматься хобби</div><button class="spk" onclick="speak(event,'take up a hobby')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">shift</div><div class="t">рабочая смена</div><button class="spk" onclick="speak(event,'shift')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">commute</div><div class="t">дорога на работу (учёбу)</div><button class="spk" onclick="speak(event,'commute')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">time management</div><div class="t">управление временем</div><button class="spk" onclick="speak(event,'time management')">🔊</button></div>
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Игра «Работа или отдых?»: учитель называет словосочетание — класс решает, относится оно к труду (deadline, overtime, commute) или к отдыху (unwind, take a break, leisure)!</p>
+        </div>
+    </div>
+
+    <!-- 5. ГРАММАТИКА -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Грамматика юнита 4c: Passive Voice и каузатив</div>
+            <div class="rule"><b>1. Страдательный залог (The Passive) — повторение.</b> Подлежащее — то, над чем совершается действие:<br>
+                🔵 Present Simple Passive: <b>am/is/are + V3</b> — <i>The timetable <b>is planned</b> every Sunday.</i><br>
+                🔵 Past Simple Passive: <b>was/were + V3</b> — <i>The project <b>was finished</b> before the deadline.</i><br>
+                🔵 Present Perfect Passive: <b>has/have been + V3</b> — <i>All the tasks <b>have been completed</b>.</i><br>
+                🔵 Модальные: <b>must/should + be + V3</b> — <i>Rest <b>must be taken</b> seriously!</i></div>
+            <div class="rule"><b>2. Каузатив (The Causative): have/get something done.</b> Когда мы не делаем что-то сами, а просим или организуем, чтобы это сделал кто-то другой:<br>
+                🔵 Схема: <b>have/get + объект + V3</b><br>
+                <i>I <b>had my essay checked</b> by my teacher.</i> — Мне проверили эссе.<br>
+                <i>We <b>got our flat cleaned</b> while we were on holiday.</i> — Нам убрали квартиру, пока мы были в отъезде.<br>
+                <i>She <b>had her photo taken</b> for the CV.</i> — Ей сфотографировали на резюме.<br>
+                ⚠️ Не путайте с <i>have something to do</i> (иметь что-то для выполнения) и <i>have someone do something</i> (попросить кого-то сделать): <i>I <b>had my brother help</b> me with the project.</i></div>
+            <div class="rule"><b>3. Каузатив и время.</b> Форма have/get меняется по временам, как обычный глагол:<br>
+                <i>I <b>will have</b> my presentation <b>prepared</b> by tomorrow.</i> — будущее.<br>
+                <i>I <b>am having</b> my laptop <b>repaired</b> at the moment.</i> — настоящее.<br>
+                <i>I <b>had had</b> the tickets <b>booked</b> before the trip.</i> — предшествование.</div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Впиши форму, ответ появится сразу</div>
+                <div class="qrow"><label>1. The report ______ ______ on time. (finish — Present Simple Passive)</label><input type="text" oninput="check(this,'is finished')" placeholder="?"></div>
+                <div class="qrow"><label>2. I ______ ______ essay ______ by my teacher yesterday. (have my ... check — Past Simple, 3 слова)</label><input type="text" oninput="check(this,'had my essay checked')" placeholder="?"></div>
+                <div class="qrow"><label>3. We ______ ______ flat ______ while we were away. (get our ... clean — Past Simple, 3 слова)</label><input type="text" oninput="check(this,'got our flat cleaned')" placeholder="?"></div>
+                <div class="qrow"><label>4. Rest ______ ______ ______ seriously by successful people. (take — модальный пассив, 3 слова)</label><input type="text" oninput="check(this,'must be taken')" placeholder="?"></div>
+                <div class="qrow"><label>5. She ______ her laptop ______ at the moment. (have ... repair — Present Continuous, 2 слова)</label><input type="text" oninput="check(this,'is having repaired')" placeholder="?"></div>
+                <div class="qrow"><label>6. All the tasks ______ ______ ______ by Friday. (complete — Present Perfect Passive, 3 слова)</label><input type="text" oninput="check(this,'have been completed')" placeholder="?"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. ЧТЕНИЕ -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">📖 Reading 1. Work Hard, Rest Well</div>
+            <p>They say that all work and no play makes Jack a dull boy — and scientists agree. A good routine is not about working more; it is about working smarter. Productive people plan their day, stick to a schedule and, most importantly, take regular breaks.</p>
+            <p>Research shows that our brain cannot concentrate effectively for more than 90 minutes. After that, concentration drops, mistakes appear, and we start to procrastinate. A five-minute break every hour — a walk, a stretch, a glass of water — helps the brain to recharge. Sleep matters too: teenagers need eight to ten hours a night. When we sleep, our brain sorts and stores the information we have learnt during the day. Skipping sleep to revise more is actually working against yourself!</p>
+            <p>Rest is not a reward for finishing work — it is part of the process. People who take care of their leisure time — sports, music, meeting friends — get ill less often, feel less stressed and achieve more. Work-life balance is not laziness; it is a strategy.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">📖 Reading 2. The Exam Season Survival Plan</div>
+            <p><b>How to survive the exam season and stay healthy</b></p>
+            <p>Exam season is one of the most stressful times for school leavers. The workload is heavy, deadlines are pressing, and many students spend nights revising. But an exhausted brain remembers nothing. Here is a survival plan.</p>
+            <p>First, plan your week in advance. Write down all your deadlines and divide big tasks into small steps. Second, use the rule «work 50 minutes — rest 10 minutes». During the break, put your phone away and move: stretch, walk, look out of the window. Third, protect your sleep. Go to bed before midnight and keep the same bedtime every day — even at weekends. Fourth, delegate! If you are snowed under, have some of your chores done by other family members: get your clothes washed, your room cleaned, your shopping ordered online. Every hour you save can be spent on rest or revision. Finally, do not forget about fun: a film night with friends or a bike ride is not wasted time — it is what keeps you going.</p>
+            <p>Remember: during the exams you are the most important tool of all — and every tool needs careful maintenance.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Проверь понимание!</div>
+            <div class="qrow"><label>1. Our brain cannot concentrate effectively for more than <b>________</b> minutes.</label><input type="text" oninput="check(this,'90')" placeholder="?"></div>
+            <div class="qrow"><label>2. Teenagers need eight to <b>________</b> hours of sleep a night.</label><input type="text" oninput="check(this,'ten')" placeholder="?"></div>
+            <div class="qrow"><label>3. The survival plan recommends the rule «work 50 minutes — rest <b>________</b> minutes».</label><input type="text" oninput="check(this,'10')" placeholder="?"></div>
+            <div class="qrow"><label>4. The article suggests you <b>________</b> your chores: get your clothes washed and your room cleaned.</label><input type="text" oninput="check(this,'delegate')" placeholder="?"></div>
+        </div>
+    </div>
+
+    <!-- 7. РАЗВИТИЕ РЕЧИ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">💬 Speaking: мой режим труда и отдыха</div>
+            <p>Закончи предложения вслух (с опорой на подсказки):</p>
+            <div class="ex">My typical school day starts at <i>(7 a.m. / 8 a.m. ...)</i> and I <i>(stick to a schedule / procrastinate a bit...)</i></div>
+            <div class="ex">To unwind after school I <i>(go for a walk / listen to music / play football...)</i></div>
+            <div class="ex">When I am snowed under, I usually <i>(take a break / ask for help / ...)</i></div>
+            <div class="ex">Last week I <i>had / got</i> something <i>done</i>: <i>(my bike repaired / my hair cut / my room cleaned...)</i></div>
+            <div class="ex">I believe that a good work-life balance means <i>(enough sleep, time for hobbies, ...)</i></div>
+        </div>
+        <div class="card">
+            <div class="card-title">Диалог «Советы уставшему студенту» (работа в парах)</div>
+            <p><b>A:</b> You look exhausted! What's the matter?<br>
+               <b>B:</b> I've got three deadlines this week. I've been revising till 2 a.m. every night.<br>
+               <b>A:</b> That's burnout on the way! You must get enough sleep.<br>
+               <b>B:</b> But I don't have time even to sleep!<br>
+               <b>A:</b> You do — if you plan. Why don't you get some of your chores done by your family? Have your room cleaned, have your shopping delivered.<br>
+               <b>B:</b> Good point. And I should take a proper break every hour.<br>
+               <b>A:</b> Exactly! Remember: rest is part of the process, not a reward.</p>
+            <p style="color:#888; font-size:0.9em;">💡 Поменяйтесь ролями и придумайте другую ситуацию: перегрузка на тренировках, подготовка к олимпиаде, работа в летнем лагере.</p>
+        </div>
+    </div>
+
+    <!-- 8. ИГРА-ТЕСТ -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎮 Игра: проверь себя! (5 вопросов, 1 балл за каждый)</div>
+            <div class="quiz-q"><b>1. «Выгорание» по-английски:</b>
+                <div class="opt" onclick="pick(this,false)">workload</div>
+                <div class="opt" onclick="pick(this,true)">burnout</div>
+                <div class="opt" onclick="pick(this,false)">leisure</div>
+            </div>
+            <div class="quiz-q"><b>2. I ______ my essay ______ by my teacher yesterday.</b>
+                <div class="opt" onclick="pick(this,false)">had / checking</div>
+                <div class="opt" onclick="pick(this,false)">was / checked</div>
+                <div class="opt" onclick="pick(this,true)">had / checked</div>
+            </div>
+            <div class="quiz-q"><b>3. The project ______ before the deadline.</b>
+                <div class="opt" onclick="pick(this,false)">was finishing</div>
+                <div class="opt" onclick="pick(this,true)">was finished</div>
+                <div class="opt" onclick="pick(this,false)">finished</div>
+            </div>
+            <div class="quiz-q"><b>4. По данным текста, подросткам нужно спать:</b>
+                <div class="opt" onclick="pick(this,false)">5–6 часов</div>
+                <div class="opt" onclick="pick(this,false)">6–7 часов</div>
+                <div class="opt" onclick="pick(this,true)">8–10 часов</div>
+            </div>
+            <div class="quiz-q"><b>5. We ______ our flat ______ while we were on holiday. (3 слова)</b>
+                <div class="opt" onclick="pick(this,false)">had / clean</div>
+                <div class="opt" onclick="pick(this,true)">got / cleaned</div>
+                <div class="opt" onclick="pick(this,false)">were / cleaned</div>
+            </div>
+            <button class="big-btn" onclick="countQuiz()">Узнать результат!</button>
+            <div class="result-box" id="quizRes"></div>
+        </div>
+    </div>
+
+    <!-- 9. ИТОГИ -->
+    <div id="t9" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Рефлексия «Светофор»</div>
+            <p>Как ты понял(а) тему урока? Поставь звёзды!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:#b06a1e; font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я умею говорить о режиме труда и отдыха: <i>yes / a little</i></li>
+                <li>Самым интересным на уроке было ________</li>
+                <li>Мне нужно ещё потренировать ________</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «Эссе»:</b> напиши эссе (180–200 слов) «Work-life balance: myth or necessity?» — используй минимум три предложения с Passive Voice и два с каузативом.</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Идеальное расписание»:</b> составь своё идеальное расписание недели на английском (таблица или список) и добавь 5–6 советов: stick to..., take a break..., get enough sleep...</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «Интервью»:</b> возьми интервью у взрослого о его режиме труда и отдыха (5–6 вопросов на английском) и запиши краткий отчёт о результатах.</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-US';
+        u.rate = 0.9;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        if (v === ans) { el.classList.remove('bad'); el.classList.add('good'); }
+        else if (v === '') { el.classList.remove('good','bad'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    function pick(el, isRight) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+    function countQuiz() {
+        var rights = document.querySelectorAll('.opt.right.sel').length;
+        var box = document.getElementById('quizRes');
+        box.style.display = 'block';
+        if (rights === 5) { box.className = 'result-box r-good'; box.textContent = '🏆 Блестяще! 5 из 5 — ты настоящий мастер баланса!'; }
+        else if (rights >= 3) { box.className = 'result-box r-mid'; box.textContent = '👍 Хорошо! ' + rights + ' из 5. Загляни ещё раз в «Слова» и «Грамматику»!'; }
+        else { box.className = 'result-box r-bad'; box.textContent = '💪 Не сдавайся! ' + rights + ' из 5. Повтори каузатив и попробуй снова!'; }
+    }
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Отлично! Всё понял(а) — супер! 🌟';
+        else if (n >= 3) m.textContent = 'Хорошо! Но чуть-чуть ещё потренируемся.';
+        else m.textContent = 'Ничего страшного! Спроси учителя — и всё получится.';
+    }
+</script>
+</body>
+</html>
