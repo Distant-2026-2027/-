@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный урок, 8 класс: Traditional Costumes in the British Isles (Spotlight 8)</title>
+<style>
+    :root {
+        --primary: #1a3a6b;
+        --accent: #a01c30;
+        --success: #2e7d32;
+        --danger: #b71c1c;
+        --bg: #f4f4f8;
+        --card: #ffffff;
+        --light: #d7dcec;
+        --text: #2b2b33;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 960px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(26,58,107,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.6em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 10px 16px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #bfc8e0; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 20px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #fbfbfd; border: 2px dashed var(--light); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .warm-item { background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .warm-item:hover { border-color: var(--accent); }
+    .warm-item .tr { display: none; color: var(--accent); font-weight: 600; margin-top: 4px; }
+    .warm-item.open .tr { display: block; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(26,58,107,0.2); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; font-size: 1.02em; }
+    .t { display: none; margin-top: 4px; font-size: 0.88em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.2em; margin-top: 4px; }
+
+    .rule { background: #fdf3f4; border-left: 5px solid var(--accent); padding: 12px 15px; border-radius: 6px; margin-bottom: 12px; }
+    .ex { background: #fff; border-radius: 8px; padding: 8px 12px; margin-top: 8px; font-size: 1.02em; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 300px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 190px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .quiz-q { margin-bottom: 18px; }
+    .opt { display: block; padding: 10px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+    .opt:hover { border-color: var(--accent); }
+    .opt.sel { border-color: var(--primary); background: #e9edf5; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .result-box { display: none; margin-top: 15px; padding: 15px; border-radius: 12px; text-align: center; font-size: 1.15em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .big-btn:hover { background: #7c1524; }
+
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #e9edf5; box-shadow: 0 0 0 3px rgba(26,58,107,0.15); }
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: #a01c30; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #eee; padding: 8px 10px; text-align: left; font-size: 0.95em; }
+    th { background: var(--primary); color: #fff; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🧣 Traditional Costumes: Национальная одежда Британских островов</h1>
+        <p class="subtitle">Интерактивный урок английского языка • 8 класс • УМК Spotlight 8, Module 4 «Be Yourself», Culture Corner 4 (ФГОС, ФРП)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">🗺 Ход урока</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">⚡ Разминка</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">✏️ Грамматика</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">📖 Чтение</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">💬 Развитие речи</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🎮 Игра‑тест</button>
+        <button class="tab-btn" onclick="openTab('t9', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока</div>
+            <p><b>Предметные:</b> освоить лексику модуля 4 по теме «Одежда и национальные костюмы» (costume, pattern, wool, cloak, pin, apron и др.); закрепить глаголы <i>fit / match / suit / go with / wear / try on</i>; отработать страдательный залог (Present Simple Passive, Past Simple Passive) в описании традиционной одежды; познакомиться с национальными костюмами Британских островов (Culture Corner 4) и сравнить их с русскими традиционными нарядами.</p>
+            <p><b>Метапредметные:</b> развивать умение извлекать информацию из страноведческого текста, сравнивать факты культур, работать в паре, планировать и проверять себя.</p>
+            <p><b>Личностные:</b> воспитывать уважение к культурному наследию своей страны и страны изучаемого языка, интерес к традициям и обычаям.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Задачи урока</div>
+            <ul>
+                <li>Выучить слова по теме «Традиционная одежда».</li>
+                <li>Научиться описывать одежду: <i>The kilt is made of wool. It is worn by men.</i></li>
+                <li>Различать fit, match, suit, go with, wear, try on.</li>
+                <li>Прочитать о костюмах Шотландии, Ирландии, Англии и Уэльса.</li>
+                <li>Рассказать о русском традиционном костюме по-английски.</li>
+                <li>Проверить себя в игре‑тесте.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. ХОД УРОКА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">План урока (45 минут)</div>
+            <ol>
+                <li><b>Организационный момент</b> — приветствие, вопрос «What comes to your mind when you think of traditional costumes?» (3 мин).</li>
+                <li><b>Разминка</b> — фразы об одежде и костюмах (5 мин).</li>
+                <li><b>Новая лексика</b> — карточки с озвучкой, игра «Угадай костюм по описанию» (8 мин).</li>
+                <li><b>Грамматика</b> — Passive Voice (Present/Past Simple Passive), fit/match/suit/go with (7 мин).</li>
+                <li><b>Чтение</b> — костюмы Британских островов, сравнение с русским народным костюмом (8 мин).</li>
+                <li><b>Развитие речи</b> — диалог «Мой национальный костюм» (5 мин).</li>
+                <li><b>Игра‑тест</b> — самопроверка с баллами (6 мин).</li>
+                <li><b>Итоги</b> — рефлексия, домашнее задание на выбор (3 мин).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 3. РАЗМИНКА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚡ Warm-up: нажми на фразу — увидишь перевод!</div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>What comes to your mind when you think of traditional costumes?</b><div class="tr">Что приходит тебе на ум, когда ты думаешь о традиционных костюмах?</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>The kilt is worn by men on special occasions.</b><div class="tr">Килт носят мужчины по особым случаям.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>This tartan pattern belongs to one clan.</b><div class="tr">Этот узор тартан принадлежит одному клану.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>It is made of wool, isn't it?</b><div class="tr">Он сделан из шерсти, не так ли?</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>May I try it on?</b><div class="tr">Можно мне это примерить?</div></div>
+            <p style="color:#888; font-size:0.9em;">💡 Прочитай каждую фразу вслух, потом открой перевод. Обсудите в парах: что вы знаете о традиционной одежде разных стран?</p>
+        </div>
+    </div>
+
+    <!-- 4. НОВЫЕ СЛОВА -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Новые слова: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">costume</div><div class="t">костюм, национальный наряд</div><button class="spk" onclick="speak(event,'costume')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">kilt</div><div class="t">килт (шотландская юбка)</div><button class="spk" onclick="speak(event,'kilt')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">tartan</div><div class="t">тартан (клетчатый узор)</div><button class="spk" onclick="speak(event,'tartan')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">wool / woollen</div><div class="t">шерсть / шерстяной</div><button class="spk" onclick="speak(event,'wool')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">cloak</div><div class="t">плащ, накидка</div><button class="spk" onclick="speak(event,'cloak')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">apron</div><div class="t">фартук, передник</div><button class="spk" onclick="speak(event,'apron')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">shawl</div><div class="t">шаль</div><button class="spk" onclick="speak(event,'shawl')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">pattern</div><div class="t">узор, орнамент</div><button class="spk" onclick="speak(event,'pattern')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">stockings</div><div class="t">чулки</div><button class="spk" onclick="speak(event,'stockings')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">to try on</div><div class="t">примерять</div><button class="spk" onclick="speak(event,'to try on')">🔊</button></div>
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Игра для класса: опиши костюм, не называя его («It is a pleated woolen skirt, it is worn by men...») — класс угадывает!</p>
+        </div>
+    </div>
+
+    <!-- 5. ГРАММАТИКА -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Грамматика модуля 4: Passive Voice + глаголы одежды</div>
+            <div class="rule"><b>1. Страдательный залог (Passive Voice).</b> Когда важно само действие, а не тот, кто его совершает:<br>
+                🔵 Present Simple Passive: <b>am/is/are + V3</b> — <i>The kilt <b>is worn</b> on special occasions.</i> (Килт носят по особым случаям.)<br>
+                🔵 Past Simple Passive: <b>was/were + V3</b> — <i>The costumes <b>were based</b> on Celtic designs.</i> (Костюмы основывались на кельтских узорах.)<br>
+                🔵 Материал: <i>made of wool / made from goatskin</i> — сделан из (материал сохраняется).<br>
+                ⚠️ V3 для правильных глаголов — окончание -ed (designed, worn → wear — исключение!).</div>
+            <div class="rule"><b>2. Глаголы одежды: fit — match — suit — go with — wear — try on.</b><br>
+                <i>fit</i> — подходить по размеру: <i>These shoes <b>fit</b> me.</i><br>
+                <i>match</i> — подходить по цвету/стилю: <i>Your hat <b>matches</b> your scarf.</i><br>
+                <i>suit</i> — идти к лицу, подходить человеку: <i>Red <b>suits</b> you!</i><br>
+                <i>go with</i> — сочетаться с: <i>Does this skirt <b>go with</b> this blouse?</i><br>
+                <i>try on</i> — примерять: <i>Can I <b>try on</b> the kilt?</i></div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Впиши слово, ответ появится сразу</div>
+                <div class="qrow"><label>1. The kilt ______ ______ from woollen cloth. (изготавливают — 2 слова)</label><input type="text" oninput="check(this,'is made')" placeholder="?"></div>
+                <div class="qrow"><label>2. Morris dancing costumes ______ ______ with ribbons and flowers. (украшены — 2 слова)</label><input type="text" oninput="check(this,'are decorated')" placeholder="?"></div>
+                <div class="qrow"><label>3. The first hard shoes ______ ______ of black leather. (были сделаны — 2 слова)</label><input type="text" oninput="check(this,'were made')" placeholder="?"></div>
+                <div class="qrow"><label>4. Does this red shawl ______ you? You look great in red!</label><input type="text" oninput="check(this,'suit')" placeholder="?"></div>
+                <div class="qrow"><label>5. Your bag doesn't ______ your outfit — the colours are too different.</label><input type="text" oninput="check(this,'match')" placeholder="?"></div>
+                <div class="qrow"><label>6. Can I ______ ______ the Welsh hat? (примерить — 2 слова)</label><input type="text" oninput="check(this,'try on')" placeholder="?"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. ЧТЕНИЕ -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">📖 Reading 1. Culture Corner: Traditional Costumes in the British Isles</div>
+            <p><b>Scotland.</b> Probably the best known traditional costume in the UK is the Scottish kilt with its distinctive tartan pattern. Kilts are pleated woollen skirts worn only by men, fastened in front with a special pin. A goatskin bag called a sporran is worn around the waist, and a cloak is draped over one shoulder. Each clan or family has its own tartan design. Today the kilt is still worn on special occasions!</p>
+            <p><b>Ireland.</b> Irish traditional costumes make you think of Irish folk dancing. Female dancers wear a long-sleeved dress, knee-high white socks and black shoes. The colourful patterns on the dresses are based on Celtic designs. Irish dancers wear special shoes: soft shoes (ghillies) and hard shoes that create rhythms while dancing.</p>
+            <p><b>England.</b> Morris dancing with its traditional costumes is a familiar sight in England. These dances are performed outdoors in country villages during the summer. The dancers wear white trousers and loose white shirts, with a pad of bells around the bottom half of the leg. Their hats are decorated with ribbons and flowers, and they wave handkerchiefs in the air as they dance!</p>
+            <p><b>Wales.</b> What everyone recognises about the Welsh costume is its tall black hat, worn over a lace cap. Women in the past wore it with a long full skirt and a white apron. A shawl, usually red, was worn around the shoulders, and ladies carried a basket.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">📖 Reading 2. Русский народный костюм</div>
+            <p><b>Russian Traditional Costume</b></p>
+            <p>The traditional Russian costume is famous all over the world. Women wear a sarafan — a long loose-fitting dress, often decorated with embroidery and bright patterns. In winter a warm shawl is worn around the shoulders. The most famous part of the Russian woman's costume is the kokoshnik — a beautiful headdress worn on special occasions. Men's traditional clothes include a kosovorotka — a shirt with a collar that fastens on the side. Russian costumes are usually made of linen and wool, and the patterns are different in every region of our big country.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Проверь понимание!</div>
+            <table>
+                <tr><th>Страна</th><th>Костюм</th><th>Особенность</th></tr>
+                <tr><td>Scotland</td><td>kilt + sporran + cloak</td><td>тартан у каждого клана свой</td></tr>
+                <tr><td>Ireland</td><td>dancing costume</td><td>узоры на основе кельтских</td></tr>
+                <tr><td>England</td><td>Morris dancing clothes</td><td>бубенцы на ногах, платки в руках</td></tr>
+                <tr><td>Wales</td><td>woman's costume</td><td>высокий чёрный колпак</td></tr>
+                <tr><td>Russia</td><td>sarafan + kokoshnik</td><td>вышивка, узоры по регионам</td></tr>
+            </table>
+            <div class="qrow"><label>1. The goatskin bag worn around the waist is called a <b>________</b>.</label><input type="text" oninput="check(this,'sporran')" placeholder="?"></div>
+            <div class="qrow"><label>2. The colourful patterns on Irish dresses are based on <b>________</b> designs.</label><input type="text" oninput="check(this,'celtic')" placeholder="?"></div>
+            <div class="qrow"><label>3. Morris dancers wave <b>________</b> in the air as they dance.</label><input type="text" oninput="check(this,'handkerchiefs')" placeholder="?"></div>
+            <div class="qrow"><label>4. The Russian woman's headdress is called a <b>________</b>.</label><input type="text" oninput="check(this,'kokoshnik')" placeholder="?"></div>
+        </div>
+    </div>
+
+    <!-- 7. РАЗВИТИЕ РЕЧИ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">💬 Speaking: опиши национальный костюм</div>
+            <p>Используй план (по образцу Culture Corner):</p>
+            <div class="ex"><b>This is the traditional costume of...</b> <i>(Scotland / Russia...)</i></div>
+            <div class="ex"><b>It is made of...</b> <i>(wool / linen / goatskin...)</i></div>
+            <div class="ex"><b>It consists of...</b> <i>(a skirt, a cloak, a hat...)</i></div>
+            <div class="ex"><b>It is worn by...</b> / <b>It is worn on...</b> <i>(men / women / special occasions...)</i></div>
+            <div class="ex"><b>The most famous part of it is...</b> because ...</div>
+        </div>
+        <div class="card">
+            <div class="card-title">Работа в парах: диалог «В музее костюмов»</div>
+            <p><b>A:</b> Look at this costume! Where is it from?<br>
+               <b>B:</b> It must be from Scotland — it's a kilt with a tartan pattern.<br>
+               <b>A:</b> Who is it worn by?<br>
+               <b>B:</b> By men, on special occasions. Each clan has its own design.<br>
+               <b>A:</b> Amazing! And look — this one is a Russian sarafan. It's worn with a kokoshnik.<br>
+               <b>B:</b> They are both made of wool, right? May I try one on?</p>
+            <p style="color:#888; font-size:0.9em;">💡 Поменяйтесь ролями и опишите другой костюм по плану!</p>
+        </div>
+    </div>
+
+    <!-- 8. ИГРА-ТЕСТ -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎮 Игра: проверь себя! (5 вопросов, 1 балл за каждый)</div>
+            <div class="quiz-q"><b>1. Kilts ______ ______ by men on special occasions.</b>
+                <div class="opt" onclick="pick(this,false)">wear</div>
+                <div class="opt" onclick="pick(this,true)">are worn</div>
+                <div class="opt" onclick="pick(this,false)">is worn</div>
+            </div>
+            <div class="quiz-q"><b>2. «Тартан — это узор, у каждого клана свой»:</b>
+                <div class="opt" onclick="pick(this,false)">Это верно</div>
+                <div class="opt" onclick="pick(this,false)">Это неверно</div>
+                <div class="opt" onclick="pick(this,true)">Это верно — the kilt is famous for its distinctive tartan pattern</div>
+            </div>
+            <div class="quiz-q"><b>3. Шляпа с лентами и цветами, бубенцы на ногах, платки в руках — это костюм:</b>
+                <div class="opt" onclick="pick(this,true)">Morris dancers (England)</div>
+                <div class="opt" onclick="pick(this,false)">Irish dancers (Ireland)</div>
+                <div class="opt" onclick="pick(this,false)">Welsh women (Wales)</div>
+            </div>
+            <div class="quiz-q"><b>4. Does this scarf ______ my coat? (подходить по цвету)</b>
+                <div class="opt" onclick="pick(this,false)">suit</div>
+                <div class="opt" onclick="pick(this,false)">fit</div>
+                <div class="opt" onclick="pick(this,true)">match</div>
+            </div>
+            <div class="quiz-q"><b>5. Русский головной убор — кокошник — по-английски описывается как:</b>
+                <div class="opt" onclick="pick(this,false)">a wool skirt</div>
+                <div class="opt" onclick="pick(this,true)">a headdress worn on special occasions</div>
+                <div class="opt" onclick="pick(this,false)">a goatskin bag</div>
+            </div>
+            <button class="big-btn" onclick="countQuiz()">Узнать результат!</button>
+            <div class="result-box" id="quizRes"></div>
+        </div>
+    </div>
+
+    <!-- 9. ИТОГИ -->
+    <div id="t9" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Рефлексия «Светофор»</div>
+            <p>Как ты понял(а) тему урока? Поставь звёзды!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:var(--accent); font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я умею описывать традиционные костюмы: <i>yes / a little</i></li>
+                <li>Самым интересным на уроке было ________</li>
+                <li>Мне нужно ещё потренировать ________</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «Письмо Бену»:</b> твой друг по переписке Бен готовится к конкурсу национальных костюмов. Напиши ему письмо (100–120 слов): из чего сделан национальный костюм твоей страны, из чего состоит, когда его носят сейчас. Соблюдай правила оформления письма!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Музейный стенд»:</b> сделай плакат-описание одного костюма (шотландского, ирландского или русского) с 5–6 предложениями в Passive Voice: is made of, is worn by, is decorated with...</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «Таблица сравнения»:</b> заполни таблицу «Костюм России vs костюм Британских островов»: материалы, узоры, кто и когда носит (3–4 строки).</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-US';
+        u.rate = 0.9;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        if (v === ans) { el.classList.remove('bad'); el.classList.add('good'); }
+        else if (v === '') { el.classList.remove('good','bad'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    function pick(el, isRight) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+    function countQuiz() {
+        var rights = document.querySelectorAll('.opt.right.sel').length;
+        var box = document.getElementById('quizRes');
+        box.style.display = 'block';
+        if (rights === 5) { box.className = 'result-box r-good'; box.textContent = '🏆 Блестяще! 5 из 5 — ты настоящий знаток костюмов!'; }
+        else if (rights >= 3) { box.className = 'result-box r-mid'; box.textContent = '👍 Хорошо! ' + rights + ' из 5. Загляни ещё раз в «Слова» и «Грамматику»!'; }
+        else { box.className = 'result-box r-bad'; box.textContent = '💪 Не сдавайся! ' + rights + ' из 5. Повтори Passive Voice и попробуй снова!'; }
+    }
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Отлично! Всё понял(а) — супер! 🌟';
+        else if (n >= 3) m.textContent = 'Хорошо! Но чуть-чуть ещё потренируемся.';
+        else m.textContent = 'Ничего страшного! Спроси учителя — и всё получится.';
+    }
+</script>
+</body>
+</html>
