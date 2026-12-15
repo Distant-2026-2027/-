@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный урок, 10 класс: Environmental Protection. Проблемы экологии и климат (Spotlight 10)</title>
+<style>
+    :root {
+        --primary: #1a3a6b;
+        --accent: #ff6b6b;
+        --success: #2e7d32;
+        --danger: #b71c1c;
+        --bg: #f4f4f8;
+        --card: #ffffff;
+        --light: #d7dcec;
+        --text: #2b2b33;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 980px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(26,58,107,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.6em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 10px 16px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #bfc8e0; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 20px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #fbfbfd; border: 2px dashed var(--light); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .warm-item { background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .warm-item:hover { border-color: var(--accent); }
+    .warm-item .tr { display: none; color: #b5443f; font-weight: 600; margin-top: 4px; }
+    .warm-item.open .tr { display: block; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(26,58,107,0.2); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; font-size: 1.0em; }
+    .t { display: none; margin-top: 4px; font-size: 0.87em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.2em; margin-top: 4px; }
+
+    .rule { background: #eefaf2; border-left: 5px solid var(--success); padding: 12px 15px; border-radius: 6px; margin-bottom: 12px; }
+    .ex { background: #fff; border-radius: 8px; padding: 8px 12px; margin-top: 8px; font-size: 1.02em; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 300px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 200px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .quiz-q { margin-bottom: 18px; }
+    .opt { display: block; padding: 10px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+    .opt:hover { border-color: var(--accent); }
+    .opt.sel { border-color: var(--primary); background: #e8ebfa; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .result-box { display: none; margin-top: 15px; padding: 15px; border-radius: 12px; text-align: center; font-size: 1.15em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .big-btn:hover { background: #d84a4a; }
+
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #e8ebfa; box-shadow: 0 0 0 3px rgba(26,58,107,0.15); }
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: #f0b429; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #eee; padding: 8px 10px; text-align: left; font-size: 0.95em; }
+    th { background: var(--primary); color: #fff; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🌍 Earth Alert: Проблемы экологии. Изменение климата — причины и последствия</h1>
+        <p class="subtitle">Интерактивный урок английского языка • 10 класс • УМК Spotlight 10, Module 4 «Earth Alert!», Unit 4a «Environmental Protection» (ФГОС, ФРП)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">🗺 Ход урока</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">⚡ Разминка</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">✏️ Грамматика</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">📖 Чтение</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">💬 Развитие речи</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🎮 Игра‑тест</button>
+        <button class="tab-btn" onclick="openTab('t9', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока</div>
+            <p><b>Предметные:</b> освоить лексику модуля 4 по теме «Экология» (environment, pollution, reduce, reuse, recycle, waste, chemicals, coal, oil, release, consumption и др.); обсудить причины и последствия изменения климата; отработать модальные глаголы вероятности и долженствования (may, might, could, must, should, can't); научиться описывать экологические проблемы и предлагать решения.</p>
+            <p><b>Метапредметные:</b> развивать умение извлекать информацию из текста, классифицировать причины и следствия, аргументировать позицию, работать в паре и оценивать себя.</p>
+            <p><b>Личностные:</b> воспитывать экологическую культуру и ответственное отношение к природе, осознание личного вклада в решение проблемы климата.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Задачи урока</div>
+            <ul>
+                <li>Выучить слова и словосочетания по теме «Окружающая среда».</li>
+                <li>Научиться говорить о причинах и последствиях изменения климата.</li>
+                <li>Использовать модальные глаголы: <i>People must cut down on waste. The temperature might rise.</i></li>
+                <li>Использовать устойчивые сочетания: <i>cut down on, switch off, throw away, release chemicals.</i></li>
+                <li>Разработать мини-проект «Как спасти планету».</li>
+                <li>Проверить себя в игре‑тесте.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. ХОД УРОКА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">План урока (45 минут)</div>
+            <ol>
+                <li><b>Организационный момент</b> — приветствие, вопрос «What environmental problems do you see around you?» (3 мин).</li>
+                <li><b>Разминка</b> — фразы об экологии и климате (5 мин).</li>
+                <li><b>Новая лексика</b> — карточки с озвучкой, сортировка «Проблема — Решение» (8 мин).</li>
+                <li><b>Грамматика</b> — модальные глаголы вероятности и обязанности (7 мин).</li>
+                <li><b>Чтение</b> — «Use Less Stuff!» и текст о климате: причины и последствия (8 мин).</li>
+                <li><b>Развитие речи</b> — мини-проект и диалог «Экологический саммит» (5 мин).</li>
+                <li><b>Игра‑тест</b> — самопроверка с баллами (6 мин).</li>
+                <li><b>Итоги</b> — рефлексия, домашнее задание на выбор (3 мин).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 3. РАЗМИНКА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚡ Warm-up: нажми на фразу — увидишь перевод!</div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>The climate is changing faster than ever.</b><div class="tr">Климат меняется быстрее, чем когда-либо.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>We must cut down on plastic waste.</b><div class="tr">Мы должны сократить пластиковый мусор.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Factories release harmful chemicals into the air.</b><div class="tr">Заводы выбрасывают вредные химикаты в воздух.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>If we don't act now, the consequences might be terrible.</b><div class="tr">Если мы не начнём действовать сейчас, последствия могут быть ужасными.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Reduce, reuse, recycle — three simple words!</b><div class="tr">Используй меньше, используй повторно, перерабатывай — три простых слова!</div></div>
+            <p style="color:#888; font-size:0.9em;">💡 Прочитай каждую фразу вслух, потом открой перевод. Обсудите в парах: какие экологические проблемы вы видите в своём городе?</p>
+        </div>
+    </div>
+
+    <!-- 4. НОВЫЕ СЛОВА -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Новые слова: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">environment</div><div class="t">окружающая среда</div><button class="spk" onclick="speak(event,'environment')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">pollution</div><div class="t">загрязнение</div><button class="spk" onclick="speak(event,'pollution')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">reduce</div><div class="t">уменьшать, сокращать</div><button class="spk" onclick="speak(event,'reduce')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">reuse</div><div class="t">использовать повторно</div><button class="spk" onclick="speak(event,'reuse')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">recycle</div><div class="t">перерабатывать</div><button class="spk" onclick="speak(event,'recycle')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">waste</div><div class="t">отходы, мусор</div><button class="spk" onclick="speak(event,'waste')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">chemicals</div><div class="t">химикаты</div><button class="spk" onclick="speak(event,'chemicals')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">coal</div><div class="t">уголь</div><button class="spk" onclick="speak(event,'coal')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">oil</div><div class="t">нефть</div><button class="spk" onclick="speak(event,'oil')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">consumption</div><div class="t">потребление</div><button class="spk" onclick="speak(event,'consumption')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">release</div><div class="t">выбрасывать, высвобождать</div><button class="spk" onclick="speak(event,'release')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">decompose</div><div class="t">разлагаться</div><button class="spk" onclick="speak(event,'decompose')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">reusable</div><div class="t">многоразового использования</div><button class="spk" onclick="speak(event,'reusable')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">greenhouse effect</div><div class="t">парниковый эффект</div><button class="spk" onclick="speak(event,'greenhouse effect')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">global warming</div><div class="t">глобальное потепление</div><button class="spk" onclick="speak(event,'global warming')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">fossil fuels</div><div class="t">ископаемое топливо</div><button class="spk" onclick="speak(event,'fossil fuels')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">cut down on</div><div class="t">сокращать (потребление)</div><button class="spk" onclick="speak(event,'cut down on')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">throw away</div><div class="t">выбрасывать</div><button class="spk" onclick="speak(event,'throw away')">🔊</button></div>
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Игра «Проблема или решение?»: учитель называет слово — класс поднимает зелёную карточку, если это решение (recycle), и красную, если это проблема (pollution, coal)!</p>
+        </div>
+    </div>
+
+    <!-- 5. ГРАММАТИКА -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Грамматика модуля 4: модальные глаголы о проблемах планеты</div>
+            <div class="rule"><b>1. Глаголы вероятности: may / might / could.</b> Когда мы не уверены на 100%:<br>
+                <i>The sea level <b>may rise</b> in the next decades.</i> — Уровень моря может вырасти.<br>
+                <i>Summer <b>might become</b> even hotter.</i> — Лето может стать ещё жарче.<br>
+                <i>Some species <b>could disappear</b> forever.</i> — Некоторые виды могут исчезнуть навсегда.</div>
+            <div class="rule"><b>2. Уверенность: must (должно быть) / can't (не может быть).</b><br>
+                <i>It <b>must be</b> the greenhouse effect — the winters are so warm!</i><br>
+                <i>It <b>can't be</b> natural — the change is too fast.</i></div>
+            <div class="rule"><b>3. Обязанность и совет: must / have to / should / ought to.</b><br>
+                <i>We <b>must</b> act now.</i> — сильная обязанность.<br>
+                <i>Factories <b>have to</b> filter their emissions.</i> — вынужденное требование.<br>
+                <i>Everyone <b>should</b> switch off the lights when leaving a room.</i> — совет.<br>
+                ⚠️ После всех этих глаголов — инфинитив без <b>to</b>: <i>must <b>act</b></i>, а не ~~must to act~~.</div>
+            <div class="rule"><b>4. Экологические коллокации из юнита 4a.</b><br>
+                <i><b>cut down on</b> energy consumption</i> — сократить потребление энергии<br>
+                <i><b>switch off</b> the lights</i> — выключать свет<br>
+                <i><b>throw away</b> old things</i> — выбрасывать старые вещи<br>
+                <i><b>release</b> harmful chemicals</i> — выбрасывать вредные химикаты</div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Впиши слово, ответ появится сразу</div>
+                <div class="qrow"><label>1. People ______ cut down on single-use plastic. (сильная обязанность)</label><input type="text" oninput="check(this,'must')" placeholder="?"></div>
+                <div class="qrow"><label>2. The polar ice ______ disappear by the end of the century. (возможно)</label><input type="text" oninput="check(this,'might')" placeholder="?"></div>
+                <div class="qrow"><label>3. Everyone ______ switch off the lights when leaving the room. (совет)</label><input type="text" oninput="check(this,'should')" placeholder="?"></div>
+                <div class="qrow"><label>4. It ______ be a natural process — it is changing too fast!</label><input type="text" oninput="check(this,"can't")" placeholder="?"></div>
+                <div class="qrow"><label>5. We must ______ ______ on our energy consumption. (2 слова)</label><input type="text" oninput="check(this,'cut down')" placeholder="?"></div>
+                <div class="qrow"><label>6. Don't ______ ______ the batteries! Reuse them. (2 слова)</label><input type="text" oninput="check(this,'throw away')" placeholder="?"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. ЧТЕНИЕ -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">📖 Reading 1. Use Less Stuff! (по тексту учебника, юнит 4a)</div>
+            <p><b>Be a lean, green shopping machine.</b> We all buy too much and throw away too much. Cut down on packaging: choose products with simple wrapping and bring your own reusable bag. Swap plastic containers for reusable ones — and remember, aluminium and tin cans can be recycled again and again.</p>
+            <p><b>Save on paper.</b> Use both sides of the sheet, read the news online and put old paper into the recycling bin. Every ton of recycled paper saves trees and reduces pollution from paper factories.</p>
+            <p><b>Turn it down or switch it off.</b> Lower the heating by one degree and switch off the lights and devices when you don't use them. A single light bulb left on wastes energy every hour it burns. And encourage others: tell your family and friends how to reduce their energy consumption, too!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">📖 Reading 2. Climate Change: Causes and Consequences</div>
+            <p><b>Why is the climate changing?</b></p>
+            <p>The Earth's climate has always changed, but now it is happening much faster. The main cause is the greenhouse effect: burning fossil fuels — coal, oil and gas — releases huge amounts of carbon dioxide and other greenhouse gases into the atmosphere. Cutting down forests makes the problem worse, because trees absorb carbon dioxide.</p>
+            <p><b>What are the consequences?</b></p>
+            <p>The average temperature is rising, and the polar ice is melting. As a result, the sea level may rise and flood coastal cities. Weather is becoming more extreme: long droughts, heavy rains and hurricanes happen more often. Some animals and plants might disappear because they cannot adapt quickly enough. Scientists warn that if we don't reduce our greenhouse gas emissions, the consequences for the planet could be irreversible.</p>
+            <p><b>But there is hope.</b> Renewable energy — solar, wind and water power — is becoming cheaper and more popular. Every person can help: switch off unnecessary lights, cut down on waste, choose reusable things instead of disposable ones. Small actions of millions of people must become a big change!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Причины и последствия: таблица для обсуждения</div>
+            <table>
+                <tr><th>Причины (Causes)</th><th>Последствия (Consequences)</th></tr>
+                <tr><td>burning fossil fuels (coal, oil, gas)</td><td>rising temperature, melting polar ice</td></tr>
+                <tr><td>cutting down forests</td><td>sea level may rise, floods</td></tr>
+                <tr><td>excessive consumption and waste</td><td>extreme weather: droughts, hurricanes</td></tr>
+                <tr><td>releasing greenhouse gases</td><td>species might disappear</td></tr>
+            </table>
+            <div class="qrow"><label>1. The main cause of climate change is the <b>________</b> effect.</label><input type="text" oninput="check(this,'greenhouse')" placeholder="?"></div>
+            <div class="qrow"><label>2. Burning coal, oil and gas <b>________</b> huge amounts of carbon dioxide.</label><input type="text" oninput="check(this,'releases')" placeholder="?"></div>
+            <div class="qrow"><label>3. Trees absorb carbon <b>________</b>.</label><input type="text" oninput="check(this,'dioxide')" placeholder="?"></div>
+            <div class="qrow"><label>4. Solar, wind and water power are called <b>________</b> energy.</label><input type="text" oninput="check(this,'renewable')" placeholder="?"></div>
+        </div>
+    </div>
+
+    <!-- 7. РАЗВИТИЕ РЕЧИ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">💬 Speaking: экологический мини-проект</div>
+            <p>Подготовь выступление (60–80 слов) по плану:</p>
+            <div class="ex"><b>The problem is...</b> <i>(air pollution / climate change / waste...)</i></div>
+            <div class="ex"><b>The causes are...</b> <i>(burning fossil fuels / cutting down forests...)</i></div>
+            <div class="ex"><b>The consequences might be...</b> <i>(rising temperature / floods / extreme weather...)</i></div>
+            <div class="ex"><b>We must / should...</b> <i>(reduce waste / switch off lights / recycle...)</i></div>
+            <div class="ex"><b>I believe that...</b> because ...</div>
+        </div>
+        <div class="card">
+            <div class="card-title">Диалог «Экологический саммит» (работа в парах)</div>
+            <p><b>A:</b> Welcome to our eco-summit! What's the biggest problem we must solve first?<br>
+               <b>B:</b> Climate change, I think. The temperature might rise by two degrees this century!<br>
+               <b>A:</b> And what can we do about it?<br>
+               <b>B:</b> We must cut down on fossil fuels and use renewable energy. And everyone should switch off unused devices.<br>
+               <b>A:</b> Agreed. But people keep throwing away things they could reuse!<br>
+               <b>B:</b> Then let's start a school campaign: "Reduce, reuse, recycle!"<br>
+               <b>A:</b> Great idea — that could really make a difference!</p>
+            <p style="color:#888; font-size:0.9em;">💡 Поменяйтесь ролями и выберите другую проблему: пластик в океане, вырубка лесов, загрязнение воздуха в городе.</p>
+        </div>
+    </div>
+
+    <!-- 8. ИГРА-ТЕСТ -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎮 Игра: проверь себя! (5 вопросов, 1 балл за каждый)</div>
+            <div class="quiz-q"><b>1. «Перерабатывать» по-английски:</b>
+                <div class="opt" onclick="pick(this,false)">reuse</div>
+                <div class="opt" onclick="pick(this,true)">recycle</div>
+                <div class="opt" onclick="pick(this,false)">release</div>
+            </div>
+            <div class="quiz-q"><b>2. The main cause of the greenhouse effect is:</b>
+                <div class="opt" onclick="pick(this,false)">reusable bags</div>
+                <div class="opt" onclick="pick(this,false)">renewable energy</div>
+                <div class="opt" onclick="pick(this,true)">burning fossil fuels</div>
+            </div>
+            <div class="quiz-q"><b>3. We ______ act now — tomorrow will be too late!</b>
+                <div class="opt" onclick="pick(this,true)">must</div>
+                <div class="opt" onclick="pick(this,false)">might</div>
+                <div class="opt" onclick="pick(this,false)">could</div>
+            </div>
+            <div class="quiz-q"><b>4. The sea level ______ rise and flood coastal cities. (возможно)</b>
+                <div class="opt" onclick="pick(this,false)">must</div>
+                <div class="opt" onclick="pick(this,false)">can't</div>
+                <div class="opt" onclick="pick(this,true)">may</div>
+            </div>
+            <div class="quiz-q"><b>5. ______ ______ the lights when you leave the room! (2 слова)</b>
+                <div class="opt" onclick="pick(this,false)">Throw away</div>
+                <div class="opt" onclick="pick(this,true)">Switch off</div>
+                <div class="opt" onclick="pick(this,false)">Cut down</div>
+            </div>
+            <button class="big-btn" onclick="countQuiz()">Узнать результат!</button>
+            <div class="result-box" id="quizRes"></div>
+        </div>
+    </div>
+
+    <!-- 9. ИТОГИ -->
+    <div id="t9" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Рефлексия «Светофор»</div>
+            <p>Как ты понял(а) тему урока? Поставь звёзды!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:#b5443f; font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я умею говорить об экологии и климате: <i>yes / a little</i></li>
+                <li>Самым интересным на уроке было ________</li>
+                <li>Мне нужно ещё потренировать ________</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «Эссе»:</b> напиши эссе (150–180 слов) «Climate change: causes and consequences» — назови минимум две причины, два последствия и два решения, используя модальные глаголы may/might/must/should.</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Эко-плакат»:</b> создай плакат для школы с призывом «Reduce, reuse, recycle!» и 5–6 советами по-английски (switch off..., cut down on...).</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «Экодневник на неделю»:</b> запиши 5 своих действий для планеты по-английски с комментариями: <i>On Monday I switched off all the lights...</i></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-US';
+        u.rate = 0.9;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        if (v === ans) { el.classList.remove('bad'); el.classList.add('good'); }
+        else if (v === '') { el.classList.remove('good','bad'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    function pick(el, isRight) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+    function countQuiz() {
+        var rights = document.querySelectorAll('.opt.right.sel').length;
+        var box = document.getElementById('quizRes');
+        box.style.display = 'block';
+        if (rights === 5) { box.className = 'result-box r-good'; box.textContent = '🏆 Блестяще! 5 из 5 — ты настоящий защитник планеты!'; }
+        else if (rights >= 3) { box.className = 'result-box r-mid'; box.textContent = '👍 Хорошо! ' + rights + ' из 5. Загляни ещё раз в «Слова» и «Грамматику»!'; }
+        else { box.className = 'result-box r-bad'; box.textContent = '💪 Не сдавайся! ' + rights + ' из 5. Повтори модальные глаголы и попробуй снова!'; }
+    }
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Отлично! Всё понял(а) — супер! 🌟';
+        else if (n >= 3) m.textContent = 'Хорошо! Но чуть-чуть ещё потренируемся.';
+        else m.textContent = 'Ничего страшного! Спроси учителя — и всё получится.';
+    }
+</script>
+</body>
+</html>
