@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный урок, 3 класс: Праздники стран изучаемого языка (Spotlight 3, Special Days)</title>
+<style>
+    :root {
+        --primary: #1f7a4d;
+        --accent: #c0392b;
+        --gold: #e8b517;
+        --success: #2e7d32;
+        --danger: #c62828;
+        --bg: #f4f9f4;
+        --card: #ffffff;
+        --light: #cde8d5;
+        --text: #2b332c;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 980px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(31,122,77,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--gold); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.5em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 10px 16px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #a8d8b8; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 20px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #fbfdfb; border: 2px dashed var(--light); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .warm-item { background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; font-size: 1.05em; }
+    .warm-item:hover { border-color: var(--gold); }
+    .warm-item .tr { display: none; color: var(--accent); font-weight: 600; margin-top: 4px; }
+    .warm-item.open .tr { display: block; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.2s; font-size: 1.05em; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(31,122,77,0.2); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; }
+    .t { display: none; margin-top: 4px; font-size: 0.85em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.3em; margin-top: 4px; }
+
+    .rule { background: #fdf6ee; border-left: 5px solid var(--gold); padding: 12px 15px; border-radius: 6px; margin-bottom: 12px; font-size: 1.05em; }
+    .ex { background: #fff; border-radius: 8px; padding: 8px 12px; margin-top: 8px; font-size: 1.05em; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 280px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 180px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .quiz-q { margin-bottom: 18px; }
+    .opt { display: block; padding: 10px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; font-size: 1.02em; }
+    .opt:hover { border-color: var(--gold); }
+    .opt.sel { border-color: var(--primary); background: #e7f4ec; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .result-box { display: none; margin-top: 15px; padding: 15px; border-radius: 12px; text-align: center; font-size: 1.15em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .big-btn:hover { background: #a02c20; }
+
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #e7f4ec; box-shadow: 0 0 0 3px rgba(31,122,77,0.15); }
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: var(--gold); }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #eee; padding: 8px 10px; text-align: left; font-size: 0.95em; }
+    th { background: var(--primary); color: #fff; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🎄 Happy Holidays! Праздники стран изучаемого языка</h1>
+        <p class="subtitle">Интерактивный урок английского языка • 3 класс • УМК Spotlight 3, раздел Special Days «Merry Christmas, everybody!» (ФГОС, ФРП)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">🗺 Ход урока</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">⚡ Разминка</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">✏️ Грамматика</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">📖 Чтение</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">💬 Развитие речи</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🎮 Игра‑тест</button>
+        <button class="tab-btn" onclick="openTab('t9', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока</div>
+            <p><b>Предметные:</b> познакомить с праздниками страны изучаемого языка — Рождеством в Великобритании (Special Days «Merry Christmas, everybody!») и Днём матери; освоить праздничную лексику (Christmas, Santa, present, stocking, carol, Christmas tree, pudding и др.); закрепить have got, like + -ing, указательные местоимения this/that; научиться поздравлять и рассказывать о праздниках по-английски.</p>
+            <p><b>Метапредметные:</b> развивать умение извлекать информацию из текста, сравнивать праздники России и Великобритании, работать в паре, оценивать себя.</p>
+            <p><b>Личностные:</b> воспитывать уважение к культуре и традициям родной страны и страны изучаемого языка, доброжелательность, радость дарить и поздравлять.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Задачи урока</div>
+            <ul>
+                <li>Узнать, как британские дети празднуют Рождество.</li>
+                <li>Выучить праздничные слова: <i>Christmas, Santa, present, stocking, carol...</i></li>
+                <li>Говорить о подарках: <i>I have got a present. I like getting presents.</i></li>
+                <li>Указывать на предметы: <i>This is a Christmas tree. That is a stocking.</i></li>
+                <li>Сравнить Рождество и Новый год: что общего и чем отличаются.</li>
+                <li>Сделать рождественскую открытку словами на английском.</li>
+                <li>Проверить себя в игре‑тесте.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. ХОД УРОКА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">План урока (45 минут)</div>
+            <ol>
+                <li><b>Организационный момент</b> — приветствие, песенка-приветствие, беседа «Какой праздник скоро?» (3 мин).</li>
+                <li><b>Разминка</b> — праздничные фразы (5 мин).</li>
+                <li><b>Новая лексика</b> — карточки с озвучкой, игра «Укрась ёлку» (8 мин).</li>
+                <li><b>Грамматика</b> — have got, like + -ing, this/that (7 мин).</li>
+                <li><b>Чтение</b> — «Merry Christmas, everybody!» и сравнение с Новым годом (8 мин).</li>
+                <li><b>Развитие речи</b> — поздравление, диалог «За праздничным столом» (5 мин).</li>
+                <li><b>Игра‑тест</b> — самопроверка с баллами (6 мин).</li>
+                <li><b>Итоги</b> — рефлексия, домашнее задание на выбор (3 мин).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 3. РАЗМИНКА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚡ Warm-up: нажми на фразу — увидишь перевод!</div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Merry Christmas, everybody!</b><div class="tr">Весёлого Рождества, все!</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>What is this? — It's a Christmas tree!</b><div class="tr">Что это? — Это рождественская ёлка!</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Santa brings presents to good children.</b><div class="tr">Санта приносит подарки хорошим детям.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>I like decorating the Christmas tree!</b><div class="tr">Мне нравится наряжать ёлку!</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Happy New Year! — Thank you, the same to you!</b><div class="tr">С Новым годом! — Спасибо, и вас!</div></div>
+            <p style="color:#888; font-size:0.9em;">💡 Прочитай каждую фразу вслух, потом открой перевод. Обсудите в парах: какой праздник вы ждёте больше всего? Почему?</p>
+        </div>
+    </div>
+
+    <!-- 4. НОВЫЕ СЛОВА -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Новые слова: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">Christmas</div><div class="t">Рождество</div><button class="spk" onclick="speak(event,'Christmas')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">Santa</div><div class="t">Санта-Клаус</div><button class="spk" onclick="speak(event,'Santa')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">present</div><div class="t">подарок</div><button class="spk" onclick="speak(event,'present')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">stocking</div><div class="t">рождественский чулок</div><button class="spk" onclick="speak(event,'stocking')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">Christmas tree</div><div class="t">рождественская ёлка</div><button class="spk" onclick="speak(event,'Christmas tree')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">carol</div><div class="t">рождественская песня</div><button class="spk" onclick="speak(event,'carol')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">pudding</div><div class="t">рождественский пудинг</div><button class="spk" onclick="speak(event,'pudding')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">turkey</div><div class="t">индейка</div><button class="spk" onclick="speak(event,'turkey')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">card</div><div class="t">открытка</div><button class="spk" onclick="speak(event,'card')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">decorate</div><div class="t">украшать</div><button class="spk" onclick="speak(event,'decorate')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">sweets</div><div class="t">сладости, конфеты</div><button class="spk" onclick="speak(event,'sweets')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">winter</div><div class="t">зима</div><button class="spk" onclick="speak(event,'winter')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">snow</div><div class="t">снег</div><button class="spk" onclick="speak(event,'snow')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">Happy New Year!</div><div class="t">С Новым годом!</div><button class="spk" onclick="speak(event,'Happy New Year')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">Merry Christmas!</div><div class="t">Весёлого Рождества!</div><button class="spk" onclick="speak(event,'Merry Christmas')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">Mother's Day</div><div class="t">День матери</div><button class="spk" onclick="speak(event,'Mother's Day')">🔊</button></div>
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Игра «Укрась ёлку»: учитель называет слово — если оно «рождественское» (tree, Santa, present), дети хлопают в ладоши и «вешают» его на ёлку, а если нет (banana, pencil) — топают ногами!</p>
+        </div>
+    </div>
+
+    <!-- 5. ГРАММАТИКА -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Грамматика: говорим о праздниках</div>
+            <div class="rule"><b>1. Have got — у меня есть.</b><br>
+                🔵 <i>I <b>have got</b> a present. — У меня есть подарок.</i><br>
+                🔵 <i>Santa <b>has got</b> many presents. — У Санты много подарков.</i><br>
+                🔵 Вопрос: <b>Have</b> you <b>got</b> a stocking? — <i>Yes, I have.</i><br>
+                🔵 Отрицание: <i>I <b>haven't got</b> a white Christmas.</i></div>
+            <div class="rule"><b>2. Like + -ing — что нам нравится.</b><br>
+                🔵 <i>I <b>like decorating</b> the Christmas tree.</i><br>
+                🔵 <i>We <b>like singing</b> carols.</i><br>
+                🔵 <i>Santa <b>likes bringing</b> presents!</i><br>
+                ⚠️ После like глагол всегда с -ing: like dancing, like eating.</div>
+            <div class="rule"><b>3. This / that — этот / тот.</b><br>
+                🔵 <b>This</b> — про то, что рядом: <i><b>This</b> is a Christmas tree.</i><br>
+                🔵 <b>That</b> — про то, что далеко: <i><b>That</b> is Santa's sleigh!</i></div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Впиши слово, ответ появится сразу</div>
+                <div class="qrow"><label>1. I ______ got a Christmas present!</label><input type="text" oninput="check(this,'have')" placeholder="?"></div>
+                <div class="qrow"><label>2. Santa ______ got a big red bag. (have got)</label><input type="text" oninput="check(this,'has')" placeholder="?"></div>
+                <div class="qrow"><label>3. I like ______ (sing) carols.</label><input type="text" oninput="check(this,'singing')" placeholder="?"></div>
+                <div class="qrow"><label>4. We like ______ (eat) pudding.</label><input type="text" oninput="check(this,'eating')" placeholder="?"></div>
+                <div class="qrow"><label>5. ______ is my Christmas tree. (рядом)</label><input type="text" oninput="check(this,'this')" placeholder="?"></div>
+                <div class="qrow"><label>6. ______ is Santa's sleigh in the sky! (далеко)</label><input type="text" oninput="check(this,'that')" placeholder="?"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. ЧТЕНИЕ -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">📖 Reading 1. Merry Christmas, everybody! (по разделу Special Days учебника Spotlight 3)</div>
+            <p>It is the 25th of December. It is Christmas Day! In Great Britain children are very happy. Look at the Christmas tree! It is beautiful. People decorate it with lights and balls. Children sing carols. The most famous carol is "We wish you a Merry Christmas"!</p>
+            <p>In the evening of the 24th of December children hang Christmas stockings on their beds. At night Santa comes down the chimney and puts presents into the stockings. Yummy! The family has got a big Christmas dinner: there is a turkey, sausages, vegetables and potatoes. And for dessert there is a Christmas pudding!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">📖 Reading 2. Праздники России и Великобритании</div>
+            <p><b>Christmas in Britain and New Year in Russia</b></p>
+            <p>In Great Britain the main winter holiday is Christmas. People celebrate it on the 25th of December. The whole family comes together, sings carols, eats turkey and pudding. Children hang stockings and wait for Santa.</p>
+            <p>In Russia the main winter holiday is New Year! We celebrate it on the 31st of December. Grandfather Frost (Ded Moroz) and Snegurochka bring presents. Children decorate the New Year tree, dance around it, sing songs and eat tasty food: salad, tangerines and cake!</p>
+            <p>The holidays are different, but they have something in common: a beautiful tree, presents and a happy family together!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Проверь понимание! Закончи предложения по тексту</div>
+            <div class="qrow"><label>1. Christmas is on the 25th of <b>________</b>.</label><input type="text" oninput="check(this,'december')" placeholder="?"></div>
+            <div class="qrow"><label>2. At night Santa puts presents into Christmas <b>________</b>.</label><input type="text" oninput="check(this,'stockings')" placeholder="?"></div>
+            <div class="qrow"><label>3. For dessert the family has got Christmas <b>________</b>.</label><input type="text" oninput="check(this,'pudding')" placeholder="?"></div>
+            <div class="qrow"><label>4. In Russia the main winter holiday is <b>________</b> <b>________</b>. (2 слова)</label><input type="text" oninput="check(this,'new year')" placeholder="?"></div>
+            <div class="qrow"><label>5. In Russia <b>________</b> <b>________</b> and Snegurochka bring presents. (2 слова)</label><input type="text" oninput="check(this,'grandfather frost')" placeholder="?"></div>
+        </div>
+        <div class="card">
+            <div class="card-title">Сравним праздники!</div>
+            <table>
+                <tr><th>Что есть</th><th>Рождество (Британия)</th><th>Новый год (Россия)</th></tr>
+                <tr><td>Дата</td><td>25 декабря</td><td>31 декабря</td></tr>
+                <tr><td>Дед-подаритель</td><td>Santa</td><td>Ded Moroz + Snegurochka</td></tr>
+                <tr><td>Куда кладут подарки</td><td>в stockings</td><td>под ёлку</td></tr>
+                <tr><td>Праздничная еда</td><td>turkey, pudding</td><td>salad, tangerines, cake</td></tr>
+                <tr><td>Песни</td><td>carols</td><td>New Year songs</td></tr>
+            </table>
+            <p style="color:#888; font-size:0.9em;">💡 Обсудите: что у праздников одинаковое? А что разное? Что было бы, если бы вы попали на Рождество в Лондон?</p>
+        </div>
+    </div>
+
+    <!-- 7. РАЗВИТИЕ РЕЧИ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">💬 Speaking: поздравляем по-английски!</div>
+            <p>Закончи поздравление вслух (с опорой на подсказки):</p>
+            <div class="ex"><b>Dear</b> <i>(mum / friend / Santa...)</i>!</div>
+            <div class="ex"><b>Merry Christmas</b> and <b>Happy New Year</b>!</div>
+            <div class="ex"><b>I like</b> <i>(decorating the tree / singing carols / eating sweets...)</i></div>
+            <div class="ex"><b>I have got</b> <i>(a present / a card / a stocking...)</i></div>
+            <div class="ex"><b>With love,</b> <i>(твоё имя)</i></div>
+        </div>
+        <div class="card">
+            <div class="card-title">Диалог «За праздничным столом» (работа в парах)</div>
+            <p><b>A:</b> Merry Christmas!<br>
+               <b>B:</b> Merry Christmas! Look — this is a Christmas tree!<br>
+               <b>A:</b> It's beautiful! And what is that on the table?<br>
+               <b>B:</b> That is a Christmas pudding. Yummy!<br>
+               <b>A:</b> Have you got any presents?<br>
+               <b>B:</b> Yes, I have! Santa has got a present for me — look, it's a teddy bear!<br>
+               <b>A:</b> Great! Let's sing a carol: "We wish you a Merry Christmas..."</p>
+            <p style="color:#888; font-size:0.9em;">💡 Поменяйтесь ролями и разыграйте тот же разговор про Новый год: ёлка, мандарины, подарок от Деда Мороза!</p>
+        </div>
+    </div>
+
+    <!-- 8. ИГРА-ТЕСТ -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎮 Игра: проверь себя! (5 вопросов, 1 балл за каждый)</div>
+            <div class="quiz-q"><b>1. Когда британцы празднуют Рождество?</b>
+                <div class="opt" onclick="pick(this,false)">31 декабря</div>
+                <div class="opt" onclick="pick(this,true)">25 декабря</div>
+                <div class="opt" onclick="pick(this,false)">1 января</div>
+            </div>
+            <div class="quiz-q"><b>2. «Подарок» по-английски:</b>
+                <div class="opt" onclick="pick(this,true)">present</div>
+                <div class="opt" onclick="pick(this,false)">pudding</div>
+                <div class="opt" onclick="pick(this,false)">turkey</div>
+            </div>
+            <div class="quiz-q"><b>3. Santa ______ got many presents.</b>
+                <div class="opt" onclick="pick(this,false)">have</div>
+                <div class="opt" onclick="pick(this,true)">has</div>
+                <div class="opt" onclick="pick(this,false)">is</div>
+            </div>
+            <div class="quiz-q"><b>4. I like ______ the Christmas tree.</b>
+                <div class="opt" onclick="pick(this,false)">decorate</div>
+                <div class="opt" onclick="pick(this,false)">decorates</div>
+                <div class="opt" onclick="pick(this,true)">decorating</div>
+            </div>
+            <div class="quiz-q"><b>5. Кто приносит подарки детям в России?</b>
+                <div class="opt" onclick="pick(this,false)">Santa</div>
+                <div class="opt" onclick="pick(this,true)">Ded Moroz and Snegurochka</div>
+                <div class="opt" onclick="pick(this,false)">a turkey</div>
+            </div>
+            <button class="big-btn" onclick="countQuiz()">Узнать результат!</button>
+            <div class="result-box" id="quizRes"></div>
+        </div>
+    </div>
+
+    <!-- 9. ИТОГИ -->
+    <div id="t9" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Рефлексия «Светофор»</div>
+            <p>Как ты понял(а) тему урока? Поставь звёзды!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:#c0392b; font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я умею поздравлять по-английски: <i>yes / a little</i></li>
+                <li>Самым интересным на уроке было ________</li>
+                <li>Мне нужно ещё потренировать ________</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «Рождественская открытка»:</b> сделай открытку и напиши на ней поздравление по-английски (4–5 предложений из раздела «Развитие речи»), укрась рисунком.</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Письмо Санте или Деду Морозу»:</b> напиши короткое письмо (4–5 предложений): представься, расскажи о себе и попроси один подарок: <i>Dear Santa, my name is... I have got... I would like to have...</i></div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «Праздничный рисунок-схема»:</b> нарисуй два праздника рядом (Рождество и Новый год) и подпиши по-английски 5–6 предметов на каждом рисунке.</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-US';
+        u.rate = 0.8;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        if (v === ans) { el.classList.remove('bad'); el.classList.add('good'); }
+        else if (v === '') { el.classList.remove('good','bad'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    function pick(el, isRight) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+    function countQuiz() {
+        var rights = document.querySelectorAll('.opt.right.sel').length;
+        var box = document.getElementById('quizRes');
+        box.style.display = 'block';
+        if (rights === 5) { box.className = 'result-box r-good'; box.textContent = '🎄 Блестяще! 5 из 5 — ты настоящий знаток праздников!'; }
+        else if (rights >= 3) { box.className = 'result-box r-mid'; box.textContent = '🎁 Хорошо! ' + rights + ' из 5. Загляни ещё раз в «Слова» и «Грамматику»!'; }
+        else { box.className = 'result-box r-bad'; box.textContent = '🔔 Не сдавайся! ' + rights + ' из 5. Перечитай текст и попробуй снова!'; }
+    }
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Отлично! Всё понял(а) — супер! 🌟';
+        else if (n >= 3) m.textContent = 'Хорошо! Но чуть-чуть ещё потренируемся.';
+        else m.textContent = 'Ничего страшного! Спроси учителя — и всё получится.';
+    }
+</script>
+</body>
+</html>
