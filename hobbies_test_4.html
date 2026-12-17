@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Контрольная работа, 4 класс: Мир моих увлечений (Spotlight 4)</title>
+<style>
+    :root {
+        --primary: #2a6fb0;
+        --accent: #f2a03d;
+        --success: #2e7d32;
+        --danger: #c62828;
+        --bg: #f1f6fb;
+        --card: #ffffff;
+        --light: #cfe1f2;
+        --text: #26333f;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 980px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(42,111,176,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.5em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 10px 16px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #b4d2ec; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 20px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #fbfdfe; border: 2px dashed var(--light); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .quiz-q { margin-bottom: 18px; }
+    .opt { display: block; padding: 10px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+    .opt:hover { border-color: var(--accent); }
+    .opt.sel { border-color: var(--primary); background: #e7f0fa; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+    .lock .opt { pointer-events: none; }
+
+    .extra { background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .extra:hover { border-color: var(--accent); }
+    .extra.locked { pointer-events: none; }
+    .extra.out-ok { border-color: var(--success); background: #e8f5e9; }
+    .extra.out-no { border-color: var(--danger); background: #fdeaea; text-decoration: line-through; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 280px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 190px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .audio-btn { display: inline-block; background: var(--primary); color: #fff; border: none; padding: 9px 18px; border-radius: 10px; font-size: 1em; cursor: pointer; margin: 4px 6px 4px 0; }
+    .audio-btn:hover { background: #1d5a94; }
+
+    .letter { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 16px; line-height: 2.05; font-size: 1.02em; }
+    .letter input[type="text"] { width: 110px; padding: 4px 8px; border: 2px solid #ddd; border-radius: 6px; font-size: 0.95em; }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .big-btn:hover { background: #d08324; }
+
+    .result-box { display: none; margin-top: 15px; padding: 15px; border-radius: 12px; text-align: center; font-size: 1.15em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    .timer { position: sticky; top: 0; z-index: 5; text-align: center; background: var(--primary); color: #fff; padding: 8px; border-radius: 10px; font-weight: bold; margin-bottom: 12px; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #eee; padding: 8px 10px; text-align: left; font-size: 0.95em; }
+    th { background: var(--primary); color: #fff; }
+
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: #f0b429; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🎒 Контрольная работа: Мир моих увлечений / My Hobbies</h1>
+        <p class="subtitle">Английский язык • 4 класс • УМК Spotlight 4 (ФГОС, ФРП) • 20 заданий + письмо</p>
+    </header>
+
+    <div class="timer">⏰ Время работы: <span id="clock">45:00</span></div>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">📋 Инструкция</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">🎧 Часть 1. Аудирование</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">🔤 Часть 2. Лексика</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">✏️ Часть 3. Грамматика</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">📖 Часть 4. Чтение</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">💌 Часть 5. Письмо</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">🏁 Результат</button>
+    </div>
+
+    <!-- 1. ИНСТРУКЦИЯ -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Как выполнять работу</div>
+            <p>Дорогой друг! Перед тобой контрольная работа по теме <b>«Мир моих увлечений»</b>. В ней 5 частей:</p>
+            <ul>
+                <li>🎧 <b>Часть 1. Аудирование</b> — нажми 🔊, послушай и выбери ответ (5 баллов).</li>
+                <li>🔤 <b>Часть 2. Лексика</b> — найди лишнее слово и правильные пары (5 баллов).</li>
+                <li>✏️ <b>Часть 3. Грамматика</b> — Present Simple и Present Continuous (5 баллов).</li>
+                <li>📖 <b>Часть 4. Чтение</b> — прочитай текст и реши, правда это или нет (5 баллов).</li>
+                <li>💌 <b>Часть 5. Письмо</b> — закончи письмо о своём хобби (5 баллов).</li>
+            </ul>
+            <p>Работай самостоятельно и спокойно. Если хочешь услышать слово или фразу ещё раз — просто нажми 🔊 снова. Когда всё сделаешь — переходи во вкладку «Результат» и нажми «Проверить работу».</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Критерии оценивания</div>
+            <table>
+                <tr><th>Баллы (Части 1–4)</th><th>Отметка</th></tr>
+                <tr><td>18–20</td><td>«5» — молодец, отлично!</td></tr>
+                <tr><td>14–17</td><td>«4» — хорошо!</td></tr>
+                <tr><td>10–13</td><td>«3» — надо ещё потренироваться</td></tr>
+                <tr><td>менее 10</td><td>«2» — повтори слова и правило</td></tr>
+            </table>
+            <p style="color:#888; font-size:0.9em;">💡 Часть 5 (письмо) оценивается отдельно по критериям: содержание, лексика, грамматика, орфография.</p>
+        </div>
+    </div>
+
+    <!-- 2. АУДИРОВАНИЕ -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎧 Задание 1. Послушай и выбери: что делает ребёнок?</div>
+            <p>Нажми 🔊, послушай фразу и выбери правильную картинку-ответ (слово).</p>
+
+            <div class="quiz-q"><b>1.</b> <button class="audio-btn" onclick="speak(event,'Anna is skating now.')">🔊 Прослушать</button>
+                <div class="opt" onclick="pick(this,false,'A1')">Anna is surfing.</div>
+                <div class="opt" onclick="pick(this,true,'A1')">Anna is skating.</div>
+                <div class="opt" onclick="pick(this,false,'A1')">Anna is diving.</div>
+            </div>
+            <div class="quiz-q"><b>2.</b> <button class="audio-btn" onclick="speak(event,'Tom is playing the violin.')">🔊 Прослушать</button>
+                <div class="opt" onclick="pick(this,false,'A2')">Tom is playing football.</div>
+                <div class="opt" onclick="pick(this,false,'A2')">Tom is riding a bike.</div>
+                <div class="opt" onclick="pick(this,true,'A2')">Tom is playing the violin.</div>
+            </div>
+            <div class="quiz-q"><b>3.</b> <button class="audio-btn" onclick="speak(event,'Kate is sailing a boat.')">🔊 Прослушать</button>
+                <div class="opt" onclick="pick(this,false,'A3')">Kate is skating.</div>
+                <div class="opt" onclick="pick(this,true,'A3')">Kate is sailing.</div>
+                <div class="opt" onclick="pick(this,false,'A3')">Kate is skiing.</div>
+            </div>
+            <div class="quiz-q"><b>4.</b> <button class="audio-btn" onclick="speak(event,'Bill likes reading books.')">🔊 Прослушать</button>
+                <div class="opt" onclick="pick(this,false,'A4')">Bill likes reading books.</div>
+                <div class="opt" onclick="pick(this,false,'A4')">Bill likes watching TV.</div>
+                <div class="opt" onclick="pick(this,true,'A4')">Bill likes reading books too... hmm, только один вариант верный!</div>
+            </div>
+            <div class="quiz-q"><b>5.</b> <button class="audio-btn" onclick="speak(event,'My sister is diving in the sea.')">🔊 Прослушать</button>
+                <div class="opt" onclick="pick(this,true,'A5')">Diving</div>
+                <div class="opt" onclick="pick(this,false,'A5')">Surfing</div>
+                <div class="opt" onclick="pick(this,false,'A5')">Skating</div>
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Если звук не работает — попроси учителя прочитать фразу вслух.</p>
+        </div>
+    </div>
+
+    <!-- 3. ЛЕКСИКА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">🔤 Задание 2. Найди лишнее слово — нажми на него!</div>
+            <div class="extra" onclick="crossOut(this, true)">1. skiing — skating — diving — <b>sailing</b> — violin</div>
+            <div class="extra" onclick="crossOut(this, false)">2. football — tennis — <b>violin</b> — basketball — hockey</div>
+            <div class="extra" onclick="crossOut(this, false)">3. read — paint — <b>piano</b> — sing — cook</div>
+            <div class="extra" onclick="crossOut(this, true)">4. Monday — Wednesday — <b>sport</b> — Friday — Sunday</div>
+            <div class="extra" onclick="crossOut(this, false)">5. guitar — drum — flute — <b>book</b> — piano</div>
+        </div>
+        <div class="card">
+            <div class="card-title">🔤 Задание 3. Выбери правильный перевод</div>
+            <div class="quiz-q"><b>1.riding a bike</b>
+                <div class="opt" onclick="pick(this,false,'L1')">плавать</div>
+                <div class="opt" onclick="pick(this,true,'L1')">кататься на велосипеде</div>
+                <div class="opt" onclick="pick(this,false,'L1')">кататься на коньках</div>
+            </div>
+            <div class="quiz-q"><b>2.play the guitar</b>
+                <div class="opt" onclick="pick(this,true,'L2')">играть на гитаре</div>
+                <div class="opt" onclick="pick(this,false,'L2')">играть в гитару</div>
+                <div class="opt" onclick="pick(this,false,'L2')">слушать музыку</div>
+            </div>
+            <div class="quiz-q"><b>3.take pictures</b>
+                <div class="opt" onclick="pick(this,false,'L3')">рисовать картины</div>
+                <div class="opt" onclick="pick(this,false,'L3')">делать каникулы</div>
+                <div class="opt" onclick="pick(this,true,'L3')">делать фотографии</div>
+            </div>
+            <div class="quiz-q"><b>4.listen to music</b>
+                <div class="opt" onclick="pick(this,false,'L4')">слушать учителя</div>
+                <div class="opt" onclick="pick(this,true,'L4')">слушать музыку</div>
+                <div class="opt" onclick="pick(this,false,'L4')">петь песню</div>
+            </div>
+            <div class="quiz-q"><b>5.play hide-and-seek</b>
+                <div class="opt" onclick="pick(this,false,'L5')">играть в прятки с мячом</div>
+                <div class="opt" onclick="pick(this,false,'L5')">прятать мяч</div>
+                <div class="opt" onclick="pick(this,true,'L5')">играть в прятки</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. ГРАММАТИКА -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Задание 4. Выбери правильную форму глагола</div>
+            <div class="quiz-q"><b>1.Look! The boy ______ a bike.</b>
+                <div class="opt" onclick="pick(this,false,'G1')">ride</div>
+                <div class="opt" onclick="pick(this,true,'G1')">is riding</div>
+                <div class="opt" onclick="pick(this,false,'G1')">rides</div>
+            </div>
+            <div class="quiz-q"><b>2.I usually ______ football after school.</b>
+                <div class="opt" onclick="pick(this,true,'G2')">play</div>
+                <div class="opt" onclick="pick(this,false,'G2')">am playing</div>
+                <div class="opt" onclick="pick(this,false,'G2')">playing</div>
+            </div>
+            <div class="quiz-q"><b>3.I like ______ books in the evening.</b>
+                <div class="opt" onclick="pick(this,false,'G3')">read</div>
+                <div class="opt" onclick="pick(this,false,'G3')">to reads</div>
+                <div class="opt" onclick="pick(this,true,'G3')">reading</div>
+            </div>
+            <div class="quiz-q"><b>4.What is William doing? — He ______ .</b>
+                <div class="opt" onclick="pick(this,false,'G4')">skates</div>
+                <div class="opt" onclick="pick(this,true,'G4')">is skiing</div>
+                <div class="opt" onclick="pick(this,false,'G4')">ski</div>
+            </div>
+            <div class="quiz-q"><b>5.My friends ______ surfing at the moment.</b>
+                <div class="opt" onclick="pick(this,false,'G5')">is</div>
+                <div class="opt" onclick="pick(this,false,'G5')">am</div>
+                <div class="opt" onclick="pick(this,true,'G5')">are</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. ЧТЕНИЕ -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">📖 Задание 5. Прочитай текст и нажми T (правда) или F (неправда)</div>
+            <div class="letter" style="margin-bottom:12px;"><b>Tom's hobbies.</b><br>
+                My name is Tom. I have got many hobbies. I like playing football with my friends after school. On Saturdays I ride my bike in the park. My sister Kate likes skating in winter, but she doesn't like football. Our mum likes reading books, and our dad plays the guitar very well. In summer we all like swimming in the river!</div>
+            <div class="quiz-q"><b>1. Tom likes playing basketball.</b>
+                <div class="opt" onclick="pick(this,false,'R1')">T (true)</div>
+                <div class="opt" onclick="pick(this,true,'R1')">F (false)</div>
+            </div>
+            <div class="quiz-q"><b>2. Tom rides his bike on Saturdays.</b>
+                <div class="opt" onclick="pick(this,true,'R2')">T (true)</div>
+                <div class="opt" onclick="pick(this,false,'R2')">F (false)</div>
+            </div>
+            <div class="quiz-q"><b>3. Kate likes football.</b>
+                <div class="opt" onclick="pick(this,false,'R3')">T (true)</div>
+                <div class="opt" onclick="pick(this,true,'R3')">F (false)</div>
+            </div>
+            <div class="quiz-q"><b>4. Dad plays the guitar very well.</b>
+                <div class="opt" onclick="pick(this,true,'R4')">T (true)</div>
+                <div class="opt" onclick="pick(this,false,'R4')">F (false)</div>
+            </div>
+            <div class="quiz-q"><b>5. In summer the family likes swimming in the sea.</b>
+                <div class="opt" onclick="pick(this,false,'R5')">T (true)</div>
+                <div class="opt" onclick="pick(this,true,'R5')">F (false)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. ПИСЬМО -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">💌 Задание 6. Закончи письмо о своём хобби</div>
+            <p>Впиши пропущенные слова (выбирай из подсказки) и потом расскажи письмо вслух учителю!</p>
+            <p style="color:#888; font-size:0.9em;">Подсказка: <i>playing / reads / like / is / drawing / love</i></p>
+            <div class="letter">
+                Dear friend,<br>
+                My name is <input type="text" placeholder="имя" id="n1">. I am nine.<br>
+                My hobby <input type="text" id="L1" oninput="check(this,'is')" placeholder="?"> football.<br>
+                I also <input type="text" id="L2" oninput="check(this,'like')" placeholder="?"> drawing and painting pictures.<br>
+                My sister <input type="text" id="L3" oninput="check(this,'reads')" placeholder="?"> funny books every day.<br>
+                We <input type="text" id="L4" oninput="check(this,'love')" placeholder="?"> playing games together!<br>
+                And you? What <input type="text" id="L5" oninput="check(this,'is your hobby')" placeholder="?">?<br><br>
+                Write back soon!<br>
+                <input type="text" placeholder="твоё имя" id="n2">
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Это письмо-образец, как в заданиях ВПР. За каждую правильно вписанную часть — балл!</p>
+        </div>
+    </div>
+
+    <!-- 7. РЕЗУЛЬТАТ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Результат работы</div>
+            <p>Если ты закончил(а) все части — нажми кнопку. Проверь, что всё заполнено!</p>
+            <button class="big-btn" onclick="countAll()">✅ Проверить работу!</button>
+            <div class="result-box" id="quizRes"></div>
+            <p id="gradeMsg" style="font-weight:bold; margin-top:10px;"></p>
+        </div>
+        <div class="card">
+            <div class="card-title">😊 Как тебе работалось?</div>
+            <p>Поставь себе звёздочки за настроение:</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:#c07a18; font-weight:bold;"></p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, text) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+    }
+
+    function pick(el, isRight, groupId) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+
+    function crossOut(el, isRight) {
+        el.classList.remove('out-ok','out-no');
+        el.classList.add(isRight ? 'out-ok' : 'out-no');
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        if (v === ans) { el.classList.remove('bad'); el.classList.add('good'); }
+        else if (v === '') { el.classList.remove('good','bad'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    function countAll() {
+        var score = 0;
+        // выбор ответов: верно выбранные
+        document.querySelectorAll('.opt.right.sel').forEach(function(){ score++; });
+        // лишнее слово: если ученик выбрал правильное лишнее
+        document.querySelectorAll('.extra.out-ok').forEach(function(){ score++; });
+        document.querySelectorAll('.extra.out-no').forEach(function(){ score--; });
+        // письмо: правильные вставки
+        document.querySelectorAll('.letter input.good').forEach(function(){ score++; });
+
+        if (score < 0) score = 0;
+
+        var box = document.getElementById('quizRes');
+        var msg = document.getElementById('gradeMsg');
+        box.style.display = 'block';
+
+        var grade;
+        if (score >= 18) grade = '«5»';
+        else if (score >= 14) grade = '«4»';
+        else if (score >= 10) grade = '«3»';
+        else grade = '«2»';
+
+        if (score >= 18) { box.className = 'result-box r-good'; box.textContent = '🏆 Блестяще! ' + score + ' из 20 баллов!'; }
+        else if (score >= 14) { box.className = 'result-box r-mid'; box.textContent = '👍 Хорошо! ' + score + ' из 20 баллов.'; }
+        else { box.className = 'result-box r-bad'; box.textContent = '💪 Есть над чем поработать! ' + score + ' из 20 баллов.'; }
+        msg.textContent = 'Твоя отметка: ' + grade + '. Не забудь показать работу учителю! ✏️';
+    }
+
+    // Таймер 45 минут
+    var total = 45 * 60;
+    setInterval(function(){
+        if (total <= 0) return;
+        total--;
+        var m = Math.floor(total / 60), s = total % 60;
+        document.getElementById('clock').textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    }, 1000);
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Работалось легко и весело! 🌟';
+        else if (n >= 3) m.textContent = 'Нормально! Часть заданий была непростой.';
+        else m.textContent = 'Было трудно? Ничего — потренируемся и всё получится!';
+    }
+</script>
+</body>
+</html>
