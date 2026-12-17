@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный урок, 7 класс: School Clubs — школьные клубы и внеурочные занятия (Spotlight 7, Module 5)</title>
+<style>
+    :root {
+        --primary: #156e4b;
+        --accent: #f2a03d;
+        --success: #2e7d32;
+        --danger: #c62828;
+        --bg: #f2f8f4;
+        --card: #ffffff;
+        --light: #cfe6d8;
+        --text: #25332b;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 980px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(21,110,75,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.55em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 10px 16px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #a9d6bf; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 20px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #fafcfb; border: 2px dashed var(--light); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .warm-item { background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .warm-item:hover { border-color: var(--accent); }
+    .warm-item .tr { display: none; color: #c07a18; font-weight: 600; margin-top: 4px; }
+    .warm-item.open .tr { display: block; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(21,110,75,0.2); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; font-size: 1.0em; }
+    .t { display: none; margin-top: 4px; font-size: 0.87em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.2em; margin-top: 4px; }
+
+    .rule { background: #fef8ee; border-left: 5px solid var(--accent); padding: 12px 15px; border-radius: 6px; margin-bottom: 12px; }
+    .ex { background: #fff; border-radius: 8px; padding: 8px 12px; margin-top: 8px; font-size: 1.02em; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 300px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 200px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .quiz-q { margin-bottom: 18px; }
+    .opt { display: block; padding: 10px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+    .opt:hover { border-color: var(--accent); }
+    .opt.sel { border-color: var(--primary); background: #e8f4ee; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .result-box { display: none; margin-top: 15px; padding: 15px; border-radius: 12px; text-align: center; font-size: 1.15em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .big-btn:hover { background: #d08324; }
+
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #e8f4ee; box-shadow: 0 0 0 3px rgba(21,110,75,0.15); }
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: #f0b429; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #eee; padding: 8px 10px; text-align: left; font-size: 0.95em; }
+    th { background: var(--primary); color: #fff; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🏫 School Clubs: школьные клубы и внеурочные занятия</h1>
+        <p class="subtitle">Интерактивный урок английского языка • 7 класс • УМК Spotlight 7, Module 5 «What the future holds» + Spotlight on Russia «School Clubs» (ФГОС, ФРП)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">🗺 Ход урока</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">⚡ Разминка</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">✏️ Грамматика</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">📖 Чтение</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">💬 Развитие речи</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🎮 Игра‑тест</button>
+        <button class="tab-btn" onclick="openTab('t9', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока</div>
+            <p><b>Предметные:</b> освоить лексику по теме «Школа и внеурочные занятия» (after-school club, sign up, attend, improve skills, sociable, atmosphere, partner, experienced coach и др.); прочитать текст журнала Spotlight on Russia «School Clubs» о кружках российских школьников; научиться описывать клубы, приглашать друзей и рассказывать о своих планах; закрепить формы будущего (will, be going to, Present Continuous) и условные предложения первого типа; повторить фразовый глагол look.</p>
+            <p><b>Метапредметные:</b> развивать умение извлекать информацию из текста, сравнивать кружки и выбирать подходящий, аргументировать свой выбор, работать в паре и проводить мини-опрос.</p>
+            <p><b>Личностные:</b> воспитывать активную жизненную позицию, умение организовывать свободное время и работать в команде.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Задачи урока</div>
+            <ul>
+                <li>Выучить слова и фразы по теме «Школьные клубы».</li>
+                <li>Прочитать и понять текст «Spotlight on Russia casts an eye on School Clubs».</li>
+                <li>Говорить о планах: <i>I'm going to join the Drama Club. The club meets on Thursday.</i></li>
+                <li>Строить условные предложения: <i>If I join the club, I will make new friends.</i></li>
+                <li>Использовать фразы с look: <i>I look forward to joining the club!</i></li>
+                <li>Составить объявление для своего клуба.</li>
+                <li>Проверить себя в игре‑тесте.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. ХОД УРОКА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">План урока (45 минут)</div>
+            <ol>
+                <li><b>Организационный момент</b> — приветствие, беседа «Какие кружки есть в нашей школе?» (3 мин).</li>
+                <li><b>Разминка</b> — фразы о школьной жизни и увлечениях (5 мин).</li>
+                <li><b>Новая лексика</b> — карточки с озвучкой, игра «Ярмарка клубов» (8 мин).</li>
+                <li><b>Грамматика</b> — формы будущего + Conditional 1 + фразовый глагол look (7 мин).</li>
+                <li><b>Чтение</b> — текст «School Clubs», проверка понимания (8 мин).</li>
+                <li><b>Развитие речи</b> — диалог «Рекрутинг в клуб» (5 мин).</li>
+                <li><b>Игра‑тест</b> — самопроверка с баллами (6 мин).</li>
+                <li><b>Итоги</b> — рефлексия, домашнее задание на выбор (3 мин).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 3. РАЗМИНКА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚡ Warm-up: нажми на фразу — увидишь перевод!</div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>School life is not only lessons and homework.</b><div class="tr">Школьная жизнь — это не только уроки и домашние задания.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>After-school clubs make school more exciting.</b><div class="tr">Кружки после уроков делают школу интереснее.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>I'm signing up for the Drama Club this year.</b><div class="tr">В этом году я записываюсь в драмкружок.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>We look forward to meeting new members!</b><div class="tr">Мы с нетерпением ждём новых участников!</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>If you join our club, you will make lots of friends.</b><div class="tr">Если ты вступишь в наш клуб, ты заведёшь много друзей.</div></div>
+            <p style="color:#888; font-size:0.9em;">💡 Прочитай каждую фразу вслух, потом открой перевод. Обсудите в парах: в каком клубе вы бы хотели (или не хотели) участвовать и почему?</p>
+        </div>
+    </div>
+
+    <!-- 4. НОВЫЕ СЛОВА -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Новые слова: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">after-school club</div><div class="t">кружок после уроков</div><button class="spk" onclick="speak(event,'after-school club')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">sign up</div><div class="t">записаться, подписаться</div><button class="spk" onclick="speak(event,'sign up')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">join a club</div><div class="t">вступить в клуб</div><button class="spk" onclick="speak(event,'join a club')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">attend</div><div class="t">посещать</div><button class="spk" onclick="speak(event,'attend')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">improve skills</div><div class="t">совершенствовать навыки</div><button class="spk" onclick="speak(event,'improve skills')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">sociable</div><div class="t">общительный</div><button class="spk" onclick="speak(event,'sociable')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">friendly atmosphere</div><div class="t">дружелюбная атмосфера</div><button class="spk" onclick="speak(event,'friendly atmosphere')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">share the same interests</div><div class="t">разделять общие интересы</div><button class="spk" onclick="speak(event,'share the same interests')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">go on trips</div><div class="t">ездить в поездки</div><button class="spk" onclick="speak(event,'go on trips')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">attend cultural events</div><div class="t">посещать культурные мероприятия</div><button class="spk" onclick="speak(event,'attend cultural events')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">experienced coach</div><div class="t">опытный тренер</div><button class="spk" onclick="speak(event,'experienced coach')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">no partner needed</div><div class="t">партнёр не требуется</div><button class="spk" onclick="speak(event,'no partner needed')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">wear comfortable shoes</div><div class="t">надевать удобную обувь</div><button class="spk" onclick="speak(event,'wear comfortable shoes')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">folk dancing</div><div class="t">народные танцы</div><button class="spk" onclick="speak(event,'folk dancing')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">come and join the fun!</div><div class="t">приходи и присоединяйся к веселью!</div><button class="spk" onclick="speak(event,'come and join the fun')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">look forward to</div><div class="t">с нетерпением ждать</div><button class="spk" onclick="speak(event,'look forward to')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">look after</div><div class="t">заботиться, присматривать</div><button class="spk" onclick="speak(event,'look after')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">look up</div><div class="t">искать (в справочнике, словаре)</div><button class="spk" onclick="speak(event,'look up')">🔊</button></div>
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Игра «Ярмарка клубов»: каждый ряд — «вербовщик» одного клуба. За 1 минуту придумайте 3 заманчивые фразы о своём клубе (Come and join..., We offer..., If you join..., you will...) и представьте классу!</p>
+        </div>
+    </div>
+
+    <!-- 5. ГРАММАТИКА -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Грамматика модуля 5: говорим о планах и возможностях</div>
+            <div class="rule"><b>1. Формы будущего: will / be going to / Present Continuous.</b><br>
+                🔵 <b>Will</b> — предсказание, спонтанное решение, обещание: <i>I think our team <b>will win</b> the match on Saturday.</i><br>
+                🔵 <b>Be going to</b> — план или намерение: <i>I <b>am going to join</b> the Foreign Language Club this September.</i><br>
+                🔵 <b>Present Continuous</b> — договорённость, запланированное событие: <i>We <b>are meeting</b> in Classroom B on Thursday at 3 p.m.</i></div>
+            <div class="rule"><b>2. Условные предложения (Conditional 1).</b> Реальное условие в будущем:<br>
+                🔵 Схема: <b>If + Present Simple, will + V</b><br>
+                <i>If you <b>join</b> our club, you <b>will improve</b> your skills.</i><br>
+                <i>If she <b>attends</b> the rehearsals, she <b>will dance</b> at the festival.</i><br>
+                ⚠️ В части с if будущее время НЕ используется: <i>If he comes</i>, а не ~~if he will come~~.</div>
+            <div class="rule"><b>3. Фразовый глагол look.</b><br>
+                🔵 <b>look forward to + -ing</b> — с нетерпением ждать: <i>I look forward to <b>seeing</b> you at the club!</i><br>
+                🔵 <b>look after</b> — заботиться: <i>The coach looks <b>after</b> the young players.</i><br>
+                🔵 <b>look up</b> — искать информацию: <i>Look <b>up</b> the new words in the dictionary.</i></div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Впиши форму, ответ появится сразу</div>
+                <div class="qrow"><label>1. I ______ ______ ______ the Drama Club next month. (join — план/намерение, 3 слова)</label><input type="text" oninput="check(this,'am going to join')" placeholder="?"></div>
+                <div class="qrow"><label>2. If you join our club, you ______ ______ lots of friends. (make)</label><input type="text" oninput="check(this,'will make')" placeholder="?"></div>
+                <div class="qrow"><label>3. We ______ ______ the coach on Saturday at 10 a.m. (meet — договорённость, 2 слова)</label><input type="text" oninput="check(this,'are meeting')" placeholder="?"></div>
+                <div class="qrow"><label>4. I look forward to ______ (join) the folk dancing club.</label><input type="text" oninput="check(this,'joining')" placeholder="?"></div>
+                <div class="qrow"><label>5. If he ______ hard, he will become an excellent player. (train)</label><input type="text" oninput="check(this,'trains')" placeholder="?"></div>
+                <div class="qrow"><label>6. Don't worry — the teacher looks ______ the little kids during the trip.</label><input type="text" oninput="check(this,'after')" placeholder="?"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. ЧТЕНИЕ -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">📖 Reading. School Clubs (по тексту журнала Spotlight on Russia, модуль 5)</div>
+            <p><b>Spotlight on Russia casts an eye on school clubs</b></p>
+            <p>Yesterday we visited a secondary school in Volgograd where the students were signing up for after-school clubs. We met many new people and learned a lot about the hobbies and interests that Russian teens share.</p>
+            <p><b>Foreign Language Club.</b> Do you speak any languages besides Russian? Do you need practice speaking your second language? Come and practise speaking your foreign language in a friendly and sociable atmosphere. Meet new people who share the same interests. Go on trips and attend cultural events. Learn about jobs and careers where you can use your skills in other languages. We meet every Thursday in Classroom B after school from 3:00 to 4:30. Come and join the fun!</p>
+            <p><b>Russian Folk Dancing.</b> Learn traditional folk dances including the Troika, Korobushka and Barynya! We need musicians too! Balalaika, garmoshka and bayan players are welcome! No partner needed. Come and learn about a part of Russian culture while getting some exercise and having a lot of fun! Wear comfortable shoes! The club meets every Monday and Wednesday in the Athletics Centre at 2:30.</p>
+            <p><b>Football Club.</b> Who: boys and girls aged 12–15 who want to improve their skills on the football pitch. What: learn from experienced coaches. Play against teams from local schools. When: practice Tuesdays and Thursdays from 2:30 to 4:30 p.m., and matches every Saturday at 10:00 a.m. Where: in good weather we meet on the football pitch, otherwise in the Athletics Centre.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Проверь понимание! Закончи предложения по тексту</div>
+            <div class="qrow"><label>1. The students in Volgograd were signing up for after-school <b>________</b>.</label><input type="text" oninput="check(this,'clubs')" placeholder="?"></div>
+            <div class="qrow"><label>2. The Foreign Language Club meets every <b>________</b> in Classroom B.</label><input type="text" oninput="check(this,'thursday')" placeholder="?"></div>
+            <div class="qrow"><label>3. At the folk dancing club you should wear <b>________</b> shoes.</label><input type="text" oninput="check(this,'comfortable')" placeholder="?"></div>
+            <div class="qrow"><label>4. The Football Club has matches every <b>________</b> at 10:00 a.m.</label><input type="text" oninput="check(this,'saturday')" placeholder="?"></div>
+            <div class="qrow"><label>5. In bad weather the football players meet in the <b>________</b> Centre.</label><input type="text" oninput="check(this,'athletics')" placeholder="?"></div>
+        </div>
+        <div class="card">
+            <div class="card-title">Клубы: сравним!</div>
+            <table>
+                <tr><th>Клуб</th><th>Когда</th><th>Где</th><th>Что нужно</th></tr>
+                <tr><td>Foreign Language Club</td><td>Thursdays, 3:00–4:30</td><td>Classroom B</td><td>любовь к языкам</td></tr>
+                <tr><td>Russian Folk Dancing</td><td>Mon & Wed, 2:30</td><td>Athletics Centre</td><td>comfortable shoes</td></tr>
+                <tr><td>Football Club</td><td>Tue & Thu, 2:30–4:30; Sat matches</td><td>pitch / Athletics Centre</td><td>возраст 12–15</td></tr>
+            </table>
+            <p style="color:#888; font-size:0.9em;">💡 Обсудите: какой клуб выбрал бы каждый из вас? А какой клуб вы могли бы предложить для своей школы?</p>
+        </div>
+    </div>
+
+    <!-- 7. РАЗВИТИЕ РЕЧИ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">💬 Speaking: почему я выбрал(а) этот клуб</div>
+            <p>Расскажи вслух по плану (как в задании Spotlight on Russia):</p>
+            <div class="ex"><b>There are several after-school clubs in my school:</b> <i>(a Football Club, an Art Club, an English Club...)</i></div>
+            <div class="ex"><b>I'm going to join</b> <i>(the Drama Club / the Music Club...)</i> because...</div>
+            <div class="ex"><b>If I join it, I will</b> <i>(improve my skills / make new friends / learn about...)</i></div>
+            <div class="ex"><b>The club meets</b> <i>(every Tuesday / after school...)</i> at...</div>
+            <div class="ex"><b>I look forward to</b> <i>(joining / dancing / playing...)</i>!</div>
+        </div>
+        <div class="card">
+            <div class="card-title">Диалог «Рекрутинг в клуб» (работа в парах)</div>
+            <p><b>A:</b> Hi! Are you signing up for a club this year?<br>
+               <b>B:</b> Yes, I am. I'm going to join the Foreign Language Club. And you?<br>
+               <b>A:</b> I can't choose between the Football Club and folk dancing.<br>
+               <b>B:</b> When do they meet?<br>
+               <b>A:</b> Football practice is on Tuesdays and Thursdays, and matches are on Saturdays. Folk dancing is on Mondays and Wednesdays.<br>
+               <b>B:</b> Why don't you join both?<br>
+               <b>A:</b> Good idea! If I join both, I will get some exercise and learn about Russian culture.<br>
+               <b>B:</b> Great! Just wear comfortable shoes on dancing days!</p>
+            <p style="color:#888; font-size:0.9em;">💡 Поменяйтесь ролями и «запишите» друг друга в клубы вашей школы. Придумайте новый клуб, которого нет в тексте!</p>
+        </div>
+    </div>
+
+    <!-- 8. ИГРА-ТЕСТ -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎮 Игра: проверь себя! (5 вопросов, 1 балл за каждый)</div>
+            <div class="quiz-q"><b>1. «Записаться в кружок» по-английски:</b>
+                <div class="opt" onclick="pick(this,false)">look up</div>
+                <div class="opt" onclick="pick(this,true)">sign up</div>
+                <div class="opt" onclick="pick(this,false)">give up</div>
+            </div>
+            <div class="quiz-q"><b>2. Where does the Foreign Language Club meet?</b>
+                <div class="opt" onclick="pick(this,false)">In the Athletics Centre</div>
+                <div class="opt" onclick="pick(this,true)">In Classroom B</div>
+                <div class="opt" onclick="pick(this,false)">On the football pitch</div>
+            </div>
+            <div class="quiz-q"><b>3. If you join our club, you ______ improve your skills.</b>
+                <div class="opt" onclick="pick(this,false)">would</div>
+                <div class="opt" onclick="pick(this,false)">did</div>
+                <div class="opt" onclick="pick(this,true)">will</div>
+            </div>
+            <div class="quiz-q"><b>4. I look forward to ______ you at the club!</b>
+                <div class="opt" onclick="pick(this,false)">see</div>
+                <div class="opt" onclick="pick(this,false)">will see</div>
+                <div class="opt" onclick="pick(this,true)">seeing</div>
+            </div>
+            <div class="quiz-q"><b>5. What do folk dancing club members need to wear?</b>
+                <div class="opt" onclick="pick(this,false)">a costume</div>
+                <div class="opt" onclick="pick(this,true)">comfortable shoes</div>
+                <div class="opt" onclick="pick(this,false)">a football kit</div>
+            </div>
+            <button class="big-btn" onclick="countQuiz()">Узнать результат!</button>
+            <div class="result-box" id="quizRes"></div>
+        </div>
+    </div>
+
+    <!-- 9. ИТОГИ -->
+    <div id="t9" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Рефлексия «Светофор»</div>
+            <p>Как ты понял(а) тему урока? Поставь звёзды!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:#c07a18; font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я умею рассказывать о школьных клубах: <i>yes / a little</i></li>
+                <li>Самым интересным на уроке было ________</li>
+                <li>Мне нужно ещё потренировать ________</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «Объявление клуба»:</b> напиши рекламное объявление для клуба, который ты бы открыл(а) в школе (60–80 слов): название, чем занимаемся, когда и где встречаемся, приглашение Come and join the fun! — используй if... will и look forward to.</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Мини-опрос»:</b> опроси 5 одноклассников, в какие клубы они ходят или хотели бы ходить, и запиши результаты по-английски: <i>Three students go to the Sports Club. Two students would like to join...</i></div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «Сравни школы»:</b> напиши короткий текст (80–100 слов): чем clubs in Russian schools похожи на clubs in British schools, а чем отличаются — используй слова урока.</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-US';
+        u.rate = 0.9;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        if (v === ans) { el.classList.remove('bad'); el.classList.add('good'); }
+        else if (v === '') { el.classList.remove('good','bad'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    function pick(el, isRight) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+    function countQuiz() {
+        var rights = document.querySelectorAll('.opt.right.sel').length;
+        var box = document.getElementById('quizRes');
+        box.style.display = 'block';
+        if (rights === 5) { box.className = 'result-box r-good'; box.textContent = '🏆 Отлично! 5 из 5 — ты звезда школьной жизни!'; }
+        else if (rights >= 3) { box.className = 'result-box r-mid'; box.textContent = '👍 Хорошо! ' + rights + ' из 5. Загляни ещё раз в «Слова» и «Грамматику»!'; }
+        else { box.className = 'result-box r-bad'; box.textContent = '💪 Не сдавайся! ' + rights + ' из 5. Перечитай текст про клубы и попробуй снова!'; }
+    }
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Отлично! Всё понял(а) — супер! 🌟';
+        else if (n >= 3) m.textContent = 'Хорошо! Но чуть-чуть ещё потренируемся.';
+        else m.textContent = 'Ничего страшного! Спроси учителя — и всё получится.';
+    }
+</script>
+</body>
+</html>
