@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный урок, 6 класс: Фестивали. Venice of the North (Spotlight 6, Module 5)</title>
+<style>
+    :root {
+        --primary: #4a2f7f;
+        --accent: #ff6fa5;
+        --success: #2e7d32;
+        --danger: #c62828;
+        --bg: #f5f2fb;
+        --card: #ffffff;
+        --light: #dcd2ee;
+        --text: #2f2b38;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 980px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(74,47,127,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.6em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 10px 16px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #c5b6e4; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 20px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #fbf9fe; border: 2px dashed var(--light); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .warm-item { background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .warm-item:hover { border-color: var(--accent); }
+    .warm-item .tr { display: none; color: #b0356e; font-weight: 600; margin-top: 4px; }
+    .warm-item.open .tr { display: block; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(74,47,127,0.2); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; font-size: 1.0em; }
+    .t { display: none; margin-top: 4px; font-size: 0.87em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.2em; margin-top: 4px; }
+
+    .rule { background: #fef2f7; border-left: 5px solid var(--accent); padding: 12px 15px; border-radius: 6px; margin-bottom: 12px; }
+    .ex { background: #fff; border-radius: 8px; padding: 8px 12px; margin-top: 8px; font-size: 1.02em; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 300px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 190px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .tf { background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .tf:hover { border-color: var(--accent); }
+    .tf.answered-ok { border-color: var(--success); background: #e8f5e9; }
+    .tf.answered-no { border-color: var(--danger); background: #fdeaea; }
+
+    .quiz-q { margin-bottom: 18px; }
+    .opt { display: block; padding: 10px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+    .opt:hover { border-color: var(--accent); }
+    .opt.sel { border-color: var(--primary); background: #efe9fa; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .result-box { display: none; margin-top: 15px; padding: 15px; border-radius: 12px; text-align: center; font-size: 1.15em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .big-btn:hover { background: #d84f87; }
+
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #efe9fa; box-shadow: 0 0 0 3px rgba(74,47,127,0.15); }
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: #f0b429; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #eee; padding: 8px 10px; text-align: left; font-size: 0.95em; }
+    th { background: var(--primary); color: #fff; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🎆 Фестивали: Venice of the North — Санкт-Петербург и праздники двух стран</h1>
+        <p class="subtitle">Интерактивный урок английского языка • 6 класс • УМК Spotlight 6, Module 5 «Feasts» (ФГОС, ФРП)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">🗺 Ход урока</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">⚡ Разминка</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">✏️ Грамматика</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">📖 Чтение</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">💬 Развитие речи</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🎮 Игра‑тест</button>
+        <button class="tab-btn" onclick="openTab('t9', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока</div>
+            <p><b>Предметные:</b> освоить лексику модуля 5 по теме «Праздники и фестивали» (festive, celebrate, decoration, costume, parade, fireworks и др.); прочитать текст «Venice of the North» о Санкт-Петербурге и Белых ночах; сравнить фестивали родной страны и страны изучаемого языка; закрепить Present Continuous и сочетания make/do.</p>
+            <p><b>Метапредметные:</b> развивать умение извлекать информацию из страноведческого текста, сопоставлять факты о культуре России и Британии, работать в паре и оценивать себя.</p>
+            <p><b>Личностные:</b> воспитывать уважение к культуре и традициям родной страны и страны изучаемого языка, интерес к путешествиям и истории.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Задачи урока</div>
+            <ul>
+                <li>Выучить слова по теме «Праздники и фестивали».</li>
+                <li>Прочитать текст о Санкт-Петербурге — «Венеции Севера».</li>
+                <li>Научиться описывать праздник: <i>We are making decorations. People are dancing.</i></li>
+                <li>Правильно употреблять make и do: <i>make a cake — do the shopping.</i></li>
+                <li>Рассказать о фестивале России и Британии по-английски.</li>
+                <li>Проверить себя в игре‑тесте.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. ХОД УРОКА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">План урока (45 минут)</div>
+            <ol>
+                <li><b>Организационный момент</b> — приветствие, беседа «Какие праздники ты любишь?» (3 мин).</li>
+                <li><b>Разминка</b> — фразы о праздниках и городах (5 мин).</li>
+                <li><b>Новая лексика</b> — карточки с озвучкой, игра «Праздничный чемодан» (8 мин).</li>
+                <li><b>Грамматика</b> — Present Continuous, make/do (7 мин).</li>
+                <li><b>Чтение</b> — «Venice of the North», True/False, сравнение фестивалей (8 мин).</li>
+                <li><b>Развитие речи</b> — диалог «Экскурсовод и турист» (5 мин).</li>
+                <li><b>Игра‑тест</b> — самопроверка с баллами (6 мин).</li>
+                <li><b>Итоги</b> — рефлексия, домашнее задание на выбор (3 мин).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 3. РАЗМИНКА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚡ Warm-up: нажми на фразу — увидишь перевод!</div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>St Petersburg is called the "Venice of the North".</b><div class="tr">Санкт-Петербург называют «Венецией Севера».</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>The White Nights are something wonderful!</b><div class="tr">Белые ночи — это нечто чудесное!</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Every summer the city is full of visitors.</b><div class="tr">Каждым летом город полон гостей.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>People are watching the bridges open.</b><div class="tr">Люди смотрят, как разводят мосты.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>What festivals do you celebrate in your country?</b><div class="tr">Какие праздники отмечают в твоей стране?</div></div>
+            <p style="color:#888; font-size:0.9em;">💡 Прочитай каждую фразу вслух, потом открой перевод. Обсудите в парах: кто был в Санкт-Петербурге? Что запомнилось больше всего?</p>
+        </div>
+    </div>
+
+    <!-- 4. НОВЫЕ СЛОВА -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Новые слова: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">festive</div><div class="t">праздничный</div><button class="spk" onclick="speak(event,'festive')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">celebrate</div><div class="t">праздновать</div><button class="spk" onclick="speak(event,'celebrate')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">decoration</div><div class="t">украшение</div><button class="spk" onclick="speak(event,'decoration')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">make preparations</div><div class="t">готовиться (к празднику)</div><button class="spk" onclick="speak(event,'make preparations')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">costume</div><div class="t">костюм</div><button class="spk" onclick="speak(event,'costume')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">exchange gifts</div><div class="t">обмениваться подарками</div><button class="spk" onclick="speak(event,'exchange gifts')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">watch a parade</div><div class="t">смотреть парад</div><button class="spk" onclick="speak(event,'watch a parade')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">firework display</div><div class="t">фейерверк, салют</div><button class="spk" onclick="speak(event,'firework display')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">join in</div><div class="t">присоединяться</div><button class="spk" onclick="speak(event,'join in')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">clean up</div><div class="t">убираться</div><button class="spk" onclick="speak(event,'clean up')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">waterway</div><div class="t">водный путь, проток</div><button class="spk" onclick="speak(event,'waterway')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">bridge</div><div class="t">мост</div><button class="spk" onclick="speak(event,'bridge')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">sightseeing</div><div class="t">осмотр достопримечательностей</div><button class="spk" onclick="speak(event,'sightseeing')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">highland games</div><div class="t">горные (шотландские) игры</div><button class="spk" onclick="speak(event,'highland games')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">carnival</div><div class="t">карнавал</div><button class="spk" onclick="speak(event,'carnival')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">Midnight Sun</div><div class="t">полуночное солнце</div><button class="spk" onclick="speak(event,'Midnight Sun')">🔊</button></div>
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Игра «Праздничный чемодан»: опиши праздник, не называя его («People wear costumes, exchange gifts...») — класс угадывает: Масленица? Новый год? Хэллоуин?</p>
+        </div>
+    </div>
+
+    <!-- 5. ГРАММАТИКА -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Грамматика модуля 5: Present Continuous + make/do</div>
+            <div class="rule"><b>1. Present Continuous — что происходит сейчас.</b> Схема: <b>am/is/are + V-ing</b>.<br>
+                🔵 Утверждение: <i>The city <b>is preparing</b> for the festival.</i> — Город готовится к празднику.<br>
+                🔵 Вопрос: <b>Is</b> the city <b>preparing</b> for the festival? — <i>Yes, it is.</i><br>
+                🔵 Отрицание: <i>They <b>aren't sleeping</b> — it's the White Nights!</i><br>
+                🔵 Множественное число: <i>People <b>are watching</b> the boats.</i><br>
+                ⚠️ Правила добавления -ing: run → running, make → making, dance → dancing.</div>
+            <div class="rule"><b>2. Make или Do?</b><br>
+                🔵 <b>Make</b> — создавать, делать своими руками: <i>make a cake, make a special dish, make decorations, make a phone call, make tea, make preparations.</i><br>
+                🔵 <b>Do</b> — выполнять действия, работу: <i>do the shopping, do the washing-up, do the dusting, do the gardening.</i><br>
+                ⚠️ Запоминалка: make — что-то <b>появляется</b> (торт, украшения), do — что-то <b>делается</b> (уборка, покупки).</div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Впиши слово, ответ появится сразу</div>
+                <div class="qrow"><label>1. Look! The people ______ ______ the streets. (decorate — 2 слова)</label><input type="text" oninput="check(this,'are decorating')" placeholder="?"></div>
+                <div class="qrow"><label>2. Mum ______ ______ a cake for the party. (Present Continuous, 2 слова)</label><input type="text" oninput="check(this,'is making')" placeholder="?"></div>
+                <div class="qrow"><label>3. ______ you ______ the shopping now? (Present Continuous, 2 слова)</label><input type="text" oninput="check(this,'are you doing')" placeholder="?"></div>
+                <div class="qrow"><label>4. We need to ______ decorations for the festival.</label><input type="text" oninput="check(this,'make')" placeholder="?"></div>
+                <div class="qrow"><label>5. After the party Steve is going to ______ the washing-up.</label><input type="text" oninput="check(this,'do')" placeholder="?"></div>
+                <div class="qrow"><label>6. Why ______ they ______ costumes? (wear — Present Continuous, 2 слова)</label><input type="text" oninput="check(this,'are they wearing')" placeholder="?"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. ЧТЕНИЕ -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">📖 Reading 1. Venice of the North (по тексту журнала Spotlight on Russia)</div>
+            <p>Every summer from June until July something wonderful happens in St Petersburg: the White Nights. St Petersburg is a beautiful city with 90 waterways, 42 islands and over 300 bridges. A lot of people often say that it is the "Venice of the North".</p>
+            <p>During the White Nights the sun doesn't really go down — the sky stays light even at midnight! Visitors from all over the world travel to the city to see this amazing sight. A visit to St Petersburg during the summer time is a fantastic experience: people walk along the Neva River, watch the bridges open as boats pass by, and enjoy street festivals and music late into the night.</p>
+            <p>St Petersburg is also famous for its museums, palaces and theatres. But in summer, the whole city becomes one big festive place — and everyone is welcome!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">📖 Reading 2. Фестивали России и Британии</div>
+            <p><b>Festivals in Russia and in the UK</b></p>
+            <p>In Russia, people love Maslenitsa. It happens in March, before spring. Families make pancakes (blini), dance in circles and burn a straw figure of winter. Everyone eats a lot and says goodbye to winter!</p>
+            <p>In Scotland, people watch the Highland Games. It is a festival of sport and music: strong athletes throw long logs, dancers perform in traditional costumes, and pipers play the bagpipes. The most famous games take place in a small village called Braemar.</p>
+            <p>In England, people celebrate bonfire night with firework displays, and in London the Notting Hill Carnival fills the streets with colourful costumes and music. Every country has its special days — and every festival tells a story about people and their culture!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">True or False? (по тексту «Venice of the North» — задание из учебника)</div>
+            <div class="tf" onclick="tfClick(this, 'F')">1) St Petersburg is often called the "Venice of the North" because it is small.</div>
+            <div class="tf" onclick="tfClick(this, 'F')">2) People can see the White Nights for three months in the summer.</div>
+            <div class="tf" onclick="tfClick(this, 'T')">3) Tourists from all over the world travel to St Petersburg to see the city.</div>
+            <div class="tf" onclick="tfClick(this, 'F')">4) The sun is high in the sky during the White Nights.</div>
+            <div class="tf" onclick="tfClick(this, 'F')">5) At night crowds of people swim in the Neva River.</div>
+            <div class="tf" onclick="tfClick(this, 'T')">6) You can see the bridges open as boats pass by.</div>
+            <p style="color:#888; font-size:0.9em;">💡 Нажми «T» (правда) или «F» (ложь), чтобы проверить себя. Неверные утверждения перескажи правильно!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Проверь понимание!</div>
+            <div class="qrow"><label>1. St Petersburg has 90 <b>________</b>, 42 islands and over 300 bridges.</label><input type="text" oninput="check(this,'waterways')" placeholder="?"></div>
+            <div class="qrow"><label>2. During the White Nights the sky stays light even at <b>________</b>.</label><input type="text" oninput="check(this,'midnight')" placeholder="?"></div>
+            <div class="qrow"><label>3. At the Highland Games athletes throw long <b>________</b>.</label><input type="text" oninput="check(this,'logs')" placeholder="?"></div>
+            <div class="qrow"><label>4. At Maslenitsa families make <b>________</b> and say goodbye to winter.</label><input type="text" oninput="check(this,'pancakes')" placeholder="?"></div>
+        </div>
+    </div>
+
+    <!-- 7. РАЗВИТИЕ РЕЧИ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">💬 Speaking: расскажи о фестивале</div>
+            <p>Используй план (как в задании Activities «Imagine you are a tourist in St Petersburg»):</p>
+            <div class="ex"><b>This festival is called...</b> and it happens in <i>(June / March / winter...)</i></div>
+            <div class="ex"><b>People are...</b> <i>(making decorations / dancing / watching a parade...)</i></div>
+            <div class="ex"><b>You can see / eat / hear...</b></div>
+            <div class="ex"><b>I think it is...</b> <i>(wonderful / colourful / exciting...)</i> because ...</div>
+        </div>
+        <div class="card">
+            <div class="card-title">Диалог «Экскурсовод и турист» (работа в парах)</div>
+            <p><b>Tourist:</b> Hello! Is this the Neva River?<br>
+               <b>Guide:</b> Yes! Welcome to St Petersburg — the "Venice of the North".<br>
+               <b>Tourist:</b> Why do people call it the Venice of the North?<br>
+               <b>Guide:</b> Because it's full of waterways and bridges — over 300 of them!<br>
+               <b>Tourist:</b> Amazing! Look, the sky is so light. What time is it?<br>
+               <b>Guide:</b> It's almost midnight! It's the White Nights — the sun doesn't really go down.<br>
+               <b>Tourist:</b> Wonderful! And people are still walking in the streets.<br>
+               <b>Guide:</b> That's the best thing about summer here — the whole city is festive. Join in!</p>
+            <p style="color:#888; font-size:0.9em;">💡 Поменяйтесь ролями и «покажите» туристу другой фестиваль: Масленицу, Highland Games или Новый год в вашем городе!</p>
+        </div>
+    </div>
+
+    <!-- 8. ИГРА-ТЕСТ -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎮 Игра: проверь себя! (5 вопросов, 1 балл за каждый)</div>
+            <div class="quiz-q"><b>1. Как называют Санкт-Петербург в учебнике?</b>
+                <div class="opt" onclick="pick(this,false)">Paris of the North</div>
+                <div class="opt" onclick="pick(this,true)">Venice of the North</div>
+                <div class="opt" onclick="pick(this,false)">Rome of the North</div>
+            </div>
+            <div class="quiz-q"><b>2. Look! Mum ______ a special dish for the party.</b>
+                <div class="opt" onclick="pick(this,false)">makes</div>
+                <div class="opt" onclick="pick(this,false)">making</div>
+                <div class="opt" onclick="pick(this,true)">is making</div>
+            </div>
+            <div class="quiz-q"><b>3. После праздника надо ______ the washing-up.</b>
+                <div class="opt" onclick="pick(this,false)">make</div>
+                <div class="opt" onclick="pick(this,true)">do</div>
+                <div class="opt" onclick="pick(this,false)">go</div>
+            </div>
+            <div class="quiz-q"><b>4. Сколько мостов (более) в Санкт-Петербурге по тексту?</b>
+                <div class="opt" onclick="pick(this,false)">42</div>
+                <div class="opt" onclick="pick(this,false)">90</div>
+                <div class="opt" onclick="pick(this,true)">300</div>
+            </div>
+            <div class="quiz-q"><b>5. На фестивале Highland Games можно увидеть:</b>
+                <div class="opt" onclick="pick(this,false)">белые ночи</div>
+                <div class="opt" onclick="pick(this,false)">блины и чучело зимы</div>
+                <div class="opt" onclick="pick(this,true)">бросание брёвен и волынку</div>
+            </div>
+            <button class="big-btn" onclick="countQuiz()">Узнать результат!</button>
+            <div class="result-box" id="quizRes"></div>
+        </div>
+    </div>
+
+    <!-- 9. ИТОГИ -->
+    <div id="t9" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Рефлексия «Светофор»</div>
+            <p>Как ты понял(а) тему урока? Поставь звёзды!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:#b0356e; font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я умею рассказывать о фестивалях по-английски: <i>yes / a little</i></li>
+                <li>Самым интересным на уроке было ________</li>
+                <li>Мне нужно ещё потренировать ________</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «Пост в журнал Spotlight on Russia»:</b> напиши короткую статью (60–80 слов) о вашем любимом местном празднике или фестивале: что происходит, что делают люди (3–4 предложения в Present Continuous!), почему это стоит увидеть.</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Открытка из Санкт-Петербурга»:</b> напиши открытку другу из-за рубежа: ты на Белых ночах, что ты сейчас видишь и делаешь (Present Continuous), что советуешь посмотреть.</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «Таблица фестивалей»:</b> заполни таблицу «Фестиваль — Страна — Когда — Что делают» для трёх праздников (один — российский, два — британских или наоборот) по 4–6 слов в каждой строке.</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-US';
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        if (v === ans) { el.classList.remove('bad'); el.classList.add('good'); }
+        else if (v === '') { el.classList.remove('good','bad'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    function tfClick(el, correct) {
+        var user = el.dataset.ans;
+        if (!user) {
+            el.dataset.ans = 'pending';
+            el.textContent = el.textContent.replace(/ (T|F)$/, '') + ' — выбери T или F ⬆ (подсказка ниже не нужна, отвечай честно!)';
+            // Показ кнопок выбора
+            if (!el.querySelector('.tf-btns')) {
+                var b = document.createElement('span');
+                b.className = 'tf-btns';
+                b.innerHTML = ' <button onclick="tfAnswer(event, this.parentNode.parentNode, \'T\', ' + (correct==='T') + ')">T</button> <button onclick="tfAnswer(event, this.parentNode.parentNode, \'F\', ' + (correct==='F') + ')">F</button>';
+                el.appendChild(b);
+            }
+        }
+    }
+    function tfAnswer(e, el, ans, ok) {
+        e.stopPropagation();
+        if (ok) { el.classList.add('answered-ok'); el.dataset.ans = 'ok'; }
+        else { el.classList.add('answered-no'); el.dataset.ans = 'no'; }
+        var b = el.querySelector('.tf-btns'); if (b) b.remove();
+    }
+
+    function pick(el, isRight) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+    function countQuiz() {
+        var rights = document.querySelectorAll('.opt.right.sel').length;
+        var box = document.getElementById('quizRes');
+        box.style.display = 'block';
+        if (rights === 5) { box.className = 'result-box r-good'; box.textContent = '🏆 Отлично! 5 из 5 — ты настоящий знаток фестивалей!'; }
+        else if (rights >= 3) { box.className = 'result-box r-mid'; box.textContent = '👍 Хорошо! ' + rights + ' из 5. Загляни ещё раз в «Слова» и «Грамматику»!'; }
+        else { box.className = 'result-box r-bad'; box.textContent = '💪 Не сдавайся! ' + rights + ' из 5. Перечитай текст и попробуй снова!'; }
+    }
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Отлично! Всё понял(а) — супер! 🌟';
+        else if (n >= 3) m.textContent = 'Хорошо! Но чуть-чуть ещё потренируемся.';
+        else m.textContent = 'Ничего страшного! Спроси учителя — и всё получится.';
+    }
+</script>
+</body>
+</html>
