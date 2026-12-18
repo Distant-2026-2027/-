@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный урок, 11 класс: Сбалансированное питание (Spotlight 11, Module 4)</title>
+<style>
+    :root {
+        --primary: #7a1f3d;
+        --accent: #d9772f;
+        --success: #2e7d32;
+        --danger: #c62828;
+        --bg: #faf6f2;
+        --card: #ffffff;
+        --light: #e8d3d9;
+        --text: #33272b;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 980px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(122,31,61,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.5em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 10px 16px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #dcb9c3; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 20px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #fdfafb; border: 2px dashed var(--light); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .warm-item { background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .warm-item:hover { border-color: var(--accent); }
+    .warm-item .tr { display: none; color: #b3541e; font-weight: 600; margin-top: 4px; }
+    .warm-item.open .tr { display: block; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(122,31,61,0.2); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; font-size: 0.97em; }
+    .t { display: none; margin-top: 4px; font-size: 0.84em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.2em; margin-top: 4px; }
+
+    .rule { background: #fdf3ec; border-left: 5px solid var(--accent); padding: 12px 15px; border-radius: 6px; margin-bottom: 12px; }
+    .ex { background: #fff; border-radius: 8px; padding: 8px 12px; margin-top: 8px; font-size: 1.02em; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 300px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 200px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .quiz-q { margin-bottom: 18px; }
+    .opt { display: block; padding: 10px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+    .opt:hover { border-color: var(--accent); }
+    .opt.sel { border-color: var(--primary); background: #f7ecf0; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .result-box { display: none; margin-top: 15px; padding: 15px; border-radius: 12px; text-align: center; font-size: 1.15em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .big-btn:hover { background: #b35f22; }
+
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #f7ecf0; box-shadow: 0 0 0 3px rgba(122,31,61,0.15); }
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: #f0b429; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #eee; padding: 8px 10px; text-align: left; font-size: 0.95em; }
+    th { background: var(--primary); color: #fff; }
+
+    .dialog { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 16px; line-height: 1.7; }
+    .dialog .a { color: var(--primary); font-weight: 600; }
+    .dialog .b { color: #2e6b3f; font-weight: 600; }
+
+    .audio-btn { display: inline-block; background: var(--primary); color: #fff; border: none; padding: 9px 18px; border-radius: 10px; font-size: 1em; cursor: pointer; margin: 4px 6px 4px 0; }
+    .audio-btn:hover { background: #5c142e; }
+
+    .sort-word { display: inline-block; background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 8px 14px; margin: 4px; cursor: pointer; font-weight: 600; }
+    .sort-word:hover { border-color: var(--accent); }
+    .sort-word.healthy { border-color: var(--success); background: #e8f5e9; }
+    .sort-word.junk { border-color: var(--danger); background: #fdeaea; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🥗 Balanced Diet: ты — то, что ты ешь</h1>
+        <p class="subtitle">Интерактивный урок английского языка • 11 класс • УМК Spotlight 11, Module 4 «Danger!», Unit 4b (ФГОС, ФРП)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">🗺 Ход урока</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">⚡ Разминка</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">✏️ Грамматика</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">📖 Чтение и диалог</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">💬 Развитие речи</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🎮 Игра‑тест</button>
+        <button class="tab-btn" onclick="openTab('t9', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока</div>
+            <p><b>Предметные:</b> освоить лексику модуля 4 «Danger!» по темам «Здоровье» и «Сбалансированное питание» (nutrients, fibre, protein, carbohydrates, obesity, junk food, calorie, oily fish, dairy products, pulses, well-balanced meal; run-down, under the weather, dizzy, wheeze, allergic); закрепить идиомы о самочувствии; употреблять страдательный залог (The Passive), каузатив (have/get something done) и фразовый глагол go в контексте здоровья и питания; развивать умения аудирования, поискового чтения, диалогической и монологической речи; писать эссе с элементами рассуждения.</p>
+            <p><b>Метапредметные:</b> развивать умение анализировать собственный рацион, устанавливать причинно-следственные связи (питание → здоровье), аргументировать позицию, работать в паре и группе.</p>
+            <p><b>Личностные:</b> формировать ценностное отношение к здоровью и осознанные пищевые привычки, культуру заботы о себе.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Задачи урока</div>
+            <ul>
+                <li>Рассказать о своём рационе: <i>I try to eat three well-balanced meals a day.</i></li>
+                <li>Выучить лексику питания и здоровья.</li>
+                <li>Описать процессы в пассиве: <i>Vitamins are absorbed by the body. Junk food is being replaced by healthy snacks in our canteen.</i></li>
+                <li>Использовать каузатив: <i>I had my blood test done last week. We are having a healthy menu designed for our canteen.</i></li>
+                <li>Отработать фразовый глагол go: <i>The pain will go away. He went through a difficult diet.</i></li>
+                <li>Разыграть диалог «У нутрициолога»: <i>What's the matter with you? — I feel run-down... — You should follow a balanced diet.</i></li>
+                <li>Поучаствовать в дебатах «Junk food: ban or not?» и составить «идеальный дневной рацион».</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. ХОД УРОКА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">План урока (45 минут)</div>
+            <ol>
+                <li><b>Организационный момент</b> — приветствие, пословицы о еде (3 мин).</li>
+                <li><b>Разминка</b> — анкета «Do you look after yourself?» и фразы о питании (5 мин).</li>
+                <li><b>Новая лексика</b> — карточки с озвучкой, сортировка healthy/junk (8 мин).</li>
+                <li><b>Грамматика</b> — Passive, Causative, фразовый глагол go (7 мин).</li>
+                <li><b>Чтение и диалог</b> — «You Are What You Eat», «At the Nutritionist's» (8 мин).</li>
+                <li><b>Развитие речи</b> — проект «Идеальный рацион», дебаты (5 мин).</li>
+                <li><b>Игра‑тест</b> — самопроверка с баллами (6 мин).</li>
+                <li><b>Итоги</b> — синквейн, рефлексия, домашнее задание (3 мин).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 3. РАЗМИНКА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚡ Warm-up: нажми на фразу — увидишь перевод!</div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>"Eat at pleasure, drink with measure."</b><div class="tr">«Ешь вволю, пей в меру»</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>An apple a day keeps the doctor away.</b><div class="tr">Одно яблоко в день — и не знай врачей.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Don't live to eat, but eat to live.</b><div class="tr">Не жить, чтобы есть, а есть, чтобы жить.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>You are what you eat.</b><div class="tr">Ты — то, что ты ешь.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>I try to follow a balanced diet, but sometimes fast food wins.</b><div class="tr">Я стараюсь придерживаться сбалансированного питания, но иногда фастфуд побеждает.</div></div>
+            <p style="color:#888; font-size:0.9em;">💡 Прочитай каждую фразу вслух, потом открой перевод. Обсудите: какая пословица точнее всего описывает ваши пищевые привычки? Анкета из учебника: <i>How many hours do you sleep? How often do you eat sweets? How many pieces of fruit do you eat a day?</i> — и вывод о своём образе жизни.</p>
+        </div>
+    </div>
+
+    <!-- 4. НОВЫЕ СЛОВА -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Новые слова: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">balanced diet</div><div class="t">сбалансированное питание</div><button class="spk" onclick="speak(event,'balanced diet')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">nutrients</div><div class="t">питательные вещества</div><button class="spk" onclick="speak(event,'nutrients')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">protein</div><div class="t">белок</div><button class="spk" onclick="speak(event,'protein')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">carbohydrates</div><div class="t">углеводы</div><button class="spk" onclick="speak(event,'carbohydrates')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">fibre</div><div class="t">клетчатка</div><button class="spk" onclick="speak(event,'fibre')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">vitamins</div><div class="t">витамины</div><button class="spk" onclick="speak(event,'vitamins')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">calcium</div><div class="t">кальций</div><button class="spk" onclick="speak(event,'calcium')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">iron</div><div class="t">железо</div><button class="spk" onclick="speak(event,'iron')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">dairy products</div><div class="t">молочные продукты</div><button class="spk" onclick="speak(event,'dairy products')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">oily fish</div><div class="t">жирная рыба</div><button class="spk" onclick="speak(event,'oily fish')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">pulses</div><div class="t">бобовые</div><button class="spk" onclick="speak(event,'pulses')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">starchy foods</div><div class="t">крахмалистые продукты (хлеб, рис, макароны)</div><button class="spk" onclick="speak(event,'starchy foods')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">junk food</div><div class="t">вредная еда, «мусорная» еда</div><button class="spk" onclick="speak(event,'junk food')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">fast food</div><div class="t">фастфуд</div><button class="spk" onclick="speak(event,'fast food')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">obesity</div><div class="t">ожирение</div><button class="spk" onclick="speak(event,'obesity')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">overweight</div><div class="t">страдающий избыточным весом</div><button class="spk" onclick="speak(event,'overweight')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">tooth decay</div><div class="t">кариес</div><button class="spk" onclick="speak(event,'tooth decay')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">high blood pressure</div><div class="t">высокое давление</div><button class="spk" onclick="speak(event,'high blood pressure')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">low in fat</div><div class="t">с низким содержанием жира</div><button class="spk" onclick="speak(event,'low in fat')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">nutritious</div><div class="t">питательный, полезный</div><button class="spk" onclick="speak(event,'nutritious')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">run-down</div><div class="t">истощённый, разбитый</div><button class="spk" onclick="speak(event,'run down')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">under the weather</div><div class="t">неважно себя чувствовать (идиома)</div><button class="spk" onclick="speak(event,'under the weather')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">back on your feet</div><div class="t">поправиться, встать на ноги (идиома)</div><button class="spk" onclick="speak(event,'back on your feet')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">well-balanced meal</div><div class="t">сбалансированный приём пищи</div><button class="spk" onclick="speak(event,'well-balanced meal')">🔊</button></div>
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Игра «Healthy or junk?»: нажми на слово — зелёное поле значит «полезно», красное — «вредно». Спорные случаи обсудим всем классом!</p>
+            <div class="card">
+                <div class="card-title">Сортировка: healthy или junk?</div>
+                <span class="sort-word" onclick="this.classList.toggle('healthy')">oatmeal</span>
+                <span class="sort-word" onclick="this.classList.toggle('junk')">chocolate bar</span>
+                <span class="sort-word" onclick="this.classList.toggle('healthy')">salmon</span>
+                <span class="sort-word" onclick="this.classList.toggle('junk')">fizzy drinks</span>
+                <span class="sort-word" onclick="this.classList.toggle('healthy')">lentils</span>
+                <span class="sort-word" onclick="this.classList.toggle('junk')">crisps</span>
+                <span class="sort-word" onclick="this.classList.toggle('healthy')">yoghurt</span>
+                <span class="sort-word" onclick="this.classList.toggle('junk')">chips</span>
+                <span class="sort-word" onclick="this.classList.toggle('healthy')">spinach</span>
+                <span class="sort-word" onclick="this.classList.toggle('junk')">doughnuts</span>
+                <p style="color:#888; font-size:0.9em;">А теперь тонкий вопрос: шоколадная плитка — всегда junk? А домашняя пицца? Граница не так чётка, как кажется 😏</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. ГРАММАТИКА -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Грамматика модуля 4: Passive, Causative, phrasal verb go</div>
+            <div class="rule"><b>1. Страдательный залог (The Passive): be + V3.</b><br>
+                🔵 <i>Bread <b>is made</b> from flour and water.</i><br>
+                🔵 <i>The patients <b>were told</b> to eat less sugar.</i><br>
+                🔵 <i>A new healthy menu <b>is being introduced</b> in our canteen now.</i><br>
+                🔵 <i>Junk food <b>has been replaced</b> by fruit snacks in our school.</i><br>
+                🔵 Сравни: <i>The doctor told me to drink more water</i> → <i>I <b>was told</b> to drink more water</i>.</div>
+            <div class="rule"><b>2. Каузатив (The Causative): have/get + объект + V3.</b> Действие выполняет кто-то другой для нас:<br>
+                🔵 <i>I <b>had</b> my blood test <b>done</b> last week.</i><br>
+                🔵 <i>She <b>is having</b> her diet <b>planned</b> by a nutritionist.</i><br>
+                🔵 Сравни: <i>I checked my weight myself</i> vs <i>I <b>had</b> my weight <b>checked</b> by the doctor</i>.</div>
+            <div class="rule"><b>3. Фразовый глагол go (модуль 4с).</b><br>
+                🔵 <b>go away</b> — исчезать (о боли): <i>Take some medicine and the headache will <b>go away</b>.</i><br>
+                🔵 <b>go on</b> — продолжать: <i>If you <b>go on</b> eating late at night, you'll have stomach problems.</i><br>
+                🔵 <b>go ahead with</b> — приступать: <i>We decided to <b>go ahead with</b> the healthy eating campaign.</i><br>
+                🔵 <b>go into</b> — подробно обсуждать: <i>Let's not <b>go into</b> the details of the diet right now.</i><br>
+                🔵 <b>go through</b> — переживать: <i>She <b>went through</b> a difficult period of changing her eating habits.</i></div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Впиши форму, ответ появится сразу</div>
+                <div class="qrow"><label>1. Chocolate ______ ______ by children all over the world. (love, Passive Present)</label><input type="text" oninput="check(this,'is loved')" placeholder="?"></div>
+                <div class="qrow"><label>2. The patient ______ ______ to cut down on sugar. (tell, Passive Past)</label><input type="text" oninput="check(this,'was told')" placeholder="?"></div>
+                <div class="qrow"><label>3. I ______ my cholesterol ______ last month. (have, check, Causative — 2 слова)</label><input type="text" oninput="check(this,'had checked')" placeholder="?"></div>
+                <div class="qrow"><label>4. If you ______ on skipping breakfast, you'll feel dizzy.</label><input type="text" oninput="check(this,'go')" placeholder="?"></div>
+                <div class="qrow"><label>5. Drink warm tea, and the sore throat will ______ ______. (2 слова)</label><input type="text" oninput="check(this,'go away')" placeholder="?"></div>
+                <div class="qrow"><label>6. A balanced diet ______ ______ with variety: fruit, vegetables, protein and grains. (start, Passive Present — 2 слова)</label><input type="text" oninput="check(this,'is started')" placeholder="?"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. ЧТЕНИЕ И ДИАЛОГ -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">📖 Reading. You Are What You Eat</div>
+            <p><b>The rules of balanced eating</b></p>
+            <p>A balanced diet is not a diet in the sense of «stay hungry and lose weight». It is a way of eating that gives your body all the nutrients it needs — and keeps you full of energy. Specialists recommend that we should eat at least five portions of fruit and vegetables a day: they are low in fat and high in fibre, so they reduce the risk of heart disease, diabetes and obesity. Carbohydrates like potatoes, bread, rice and pasta give us energy for the whole day — that's why skipping breakfast «to be slim» is not a good idea. The high levels of calcium in milk, cheese and yoghurt are vital for strong bones and teeth. Protein from meat, fish, seafood, eggs and pulses builds our muscles, while oily fish is full of healthy omega-3 fats. Iron-rich foods — red meat, lentils, spinach — are important for healthy blood: that's why people who don't get enough iron often feel run-down and dizzy.</p>
+            <p>At the same time, there is food that should be limited. Fatty and sugary foods — cakes, biscuits, chocolate and soft drinks — can cause tooth decay and obesity. Too much salt causes high blood pressure, heart disease and strokes. It doesn't mean you must never eat a burger or a piece of cake: the rule is «everything in moderation». Eat three well-balanced meals and two or three healthy snacks a day, drink water instead of sugary drinks, and your body will say «thank you».</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Проверь понимание! Закончи предложения по тексту</div>
+            <div class="qrow"><label>1. We should eat at least <b>________</b> portions of fruit and vegetables a day.</label><input type="text" oninput="check(this,'five')" placeholder="?"></div>
+            <div class="qrow"><label>2. Fruit and vegetables are low in fat and high in <b>________</b>.</label><input type="text" oninput="check(this,'fibre')" placeholder="?"></div>
+            <div class="qrow"><label>3. Carbohydrates give us <b>________</b> for the whole day.</label><input type="text" oninput="check(this,'energy')" placeholder="?"></div>
+            <div class="qrow"><label>4. Calcium in dairy products is vital for strong bones and <b>________</b>.</label><input type="text" oninput="check(this,'teeth')" placeholder="?"></div>
+            <div class="qrow"><label>5. Too much salt causes high blood <b>________</b>.</label><input type="text" oninput="check(this,'pressure')" placeholder="?"></div>
+            <div class="qrow"><label>6. People who don't get enough iron often feel run-down and <b>________</b>.</label><input type="text" oninput="check(this,'dizzy')" placeholder="?"></div>
+        </div>
+        <div class="card">
+            <div class="card-title">🎧 Dialogue. At the Nutritionist's (по типу диалогов упр. 5, 7 юнита 4b)</div>
+            <p><button class="audio-btn" onclick="speakText(event,'Doctor: Good morning, Anna. What is the matter with you? Anna: Good morning, Doctor. To be honest, I feel run-down all the time. I sleep enough, but I have no energy, and sometimes I feel dizzy during lessons. Doctor: I see. Tell me about your eating habits. How often do you eat? Anna: Well, I usually skip breakfast, at school I buy crisps and fizzy drinks, and in the evening I have a big dinner. Doctor: Hmm. That is the problem. Your body is not getting the nutrients it needs. You should have three well-balanced meals a day. Start with breakfast: porridge, eggs, fruit. Anna: Is junk food really so bad? Doctor: Not evil, but sugary foods and drinks cause tooth decay and obesity, and too much salt causes high blood pressure. Try to cut down on fast food. Anna: OK. And what should I eat instead? Doctor: Fruit, vegetables, whole grains, protein and dairy products. Oily fish is also great: it is full of healthy fats. Anna: Thank you, Doctor. I hope I will be back on my feet soon. Doctor: Follow this plan for a month and come back. And remember: eat at pleasure, drink with measure!')">🔊 Прослушать диалог</button></p>
+            <div class="dialog">
+                <span class="a">Doctor:</span> Good morning, Anna. What's the matter with you?<br>
+                <span class="b">Anna:</span> Good morning, Doctor. To be honest, I feel run-down all the time. I sleep enough, but I have no energy, and sometimes I feel dizzy during lessons.<br>
+                <span class="a">Doctor:</span> I see. Tell me about your eating habits. How often do you eat?<br>
+                <span class="b">Anna:</span> Well, I usually skip breakfast, at school I buy crisps and fizzy drinks, and in the evening I have a big dinner.<br>
+                <span class="a">Doctor:</span> Hmm. That's the problem. Your body isn't getting the nutrients it needs. You should have three well-balanced meals a day. Start with breakfast: porridge, eggs, fruit.<br>
+                <span class="b">Anna:</span> Is junk food really so bad?<br>
+                <span class="a">Doctor:</span> Not evil, but sugary foods and drinks cause tooth decay and obesity, and too much salt causes high blood pressure. Try to cut down on fast food.<br>
+                <span class="b">Anna:</span> OK. And what should I eat instead?<br>
+                <span class="a">Doctor:</span> Fruit, vegetables, whole grains, protein and dairy products. Oily fish is also great: it's full of healthy fats.<br>
+                <span class="b">Anna:</span> Thank you, Doctor. I hope I'll be back on my feet soon.<br>
+                <span class="a">Doctor:</span> Follow this plan for a month and come back. And remember: eat at pleasure, drink with measure!
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Закрой диалог и заполни пропуски — как в учебнике!</p>
+            <div class="qrow"><label>1. Anna feels <b>________</b> all the time. (идиома)</label><input type="text" oninput="check(this,'run-down')" placeholder="?"></div>
+            <div class="qrow"><label>2. She usually skips <b>________</b>.</label><input type="text" oninput="check(this,'breakfast')" placeholder="?"></div>
+            <div class="qrow"><label>3. Doctor recommends three <b>________</b> meals a day. (2 слова)</label><input type="text" oninput="check(this,'well-balanced')" placeholder="?"></div>
+            <div class="qrow"><label>4. Sugary drinks cause tooth decay and <b>________</b>.</label><input type="text" oninput="check(this,'obesity')" placeholder="?"></div>
+            <div class="qrow"><label>5. Anna hopes to be <b>________</b> <b>________</b> <b>________</b> soon. (идиома, 3 слова)</label><input type="text" oninput="check(this,'back on my feet')" placeholder="?"></div>
+        </div>
+    </div>
+
+    <!-- 7. РАЗВИТИЕ РЕЧИ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">💬 Speaking 1. Диалог «У нутрициолога» (работа в парах)</div>
+            <p>Разыграйте сценку по образцу, поменяв симптомы и привычки. Полезные опоры:</p>
+            <div class="ex"><b>What's the matter with you?</b> — <i>I feel... / I've got a headache... / I can't concentrate...</i></div>
+            <div class="ex"><b>How often do you eat...?</b> — <i>Once/twice a day / rarely / too often...</i></div>
+            <div class="ex"><b>You should...</b> / <b>You'd better...</b> / <b>Try to cut down on...</b></div>
+            <div class="ex"><b>You could be right. / That's a good idea. / I'll follow your advice.</b></div>
+            <p style="color:#888; font-size:0.9em;">💡 Второй раунд — «серьёзный» случай: пациент уверен, что энергетики и чипсы — полноценный обед. Доктору нужно доказать обратное с фактами из текста!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">💬 Speaking 2. Проект «The Perfect Day Menu» (работа в группах)</div>
+            <p>Каждая группа — команда нутрициологов. Составьте идеальный дневной рацион для одиннадцатиклассника в период экзаменов (завтрак, обед, перекус, ужин) и презентуйте классу. Требования:</p>
+            <ul>
+                <li>Назвать блюда и обосновать выбор: <i>Oatmeal is chosen for breakfast because it is rich in fibre and gives us energy.</i></li>
+                <li>Использовать Passive и Causative: <i>The smoothie is made from spinach and banana. A balanced menu has been designed by our team.</i></li>
+                <li>Включить хотя бы по одному продукту из групп: fruit and veg, starchy foods, dairy, protein, oily fish.</li>
+                <li>Объяснить, что вы заменили из «типичного» рациона и почему.</li>
+            </ul>
+            <p style="color:#888; font-size:0.9em;">💡 Побеждает меню, за которое проголосует большинство одноклассников — с аргументацией, а не просто «вкусно»!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">💬 Speaking 3. Дебаты «Junk food: ban or not?»</div>
+            <p>Класс делится на две команды:</p>
+            <ul>
+                <li><b>Команда «BAN»:</b> junk food causes obesity and tooth decay; school canteens must offer healthy options; sugary drinks should be replaced by water.</li>
+                <li><b>Команда «NOT BAN»:</b> everything in moderation; banning makes junk food more attractive; people should learn to choose, not be forced.</li>
+            </ul>
+            <p style="color:#888; font-size:0.9em;">💡 По два аргумента на команду, затем вывод с согласием или вежливым несогласием: <i>I see your point, but... / I'm afraid I can't agree because...</i></p>
+        </div>
+    </div>
+
+    <!-- 8. ИГРА-ТЕСТ -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎮 Игра: проверь себя! (5 вопросов, 1 балл за каждый)</div>
+            <div class="quiz-q"><b>1. «Клетчатка» по-английски:</b>
+                <div class="opt" onclick="pick(this,false)">protein</div>
+                <div class="opt" onclick="pick(this,true)">fibre</div>
+                <div class="opt" onclick="pick(this,false)">calcium</div>
+            </div>
+            <div class="quiz-q"><b>2. «You feel a little ill» — как сказать идиомой?</b>
+                <div class="opt" onclick="pick(this,false)">drop like flies</div>
+                <div class="opt" onclick="pick(this,true)">under the weather</div>
+                <div class="opt" onclick="pick(this,false)">back on your feet</div>
+            </div>
+            <div class="quiz-q"><b>3. I ______ my blood test ______ last week.</b>
+                <div class="opt" onclick="pick(this,false)">was / done</div>
+                <div class="opt" onclick="pick(this,false)">did / done</div>
+                <div class="opt" onclick="pick(this,true)">had / done</div>
+            </div>
+            <div class="quiz-q"><b>4. Соль в избытке вызывает...</b>
+                <div class="opt" onclick="pick(this,false)">tooth decay only</div>
+                <div class="opt" onclick="pick(this,true)">high blood pressure, heart disease and strokes</div>
+                <div class="opt" onclick="pick(this,false)">strong bones</div>
+            </div>
+            <div class="quiz-q"><b>5. The pain will ______ soon if you take this medicine.</b>
+                <div class="opt" onclick="pick(this,false)">go into</div>
+                <div class="opt" onclick="pick(this,false)">go through</div>
+                <div class="opt" onclick="pick(this,true)">go away</div>
+            </div>
+            <button class="big-btn" onclick="countQuiz()">Узнать результат!</button>
+            <div class="result-box" id="quizRes"></div>
+        </div>
+    </div>
+
+    <!-- 9. ИТОГИ -->
+    <div id="t9" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Синквейн по теме урока</div>
+            <div class="ex"><b>Строка 1:</b> тема (BALANCED DIET)</div>
+            <div class="ex"><b>Строка 2:</b> два прилагательных (nutritious, moderate...)</div>
+            <div class="ex"><b>Строка 3:</b> три глагола (give, build, protect...)</div>
+            <div class="ex"><b>Строка 4:</b> фраза из четырёх слов о питании и здоровье</div>
+            <div class="ex"><b>Строка 5:</b> вывод (You are what you eat!)</div>
+        </div>
+        <div class="card">
+            <div class="card-title">Рефлексия</div>
+            <p>Как ты понял(а) тему урока? Поставь звёзды!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:#b3541e; font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я умею говорить о питании и здоровье по-английски: <i>yes / a little</i></li>
+                <li>Самым неожиданным на уроке было ________</li>
+                <li>Одну привычку я изменю уже сегодня: ________</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «Эссе-рассуждение» (180–200 слов):</b> напиши эссе «Some people think that junk food should be banned in schools. What is your opinion?» по плану: проблема → аргументы «за» и «против» → твоя позиция. Используй лексику урока, Passive и фразовый глагол go.</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Дневник питания на 3 дня»:</b> три дня записывай свой рацион по-английски, а в конце проанализируй: что в нём из «food pyramid», чего не хватает, что ты заменишь. Подпиши записи словами: rich in vitamins, low in fat, cut down on sugar и т.д.</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «Памятка для первоклашек»:</b> создай постер или презентацию «Healthy Eating for Beginners» (5–7 пунктов) простыми предложениями с Passive: <i>Fruit and vegetables are eaten every day. Water is drunk instead of fizzy drinks.</i></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-US';
+        u.rate = 0.9;
+        speechSynthesis.speak(u);
+    }
+
+    function speakText(e, text) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        if (v === ans) { el.classList.remove('bad'); el.classList.add('good'); }
+        else if (v === '') { el.classList.remove('good','bad'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    function pick(el, isRight) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+    function countQuiz() {
+        var rights = document.querySelectorAll('.opt.right.sel').length;
+        var box = document.getElementById('quizRes');
+        box.style.display = 'block';
+        if (rights === 5) { box.className = 'result-box r-good'; box.textContent = '🥗 Отлично! 5 из 5 — вы настоящий специалист по питанию!'; }
+        else if (rights >= 3) { box.className = 'result-box r-mid'; box.textContent = '👍 Хорошо! ' + rights + ' из 5. Загляните ещё раз в «Слова» и «Грамматику».'; }
+        else { box.className = 'result-box r-bad'; box.textContent = '💪 Не сдавайтесь! ' + rights + ' из 5. Перечитайте текст и попробуйте снова!'; }
+    }
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Отлично! Всё понял(а) — супер! 🌟';
+        else if (n >= 3) m.textContent = 'Хорошо! Но чуть-чуть ещё потренируемся.';
+        else m.textContent = 'Ничего страшного! Спросите учителя — и всё получится.';
+    }
+</script>
+</body>
+</html>
