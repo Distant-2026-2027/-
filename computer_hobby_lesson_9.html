@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный урок, 9 класс: Досуг и увлечения современного подростка. Компьютерные программы (Spotlight 9, Module 4b)</title>
+<style>
+    :root {
+        --primary: #1e3a5f;
+        --accent: #00c2a8;
+        --gold: #f0b429;
+        --success: #2e7d32;
+        --danger: #c62828;
+        --bg: #f0f4f8;
+        --card: #ffffff;
+        --light: #cdd9e5;
+        --text: #25313c;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 980px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(30,58,95,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.5em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 10px 16px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #b0c4d8; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 20px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #fafcfd; border: 2px dashed var(--light); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .warm-item { background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .warm-item:hover { border-color: var(--accent); }
+    .warm-item .tr { display: none; color: #0e7c6d; font-weight: 600; margin-top: 4px; }
+    .warm-item.open .tr { display: block; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(30,58,95,0.2); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; font-size: 0.95em; }
+    .t { display: none; margin-top: 4px; font-size: 0.83em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.2em; margin-top: 4px; }
+
+    .rule { background: #f0faf8; border-left: 5px solid var(--accent); padding: 12px 15px; border-radius: 6px; margin-bottom: 12px; }
+    .ex { background: #fff; border-radius: 8px; padding: 8px 12px; margin-top: 8px; font-size: 1.02em; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 300px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 200px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .quiz-q { margin-bottom: 18px; }
+    .opt { display: block; padding: 10px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+    .opt:hover { border-color: var(--accent); }
+    .opt.sel { border-color: var(--primary); background: #e9f1f8; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .result-box { display: none; margin-top: 15px; padding: 15px; border-radius: 12px; text-align: center; font-size: 1.15em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .big-btn:hover { background: #009f8a; }
+
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #e9f1f8; box-shadow: 0 0 0 3px rgba(30,58,95,0.15); }
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: var(--gold); }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #eee; padding: 8px 10px; text-align: left; font-size: 0.95em; }
+    th { background: var(--primary); color: #fff; }
+
+    .dialog { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 16px; line-height: 1.7; }
+    .dialog .a { color: var(--primary); font-weight: 600; }
+    .dialog .b { color: #0e7c6d; font-weight: 600; }
+
+    .audio-btn { display: inline-block; background: var(--primary); color: #fff; border: none; padding: 9px 18px; border-radius: 10px; font-size: 1em; cursor: pointer; margin: 4px 6px 4px 0; }
+    .audio-btn:hover { background: #152a45; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>💻 Hobby: Computer Programs — досуг и увлечения современного подростка</h1>
+        <p class="subtitle">Интерактивный урок английского языка • 9 класс • УМК Spotlight 9, Module 4 «Technology», Unit 4b «Computer Problems» (ФГОС, ФРП)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">🗺 Ход урока</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">⚡ Разминка</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">✏️ Грамматика</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">📖 Чтение и диалог</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">💬 Развитие речи</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🎮 Игра‑тест</button>
+        <button class="tab-btn" onclick="openTab('t9', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока</div>
+            <p><b>Предметные:</b> освоить лексику юнита 4b по темам «Компьютер и технологии» и «Досуг подростка» (hardware, software, crash, cursor, delete, download, frozen, reboot, anti-virus, memory, network, run a search, rely on, give smb a hand, switch off/on и др.); прочитать и разыграть диалог «Computer Problems»; научиться рассказывать о хобби и свободном времени, предлагать и принимать помощь, описывать программу в страдательном залоге; употреблять The Passive и The Causative.</p>
+            <p><b>Метапредметные:</b> развивать умение вести диалог-расспрос в ситуации «техподдержка», аргументировать мнение о пользе и вреде компьютерных увлечений, классифицировать лексику (hardware/software), работать в паре.</p>
+            <p><b>Личностные:</b> формировать осознанное отношение к свободному времени и увлечениям, уважение к труду и творчеству (в том числе цифровому), культуру безопасного поведения в сети.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Задачи урока</div>
+            <ul>
+                <li>Рассказать о своих увлечениях: <i>In my free time I enjoy coding and designing computer games.</i></li>
+                <li>Выучить компьютерную лексику и разделить её: hardware или software?</li>
+                <li>Описать, как устроены программы: <i>The program is written in Python. The app was created by a team of teens.</i></li>
+                <li>Разобраться с «зависшим» компьютером по диалогу: <i>Have you tried rebooting? Do a full scan with your anti-virus software.</i></li>
+                <li>Предложить и принять помощь: <i>Can I give you a hand? — That's really kind of you!</i></li>
+                <li>Поучаствовать в дебатах «Компьютер — друг или враг свободного времени?»</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. ХОД УРОКА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">План урока (45 минут)</div>
+            <ol>
+                <li><b>Организационный момент</b> — приветствие, опрос «Что ты делаешь после уроков?» (3 мин).</li>
+                <li><b>Разминка</b> — кластер «Free time» и фразы о хобби (5 мин).</li>
+                <li><b>Новая лексика</b> — карточки с озвучкой, сортировка hardware/software (8 мин).</li>
+                <li><b>Грамматика</b> — The Passive, The Causative (7 мин).</li>
+                <li><b>Чтение и диалог</b> — «My Digital Hobby», «Computer Problems» (8 мин).</li>
+                <li><b>Развитие речи</b> — диалог «Техподдержка», дебаты (5 мин).</li>
+                <li><b>Игра‑тест</b> — самопроверка с баллами (6 мин).</li>
+                <li><b>Итоги</b> — рефлексия, домашнее задание (3 мин).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 3. РАЗМИНКА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚡ Warm-up: нажми на фразу — увидишь перевод!</div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>What do you usually do in your free time?</b><div class="tr">Что ты обычно делаешь в свободное время?</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>My hobby is writing computer programs.</b><div class="tr">Моё хобби — написание компьютерных программ.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>I'm not just a gamer — I'm a game developer!</b><div class="tr">Я не просто геймер — я разработчик игр!</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Coding is a skill that can change your future.</b><div class="tr">Программирование — навык, который может изменить твоё будущее.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Can I give you a hand with your computer?</b><div class="tr">Помочь тебе с компьютером? (буквально: дать руку)</div></div>
+            <p style="color:#888; font-size:0.9em;">💡 Прочитай каждую фразу вслух, потом открой перевод. Составьте кластер «FREE TIME» — как можно больше занятий. Обсудите в парах: чем увлекаются современные подростки? Сколько времени вы проводите за компьютером — и всегда ли это «просто так»?</p>
+        </div>
+    </div>
+
+    <!-- 4. НОВЫЕ СЛОВА -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Новые слова: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">hardware</div><div class="t">аппаратное обеспечение («железо»)</div><button class="spk" onclick="speak(event,'hardware')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">software</div><div class="t">программное обеспечение</div><button class="spk" onclick="speak(event,'software')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">program</div><div class="t">программа</div><button class="spk" onclick="speak(event,'program')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">crash</div><div class="t">зависнуть, аварийно завершиться</div><button class="spk" onclick="speak(event,'crash')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">frozen</div><div class="t">зависший (о компьютере)</div><button class="spk" onclick="speak(event,'frozen')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">cursor</div><div class="t">курсор</div><button class="spk" onclick="speak(event,'cursor')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">stuck</div><div class="t">застрявший</div><button class="spk" onclick="speak(event,'stuck')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">reboot</div><div class="t">перезагрузить</div><button class="spk" onclick="speak(event,'reboot')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">switch off / on</div><div class="t">выключить / включить</div><button class="spk" onclick="speak(event,'switch off and on')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">virus</div><div class="t">вирус</div><button class="spk" onclick="speak(event,'virus')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">anti-virus software</div><div class="t">антивирусная программа</div><button class="spk" onclick="speak(event,'anti-virus software')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">full scan</div><div class="t">полная проверка</div><button class="spk" onclick="speak(event,'full scan')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">delete</div><div class="t">удалять</div><button class="spk" onclick="speak(event,'delete')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">download</div><div class="t">загружать (из сети)</div><button class="spk" onclick="speak(event,'download')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">memory</div><div class="t">память</div><button class="spk" onclick="speak(event,'memory')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">network</div><div class="t">сеть</div><button class="spk" onclick="speak(event,'network')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">Internet connection</div><div class="t">интернет-соединение</div><button class="spk" onclick="speak(event,'Internet connection')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">run a search</div><div class="t">искать информацию (в сети)</div><button class="spk" onclick="speak(event,'run a search')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">rely on</div><div class="t">полагаться на</div><button class="spk" onclick="speak(event,'rely on')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">give smb a hand</div><div class="t">помогать кому-либо</div><button class="spk" onclick="speak(event,'give you a hand')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">by mistake</div><div class="t">по ошибке</div><button class="spk" onclick="speak(event,'by mistake')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">write code</div><div class="t">писать код</div><button class="spk" onclick="speak(event,'write code')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">design a game</div><div class="t">разрабатывать игру</div><button class="spk" onclick="speak(event,'design a game')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">hobby</div><div class="t">хобби, увлечение</div><button class="spk" onclick="speak(event,'hobby')">🔊</button></div>
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Игра «Железо или софт?»: раздели карточки на hardware (то, что можно потрогать) и software (то, что нельзя). Нажми на слово — проверь себя!</p>
+            <div class="card">
+                <div class="card-title">Сортировка: hardware или software?</div>
+                <span class="sort-word" onclick="this.classList.toggle('hw')">laptop</span>
+                <span class="sort-word" onclick="this.classList.toggle('sw')">anti-virus program</span>
+                <span class="sort-word" onclick="this.classList.toggle('hw')">monitor</span>
+                <span class="sort-word" onclick="this.classList.toggle('sw')">operating system</span>
+                <span class="sort-word" onclick="this.classList.toggle('hw')">keyboard</span>
+                <span class="sort-word" onclick="this.classList.toggle('sw')">computer game</span>
+                <span class="sort-word" onclick="this.classList.toggle('hw')">memory</span>
+                <span class="sort-word" onclick="this.classList.toggle('sw')">mobile app</span>
+                <span class="sort-word" onclick="this.classList.toggle('hw')">mouse</span>
+                <span class="sort-word" onclick="this.classList.toggle('sw')">browser</span>
+                <p style="color:#888; font-size:0.9em;">Подсказка: hardware — laptop, monitor, keyboard, memory, mouse; software — анти-вирус, ОС, игра, приложение, браузер. Компьютер без софта — просто коробка 😊</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. ГРАММАТИКА -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Грамматика модуля 4: The Passive и The Causative</div>
+            <div class="rule"><b>1. Страдательный залог (The Passive): be + V3.</b> Главное в теме — тот, КТО действует, не важен или очевиден.<br>
+                🔵 Present Simple Passive: <i>Python <b>is used</b> by millions of programmers.</i><br>
+                🔵 Past Simple Passive: <i>This game <b>was created</b> by a team of teenagers.</i><br>
+                🔵 Future Simple Passive: <i>The bug <b>will be fixed</b> tomorrow.</i><br>
+                🔵 Вопрос: <i>What language <b>is</b> the program <b>written in</b>?</i><br>
+                ⚠️ Предлог ставим в конец: <i>The app is used <b>by</b> students, it was written <b>in</b> Python.</i></div>
+            <div class="rule"><b>2. Каузатив (The Causative): have/get something done.</b> Ты не делаешь сам — кто-то делает для тебя:<br>
+                🔵 <i>I <b>had</b> my laptop <b>repaired</b> yesterday. — Я починил ноутбук (не сам — отдали в ремонт).</i><br>
+                🔵 <i>We <b>are getting</b> a new program <b>installed</b> tomorrow.</i><br>
+                🔵 Сравни: <i>I repaired the laptop</i> (сам) vs <i>I had the laptop repaired</i> (кто-то за меня).</div>
+            <div class="rule"><b>3. Фразы о досуге.</b><br>
+                🔵 <i>I enjoy / am keen on <b>writing code</b>.</i> (после enjoy/keen on — глагол с -ing)<br>
+                🔵 <i>I prefer <b>coding</b> to <b>scrolling social media</b>.</i><br>
+                🔵 <i>Coding helps me <b>relax</b> after school.</i></div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Впиши форму, ответ появится сразу</div>
+                <div class="qrow"><label>1. This computer game ______ ______ by teenagers from our school. (create, Passive Present)</label><input type="text" oninput="check(this,'is created')" placeholder="?"></div>
+                <div class="qrow"><label>2. The program ______ ______ in Python. (write, Passive Present)</label><input type="text" oninput="check(this,'is written')" placeholder="?"></div>
+                <div class="qrow"><label>3. My laptop ______ ______ last week. (repair, Causative Past — 2 слова)</label><input type="text" oninput="check(this,'was repaired')" placeholder="?"></div>
+                <div class="qrow"><label>4. I had my computer ______ (check) by a professional.</label><input type="text" oninput="check(this,'checked')" placeholder="?"></div>
+                <div class="qrow"><label>5. In my free time I enjoy ______ (play) strategy games and ______ (write) code.</label><input type="text" oninput="check(this,'playing')" placeholder="?"></div>
+                <div class="qrow"><label>6. Can you ______ me a hand with this app?</label><input type="text" oninput="check(this,'give')" placeholder="?"></div>
+                <div class="qrow"><label>7. You can always ______ on me if the program crashes again.</label><input type="text" oninput="check(this,'rely')" placeholder="?"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. ЧТЕНИЕ И ДИАЛОГ -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">📖 Reading. My Digital Hobby</div>
+            <p><b>Coding: a hobby that builds the future</b></p>
+            <p>What do most teenagers do in their free time? Some go in for sports, some meet friends, and some spend hours playing computer games. But have you ever thought about what happens on the other side of the screen? Every game and every app that teenagers love <b>is created</b> by someone — and that someone might be a fifteen-year-old like you.</p>
+            <p>My name is Tim, and my hobby is writing computer programs. It all started two years ago, when my old laptop <b>was damaged</b> by a virus. While I <b>was waiting</b> for it to be repaired, I watched videos about how programs work — and I got hooked. Now I spend my free time designing small games and mobile apps. My first game <b>was downloaded</b> over a thousand times last year!</p>
+            <p>People often say that computer games are a waste of time. I don't agree. Of course, if you only play, your brain just relaxes. But when you code, you train logic, learn English (all documentation <b>is written</b> in English!), solve problems and even make friends in online communities. According to research, teens who write code show better results in maths and physics.</p>
+            <p>Sure, there are risks. If you sit in front of the screen all day, your eyes get tired and you <b>rely on</b> the computer too much. That's why my rule is simple: two hours of coding after homework — then a walk, sports or a book. A hobby is great when YOU control it, not when IT controls you.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Проверь понимание! Выбери правильный ответ</div>
+            <div class="quiz-q"><b>1. Откуда Тим узнал о программировании?</b>
+                <div class="opt" onclick="pick(this,false)">From a school club</div>
+                <div class="opt" onclick="pick(this,true)">From videos he watched while his laptop was being repaired</div>
+                <div class="opt" onclick="pick(this,false)">From his elder brother</div>
+            </div>
+            <div class="quiz-q"><b>2. Сколько раз скачали его первую игру?</b>
+                <div class="opt" onclick="pick(this,false)">100 times</div>
+                <div class="opt" onclick="pick(this,true)">Over a thousand times</div>
+                <div class="opt" onclick="pick(this,false)">10 000 times</div>
+            </div>
+            <div class="quiz-q"><b>3. Почему, по мнению Тима, кодить полезно?</b>
+                <div class="opt" onclick="pick(this,false)">It replaces homework</div>
+                <div class="opt" onclick="pick(this,true)">It trains logic, teaches English and helps solve problems</div>
+                <div class="opt" onclick="pick(this,false)">It helps you play better</div>
+            </div>
+            <div class="quiz-q"><b>4. Какое правило у Тима?</b>
+                <div class="opt" onclick="pick(this,false)">No computers at all</div>
+                <div class="opt" onclick="pick(this,false)">Code all night long</div>
+                <div class="opt" onclick="pick(this,true)">Two hours of coding after homework — then a break</div>
+            </div>
+            <div class="quiz-q"><b>5. Как Тим понимает здоровое увлечение?</b>
+                <div class="opt" onclick="pick(this,true)">You control your hobby, not it controls you</div>
+                <div class="opt" onclick="pick(this,false)">A hobby must be free</div>
+                <div class="opt" onclick="pick(this,false)">Hobbies are a waste of time</div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-title">🎧 Dialogue. Computer Problems (по упр. 4b, с. 61)</div>
+            <p><button class="audio-btn" onclick="speakText(event,'Adrian: Hello? Paul? This is Adrian. Paul: Hi Adrian. What is up? Adrian: I have got a problem with my computer. Can you help me? Paul: I will try. What exactly is the problem? Adrian: Well, my computer keeps crashing. Paul: What exactly happens? Does the screen freeze? Adrian: Yes. The cursor gets stuck in the same place and I cannot do anything. Paul: Have you tried rebooting? Adrian: Yes, but after a while the same thing happens again. Paul: Hmm. Have you got any anti-virus software on your computer? Adrian: Yes, I have. Paul: Good. Well, then I suggest you do a full scan with your anti-virus software. It may be a virus that is causing your problem. Try that and then call me again if you are still having problems. Adrian: OK. I will do that. Thanks, Paul. Paul: You are welcome.')">🔊 Прослушать диалог</button></p>
+            <div class="dialog">
+                <span class="a">Adrian:</span> Hello? Paul? This is Adrian.<br>
+                <span class="b">Paul:</span> Hi Adrian. What's up?<br>
+                <span class="a">Adrian:</span> I've got a problem with my computer. Can you help me?<br>
+                <span class="b">Paul:</span> I'll try. What exactly is the problem?<br>
+                <span class="a">Adrian:</span> Well, my computer keeps crashing.<br>
+                <span class="b">Paul:</span> What exactly happens? Does the screen freeze?<br>
+                <span class="a">Adrian:</span> Yes. The cursor gets stuck in the same place and I can't do anything.<br>
+                <span class="b">Paul:</span> Have you tried rebooting?<br>
+                <span class="a">Adrian:</span> Yes, but after a while the same thing happens again.<br>
+                <span class="b">Paul:</span> Hmm. Have you got any anti-virus software on your computer?<br>
+                <span class="a">Adrian:</span> Yes, I have.<br>
+                <span class="b">Paul:</span> Good. Well, then I suggest you do a full scan with your anti-virus software. It may be a virus that's causing your problem. Try that and then call me again if you're still having problems.<br>
+                <span class="a">Adrian:</span> OK. I'll do that. Thanks, Paul.<br>
+                <span class="b">Paul:</span> You're welcome.
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Сначала прочитайте, потом закройте диалог и заполните пропуски — как в учебнике!</p>
+            <div class="qrow"><label>1. Adrian's computer keeps <b>________</b>.</label><input type="text" oninput="check(this,'crashing')" placeholder="?"></div>
+            <div class="qrow"><label>2. The cursor <b>________</b> stuck in the same place.</label><input type="text" oninput="check(this,'gets')" placeholder="?"></div>
+            <div class="qrow"><label>3. Paul suggests switching the computer off and on again — <b>________</b>.</label><input type="text" oninput="check(this,'rebooting')" placeholder="?"></div>
+            <div class="qrow"><label>4. Adrian will do a full scan with his <b>________</b> <b>________</b>. (2 слова)</label><input type="text" oninput="check(this,'anti-virus software')" placeholder="?"></div>
+            <div class="qrow"><label>5. Paul thinks the cause of the problem is a <b>________</b>.</label><input type="text" oninput="check(this,'virus')" placeholder="?"></div>
+        </div>
+    </div>
+
+    <!-- 7. РАЗВИТИЕ РЕЧИ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">💬 Speaking 1. Диалог «Техподдержка» (работа в парах)</div>
+            <p>Разыграйте сценку: у одного «сломался» компьютер, второй — друг-айтишник. Образец:</p>
+            <div class="dialog">
+                <span class="a">A:</span> Hi! Can I give you a hand? You look worried.<br>
+                <span class="b">A:</span> Oh, thanks! My computer has frozen and I can't finish my project.<br>
+                <span class="a">B:</span> What exactly happens?<br>
+                <span class="b">B:</span> The screen goes black every time I open the program.<br>
+                <span class="a">A:</span> Have you tried rebooting?<br>
+                <span class="b">B:</span> Yes, but it happens again. By mistake I also deleted a document!<br>
+                <span class="a">A:</span> Don't panic. First, reboot. Then run a search online for a solution. And rely on me — if nothing helps, we'll ask the IT teacher tomorrow.<br>
+                <span class="b">B:</span> That's really kind of you. Thanks a lot!
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Второй раунд — с «новыми» проблемами: no Internet connection, the printer is not working, I can't download the app. Поменяйтесь ролями!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">💬 Speaking 2. Монолог «Моё увлечение» + дебаты</div>
+            <p>Расскажи вслух о своём хобби по плану:</p>
+            <div class="ex"><b>As for me, I'm keen on...</b> <i>(coding / designing games / photography / sports...)</i></div>
+            <div class="ex"><b>I got interested in it when...</b></div>
+            <div class="ex"><b>Every free hour I spend...</b> <i>(writing code / training / reading...)</i></div>
+            <div class="ex"><b>My hobby helps me...</b> <i>(relax / make friends / develop skills...)</i></div>
+            <div class="ex"><b>The only problem is that...</b> and <b>my rule is...</b></div>
+            <p>Затем дебаты: <b>«Компьютер — друг или враг свободного времени?»</b> Класс делится на две команды: «друг» (coding, learning, creativity) и «враг» (addiction, health problems, wasted time). Два аргумента на команду — и вывод с согласием.</p>
+        </div>
+    </div>
+
+    <!-- 8. ИГРА-ТЕСТ -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎮 Игра: проверь себя! (5 вопросов, 1 балл за каждый)</div>
+            <div class="quiz-q"><b>1. «Зависший» компьютер по-английски:</b>
+                <div class="opt" onclick="pick(this,false)">stuck computer</div>
+                <div class="opt" onclick="pick(this,true)">frozen computer</div>
+                <div class="opt" onclick="pick(this,false)">broken computer</div>
+            </div>
+            <div class="quiz-q"><b>2. Paul suggests doing a full scan with...</b>
+                <div class="opt" onclick="pick(this,false)">a hard drive</div>
+                <div class="opt" onclick="pick(this,true)">anti-virus software</div>
+                <div class="opt" onclick="pick(this,false)">a browser</div>
+            </div>
+            <div class="quiz-q"><b>3. This game ______ by a team of teens.</b>
+                <div class="opt" onclick="pick(this,false)">creates</div>
+                <div class="opt" onclick="pick(this,false)">is creating</div>
+                <div class="opt" onclick="pick(this,true)">was created</div>
+            </div>
+            <div class="quiz-q"><b>4. I had my laptop ______ by a professional.</b>
+                <div class="opt" onclick="pick(this,true)">repaired</div>
+                <div class="opt" onclick="pick(this,false)">repair</div>
+                <div class="opt" onclick="pick(this,false)">to repair</div>
+            </div>
+            <div class="quiz-q"><b>5. «Помочь кому-то» по-английски:</b>
+                <div class="opt" onclick="pick(this,false)">rely on</div>
+                <div class="opt" onclick="pick(this,false)">run a search</div>
+                <div class="opt" onclick="pick(this,true)">give smb a hand</div>
+            </div>
+            <button class="big-btn" onclick="countQuiz()">Узнать результат!</button>
+            <div class="result-box" id="quizRes"></div>
+        </div>
+    </div>
+
+    <!-- 9. ИТОГИ -->
+    <div id="t9" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Рефлексия</div>
+            <p>Как ты понял(а) тему урока? Поставь звёзды!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:#0e7c6d; font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я умею рассказывать о своих увлечениях и «чинить» компьютер по-английски: <i>yes / a little</i></li>
+                <li>Самым интересным на уроке было ________</li>
+                <li>Контролирует ли компьютер моё свободное время? ________</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «Эссе о хобби» (100–120 слов):</b> напиши о своём (или воображаемом) увлечении: чем занимаешься, как начал(а), что даёт это хобби, какие у него риски и твоё правило баланса. Используй The Passive и фразы из урока (be keen on, rely on, in my free time).</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Скрипт техподдержки»:</b> напиши свой диалог (10–12 реплик) «Helpdesk»: у героя необычная компьютерная проблема, помогатель даёт советы (reboot, full scan, run a search). Разыграй его с другом или запиши на видео.</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «Презентация приложения»:</b> придумай мобильное приложение для подростков (5–7 слайдов или постер): название, что делает, для кого, почему это круто. Опиши его в Passive: <i>The app is written in..., the design was created by...</i></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-US';
+        u.rate = 0.9;
+        speechSynthesis.speak(u);
+    }
+
+    function speakText(e, text) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        if (v === ans) { el.classList.remove('bad'); el.classList.add('good'); }
+        else if (v === '') { el.classList.remove('good','bad'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    function pick(el, isRight) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+    function countQuiz() {
+        var rights = document.querySelectorAll('.opt.right.sel').length;
+        var box = document.getElementById('quizRes');
+        box.style.display = 'block';
+        if (rights === 5) { box.className = 'result-box r-good'; box.textContent = '💻 Отлично! 5 из 5 — уровень: будущий разработчик!'; }
+        else if (rights >= 3) { box.className = 'result-box r-mid'; box.textContent = '👍 Хорошо! ' + rights + ' из 5. Загляните ещё раз в «Слова» и «Грамматику».'; }
+        else { box.className = 'result-box r-bad'; box.textContent = '💪 Не сдавайтесь! ' + rights + ' из 5. Перечитайте текст и попробуйте снова!'; }
+    }
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Отлично! Всё понял(а) — супер! 🌟';
+        else if (n >= 3) m.textContent = 'Хорошо! Но чуть-чуть ещё потренируемся.';
+        else m.textContent = 'Ничего страшного! Спросите учителя — и всё получится.';
+    }
+</script>
+</body>
+</html>
