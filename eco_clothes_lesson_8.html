@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный урок, 8 класс: Проблемы экологии. Экологичные материалы (Spotlight 8, Going Green 4)</title>
+<style>
+    :root {
+        --primary: #2e6b3f;
+        --accent: #6a994e;
+        --gold: #e8b517;
+        --success: #2e7d32;
+        --danger: #c62828;
+        --bg: #f2f7f1;
+        --card: #ffffff;
+        --light: #cfe5d3;
+        --text: #2b332d;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 980px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(46,107,63,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.55em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 10px 16px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #aedcbb; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 20px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #fafcfa; border: 2px dashed var(--light); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .warm-item { background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .warm-item:hover { border-color: var(--gold); }
+    .warm-item .tr { display: none; color: #b45a17; font-weight: 600; margin-top: 4px; }
+    .warm-item.open .tr { display: block; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(46,107,63,0.2); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; font-size: 0.98em; }
+    .t { display: none; margin-top: 4px; font-size: 0.85em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.2em; margin-top: 4px; }
+
+    .rule { background: #f4f8ec; border-left: 5px solid var(--accent); padding: 12px 15px; border-radius: 6px; margin-bottom: 12px; }
+    .ex { background: #fff; border-radius: 8px; padding: 8px 12px; margin-top: 8px; font-size: 1.02em; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 300px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 200px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .quiz-q { margin-bottom: 18px; }
+    .opt { display: block; padding: 10px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+    .opt:hover { border-color: var(--gold); }
+    .opt.sel { border-color: var(--primary); background: #eaf4ec; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .result-box { display: none; margin-top: 15px; padding: 15px; border-radius: 12px; text-align: center; font-size: 1.15em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .big-btn:hover { background: #587f3e; }
+
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #eaf4ec; box-shadow: 0 0 0 3px rgba(46,107,63,0.15); }
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: var(--gold); }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #eee; padding: 8px 10px; text-align: left; font-size: 0.95em; }
+    th { background: var(--primary); color: #fff; }
+
+    .sort-word { display: inline-block; background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 8px 14px; margin: 4px; cursor: pointer; font-weight: 600; }
+    .sort-word:hover { border-color: var(--gold); }
+    .sort-word.nat { border-color: var(--success); background: #e8f5e9; }
+    .sort-word.syn { border-color: #7b1fa2; background: #f3e5f5; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>👕 Eco Clothes: экология в одежде</h1>
+        <p class="subtitle">Интерактивный урок английского языка • 8 класс • УМК Spotlight 8, Module 4, Going Green 4 «Eco Clothes» (ФГОС, ФРП)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">🗺 Ход урока</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">⚡ Разминка</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">✏️ Грамматика</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">📖 Чтение</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">💬 Развитие речи</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🎮 Игра‑тест</button>
+        <button class="tab-btn" onclick="openTab('t9', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока</div>
+            <p><b>Предметные:</b> освоить лексику раздела Going Green 4 «Eco Clothes» по теме «Экологичные материалы» (natural / synthetic fabrics, cotton, linen, silk, wool, nylon, polyester, pesticide, chemicals, contaminate, soil, waste, bamboo, fleece, flax, recycle, fashion); прочитать текст об эко-одежде и выполнить словообразование; развивать умения изучающего и поискового чтения, монологической и диалогической речи (диалог-побуждение к действию); употреблять пассивный залог (be made of / from) и степени сравнения, наречия.</p>
+            <p><b>Метапредметные:</b> развивать умение классифицировать материалы, критически оценивать «экологичность» привычных вещей, формулировать вопросы к тексту, аргументировать и убеждать, работать в паре и группе.</p>
+            <p><b>Личностные:</b> воспитывать экологическую культуру и осознанное потребительское поведение, бережное отношение к окружающей среде.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Задачи урока</div>
+            <ul>
+                <li>Сказать, из чего сделана твоя одежда: <i>The clothes I am wearing are made of cotton, wool and polyester.</i></li>
+                <li>Выучить слова по темам «Ткани» и «Экология».</li>
+                <li>Написать три вопроса об эко-одежде и найти ответы в тексте.</li>
+                <li>Образовать слова с помощью суффиксов: <i>fashion → fashionable, unfortunate → unfortunately.</i></li>
+                <li>Классифицировать ткани: natural или synthetic?</li>
+                <li>Убедить друга купить эко-одежду: <i>You should buy bamboo clothes! Your skin will breathe!</i></li>
+                <li>Создать рекламную листовку эко-товара.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. ХОД УРОКА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">План урока (45 минут)</div>
+            <ol>
+                <li><b>Организационный момент</b> — приветствие, определение темы по этикеткам на одежде (3 мин).</li>
+                <li><b>Разминка</b> — кластер «Clothes» и фразы об эко-одежде (5 мин).</li>
+                <li><b>Новая лексика</b> — карточки с озвучкой, сортировка тканей (8 мин).</li>
+                <li><b>Грамматика</b> — be made of/from, словообразование, степени сравнения (7 мин).</li>
+                <li><b>Чтение</b> — текст «Eco Clothes» с пропусками и вопросы (8 мин).</li>
+                <li><b>Развитие речи</b> — диалог-убеждение, проект-листовка (5 мин).</li>
+                <li><b>Игра‑тест</b> — самопроверка с баллами (6 мин).</li>
+                <li><b>Итоги</b> — рефлексия, домашнее задание (3 мин).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 3. РАЗМИНКА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚡ Warm-up: нажми на фразу — увидишь перевод!</div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Look at your clothes. What are they made of?</b><div class="tr">Посмотри на свою одежду. Из чего она сделана?</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>The clothes I am wearing are made of cotton, wool and polyester.</b><div class="tr">Одежда, которую я ношу, сделана из хлопка, шерсти и полиэстера.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Natural fabrics are not always the best for the environment.</b><div class="tr">Натуральные ткани — не всегда лучшие для природы.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>You can make pullovers out of recycled plastic!</b><div class="tr">Пуловеры можно делать из переработанного пластика!</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Eco clothes are kind to the environment.</b><div class="tr">Эко-одежда дружелюбна к природе.</div></div>
+            <p style="color:#888; font-size:0.9em;">💡 Посмотри на этикетки на своей одежде: из чего она сделана? Затем составьте кластер «CLOTHES» — как можно больше слов по теме. Обсудите: что значит «эко-одежда»? Задайте три вопроса: <i>What is eco clothing? How are eco-clothes made? Why is it better for the environment?</i></p>
+        </div>
+    </div>
+
+    <!-- 4. НОВЫЕ СЛОВА -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Новые слова: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">natural</div><div class="t">натуральный</div><button class="spk" onclick="speak(event,'natural')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">fabric</div><div class="t">ткань</div><button class="spk" onclick="speak(event,'fabric')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">linen</div><div class="t">лён, льняной</div><button class="spk" onclick="speak(event,'linen')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">flax</div><div class="t">лён (растение)</div><button class="spk" onclick="speak(event,'flax')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">silk</div><div class="t">шёлк, шёлковый</div><button class="spk" onclick="speak(event,'silk')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">cotton</div><div class="t">хлопок, хлопковый</div><button class="spk" onclick="speak(event,'cotton')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">wool</div><div class="t">шерсть</div><button class="spk" onclick="speak(event,'wool')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">synthetic</div><div class="t">синтетический</div><button class="spk" onclick="speak(event,'synthetic')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">nylon</div><div class="t">нейлон</div><button class="spk" onclick="speak(event,'nylon')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">polyester</div><div class="t">полиэстер</div><button class="spk" onclick="speak(event,'polyester')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">environment</div><div class="t">окружающая среда, природа</div><button class="spk" onclick="speak(event,'environment')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">contaminate</div><div class="t">загрязнять</div><button class="spk" onclick="speak(event,'contaminate')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">pesticide</div><div class="t">пестицид</div><button class="spk" onclick="speak(event,'pesticide')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">chemicals</div><div class="t">химикаты</div><button class="spk" onclick="speak(event,'chemicals')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">waste</div><div class="t">отходы</div><button class="spk" onclick="speak(event,'waste')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">soil</div><div class="t">почва, грунт</div><button class="spk" onclick="speak(event,'soil')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">bamboo</div><div class="t">бамбук</div><button class="spk" onclick="speak(event,'bamboo')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">fleece</div><div class="t">флис</div><button class="spk" onclick="speak(event,'fleece')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">recycle</div><div class="t">перерабатывать</div><button class="spk" onclick="speak(event,'recycle')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">fashion</div><div class="t">мода</div><button class="spk" onclick="speak(event,'fashion')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">eco-friendly</div><div class="t">экологичный, безвредный для природы</div><button class="spk" onclick="speak(event,'eco-friendly')">🔊</button></div>
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Игра «Сортировка тканей»: разложите материалы на две группы — natural или synthetic. Нажми на слово, чтобы проверить себя!</p>
+            <div class="card">
+                <div class="card-title">Сортировка: натуральная или синтетическая?</div>
+                <span class="sort-word" onclick="this.classList.toggle('nat')">cotton</span>
+                <span class="sort-word" onclick="this.classList.toggle('syn')">nylon</span>
+                <span class="sort-word" onclick="this.classList.toggle('nat')">linen</span>
+                <span class="sort-word" onclick="this.classList.toggle('syn')">polyester</span>
+                <span class="sort-word" onclick="this.classList.toggle('nat')">silk</span>
+                <span class="sort-word" onclick="this.classList.toggle('syn')">viscose</span>
+                <span class="sort-word" onclick="this.classList.toggle('nat')">wool</span>
+                <span class="sort-word" onclick="this.classList.toggle('syn')">fleece</span>
+                <span class="sort-word" onclick="this.classList.toggle('nat')">bamboo</span>
+                <span class="sort-word" onclick="this.classList.toggle('syn')">acrylic</span>
+                <p style="color:#888; font-size:0.9em;">Подсказка: натуральные — cotton, linen, silk, wool, bamboo; синтетические — nylon, polyester, viscose, fleece, acrylic. Лён, кстати, тоже натуральный, хоть и звучит «технично» 😊</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. ГРАММАТИКА -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Грамматика урока</div>
+            <div class="rule"><b>1. Be made of / be made from — сделан из.</b><br>
+                🔵 <b>be made of</b> — материал виден, он не менялся: <i>The T-shirt <b>is made of</b> cotton.</i><br>
+                🔵 <b>be made from</b> — материал изменился, из чего-то получилось другое: <i>Eco fleece <b>is made from</b> recycled plastic bottles.</i><br>
+                🔵 Вопрос: <i>What <b>is</b> your sweater <b>made of</b>? — It's made of wool.</i></div>
+            <div class="rule"><b>2. Словообразование — как в тексте учебника.</b><br>
+                🔵 Прилагательное + <b>-ly</b> → наречие: <i>environmental → <b>environmentally</b> friendly, simple → <b>simply</b>, quick → <b>quickly</b>.</i><br>
+                🔵 Существительное + <b>-able</b> → прилагательное: <i>fashion → <b>fashionable</b>, recycle → <b>recyclable</b>.</i><br>
+                🔵 Сравнения: <i>good → <b>better</b>, linen grows <b>faster</b> than cotton, <b>much more</b> eco-friendly.</i><br>
+                🔵 Отрицательные суффиксы: <i>fortunate → <b>un</b>fortunately, harm → <b>harm</b>ful.</i></div>
+            <div class="rule"><b>3. Степени сравнения в экотеме.</b><br>
+                🔵 <i>Bamboo clothing <b>keeps you cool</b> in hot weather and <b>warm</b> in cold weather.</i><br>
+                🔵 <i>Linen is <b>more</b> eco-friendly <b>than</b> cotton.</i><br>
+                🔵 <i>Eco clothes cause <b>less</b> harm to the environment.</i></div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Впиши слово, ответ появится сразу</div>
+                <div class="qrow"><label>1. This jumper ______ ______ wool. (be made of — 2 слова)</label><input type="text" oninput="check(this,'is made')" placeholder="?"></div>
+                <div class="qrow"><label>2. Eco fleece is made ______ recycled plastic bottles.</label><input type="text" oninput="check(this,'from')" placeholder="?"></div>
+                <div class="qrow"><label>3. All these chemicals turn into waste and ______ our rivers. (загрязнять)</label><input type="text" oninput="check(this,'contaminate')" placeholder="?"></div>
+                <div class="qrow"><label>4. ______, all these chemicals pollute the soil. (unfortunately, наречие)</label><input type="text" oninput="check(this,'unfortunately')" placeholder="?"></div>
+                <div class="qrow"><label>5. Bamboo clothing is soft ______ cashmere. (как)</label><input type="text" oninput="check(this,'like')" placeholder="?"></div>
+                <div class="qrow"><label>6. Flax grows ______ ______ than cotton. (быстрее — 2 слова)</label><input type="text" oninput="check(this,'more quickly')" placeholder="?"></div>
+                <div class="qrow"><label>7. The clothes I am wearing are made of ______ (прилагательное от fashion)</label><input type="text" oninput="check(this,'fashionable')" placeholder="?"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. ЧТЕНИЕ -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">📖 Reading. Eco Clothes (по тексту учебника, с. 70, упр. 4–5)</div>
+            <p>Впиши пропущенные слова (словообразование из скобок), а потом прочитай текст целиком и проверь понимание.</p>
+            <div class="letter" style="line-height:2;">
+                Look at your clothes. Are they made of natural materials, such as cotton, linen and silk, or synthetic ones, such as nylon and polyester? Which materials, in your opinion, are the most <input type="text" id="E1" oninput="check(this,'environmentally')" placeholder="1?"> (environmental) friendly: natural or synthetic? Perhaps the answer will surprise you!<br><br>
+                Most people believe that natural fabrics are <input type="text" id="E2" oninput="check(this,'better')" placeholder="2?"> (good) for the environment than synthetic ones, but this is not always true. For example, while it takes 500 g of cotton to make one T-shirt, it also takes 150 g of pesticides to grow it! Cotton can also be treated with all kinds of chemicals to achieve the desired colour. <input type="text" id="E3" oninput="check(this,'unfortunately')" placeholder="3?"> (unlucky), all these chemicals turn into waste and contaminate our rivers and soil.<br><br>
+                So what can we do? You need not worry, because today we can <input type="text" id="E4" oninput="check(this,'simply')" placeholder="4?"> (simple) choose clothes made from eco-friendly materials! This means buying clothes that have caused minimal harm to nature. Here are just a few <input type="text" id="E5" oninput="check(this,'different')" placeholder="5?"> (differ) options for us to choose from today.<br><br>
+                Bamboo clothing is soft, like cashmere, and allows your skin to <input type="text" id="E6" oninput="check(this,'breathe')" placeholder="6?"> (breath). It also keeps you cool in hot weather and warm in cool weather. Linen grows <input type="text" id="E7" oninput="check(this,'more quickly')" placeholder="7?"> (quick + сравнение) than cotton and requires fewer chemicals to produce. Eco fleece is a type of polyester that is recycled from plastic bottles. At the <input type="text" id="E8" oninput="check(this,'recycling')" placeholder="8?"> (recycle) centre, the plastic is washed, cut and shredded into flakes, then melted, spun into a material and made into a cosy jumper. It doesn't take much effort to be natural and <input type="text" id="E9" oninput="check(this,'fashionable')" placeholder="9?"> (fashion), so why not give it a go?
+            </div>
+            <p style="color:#888; font-size:0.9em;">Ключи для самопроверки: 1. environmentally, 2. better, 3. unfortunately, 4. simply, 5. different, 6. breathe, 7. more quickly, 8. recycling, 9. fashionable [web_579_0_0_0].</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Проверь понимание! Выбери правильный ответ</div>
+            <div class="quiz-q"><b>1. Сколько пестицидов нужно, чтобы вырастить 500 г хлопка?</b>
+                <div class="opt" onclick="pick(this,false)">50 g</div>
+                <div class="opt" onclick="pick(this,true)">150 g</div>
+                <div class="opt" onclick="pick(this,false)">500 g</div>
+            </div>
+            <div class="quiz-q"><b>2. Куда попадают химикаты после обработки хлопка?</b>
+                <div class="opt" onclick="pick(this,true)">Into waste, rivers and soil</div>
+                <div class="opt" onclick="pick(this,false)">Into the air only</div>
+                <div class="opt" onclick="pick(this,false)">Into new clothes</div>
+            </div>
+            <div class="quiz-q"><b>3. Чем хороша бамбуковая одежда?</b>
+                <div class="opt" onclick="pick(this,false)">It is very cheap</div>
+                <div class="opt" onclick="pick(this,true)">Your skin can breathe; it cools in heat and warms in cold</div>
+                <div class="opt" onclick="pick(this,false)">It never gets dirty</div>
+            </div>
+            <div class="quiz-q"><b>4. Из чего сделан eco fleece?</b>
+                <div class="opt" onclick="pick(this,false)">From wool</div>
+                <div class="opt" onclick="pick(this,false)">From silk</div>
+                <div class="opt" onclick="pick(this,true)">From recycled plastic bottles</div>
+            </div>
+            <div class="quiz-q"><b>5. Почему лён экологичнее хлопка?</b>
+                <div class="opt" onclick="pick(this,false)">It grows more slowly</div>
+                <div class="opt" onclick="pick(this,true)">It needs fewer chemicals and grows faster</div>
+                <div class="opt" onclick="pick(this,false)">It is stronger</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. РАЗВИТИЕ РЕЧИ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">💬 Speaking 1. Диалог-убеждение «Buy eco-friendly clothes!» (упр. 6, работа в парах)</div>
+            <p><b>A:</b> Why do you always try to buy cotton clothes? They are not so eco-friendly as it seems.<br>
+               <b>B:</b> Why? What's good about eco clothes?<br>
+               <b>A:</b> They are better for the environment, that's what! Do you know how many pesticides it takes to make cotton clothes?<br>
+               <b>B:</b> Really? How many?<br>
+               <b>A:</b> 150 grams just to grow the cotton for one T-shirt! Why not try bamboo instead? Your skin will breathe, and it keeps you cool in hot weather and warm in cold weather.<br>
+               <b>B:</b> It feels soft, but will it keep me warm?<br>
+               <b>A:</b> Try it on and see! And here's an eco fleece as well — it's made from recycled plastic bottles. It's really cosy!<br>
+               <b>B:</b> Looks nice! I should give it a go!</p>
+            <p style="color:#888; font-size:0.9em;">💡 Поменяйтесь ролями: один «скептик» (не верит в эко-одежду), второй — «эко-консультант». Используйте аргументы из текста: pesticides, chemicals, bamboo, linen, eco fleece.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">💬 Speaking 2. Проект «Рекламная листовка» (упр. 7, работа в группах)</div>
+            <p>Каждая группа — «эко-бренд». Используя информацию текста, подготовьте листовку, которая убедит одноклассников покупать эко-одежду (из флиса, льна, бамбука). Листовка должна содержать:</p>
+            <ul>
+                <li><b>Название бренда</b> и слоган (например: <i>GreenStyle — Wear the Future!</i>)</li>
+                <li><b>Проблему</b>: <i>Cotton needs lots of pesticides. Chemicals contaminate rivers and soil.</i></li>
+                <li><b>Решение</b>: <i>Our clothes are made from recycled plastic bottles, bamboo and linen.</i></li>
+                <li><b>Призыв</b>: <i>Be eco-friendly and fashionable! Give it a go!</i></li>
+            </ul>
+            <p style="color:#888; font-size:0.9em;">💡 Условие успеха: вы MUST be convincing! Самая убедительная группа получает звание «Эко-бренд года».</p>
+        </div>
+    </div>
+
+    <!-- 8. ИГРА-ТЕСТ -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎮 Игра: проверь себя! (5 вопросов, 1 балл за каждый)</div>
+            <div class="quiz-q"><b>1. «Ткань» по-английски:</b>
+                <div class="opt" onclick="pick(this,false)">plastic</div>
+                <div class="opt" onclick="pick(this,true)">fabric</div>
+                <div class="opt" onclick="pick(this,false)">pesticide</div>
+            </div>
+            <div class="quiz-q"><b>2. Eco fleece is made ______ plastic bottles.</b>
+                <div class="opt" onclick="pick(this,false)">of</div>
+                <div class="opt" onclick="pick(this,true)">from</div>
+                <div class="opt" onclick="pick(this,false)">by</div>
+            </div>
+            <div class="quiz-q"><b>3. Bamboo clothing allows your skin to ______.</b>
+                <div class="opt" onclick="pick(this,false)">sleep</div>
+                <div class="opt" onclick="pick(this,false)">shine</div>
+                <div class="opt" onclick="pick(this,true)">breathe</div>
+            </div>
+            <div class="quiz-q"><b>4. «Загрязнять» по-английски:</b>
+                <div class="opt" onclick="pick(this,true)">contaminate</div>
+                <div class="opt" onclick="pick(this,false)">consume</div>
+                <div class="opt" onclick="pick(this,false)">recycle</div>
+            </div>
+            <div class="quiz-q"><b>5. It doesn't take much effort to be natural and ______.</b>
+                <div class="opt" onclick="pick(this,false)">quickly</div>
+                <div class="opt" onclick="pick(this,true)">fashionable</div>
+                <div class="opt" onclick="pick(this,false)">differently</div>
+            </div>
+            <button class="big-btn" onclick="countQuiz()">Узнать результат!</button>
+            <div class="result-box" id="quizRes"></div>
+        </div>
+    </div>
+
+    <!-- 9. ИТОГИ -->
+    <div id="t9" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Рефлексия</div>
+            <p>Как ты понял(а) тему урока? Поставь звёзды!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:#b45a17; font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я умею говорить об эко-одежде: <i>yes / a little</i></li>
+                <li>Самым неожиданным на уроке было ________</li>
+                <li>Что я начну проверять при покупке одежды: ________</li>
+            </ul>
+            <p><b>Слово учителю:</b> Don't forget to work on your ecological thinking! Start Going Green! Together we can make things change!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «Эко-инспекция»:</b> проверь 5 вещей из своего гардероба и запиши по-английски, из чего они сделаны и насколько экологичны: <i>My T-shirt is made of cotton — bad: pesticides! My jumper is made of eco fleece — great: recycled plastic!</i></div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Рекламная листовка» (упр. 7):</b> закончи начатый в классе проект: оформи листовку эко-бренда (название, слоган, проблема, решение, призыв) — на бумаге или в презентации.</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «Мини-эссе»:</b> напиши 80–100 слов «Should eco-clothes be more popular?»: 2 аргумента «за» из текста (pesticides, recycling), 1 контраргумент и твой вывод.</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-US';
+        u.rate = 0.9;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        if (v === ans) { el.classList.remove('bad'); el.classList.add('good'); }
+        else if (v === '') { el.classList.remove('good','bad'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    function pick(el, isRight) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+    function countQuiz() {
+        var rights = document.querySelectorAll('.opt.right.sel').length;
+        var box = document.getElementById('quizRes');
+        box.style.display = 'block';
+        if (rights === 5) { box.className = 'result-box r-good'; box.textContent = '🌿 Отлично! 5 из 5 — ты настоящий эко-модник!'; }
+        else if (rights >= 3) { box.className = 'result-box r-mid'; box.textContent = '👍 Хорошо! ' + rights + ' из 5. Загляни ещё раз в «Слова» и «Грамматику».'; }
+        else { box.className = 'result-box r-bad'; box.textContent = '💪 Не сдавайся! ' + rights + ' из 5. Перечитай текст и попробуй снова!'; }
+    }
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Отлично! Всё понял(а) — супер! 🌟';
+        else if (n >= 3) m.textContent = 'Хорошо! Но чуть-чуть ещё потренируемся.';
+        else m.textContent = 'Ничего страшного! Спроси учителя — и всё получится.';
+    }
+</script>
+</body>
+</html>
