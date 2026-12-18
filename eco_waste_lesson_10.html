@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный урок, 10 класс: Защита окружающей среды. Борьба с мусором (Spotlight 10, Module 4b)</title>
+<style>
+    :root {
+        --primary: #2e6b3f;
+        --accent: #e07b39;
+        --success: #2e7d32;
+        --danger: #c62828;
+        --bg: #f2f7f1;
+        --card: #ffffff;
+        --light: #cfe5d3;
+        --text: #2b332d;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 980px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(46,107,63,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.55em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 10px 16px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #aedcbb; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 20px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #fafcfa; border: 2px dashed var(--light); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .warm-item { background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .warm-item:hover { border-color: var(--accent); }
+    .warm-item .tr { display: none; color: #b45a17; font-weight: 600; margin-top: 4px; }
+    .warm-item.open .tr { display: block; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(46,107,63,0.2); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; font-size: 0.98em; }
+    .t { display: none; margin-top: 4px; font-size: 0.85em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.2em; margin-top: 4px; }
+
+    .rule { background: #fdf6f0; border-left: 5px solid var(--accent); padding: 12px 15px; border-radius: 6px; margin-bottom: 12px; }
+    .ex { background: #fff; border-radius: 8px; padding: 8px 12px; margin-top: 8px; font-size: 1.02em; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 300px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 200px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .quiz-q { margin-bottom: 18px; }
+    .opt { display: block; padding: 10px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+    .opt:hover { border-color: var(--accent); }
+    .opt.sel { border-color: var(--primary); background: #eaf4ec; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .result-box { display: none; margin-top: 15px; padding: 15px; border-radius: 12px; text-align: center; font-size: 1.15em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .big-btn:hover { background: #c2652a; }
+
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #eaf4ec; box-shadow: 0 0 0 3px rgba(46,107,63,0.15); }
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: #f0b429; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #eee; padding: 8px 10px; text-align: left; font-size: 0.95em; }
+    th { background: var(--primary); color: #fff; }
+
+    .audio-btn { display: inline-block; background: var(--primary); color: #fff; border: none; padding: 9px 18px; border-radius: 10px; font-size: 1em; cursor: pointer; margin: 4px 6px 4px 0; }
+    .audio-btn:hover { background: #235430; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🌍 Earth Alert: борьба с мусором и защита окружающей среды</h1>
+        <p class="subtitle">Интерактивный урок английского языка • 10 класс • УМК Spotlight 10, Module 4 «Earth Alert!», Unit 4b «Environmental Issues» (ФГОС, ФРП)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">🗺 Ход урока</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">⚡ Разминка</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">✏️ Язык и грамматика</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">📖 Чтение и аудирование</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">💬 Развитие речи</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🎮 Игра‑тест</button>
+        <button class="tab-btn" onclick="openTab('t9', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока</div>
+            <p><b>Предметные:</b> освоить лексику модуля 4b по теме «Экологические проблемы» (conservation, emissions, endangered, global warming, wildlife, habitat, power station, cut down и др.) и лексику темы «борьба с мусором» (rubbish, litter, waste, landfill, recycle, reduce, reuse, decompose, packaging); научиться обсуждать экологические проблемы и их причины, выражать беспокойство и надежду разговорными клише; употреблять модальные глаголы should/must/have to в экологических правилах; развивать умения аудирования (упр. 4 «Adopt a Tree», с. 67).</p>
+            <p><b>Метапредметные:</b> развивать умение устанавливать причинно-следственные связи (деятельность человека → последствия для природы), аргументировать позицию, работать в паре и группе, писать синквейн.</p>
+            <p><b>Личностные:</b> воспитывать экологическую культуру и ответственное отношение к окружающей среде, готовность к личному вкладу в решение проблемы мусора.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Задачи урока</div>
+            <ul>
+                <li>Выучить слова по темам «Экология» и «Мусор».</li>
+                <li>Устанавливать связи: <i>Factories release emissions → this causes global warming.</i></li>
+                <li>Выражать беспокойство и надежду: <i>I read recently that... — That's really shocking! — Maybe we can do something before it's too late.</i></li>
+                <li>Давать экологические советы и правила: <i>We should recycle. We mustn't drop litter.</i></li>
+                <li>Понять на слух диалог «Adopt a Tree» и заполнить пропуски в сертификате.</li>
+                <li>Принять участие в дискуссии «Как победить мусор?» и написать синквейн.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. ХОД УРОКА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">План урока (45 минут)</div>
+            <ol>
+                <li><b>Организационный момент</b> — приветствие, цитата Т. Фуллера о воде (3 мин).</li>
+                <li><b>Разминка</b> — фразы о проблемах планеты (5 мин).</li>
+                <li><b>Новая лексика</b> — карточки с озвучкой, причинно-следственные цепочки (8 мин).</li>
+                <li><b>Язык и грамматика</b> — выражение беспокойства и надежды, should/must/have to (7 мин).</li>
+                <li><b>Чтение и аудирование</b> — «The problem of rubbish», «Adopt a Tree» (8 мин).</li>
+                <li><b>Развитие речи</b> — дискуссия-проект «Zero Waste School» (5 мин).</li>
+                <li><b>Игра‑тест</b> — самопроверка с баллами (6 мин).</li>
+                <li><b>Итоги</b> — синквейн, рефлексия, домашнее задание (3 мин).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 3. РАЗМИНКА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚡ Warm-up: нажми на фразу — увидишь перевод!</div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>"We never know the worth of water till the well is dry." (Thomas Fuller)</b><div class="tr">«Мы не знаем цену воде, пока колодец не высох» (Томас Фуллер)</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Rubbish is one of the biggest problems of our planet.</b><div class="tr">Мусор — одна из biggest проблем нашей планеты.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>A plastic bottle takes about 450 years to decompose.</b><div class="tr">Пластиковой бутылке нужно около 450 лет, чтобы разложиться.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Every year people throw away millions of tonnes of packaging.</b><div class="tr">Каждый год люди выбрасывают миллионы тонн упаковки.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Maybe we can do something before it's too late.</b><div class="tr">Возможно, мы можем что-то сделать, пока не поздно.</div></div>
+            <p style="color:#888; font-size:0.9em;">💡 Прочитай каждую фразу вслух, потом открой перевод. Обсудите: как цитата Фуллера связана с проблемой мусора? Что она говорит о нашем отношении к ресурсам?</p>
+        </div>
+    </div>
+
+    <!-- 4. НОВЫЕ СЛОВА -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Новые слова: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">environmental protection</div><div class="t">защита окружающей среды</div><button class="spk" onclick="speak(event,'environmental protection')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">rubbish / litter</div><div class="t">мусор; брошенный на улице мусор</div><button class="spk" onclick="speak(event,'rubbish and litter')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">waste</div><div class="t">отходы</div><button class="spk" onclick="speak(event,'waste')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">landfill</div><div class="t">полигон (свалка) отходов</div><button class="spk" onclick="speak(event,'landfill')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">recycle</div><div class="t">перерабатывать</div><button class="spk" onclick="speak(event,'recycle')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">reduce</div><div class="t">сокращать, уменьшать</div><button class="spk" onclick="speak(event,'reduce')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">reuse</div><div class="t">использовать повторно</div><button class="spk" onclick="speak(event,'reuse')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">cut down on</div><div class="t">сокращать (потребление)</div><button class="spk" onclick="speak(event,'cut down on')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">cut down</div><div class="t">вырубать (деревья)</div><button class="spk" onclick="speak(event,'cut down')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">packaging</div><div class="t">упаковка</div><button class="spk" onclick="speak(event,'packaging')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">decompose</div><div class="t">разлагаться</div><button class="spk" onclick="speak(event,'decompose')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">release emissions</div><div class="t">выбрасывать вредные вещества</div><button class="spk" onclick="speak(event,'release emissions')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">global warming</div><div class="t">глобальное потепление</div><button class="spk" onclick="speak(event,'global warming')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">endangered species</div><div class="t">виды под угрозой исчезновения</div><button class="spk" onclick="speak(event,'endangered species')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">natural habitat</div><div class="t">естественная среда обитания</div><button class="spk" onclick="speak(event,'natural habitat')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">wildlife</div><div class="t">дикая природа</div><button class="spk" onclick="speak(event,'wildlife')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">conservation</div><div class="t">сохранение (природы)</div><button class="spk" onclick="speak(event,'conservation')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">power station</div><div class="t">электростанция</div><button class="spk" onclick="speak(event,'power station')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">congest</div><div class="t">перегружать, переполнять</div><button class="spk" onclick="speak(event,'congest')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">donate</div><div class="t">жертвовать (деньги)</div><button class="spk" onclick="speak(event,'donate')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">adopt</div><div class="t">брать под опеку</div><button class="spk" onclick="speak(event,'adopt')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">in return for</div><div class="t">в обмен на</div><button class="spk" onclick="speak(event,'in return for')">🔊</button></div>
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Игра «Цепочка причин»: соедините карточки в логические пары и объясните связь. Пример: <i>Power stations → increase CO2 emissions → cause global warming and climate change</i> [web_577_0_0_1].</p>
+        </div>
+    </div>
+
+    <!-- 5. ЯЗЫК И ГРАММАТИКА -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Язык модуля 4b + грамматика: как говорить о проблемах и правилах</div>
+            <div class="rule"><b>1. Выражаем беспокойство и надежду (Expressing concern / hope).</b><br>
+                🔵 <i>I read somewhere recently that a whale was found dead with 80 plastic bags in its stomach.</i><br>
+                🔵 <i>That's really shocking / awful / alarming!</i><br>
+                🔵 <i>Well, maybe we can do something before it's too late.</i><br>
+                🔵 <i>I really hope that things will get better.</i></div>
+            <div class="rule"><b>2. Модальные глаголы: правила и советы эколога.</b><br>
+                🔵 <b>Should</b> — совет, правильное действие: <i>We <b>should</b> recycle paper, glass and plastic.</i><br>
+                🔵 <b>Must</b> — сильное обязательство: <i>We <b>must</b> reduce the amount of packaging we use.</i><br>
+                🔵 <b>Mustn't</b> — запрет: <i>We <b>mustn't</b> drop litter in the park or in the sea.</i><br>
+                🔵 <b>Have to</b> — необходимость по обстоятельствам: <i>In our town we <b>have to</b> sort rubbish into different bins.</i><br>
+                🔵 <b>Don't have to</b> — отсутствие необходимости: <i>You <b>don't have to</b> buy bottled water — take your own bottle.</i></div>
+            <div class="rule"><b>3. Причинно-следственные связи.</b><br>
+                🔵 <i>People <b>cut down</b> forests → animals lose their <b>natural habitats</b>.</i><br>
+                🔵 <i>Rubbish <b>ends up</b> on a landfill → it pollutes soil and water.</i><br>
+                🔵 <i>If we <b>reduce, reuse and recycle</b>, we will send less waste to landfills.</i></div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Впиши слово, ответ появится сразу</div>
+                <div class="qrow"><label>1. We ______ drop litter on the beach — it's against the rules. (запрет)</label><input type="text" oninput="check(this,"mustn't")" placeholder="?"></div>
+                <div class="qrow"><label>2. We ______ recycle glass and paper to save resources. (совет)</label><input type="text" oninput="check(this,'should')" placeholder="?"></div>
+                <div class="qrow"><label>3. In Britain you ______ pay for plastic bags in shops. (необходимость)</label><input type="text" oninput="check(this,'have to')" placeholder="?"></div>
+                <div class="qrow"><label>4. People throw away so much packaging! — That's really ______!</label><input type="text" oninput="check(this,'shocking')" placeholder="?"></div>
+                <div class="qrow"><label>5. Maybe we can do something before it's too ______.</label><input type="text" oninput="check(this,'late')" placeholder="?"></div>
+                <div class="qrow"><label>6. A plastic bag takes hundreds of years to ______.</label><input type="text" oninput="check(this,'decompose')" placeholder="?"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. ЧТЕНИЕ И АУДИРОВАНИЕ -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">📖 Reading. The Problem of Rubbish</div>
+            <p><b>Rubbish: a modern problem</b></p>
+            <p>Every day each of us produces rubbish: food waste, packaging, old clothes, broken gadgets. Most of this waste ends up on a landfill — a huge area of land covered with rubbish. But landfills are not the answer. As waste decomposes, it releases harmful gases into the atmosphere, and dangerous chemicals get into the soil and water. Plastic is the worst enemy: it does not decompose for hundreds of years, and it congests rivers and oceans, killing thousands of sea animals every year.</p>
+            <p>There is a simple formula that helps to fight rubbish: <b>reduce, reuse, recycle</b>. First, reduce — buy products with less packaging and cut down on single-use plastic. Second, reuse — use a shopping bag instead of plastic bags, refill your water bottle. Third, recycle — sort your rubbish into paper, glass, metal and plastic so that it can be used again. Many schools and towns have already started collecting batteries, clothes and electronic waste separately. Some teenagers even organise clean-up days and collect litter in parks and on beaches.</p>
+            <p>The fight against rubbish is not only the government's job. It starts with each of us — at home, at school and in the street. As environmental groups say: we do not inherit the Earth from our parents, we borrow it from our children.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Проверь понимание! Закончи предложения по тексту</div>
+            <div class="qrow"><label>1. Most of our waste ends up on a <b>________</b>.</label><input type="text" oninput="check(this,'landfill')" placeholder="?"></div>
+            <div class="qrow"><label>2. Plastic congests rivers and <b>________</b>.</label><input type="text" oninput="check(this,'oceans')" placeholder="?"></div>
+            <div class="qrow"><label>3. The simple formula against rubbish: reduce, reuse and <b>________</b>.</label><input type="text" oninput="check(this,'recycle')" placeholder="?"></div>
+            <div class="qrow"><label>4. Buy products with less <b>________</b> to reduce waste.</label><input type="text" oninput="check(this,'packaging')" placeholder="?"></div>
+            <div class="qrow"><label>5. Use a shopping bag instead of plastic <b>________</b>.</label><input type="text" oninput="check(this,'bags')" placeholder="?"></div>
+        </div>
+        <div class="card">
+            <div class="card-title">🎧 Listening. Adopt a Tree (упр. 4, с. 67 — «фонд усынови дерево»)</div>
+            <p>Слушай диалог (кнопка 🔊) и заполни пропуски в сертификате об опеке. Ключи спрятаны в диалоге!</p>
+            <p><button class="audio-btn" onclick="speakText(event,'Woman: Hello, welcome to the Adopt a Tree foundation. How can I help you? Man: Oh, hello. I have just read about your organisation on the Internet, and I would like to adopt a tree as a gift for a friend, please. Woman: Of course, sir. May I have your name, please? Man: Yes, I am Mike Hammond. Woman: OK, Mr Hammond. We issue an adoption certificate for every tree. What name would you like to appear on it? Man: My friend Harry Barker. Woman: Is that H-A-R-R-Y, B-A-R-K-E-R? Man: Yes, right. Woman: And which tree would you like to adopt? We have oak, pine or silver birch. Man: Hmm, silver birches are very beautiful, but oaks live longer, do not they? Woman: Yes, they support a rich variety of wildlife and can live for over 400 years. Man: Wow! An oak then, please! Woman: Good choice, sir. What message would you like to write? Man: It is for his birthday, so: Happy Birthday, Harry! I hope you enjoy the present! Woman: Is there anything else? Man: Actually, yes. What will my friend get? Woman: He will receive information about his tree and photos, and adoption also includes lifetime membership of the foundation.')">🔊 Прослушать диалог</button></p>
+            <div class="qrow"><label>1. Фамилия друга: <b>________</b></label><input type="text" oninput="check(this,'barker')" placeholder="?"></div>
+            <div class="qrow"><label>2. Вид дерева: <b>________</b></label><input type="text" oninput="check(this,'oak')" placeholder="?"></div>
+            <div class="qrow"><label>3. Дубы поддерживают богатое разнообразие <b>________</b>.</label><input type="text" oninput="check(this,'wildlife')" placeholder="?"></div>
+            <div class="qrow"><label>4. Дубы могут жить более <b>________</b> лет.</label><input type="text" oninput="check(this,'400')" placeholder="?"></div>
+            <div class="qrow"><label>5. Пожелание на сертификате: «<b>________</b> <b>________</b>, Harry!» (2 слова)</label><input type="text" oninput="check(this,'happy birthday')" placeholder="?"></div>
+            <div class="qrow"><label>6. В подарок — членство на всю жизнь: <b>________</b> membership.</label><input type="text" oninput="check(this,'lifetime')" placeholder="?"></div>
+            <p style="color:#888; font-size:0.9em;">💡 После аудирования разыграйте диалог в парах: вы и ваш друг выбираете дерево для опеки (type of tree, what you've received, why you are doing this).</p>
+        </div>
+    </div>
+
+    <!-- 7. РАЗВИТИЕ РЕЧИ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">💬 Speaking 1. Диалог «Тревожная новость» (выражаем беспокойство и надежду)</div>
+            <p><b>A:</b> I read somewhere recently that a plastic island bigger than France is floating in the Pacific Ocean.<br>
+               <b>B:</b> That's really shocking! How is it possible?<br>
+               <b>A:</b> People just throw away plastic, and ocean currents carry it to one place.<br>
+               <b>B:</b> And what about the animals?<br>
+               <b>A:</b> Seabirds and fish eat the plastic and die. It's really awful.<br>
+               <b>B:</b> Well, maybe we can do something before it's too late.<br>
+               <b>A:</b> Right. We should recycle plastic and use fewer plastic bags.<br>
+               <b>B:</b> I really hope that things will get better if we all make an effort.</p>
+            <p style="color:#888; font-size:0.9em;">💡 Составьте свой диалог по образцу: возьмите любую тревожную новость из раздела «Слова» (cut down forests, endangered species, landfills...) и обсудите её: беспокойство → реакция → надежда → конкретный шаг.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">💬 Speaking 2. Дискуссия-проект «Zero Waste School» (работа в группах)</div>
+            <p>Каждая группа — «экологический совет» школы. Придумайте 5 мер, как сократить мусор в школе, используя модальные глаголы:</p>
+            <div class="ex"><b>We should</b> put recycling bins in every corridor.</div>
+            <div class="ex"><b>We must stop</b> using single-use plastic cups in the canteen.</div>
+            <div class="ex"><b>Students don't have to</b> buy bottled water — there are coolers everywhere.</div>
+            <div class="ex"><b>The school must</b> organise a monthly clean-up day in the park.</div>
+            <div class="ex"><b>We could donate</b> old books and clothes to charity instead of throwing them away.</div>
+            <p style="color:#888; font-size:0.9em;">💡 Презентуйте свой план классу. Самая убедительная команда «принимает экологический закон» — остальные голосуют!</p>
+        </div>
+    </div>
+
+    <!-- 8. ИГРА-ТЕСТ -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎮 Игра: проверь себя! (5 вопросов, 1 балл за каждый)</div>
+            <div class="quiz-q"><b>1. «Перерабатывать» по-английски:</b>
+                <div class="opt" onclick="pick(this,false)">reduce</div>
+                <div class="opt" onclick="pick(this,true)">recycle</div>
+                <div class="opt" onclick="pick(this,false)">decompose</div>
+            </div>
+            <div class="quiz-q"><b>2. We ______ drop litter in the forest.</b>
+                <div class="opt" onclick="pick(this,false)">should</div>
+                <div class="opt" onclick="pick(this,false)">don't have to</div>
+                <div class="opt" onclick="pick(this,true)">mustn't</div>
+            </div>
+            <div class="quiz-q"><b>3. Что означает глобальное потепление по-английски?</b>
+                <div class="opt" onclick="pick(this,false)">landfill</div>
+                <div class="opt" onclick="pick(this,true)">global warming</div>
+                <div class="opt" onclick="pick(this,false)">wildlife</div>
+            </div>
+            <div class="quiz-q"><b>4. В диалоге «Adopt a Tree» Майк выбрал для друга...</b>
+                <div class="opt" onclick="pick(this,false)">silver birch</div>
+                <div class="opt" onclick="pick(this,false)">pine</div>
+                <div class="opt" onclick="pick(this,true)">oak</div>
+            </div>
+            <div class="quiz-q"><b>5. Формула борьбы с мусором из текста:</b>
+                <div class="opt" onclick="pick(this,false)">buy, use, throw away</div>
+                <div class="opt" onclick="pick(this,true)">reduce, reuse, recycle</div>
+                <div class="opt" onclick="pick(this,false)">collect, burn, bury</div>
+            </div>
+            <button class="big-btn" onclick="countQuiz()">Узнать результат!</button>
+            <div class="result-box" id="quizRes"></div>
+        </div>
+    </div>
+
+    <!-- 9. ИТОГИ -->
+    <div id="t9" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Синквейн по теме урока</div>
+            <p>Напиши синквейн об окружающей среде (приём из урока модуля 4b) [web_577_0_0_1]:</p>
+            <div class="ex"><b>Строка 1:</b> тема (ENVIRONMENT)</div>
+            <div class="ex"><b>Строка 2:</b> два прилагательных (negative, global...)</div>
+            <div class="ex"><b>Строка 3:</b> три глагола (pollute, recycle, protect...)</div>
+            <div class="ex"><b>Строка 4:</b> фраза из четырёх слов о проблеме или решении</div>
+            <div class="ex"><b>Строка 5:</b> синоним темы или вывод (Our planet needs us!)</div>
+        </div>
+        <div class="card">
+            <div class="card-title">Рефлексия</div>
+            <p>Как ты понял(а) тему урока? Поставь звёзды!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:#b45a17; font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я умею обсуждать экологические проблемы по-английски: <i>yes / a little</i></li>
+                <li>Самым важным на уроке было ________</li>
+                <li>Что я лично начну делать уже сегодня: ________</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «Эссе-рассуждение» (упр. 7, с. 67):</b> напиши эссе (150–180 слов) «Should plastic bags be banned?» по плану: проблема → аргументы «за» и «против» → твоя позиция. Используй лексику модуля 4b и модальные глаголы.</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Эко-проект» (упр. 8, с. 67):</b> составь плакат или презентацию (5–7 слайдов) «How my town can beat rubbish»: проблемы, меры (should/must/have to), призыв к действию в конце.</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «Экологический дневник на 3 дня»:</b> три дня записывай по-английски, сколько мусора ты произвёл(а) и что сделал(а) для его сокращения (recycled, reused, reduced), а в конце сделай вывод о своих результатах.</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-US';
+        u.rate = 0.9;
+        speechSynthesis.speak(u);
+    }
+
+    function speakText(e, text) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        if (v === ans) { el.classList.remove('bad'); el.classList.add('good'); }
+        else if (v === '') { el.classList.remove('good','bad'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    function pick(el, isRight) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+    function countQuiz() {
+        var rights = document.querySelectorAll('.opt.right.sel').length;
+        var box = document.getElementById('quizRes');
+        box.style.display = 'block';
+        if (rights === 5) { box.className = 'result-box r-good'; box.textContent = '🌍 Отлично! 5 из 5 — вы настоящий защитник планеты!'; }
+        else if (rights >= 3) { box.className = 'result-box r-mid'; box.textContent = '👍 Хорошо! ' + rights + ' из 5. Загляните ещё раз в «Слова» и «Язык».'; }
+        else { box.className = 'result-box r-bad'; box.textContent = '💪 Не сдавайтесь! ' + rights + ' из 5. Перечитайте текст и попробуйте снова!'; }
+    }
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Отлично! Всё понял(а) — супер! 🌟';
+        else if (n >= 3) m.textContent = 'Хорошо! Но чуть-чуть ещё потренируемся.';
+        else m.textContent = 'Ничего страшного! Спросите учителя — и всё получится.';
+    }
+</script>
+</body>
+</html>
