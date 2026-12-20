@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Контрольная работа, 11 класс: Healthy Lifestyle (Spotlight 11, Module 4)</title>
+<style>
+    :root {
+        --primary: #1d3557;
+        --accent: #2a9d8f;
+        --success: #2e7d32;
+        --danger: #c62828;
+        --bg: #f4f7fa;
+        --card: #ffffff;
+        --light: #d7e3ef;
+        --text: #1c2b3a;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 980px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(29,53,87,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.5em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 10px 16px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #b9cfe2; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 20px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #f9fbfd; border: 2px dashed var(--light); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+    .pts { display: inline-block; background: var(--accent); color: #fff; border-radius: 10px; padding: 2px 10px; font-size: 0.85em; margin-left: 8px; }
+
+    .timer-box { text-align: center; margin-bottom: 15px; }
+    #timer { font-size: 2.2em; font-weight: bold; color: var(--primary); letter-spacing: 2px; }
+    .start-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 10px 22px; border-radius: 10px; font-size: 1em; font-weight: bold; cursor: pointer; margin-left: 12px; }
+    .start-btn:hover { background: #21867a; }
+
+    .task { background: #fff; border: 1px solid #eee; border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; }
+    .task label, .task .txt { display: block; margin-bottom: 8px; line-height: 1.55; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 320px; line-height: 1.5; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 230px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .opt { display: block; padding: 9px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+    .opt:hover { border-color: var(--accent); }
+    .opt.sel { border-color: var(--primary); background: #e8effa; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .big-btn:hover { background: #21867a; }
+
+    .result-box { display: none; margin-top: 15px; padding: 18px; border-radius: 12px; text-align: center; font-size: 1.15em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #eee; padding: 8px 10px; text-align: left; font-size: 0.95em; }
+    th { background: var(--primary); color: #fff; }
+
+    .dialog { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 16px; line-height: 1.7; }
+    .dialog .a { color: var(--primary); font-weight: 600; }
+    .dialog .b { color: #b3541e; font-weight: 600; }
+
+    .text-read { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 18px; line-height: 1.8; }
+    .check { display: block; margin: 8px 0; font-size: 1em; }
+    ul { line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🩺 Контрольная работа: Healthy Lifestyle / Здоровый образ жизни</h1>
+        <p class="subtitle">Английский язык • 11 класс • УМК Spotlight 11, Module 4 «Danger!» (контроль модуля) • ФГОС, ФРП</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t0', this)">📋 Инструкция</button>
+        <button class="tab-btn" onclick="openTab('t1', this)">🅰 Vocabulary</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">🅱 Symptom words</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">🅲 Idioms</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">🅳 Grammar</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">🅴 Phrasal &amp; prep</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">🅵 Reading</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">🅶 Dialogue</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🅷 Writing</button>
+        <button class="tab-btn" onclick="openTab('t9', this)">🏁 Результат</button>
+    </div>
+
+    <!-- 0. ИНСТРУКЦИЯ -->
+    <div id="t0" class="tab-content active">
+        <div class="timer-box">
+            <span id="timer">45:00</span>
+            <button class="start-btn" onclick="startTimer()">▶ Запустить таймер</button>
+        </div>
+        <div class="card">
+            <div class="card-title">Что проверяет контрольная работа</div>
+            <p>Работа состоит из <b>7 заданий с ответами (38 баллов)</b> и <b>задания H «Письмо» (оценивается учителем отдельно — до 14 баллов)</b>. Время выполнения — 45 минут (письменная часть H может выполняться на следующем уроке).</p>
+            <table>
+                <tr><th>Задание</th><th>Проверяемое умение</th><th>Баллы</th></tr>
+                <tr><td>A. Vocabulary</td><td>различать слова по теме «травмы и болезни» (fracture / bruise, itchy / sore, hoarse / dizzy)</td><td>5</td></tr>
+                <tr><td>B. Symptom words</td><td>употреблять лексику симптомов в контексте (splitting headache, contagious, hay fever)</td><td>4</td></tr>
+                <tr><td>C. Idioms</td><td>понимать идиомы о здоровье (under the weather, as fit as a fiddle)</td><td>4</td></tr>
+                <tr><td>D. Grammar</td><td>Passive Voice (все формы) и каузативные конструкции have/get something done</td><td>8</td></tr>
+                <tr><td>E. Phrasal &amp; prep</td><td>фразовый глагол get (over, on, away with) и зависимые предлоги (suffer from, allergic to)</td><td>6</td></tr>
+                <tr><td>F. Reading</td><td>поисковое и изучающее чтение: основной тезис, детали, значение слов из контекста</td><td>6</td></tr>
+                <tr><td>G. Everyday English</td><td>диалог «У врача»: клише самочувствия и рекомендаций</td><td>5</td></tr>
+                <tr><td>H. Writing (эссе)</td><td>письменное высказывание с элементами рассуждения (opinion essay) по плану</td><td>14*</td></tr>
+            </table>
+            <p style="color:#888; font-size:0.9em;">* за задание H баллы выставляет учитель по критериям на вкладке Writing.</p>
+            <p><b>Как выполнять:</b> заполняйте задания по порядку, не подсматривая в словарь. В поля ввода пишите слова строчными буквами. В заданиях с вариантами кликайте на один ответ. Отметку можно узнать на вкладке «Результат» после нажатия кнопки подсчёта.</p>
+        </div>
+    </div>
+
+    <!-- A. VOCABULARY -->
+    <div id="t1" class="tab-content">
+        <div class="card">
+            <div class="card-title">Задание A. Выбери правильное слово <span class="pts">5 × 1</span></div>
+            <div class="task"><b>1.</b> Mike had to get an X-ray to see if he had ______ his collarbone.<span class="pts">1</span>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">bruised</div>
+                <div class="opt" onclick="pick(this,true)" data-pts="1">fractured</div>
+            </div>
+            <div class="task"><b>2.</b> He has developed an allergic reaction to pineapple; his skin is ______.<span class="pts">1</span>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">sore</div>
+                <div class="opt" onclick="pick(this,true)" data-pts="1">itchy</div>
+            </div>
+            <div class="task"><b>3.</b> Olga's hand injury was so ______ that she had to be taken to hospital.<span class="pts">1</span>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">hurtful</div>
+                <div class="opt" onclick="pick(this,true)" data-pts="1">painful</div>
+            </div>
+            <div class="task"><b>4.</b> Sarah has not made a full recovery, as her voice is still ______.<span class="pts">1</span>
+                <div class="opt" onclick="pick(this,true)" data-pts="1">hoarse</div>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">dizzy</div>
+            </div>
+            <div class="task"><b>5.</b> Yesterday my brother had a high ______, but today he's got a slight one.<span class="pts">1</span>
+                <div class="opt" onclick="pick(this,true)" data-pts="1">temperature</div>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">infection</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- B. SYMPTOM WORDS -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">Задание B. Впиши слово из списка (одно лишнее) <span class="pts">4 × 1</span></div>
+            <div class="task"><b>Слова:</b> faint, splitting, contagious, miraculously, hay fever</div>
+            <div class="qrow"><label>1. Against all odds, John ______ recovered from his serious illness.<span class="pts">1</span></label><input type="text" data-pts="1" oninput="check(this,'miraculously')" placeholder="?"></div>
+            <div class="qrow"><label>2. This rash can be ______ — be very careful.<span class="pts">1</span></label><input type="text" data-pts="1" oninput="check(this,'contagious')" placeholder="?"></div>
+            <div class="qrow"><label>3. He is sneezing all morning. I think it is ______.<span class="pts">1</span></label><input type="text" data-pts="1" oninput="check(this,['hay fever','hayfever'])" placeholder="?"></div>
+            <div class="qrow"><label>4. She has a ______ headache — she can't even open her eyes.<span class="pts">1</span></label><input type="text" data-pts="1" oninput="check(this,'splitting')" placeholder="?"></div>
+        </div>
+    </div>
+
+    <!-- C. IDIOMS -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">Задание C. Идиомы о здоровье — выбери вариант <span class="pts">4 × 1</span></div>
+            <div class="task"><b>1.</b> I feel a bit under the ______ today — I think I'm catching a cold.<span class="pts">1</span>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">cloud</div>
+                <div class="opt" onclick="pick(this,true)" data-pts="1">weather</div>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">table</div>
+            </div>
+            <div class="task"><b>2.</b> After two weeks in hospital, Tom is finally on the ______ — he'll be back at school soon.<span class="pts">1</span>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">line</div>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">way</div>
+                <div class="opt" onclick="pick(this,true)" data-pts="1">mend</div>
+            </div>
+            <div class="task"><b>3.</b> My grandmother is eighty, but she is as fit as a ______ — she walks 5 km every morning.<span class="pts">1</span>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">horse</div>
+                <div class="opt" onclick="pick(this,true)" data-pts="1">fiddle</div>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">clock</div>
+            </div>
+            <div class="task"><b>4.</b> He fell off his bike and now his leg is black and ______.<span class="pts">1</span>
+                <div class="opt" onclick="pick(this,true)" data-pts="1">blue</div>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">green</div>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">grey</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- D. GRAMMAR -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">Задание D. Passive Voice и каузативные конструкции <span class="pts">8 × 1</span></div>
+            <p style="color:#888; font-size:0.9em;">Перепиши предложение в пассиве (или с каузативом, где указано). Пиши только пропущенную часть, строчными буквами.</p>
+            <div class="qrow"><label>1. Doctor Smith told the patient to take antibiotics. → The patient ______ to take antibiotics.<span class="pts">1</span></label><input type="text" data-pts="1" oninput="check(this,['was told'])" placeholder="?"></div>
+            <div class="qrow"><label>2. A nurse is taking Annabel's temperature. → Annabel's temperature ______ ______ ______.<span class="pts">1</span> (3 слова)</label><input type="text" data-pts="1" oninput="check(this,['is being taken'])" placeholder="?"></div>
+            <div class="qrow"><label>3. They will publish the results next week. → The results ______ ______ ______ next week.<span class="pts">1</span> (3 слова)</label><input type="text" data-pts="1" oninput="check(this,['will be published'])" placeholder="?"></div>
+            <div class="qrow"><label>4. The dentist pulled out my tooth. → (каузатив) I ______ my tooth ______ ______.<span class="pts">1</span> (первые 2 слова: had my)</label><input type="text" data-pts="1" oninput="check(this,['had my'])" placeholder="? (начало: had my ...)"></div>
+            <div class="qrow"><label>5. You should make an appointment with the doctor. → An appointment ______ ______ ______.<span class="pts">1</span> (3 слова)</label><input type="text" data-pts="1" oninput="check(this,['should be made'])" placeholder="?"></div>
+            <div class="qrow"><label>6. Someone has stolen my bike. → My bike ______ ______ ______.<span class="pts">1</span> (3 слова)</label><input type="text" data-pts="1" oninput="check(this,['has been stolen'])" placeholder="?"></div>
+            <div class="qrow"><label>7. They are building a new sports centre. → A new sports centre ______ ______ ______.<span class="pts">1</span> (3 слова)</label><input type="text" data-pts="1" oninput="check(this,['is being built'])" placeholder="?"></div>
+            <div class="qrow"><label>8. People should give up smoking. → Smoking should ______ ______ ______.<span class="pts">1</span> (3 слова)</label><input type="text" data-pts="1" oninput="check(this,['be given up'])" placeholder="?"></div>
+        </div>
+    </div>
+
+    <!-- E. PHRASAL & PREP -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">Задание E. Фразовый глагол get и зависимые предлоги <span class="pts">6 × 1</span></div>
+            <div class="qrow"><label>1. It took him a whole month to get ______ the flu.<span class="pts">1</span></label><input type="text" data-pts="1" oninput="check(this,'over')" placeholder="?"></div>
+            <div class="qrow"><label>2. How do you get ______ with your classmates after the match?<span class="pts">1</span></label><input type="text" data-pts="1" oninput="check(this,'on')" placeholder="?"></div>
+            <div class="qrow"><label>3. He tried to get ______ with skipping the PE lesson, but the teacher saw him.<span class="pts">1</span></label><input type="text" data-pts="1" oninput="check(this,'away')" placeholder="?"></div>
+            <div class="qrow"><label>4. Many teenagers suffer ______ stress before exams.<span class="pts">1</span></label><input type="text" data-pts="1" oninput="check(this,'from')" placeholder="?"></div>
+            <div class="qrow"><label>5. My cousin is allergic ______ nuts, so we always check food labels.<span class="pts">1</span></label><input type="text" data-pts="1" oninput="check(this,'to')" placeholder="?"></div>
+            <div class="qrow"><label>6. If you eat well and sleep enough, you will be immune ______ many minor illnesses.<span class="pts">1</span></label><input type="text" data-pts="1" oninput="check(this,'to')" placeholder="?"></div>
+        </div>
+    </div>
+
+    <!-- F. READING -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">Задание F. Reading: «Work, Rest and Play» <span class="pts">6 × 1</span></div>
+            <div class="text-read">
+                <b>Work, Rest and Play: the recipe for a healthy lifestyle</b><br><br>
+                We often blame our busy schedules for feeling tired, stressed and unwell. However, research shows that it is not work itself that damages our health, but the way we organise our rest. People who plan their leisure as carefully as their working hours sleep better, get ill less often and cope with stress more effectively.<br><br>
+                The first rule is simple: <b>quality sleep</b>. Teenagers need eight to ten hours of sleep, and going to bed at the same time every night is more important than sleeping longer at weekends. The second rule is <b>regular exercise</b> — and it does not have to be a gym. Brisk walking, cycling and swimming strengthen the heart and improve concentration. Thirty minutes a day, five days a week, is enough to feel the difference.<br><br>
+                <b>Balanced nutrition</b> is the third pillar. Skipping breakfast, eating on the run and drinking energy drinks instead of water gradually drain the body's resources. Doctors recommend having protein, whole grains and vegetables at every meal and treating sweets as an occasional pleasure, not a daily habit.<br><br>
+                Finally, experts warn against <b>so-called "quick fixes"</b>. Smoking, energy drinks or pills that promise instant energy create a vicious circle: the artificial boost is followed by an even deeper fatigue. There is only one honest recipe — work hard, rest well and listen to your body.
+            </div>
+            <div class="task"><b>1.</b> Какой главный тезис текста?<span class="pts">1</span>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">Work itself always damages our health.</div>
+                <div class="opt" onclick="pick(this,true)" data-pts="1">How we organise rest matters more than work itself.</div>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">Teenagers should not study at all.</div>
+            </div>
+            <div class="task"><b>2.</b> По мнению автора, что важнее для режима сна?<span class="pts">1</span>
+                <div class="opt" onclick="pick(this,true)" data-pts="1">Going to bed at the same time every night.</div>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">Sleeping longer at weekends.</div>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">Taking naps during the day.</div>
+            </div>
+            <div class="task"><b>3.</b> Сколько упражнений рекомендует автор?<span class="pts">1</span>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">Two hours every day in a gym.</div>
+                <div class="opt" onclick="pick(this,true)" data-pts="1">Thirty minutes a day, five days a week.</div>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">Only at weekends.</div>
+            </div>
+            <div class="task"><b>4.</b> Что автор называет «третьим столпом» здоровья?<span class="pts">1</span>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">Regular exercise</div>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">Quality sleep</div>
+                <div class="opt" onclick="pick(this,true)" data-pts="1">Balanced nutrition</div>
+            </div>
+            <div class="task"><b>5.</b> Что означает фраза «vicious circle» из последнего абзаца?<span class="pts">1</span>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">Круговая тренировка</div>
+                <div class="opt" onclick="pick(this,true)" data-pts="1">Замкнутый круг: подушка бодрости сменяется ещё большей усталостью</div>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">Быстрое решение проблемы</div>
+            </div>
+            <div class="task"><b>6.</b> Слово «brisk» в тексте ближе всего по значению к:<span class="pts">1</span>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">slow and lazy</div>
+                <div class="opt" onclick="pick(this,true)" data-pts="1">fast and energetic</div>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">weak</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- G. DIALOGUE -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">Задание G. Everyday English: у врача <span class="pts">5 × 1</span></div>
+            <div class="dialog">
+                <span class="a">Doctor:</span> <b>1)</b> ______<br>
+                <span class="b">Patient:</span> I've got a splitting headache and a sore throat. And I keep sneezing.<br>
+                <span class="a">Doctor:</span> Let me take your temperature... It's slightly high. It looks like a mild infection.<br>
+                <span class="b">Patient:</span> <b>2)</b> ______<br>
+                <span class="a">Doctor:</span> No, it isn't serious, but you shouldn't go to school for a couple of days.<br>
+                <span class="b">Patient:</span> What should I take?<br>
+                <span class="a">Doctor:</span> <b>3)</b> ______ Drink plenty of warm liquids and rest.<br>
+                <span class="b">Patient:</span> <b>4)</b> ______<br>
+                <span class="a">Doctor:</span> Twice a day, after meals.<br>
+                <span class="b">Patient:</span> Thank you, doctor.<br>
+                <span class="a">Doctor:</span> <b>5)</b> ______ If the temperature doesn't go down, call me.
+            </div>
+            <div class="task"><b>1.</b> Выберите реплику для пропуска 1.<span class="pts">1</span>
+                <div class="opt" onclick="pick(this,true)" data-pts="1">What seems to be the problem?</div>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">How much is it?</div>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">See you later!</div>
+            </div>
+            <div class="task"><b>2.</b> Выберите реплику для пропуска 2.<span class="pts">1</span>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">I'm on a diet.</div>
+                <div class="opt" onclick="pick(this,true)" data-pts="1">Is it anything serious, doctor?</div>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">I'd like a refund.</div>
+            </div>
+            <div class="task"><b>3.</b> Выберите реплику для пропуска 3.<span class="pts">1</span>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">Take up smoking instead.</div>
+                <div class="opt" onclick="pick(this,true)" data-pts="1">Take this medicine and you'll feel better in a few days.</div>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">Come back in a month.</div>
+            </div>
+            <div class="task"><b>4.</b> Выберите реплику для пропуска 4.<span class="pts">1</span>
+                <div class="opt" onclick="pick(this,true)" data-pts="1">How often should I take it?</div>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">Where is the pharmacy?</div>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">Do you sell vitamins?</div>
+            </div>
+            <div class="task"><b>5.</b> Выберите реплику для пропуска 5.<span class="pts">1</span>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">Goodbye forever.</div>
+                <div class="opt" onclick="pick(this,false)" data-pts="1">That will be 20 pounds.</div>
+                <div class="opt" onclick="pick(this,true)" data-pts="1">Get better soon.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- H. WRITING -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">Задание H. Writing: opinion essay <span class="pts">14 — оценивает учитель</span></div>
+            <p><b>Тема:</b> «Some people believe that a healthy lifestyle is a matter of personal choice, while others think the government should encourage people to be healthy. What is your opinion?»</p>
+            <p><b>Объём:</b> 200–250 слов. Пиши по плану (как в Spotlight on Exams):</p>
+            <ul>
+                <li><b>Introduction</b> — перефразируй проблему и выскажи мнение: <i>Nowadays people are increasingly concerned about their health. In my opinion, ...</i></li>
+                <li><b>Main body (2–3 абзаца)</b> — аргументы с примерами: режим труда и отдыха, спорт, сбалансированное питание, отказ от вредных привычек. Используй linkers: firstly, moreover, however, on the other hand, in addition.</li>
+                <li><b>Counter-argument</b> — приведи противоположную точку зрения и опровергни её: <i>Some people claim that ... However, I disagree because ...</i></li>
+                <li><b>Conclusion</b> — вывод: <i>To sum up, although ..., I strongly believe that ...</i></li>
+            </ul>
+            <div class="card">
+                <div class="card-title">✅ Чек-лист перед сдачей (отметь каждый пункт)</div>
+                <label class="check"><input type="checkbox"> Вступление с формулировкой проблемы и моего мнения</label>
+                <label class="check"><input type="checkbox"> 2–3 аргумента с примерами (exercise, nutrition, daily routine)</label>
+                <label class="check"><input type="checkbox"> Контраргумент с However / On the other hand и опровержением</label>
+                <label class="check"><input type="checkbox"> Linkers: firstly, moreover, in addition, to sum up</label>
+                <label class="check"><input type="checkbox"> Нет разговорных слов и сокращений (don't → do not)</label>
+                <label class="check"><input type="checkbox"> Объём 200–250 слов (посчитал(а) примерно)</label>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="t9" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Подсчёт результатов</div>
+            <p>Нажми кнопку — подсчитаются баллы за задания A–G (38 баллов). Задание H оценивает учитель отдельно (до 14 баллов).</p>
+            <button class="big-btn" onclick="countScore()">Подсчитать баллы</button>
+            <div class="result-box" id="scoreBox"></div>
+            <table style="margin-top:15px;">
+                <tr><th>Процент от 38</th><th>Отметка</th><th>Комментарий</th></tr>
+                <tr><td>90–100%</td><td>«5»</td><td>Тема модуля 4 освоена на высоком уровне</td></tr>
+                <tr><td>70–89%</td><td>«4»</td><td>Хороший уровень, обратите внимание на отдельные ошибки</td></tr>
+                <tr><td>50–69%</td><td>«3»</td><td>Базовый уровень достигнут, нужна тренировка отдельных навыков</td></tr>
+                <tr><td>менее 50%</td><td>«2»</td><td>Рекомендуется повторить модуль и выполнить работу заново</td></tr>
+            </table>
+            <p style="color:#888; font-size:0.9em; margin-top:12px;">💡 Ключи для самопроверки: A: fractured, itchy, painful, hoarse, temperature. B: miraculously, contagious, hay fever, splitting (лишнее — faint). D: was told; is being taken; will be published; had my (tooth pulled out); should be made; has been stolen; is being built; be given up. E: over, on, away, from, to, to.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        var ok = Array.isArray(ans) ? ans.indexOf(v) !== -1 : v === ans;
+        if (v === '') { el.classList.remove('good','bad'); el.dataset.ans = ''; }
+        else if (ok) { el.classList.remove('bad'); el.classList.add('good'); el.dataset.ans = '1'; }
+        else { el.classList.remove('good'); el.classList.add('bad'); el.dataset.ans = '0'; }
+    }
+
+    function pick(el, isRight) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        el.dataset.ans = isRight ? '1' : '0';
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+
+    function countScore() {
+        var scored = 0, total = 0;
+        document.querySelectorAll('[data-pts]').forEach(function(el){
+            var p = parseInt(el.dataset.pts, 10) || 0;
+            total += p;
+            if (el.dataset.ans === '1') scored += p;
+        });
+        var pct = Math.round(scored / total * 100);
+        var box = document.getElementById('scoreBox');
+        box.style.display = 'block';
+        var grade;
+        if (pct >= 90) { grade = '«5»'; box.className = 'result-box r-good'; }
+        else if (pct >= 70) { grade = '«4»'; box.className = 'result-box r-good'; }
+        else if (pct >= 50) { grade = '«3»'; box.className = 'result-box r-mid'; }
+        else { grade = '«2»'; box.className = 'result-box r-bad'; }
+        box.textContent = 'Ваш результат: ' + scored + ' из ' + total + ' баллов (' + pct + '%). Предварительная отметка: ' + grade + '. Не забудьте: задание H (эссе) оценивает учитель!';
+    }
+
+    var timerId = null;
+    function startTimer() {
+        var left = 45 * 60;
+        clearInterval(timerId);
+        timerId = setInterval(function(){
+            left--;
+            var m = Math.floor(left / 60), s = left % 60;
+            document.getElementById('timer').textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+            if (left <= 0) {
+                clearInterval(timerId);
+                document.getElementById('timer').textContent = 'Время!';
+            }
+        }, 1000);
+    }
+</script>
+</body>
+</html>
