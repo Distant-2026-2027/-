@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Словарь: Подарки и сувениры + Продукты питания (Spotlight 5)</title>
+<style>
+    :root {
+        --primary: #a63d40;
+        --accent: #e8b517;
+        --bg: #fbf7f4;
+        --card: #ffffff;
+        --light: #f0d9d5;
+        --text: #3b2c2e;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 900px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(166,61,64,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.4em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .section-title { font-weight: bold; color: var(--accent); font-size: 1.1em; margin: 22px 0 10px; }
+    .hint { color: #888; font-size: 0.9em; margin-bottom: 12px; }
+
+    table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+    th { background: var(--primary); color: #fff; padding: 9px 12px; text-align: left; font-size: 0.95em; }
+    td { border: 1px solid #f0e4e0; padding: 9px 12px; font-size: 1em; vertical-align: top; }
+    tr:nth-child(even) td { background: #fefbfa; }
+    .en { font-weight: bold; color: var(--primary); white-space: nowrap; }
+    .ipa { color: #9c5b3c; white-space: nowrap; }
+    .ru { color: #444; }
+    .spk { background: var(--light); color: var(--primary); border: none; border-radius: 8px; padding: 5px 10px; cursor: pointer; font-size: 1.05em; }
+    .spk:hover { background: #e4bcb8; }
+
+    .note { background: #fdf6ee; border-left: 5px solid var(--accent); border-radius: 6px; padding: 12px 15px; margin-top: 15px; font-size: 0.95em; }
+    .print-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 10px 20px; border-radius: 10px; font-size: 1em; font-weight: bold; cursor: pointer; margin-top: 15px; }
+    .print-btn:hover { background: #c2950c; }
+
+    @media print {
+        body { background: #fff; padding: 0; }
+        .container { box-shadow: none; border-radius: 0; padding: 10px; max-width: 100%; }
+        .spk, .print-btn { display: none; }
+        th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>📖 Словарь: Подарки и сувениры 🎁 + Продукты питания 🍎</h1>
+        <p class="subtitle">Английский язык • 5 класс • УМК Spotlight 5, Module 9b «It was great!», English in Use «Buying a souvenir» + Module 8 «Special Days» • нажми 🔊 — услышишь слово</p>
+    </header>
+
+    <div class="section-title">1. Подарки и сувениры</div>
+    <table>
+        <tr><th>Слово</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">souvenir</td><td class="ipa">[ˌsuːvəˈnɪə]</td><td class="ru">сувенир</td><td><button class="spk" onclick="say('souvenir')">🔊</button></td></tr>
+        <tr><td class="en">gift</td><td class="ipa">[ɡɪft]</td><td class="ru">подарок</td><td><button class="spk" onclick="say('gift')">🔊</button></td></tr>
+        <tr><td class="en">present</td><td class="ipa">[ˈprezənt]</td><td class="ru">подарок, презент</td><td><button class="spk" onclick="say('present')">🔊</button></td></tr>
+        <tr><td class="en">postcard</td><td class="ipa">[ˈpəʊstkɑːd]</td><td class="ru">открытка</td><td><button class="spk" onclick="say('postcard')">🔊</button></td></tr>
+        <tr><td class="en">key ring</td><td class="ipa">[ˈkiː rɪŋ]</td><td class="ru">брелок</td><td><button class="spk" onclick="say('key ring')">🔊</button></td></tr>
+        <tr><td class="en">mug</td><td class="ipa">[mʌɡ]</td><td class="ru">кружка</td><td><button class="spk" onclick="say('mug')">🔊</button></td></tr>
+        <tr><td class="en">magnet</td><td class="ipa">[ˈmæɡnɪt]</td><td class="ru">магнит</td><td><button class="spk" onclick="say('magnet')">🔊</button></td></tr>
+        <tr><td class="en">T-shirt</td><td class="ipa">[ˈtiː ʃɜːt]</td><td class="ru">футболка</td><td><button class="spk" onclick="say('T-shirt')">🔊</button></td></tr>
+        <tr><td class="en">cap</td><td class="ipa">[kæp]</td><td class="ru">кепка</td><td><button class="spk" onclick="say('cap')">🔊</button></td></tr>
+        <tr><td class="en">teddy bear</td><td class="ipa">[ˈtedi beə]</td><td class="ru">мишка-игрушка</td><td><button class="spk" onclick="say('teddy bear')">🔊</button></td></tr>
+        <tr><td class="en">toy</td><td class="ipa">[tɔɪ]</td><td class="ru">игрушка</td><td><button class="spk" onclick="say('toy')">🔊</button></td></tr>
+        <tr><td class="en">shelf</td><td class="ipa">[ʃelf]</td><td class="ru">полка</td><td><button class="spk" onclick="say('shelf')">🔊</button></td></tr>
+        <tr><td class="en">price</td><td class="ipa">[praɪs]</td><td class="ru">цена</td><td><button class="spk" onclick="say('price')">🔊</button></td></tr>
+        <tr><td class="en">pound</td><td class="ipa">[paʊnd]</td><td class="ru">фунт (денежная единица)</td><td><button class="spk" onclick="say('pound')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">2. Куда ходят в выходные (юнит 9b)</div>
+    <table>
+        <tr><th>Слово</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">museum</td><td class="ipa">[mjuˈziːəm]</td><td class="ru">музей</td><td><button class="spk" onclick="say('museum')">🔊</button></td></tr>
+        <tr><td class="en">theatre</td><td class="ipa">[ˈθɪətə]</td><td class="ru">театр</td><td><button class="spk" onclick="say('theatre')">🔊</button></td></tr>
+        <tr><td class="en">art gallery</td><td class="ipa">[ˈɑːt ˌɡælərɪ]</td><td class="ru">художественная галерея</td><td><button class="spk" onclick="say('art gallery')">🔊</button></td></tr>
+        <tr><td class="en">exhibition</td><td class="ipa">[ˌeksɪˈbɪʃn]</td><td class="ru">выставка</td><td><button class="spk" onclick="say('exhibition')">🔊</button></td></tr>
+        <tr><td class="en">concert hall</td><td class="ipa">[ˈkɒnsət hɔːl]</td><td class="ru">концертный зал</td><td><button class="spk" onclick="say('concert hall')">🔊</button></td></tr>
+        <tr><td class="en">classical music</td><td class="ipa">[ˈklæsɪkl ˈmjuːzɪk]</td><td class="ru">классическая музыка</td><td><button class="spk" onclick="say('classical music')">🔊</button></td></tr>
+        <tr><td class="en">theme park</td><td class="ipa">[ˈθiːm pɑːk]</td><td class="ru">тематический парк</td><td><button class="spk" onclick="say('theme park')">🔊</button></td></tr>
+        <tr><td class="en">roller coaster</td><td class="ipa">[ˈrəʊlə ˌkəʊstə]</td><td class="ru">американские горки</td><td><button class="spk" onclick="say('roller coaster')">🔊</button></td></tr>
+        <tr><td class="en">ride</td><td class="ipa">[raɪd]</td><td class="ru">аттракцион</td><td><button class="spk" onclick="say('ride')">🔊</button></td></tr>
+        <tr><td class="en">candyfloss</td><td class="ipa">[ˈkændiflɒs]</td><td class="ru">сахарная вата</td><td><button class="spk" onclick="say('candyfloss')">🔊</button></td></tr>
+        <tr><td class="en">queue</td><td class="ipa">[kjuː]</td><td class="ru">очередь; стоять в очереди</td><td><button class="spk" onclick="say('queue')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">3. Клише вежливой покупки</div>
+    <table>
+        <tr><th>Фраза</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">Can I help you?</td><td class="ipa">[kæn aɪ help juː]</td><td class="ru">Могу вам помочь?</td><td><button class="spk" onclick="say('Can I help you?')">🔊</button></td></tr>
+        <tr><td class="en">I'd like ..., please.</td><td class="ipa">[aɪd laɪk pliːz]</td><td class="ru">Я бы хотел(а) ..., пожалуйста.</td><td><button class="spk" onclick="say("I'd like this, please.")">🔊</button></td></tr>
+        <tr><td class="en">How much is it?</td><td class="ipa">[haʊ mʌtʃ ɪz ɪt]</td><td class="ru">Сколько это стоит?</td><td><button class="spk" onclick="say('How much is it?')">🔊</button></td></tr>
+        <tr><td class="en">Here you are.</td><td class="ipa">[hɪə juː ɑː]</td><td class="ru">Вот, пожалуйста (передаю).</td><td><button class="spk" onclick="say('Here you are.')">🔊</button></td></tr>
+        <tr><td class="en">Anything else?</td><td class="ipa">[ˈeniθɪŋ els]</td><td class="ru">Что-нибудь ещё?</td><td><button class="spk" onclick="say('Anything else?')">🔊</button></td></tr>
+        <tr><td class="en">Have a nice day!</td><td class="ipa">[hæv ə naɪs deɪ]</td><td class="ru">Хорошего дня!</td><td><button class="spk" onclick="say('Have a nice day!')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">4. Продукты питания (Module 8a «Food and Drinks»)</div>
+    <table>
+        <tr><th>Слово</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">bread</td><td class="ipa">[bred]</td><td class="ru">хлеб</td><td><button class="spk" onclick="say('bread')">🔊</button></td></tr>
+        <tr><td class="en">milk</td><td class="ipa">[mɪlk]</td><td class="ru">молоко</td><td><button class="spk" onclick="say('milk')">🔊</button></td></tr>
+        <tr><td class="en">butter</td><td class="ipa">[ˈbʌtə]</td><td class="ru">масло</td><td><button class="spk" onclick="say('butter')">🔊</button></td></tr>
+        <tr><td class="en">cheese</td><td class="ipa">[tʃiːz]</td><td class="ru">сыр</td><td><button class="spk" onclick="say('cheese')">🔊</button></td></tr>
+        <tr><td class="en">eggs</td><td class="ipa">[eɡz]</td><td class="ru">яйца</td><td><button class="spk" onclick="say('eggs')">🔊</button></td></tr>
+        <tr><td class="en">meat</td><td class="ipa">[miːt]</td><td class="ru">мясо</td><td><button class="spk" onclick="say('meat')">🔊</button></td></tr>
+        <tr><td class="en">chicken</td><td class="ipa">[ˈtʃɪkɪn]</td><td class="ru">курица</td><td><button class="spk" onclick="say('chicken')">🔊</button></td></tr>
+        <tr><td class="en">sausages</td><td class="ipa">[ˈsɒsɪdʒɪz]</td><td class="ru">сосиски, колбаски</td><td><button class="spk" onclick="say('sausages')">🔊</button></td></tr>
+        <tr><td class="en">fish</td><td class="ipa">[fɪʃ]</td><td class="ru">рыба</td><td><button class="spk" onclick="say('fish')">🔊</button></td></tr>
+        <tr><td class="en">rice</td><td class="ipa">[raɪs]</td><td class="ru">рис</td><td><button class="spk" onclick="say('rice')">🔊</button></td></tr>
+        <tr><td class="en">pasta</td><td class="ipa">[ˈpæstə]</td><td class="ru">макароны, паста</td><td><button class="spk" onclick="say('pasta')">🔊</button></td></tr>
+        <tr><td class="en">cereal</td><td class="ipa">[ˈsɪərɪəl]</td><td class="ru">хлопья (сухой завтрак)</td><td><button class="spk" onclick="say('cereal')">🔊</button></td></tr>
+        <tr><td class="en">sugar</td><td class="ipa">[ˈʃʊɡə]</td><td class="ru">сахар</td><td><button class="spk" onclick="say('sugar')">🔊</button></td></tr>
+        <tr><td class="en">jam</td><td class="ipa">[dʒæm]</td><td class="ru">джем, варенье</td><td><button class="spk" onclick="say('jam')">🔊</button></td></tr>
+        <tr><td class="en">olive oil</td><td class="ipa">[ˈɒlɪv ɔɪl]</td><td class="ru">оливковое масло</td><td><button class="spk" onclick="say('olive oil')">🔊</button></td></tr>
+        <tr><td class="en">tomatoes</td><td class="ipa">[təˈmɑːtəʊz]</td><td class="ru">помидоры</td><td><button class="spk" onclick="say('tomatoes')">🔊</button></td></tr>
+        <tr><td class="en">cabbage</td><td class="ipa">[ˈkæbɪdʒ]</td><td class="ru">капуста</td><td><button class="spk" onclick="say('cabbage')">🔊</button></td></tr>
+        <tr><td class="en">onions</td><td class="ipa">[ˈʌnjənz]</td><td class="ru">лук</td><td><button class="spk" onclick="say('onions')">🔊</button></td></tr>
+        <tr><td class="en">garlic</td><td class="ipa">[ˈɡɑːlɪk]</td><td class="ru">чеснок</td><td><button class="spk" onclick="say('garlic')">🔊</button></td></tr>
+        <tr><td class="en">pumpkin</td><td class="ipa">[ˈpʌmpkɪn]</td><td class="ru">тыква</td><td><button class="spk" onclick="say('pumpkin')">🔊</button></td></tr>
+        <tr><td class="en">grapes</td><td class="ipa">[ɡreɪps]</td><td class="ru">виноград</td><td><button class="spk" onclick="say('grapes')">🔊</button></td></tr>
+        <tr><td class="en">cherries</td><td class="ipa">[ˈtʃerɪz]</td><td class="ru">вишня, черешня</td><td><button class="spk" onclick="say('cherries')">🔊</button></td></tr>
+        <tr><td class="en">strawberries</td><td class="ipa">[ˈstrɔːbərɪz]</td><td class="ru">клубника</td><td><button class="spk" onclick="say('strawberries')">🔊</button></td></tr>
+        <tr><td class="en">lemons</td><td class="ipa">[ˈlemənz]</td><td class="ru">лимоны</td><td><button class="spk" onclick="say('lemons')">🔊</button></td></tr>
+        <tr><td class="en">pineapple</td><td class="ipa">[ˈpaɪnæpl]</td><td class="ru">ананас</td><td><button class="spk" onclick="say('pineapple')">🔊</button></td></tr>
+        <tr><td class="en">cake</td><td class="ipa">[keɪk]</td><td class="ru">торт</td><td><button class="spk" onclick="say('cake')">🔊</button></td></tr>
+        <tr><td class="en">ice cream</td><td class="ipa">[ˌaɪs ˈkriːm]</td><td class="ru">мороженое</td><td><button class="spk" onclick="say('ice cream')">🔊</button></td></tr>
+        <tr><td class="en">orange juice</td><td class="ipa">[ˈɒrɪndʒ dʒuːs]</td><td class="ru">апельсиновый сок</td><td><button class="spk" onclick="say('orange juice')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">5. Упаковки и количество (Module 8b)</div>
+    <table>
+        <tr><th>Слово / фраза</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">a bottle of water</td><td class="ipa">[ə ˈbɒtl əv ˈwɔːtə]</td><td class="ru">бутылка воды</td><td><button class="spk" onclick="say('a bottle of water')">🔊</button></td></tr>
+        <tr><td class="en">a carton of milk</td><td class="ipa">[ə ˈkɑːtn əv mɪlk]</td><td class="ru">пакет молока</td><td><button class="spk" onclick="say('a carton of milk')">🔊</button></td></tr>
+        <tr><td class="en">a glass of juice</td><td class="ipa">[ə ɡlɑːs əv dʒuːs]</td><td class="ru">стакан сока</td><td><button class="spk" onclick="say('a glass of juice')">🔊</button></td></tr>
+        <tr><td class="en">a box of chocolates</td><td class="ipa">[ə bɒks əv ˈtʃɒkləts]</td><td class="ru">коробка конфет</td><td><button class="spk" onclick="say('a box of chocolates')">🔊</button></td></tr>
+        <tr><td class="en">a packet of crisps</td><td class="ipa">[ə ˈpækɪt əv krɪps]</td><td class="ru">пачка чипсов</td><td><button class="spk" onclick="say('a packet of crisps')">🔊</button></td></tr>
+        <tr><td class="en">a bowl of cereal</td><td class="ipa">[ə bəʊl əv ˈsɪərɪəl]</td><td class="ru">чашка (пиала) хлопьев</td><td><button class="spk" onclick="say('a bowl of cereal')">🔊</button></td></tr>
+        <tr><td class="en">How many? / How much?</td><td class="ipa">[haʊ ˈmeni / haʊ mʌtʃ]</td><td class="ru">Сколько? (исчисляемые / неисчисляемые)</td><td><button class="spk" onclick="say('How many? How much?')">🔊</button></td></tr>
+        <tr><td class="en">some / any</td><td class="ipa">[sʌm / eni]</td><td class="ru">несколько, немного (утверждение / отрицание и вопрос)</td><td><button class="spk" onclick="say('some and any')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">6. Фастфуд (Module 8c)</div>
+    <table>
+        <tr><th>Слово</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">burger</td><td class="ipa">[ˈbɜːɡə]</td><td class="ru">бургер</td><td><button class="spk" onclick="say('burger')">🔊</button></td></tr>
+        <tr><td class="en">chips</td><td class="ipa">[tʃɪps]</td><td class="ru">картофель фри</td><td><button class="spk" onclick="say('chips')">🔊</button></td></tr>
+        <tr><td class="en">sandwich</td><td class="ipa">[ˈsænwɪdʒ]</td><td class="ru">бутерброд, сэндвич</td><td><button class="spk" onclick="say('sandwich')">🔊</button></td></tr>
+        <tr><td class="en">baked potato</td><td class="ipa">[ˌbeɪkt pəˈteɪtəʊ]</td><td class="ru">печёный картофель</td><td><button class="spk" onclick="say('baked potato')">🔊</button></td></tr>
+        <tr><td class="en">coke</td><td class="ipa">[kəʊk]</td><td class="ru">кола</td><td><button class="spk" onclick="say('coke')">🔊</button></td></tr>
+        <tr><td class="en">fast food</td><td class="ipa">[ˈfɑːst fuːd]</td><td class="ru">фастфуд</td><td><button class="spk" onclick="say('fast food')">🔊</button></td></tr>
+        <tr><td class="en">cashier</td><td class="ipa">[kæˈʃɪə]</td><td class="ru">кассир</td><td><button class="spk" onclick="say('cashier')">🔊</button></td></tr>
+        <tr><td class="en">eat in or take away?</td><td class="ipa">[iːt ɪn ɔː teɪk əˈweɪ]</td><td class="ru">Вам съесть здесь или с собой?</td><td><button class="spk" onclick="say('Is that eat in or take away?')">🔊</button></td></tr>
+    </table>
+
+    <div class="note">
+        💡 <b>Подсказки по произношению и грамматике:</b><br>
+        🔸 В <i>souvenir</i> [ˌsuːvəˈnɪə] ударение на ВТОРОЙ слог — «сувэНИэ». Не «СУвэнир»!<br>
+        🔸 В <i>theatre</i> и <i>theme park</i> звук [θ] — язык между зубами, а «theatre» читается «θИэтэ», не «тиэтр».<br>
+        🔸 <i>Queue</i> [kjuː] — пишется длинно, звучит коротко: «кью»!<br>
+        🔸 <b>How much</b> — для неисчисляемого (milk, sugar): <i>How much milk?</i>; <b>How many</b> — для исчисляемого (eggs, sausages): <i>How many eggs?</i><br>
+        🔸 <b>Some</b> — в утверждениях (<i>There is some bread</i>), <b>any</b> — в вопросах и отрицаниях (<i>Is there any milk? There isn't any butter</i>).
+    </div>
+
+    <button class="print-btn" onclick="window.print()">🖨 Распечатать словарь</button>
+</div>
+
+<script>
+    function say(word) {
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-GB';
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+    }
+</script>
+</body>
+</html>
