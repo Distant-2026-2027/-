@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный урок, 8 класс: Внешность и характер литературного персонажа — обобщение (Spotlight 8, Progress Check 4)</title>
+<style>
+    :root {
+        --primary: #4a3b8f;
+        --accent: #d4a017;
+        --success: #2e7d32;
+        --danger: #c62828;
+        --bg: #f6f4fb;
+        --card: #ffffff;
+        --light: #ddd4ef;
+        --text: #2b2440;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 980px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(74,59,143,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.5em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 10px 16px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #c4b6e8; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 20px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #fbfaff; border: 2px dashed var(--light); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .warm-item { background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .warm-item:hover { border-color: var(--accent); }
+    .warm-item .tr { display: none; color: #a67314; font-weight: 600; margin-top: 4px; }
+    .warm-item.open .tr { display: block; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(74,59,143,0.2); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; font-size: 0.95em; }
+    .t { display: none; margin-top: 4px; font-size: 0.83em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.2em; margin-top: 4px; }
+
+    .rule { background: #faf5e8; border-left: 5px solid var(--accent); padding: 12px 15px; border-radius: 6px; margin-bottom: 12px; }
+    .ex { background: #fff; border-radius: 8px; padding: 8px 12px; margin-top: 8px; font-size: 1.02em; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 300px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 220px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .quiz-q { margin-bottom: 18px; }
+    .opt { display: block; padding: 10px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+    .opt:hover { border-color: var(--accent); }
+    .opt.sel { border-color: var(--primary); background: #f0ecfa; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .result-box { display: none; margin-top: 15px; padding: 15px; border-radius: 12px; text-align: center; font-size: 1.15em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .big-btn:hover { background: #b5890c; }
+
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #f0ecfa; box-shadow: 0 0 0 3px rgba(74,59,143,0.15); }
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: var(--accent); }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #eee; padding: 8px 10px; text-align: left; font-size: 0.95em; }
+    th { background: var(--primary); color: #fff; }
+
+    .dialog { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 16px; line-height: 1.7; }
+    .dialog .a { color: var(--primary); font-weight: 600; }
+    .dialog .b { color: #2e6b3f; font-weight: 600; }
+
+    .audio-btn { display: inline-block; background: var(--primary); color: #fff; border: none; padding: 9px 18px; border-radius: 10px; font-size: 1em; cursor: pointer; margin: 4px 6px 4px 0; }
+    .audio-btn:hover { background: #35296b; }
+
+    .sort-word { display: inline-block; background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 8px 14px; margin: 4px; cursor: pointer; font-weight: 600; }
+    .sort-word:hover { border-color: var(--accent); }
+    .sort-word.pos { border-color: var(--success); background: #e8f5e9; }
+    .sort-word.neg { border-color: var(--danger); background: #fdeaea; }
+
+    .guess-btn { display: block; width: 100%; text-align: left; background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; cursor: pointer; font-size: 1em; }
+    .guess-btn:hover { border-color: var(--accent); }
+    .guess-btn .hint-text { display: none; margin-top: 6px; color: #555; font-weight: 400; }
+    .guess-btn.open .hint-text { display: block; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🎭 Appearances and Characters: портрет литературного героя</h1>
+        <p class="subtitle">Интерактивный урок-обобщение • 8 класс • УМК Spotlight 8, Module 4 «Be yourself», Progress Check 4 (с. 72) (ФГОС, ФРП)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">🗺 Ход урока</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">⚡ Разминка</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">✏️ Грамматика</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">📖 Чтение</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">💬 Развитие речи</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🎮 Игра‑тест</button>
+        <button class="tab-btn" onclick="openTab('t9', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока (обобщение по модулю 4)</div>
+            <p><b>Предметные:</b> обобщить и систематизировать материал модуля 4 «Be yourself»: лексику внешности (build, ears, nose, eyebrows, hair: slim, overweight, protruding, crooked, bushy, frizzy; fit, suit, try on); лексику характера (brave, stubborn, loyal, greedy, curious, honest...); словообразование с приставками un-/im-/ir-/il-/in- (impatient, irresponsible, illegal, immature, independent); Passive Voice во всех временах; фразовый глагол put (put out, put up with, put off, put away, put on) и зависимые предлоги (by hand, for a change, from...to, into, from); научиться составлять связный портрет литературного персонажа (внешность + характер + поступки + цитата).</p>
+            <p><b>Метапредметные:</b> развивать умение анализировать и обобщать (соотносить факты внешности с чертами характера), аргументировать мнение цитатой из текста, работать в паре и группе, осуществлять самооценку по критериям.</p>
+            <p><b>Личностные:</b> формировать умение не судить о людях по внешности (не be inappropriate to judge someone based on their looks), ценить внутренние качества, культуру читательского обсуждения.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Задачи урока</div>
+            <ul>
+                <li>Описать внешность: <i>He's got bushy eyebrows and a crooked nose. He is slim.</i></li>
+                <li>Описать характер: <i>He is brave and loyal, but a bit stubborn.</i></li>
+                <li>Образовать прилагательные: <i>mature → immature, patient → impatient, responsible → irresponsible.</i></li>
+                <li>Перевести предложения в Passive Voice: <i>Puccini composed many famous operas → Many famous operas were composed by Puccini.</i></li>
+                <li>Употребить фразовый глагол put: <i>put out a fire, put up with rude remarks, put on a jacket.</i></li>
+                <li>Составить «досье на героя» и угадать персонажа по описанию.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. ХОД УРОКА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">План урока (45 минут)</div>
+            <ol>
+                <li><b>Организационный момент</b> — приветствие, мотивация «портрет без лица» (3 мин).</li>
+                <li><b>Разминка</b> — угадай героя по описанию, кластер «Character» (5 мин).</li>
+                <li><b>Лексика</b> — карточки «внешность + характер», сортировка черт (8 мин).</li>
+                <li><b>Грамматика</b> — словообразование, Passive Voice, put + предлоги (8 мин).</li>
+                <li><b>Чтение</b> — диалог Progress Check 4 + «досье на героя» (7 мин).</li>
+                <li><b>Развитие речи</b> — угадай персонажа, проект «Портрет героя» (6 мин).</li>
+                <li><b>Игра‑тест</b> — самопроверка с баллами (5 мин).</li>
+                <li><b>Итоги</b> — рефлексия, домашнее задание (3 мин).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 3. РАЗМИНКА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚡ Warm-up: нажми на фразу — увидишь перевод!</div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Don't judge a book by its cover.</b><div class="tr">Не суди о книге (человеке) по обложке (внешности).</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>He's tall and slim, with curly hair and bushy eyebrows.</b><div class="tr">Он высокий и стройный, с кудрявыми волосами и густыми бровями.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>She is brave, clever and a bit stubborn.</b><div class="tr">Она смелая, умная и немного упрямая.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>It's inappropriate to judge someone based on their looks.</b><div class="tr">Неправильно судить о человеке по его внешности.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>A true hero is not about looks — it's about character.</b><div class="tr">Настоящий герой — это не про внешность, а про характер.</div></div>
+            <p style="color:#888; font-size:0.9em;">💡 Мотивация «портрет без лица»: учитель показывает «досье» на героя без фото (список черт и поступков). Кто это? Составьте кластер «CHARACTER»: какие черты характера вы знаете? А теперь проверьте игру — угадайте трёх героев ниже!</p>
+            <div class="card">
+                <div class="card-title">🕵 Угадай героя по досье! Нажми на карточку</div>
+                <button class="guess-btn" onclick="this.classList.toggle('open')">📋 Досье №1: tall, slim, bushy eyebrows, a crooked nose; brave, extremely clever, a bit impatient<div class="hint-text">🧠 Это Sherlock Holmes — сыщик с Бейкер-стрит!</div></button>
+                <button class="guess-btn" onclick="this.classList.toggle('open')">📋 Досье №2: round glasses, messy dark hair, a lightning scar; brave, loyal, sometimes stubborn<div class="hint-text">⚡ Это Harry Potter — мальчик, который выжил!</div></button>
+                <button class="guess-btn" onclick="this.classList.toggle('open')">📋 Досье №3: long fair hair, big green eyes; kind, hardworking, generous, never angry<div class="hint-text">✨ Это Cinderella — Золушка!</div></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. НОВЫЕ СЛОВА -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Слова модуля 4: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">appearance</div><div class="t">внешность</div><button class="spk" onclick="speak(event,'appearance')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">slim</div><div class="t">стройный</div><button class="spk" onclick="speak(event,'slim')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">overweight</div><div class="t">с лишним весом</div><button class="spk" onclick="speak(event,'overweight')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">protruding ears</div><div class="t">оттопыренные уши</div><button class="spk" onclick="speak(event,'protruding ears')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">crooked</div><div class="t">кривой (нос)</div><button class="spk" onclick="speak(event,'crooked')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">bushy eyebrows</div><div class="t">густые брови</div><button class="spk" onclick="speak(event,'bushy eyebrows')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">frizzy hair</div><div class="t">пушистые, вьющиеся волосы</div><button class="spk" onclick="speak(event,'frizzy hair')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">pointed nose</div><div class="t">заострённый нос</div><button class="spk" onclick="speak(event,'pointed nose')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">try on</div><div class="t">примерять</div><button class="spk" onclick="speak(event,'try on')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">fit</div><div class="t">подходить (по размеру)</div><button class="spk" onclick="speak(event,'fit')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">suit</div><div class="t">идти (к лицу)</div><button class="spk" onclick="speak(event,'suit')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">brave</div><div class="t">смелый</div><button class="spk" onclick="speak(event,'brave')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">stubborn</div><div class="t">упрямый</div><button class="spk" onclick="speak(event,'stubborn')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">loyal</div><div class="t">верный, преданный</div><button class="spk" onclick="speak(event,'loyal')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">greedy</div><div class="t">жадный</div><button class="spk" onclick="speak(event,'greedy')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">curious</div><div class="t">любознательный</div><button class="spk" onclick="speak(event,'curious')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">honest</div><div class="t">честный</div><button class="spk" onclick="speak(event,'honest')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">hardworking</div><div class="t">трудолюбивый</div><button class="spk" onclick="speak(event,'hardworking')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">generous</div><div class="t">щедрый</div><button class="spk" onclick="speak(event,'generous')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">cheeky</div><div class="t">дерзкий, нахальный</div><button class="spk" onclick="speak(event,'cheeky')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">observant</div><div class="t">наблюдательный</div><button class="spk" onclick="speak(event,'observant')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">nasty remark</div><div class="t">грубое, неприятное замечание</div><button class="spk" onclick="speak(event,'nasty remark')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">figure</div><div class="t">фигура</div><button class="spk" onclick="speak(event,'figure')">🔊</button></div>
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Игра «Положительное или отрицательное?»: кликни по черте характера — она подсветится зелёным (хорошая черта) или красным (плохая):</p>
+            <div class="card">
+                <div class="card-title">🟢🔴 Сортировка черт характера</div>
+                <span class="sort-word" onclick="this.classList.toggle('pos'); this.classList.remove('neg');">brave</span>
+                <span class="sort-word" onclick="this.classList.toggle('neg'); this.classList.remove('pos');">greedy</span>
+                <span class="sort-word" onclick="this.classList.toggle('pos'); this.classList.remove('neg');">loyal</span>
+                <span class="sort-word" onclick="this.classList.toggle('neg'); this.classList.remove('pos');">stubborn</span>
+                <span class="sort-word" onclick="this.classList.toggle('pos'); this.classList.remove('neg');">honest</span>
+                <span class="sort-word" onclick="this.classList.toggle('neg'); this.classList.remove('pos');">cheeky</span>
+                <span class="sort-word" onclick="this.classList.toggle('pos'); this.classList.remove('neg');">generous</span>
+                <span class="sort-word" onclick="this.classList.toggle('pos'); this.classList.remove('neg');">hardworking</span>
+                <span class="sort-word" onclick="this.classList.toggle('neg'); this.classList.remove('pos');">selfish</span>
+                <span class="sort-word" onclick="this.classList.toggle('pos'); this.classList.remove('neg');">curious</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. ГРАММАТИКА -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Грамматика Progress Check 4</div>
+            <div class="rule"><b>1. Словообразование: отрицательные приставки.</b><br>
+                🔵 <i>im-:</i> patient → <b>impatient</b>, mature → <b>immature</b>, possible → <b>impossible</b><br>
+                🔵 <i>ir-:</i> responsible → <b>irresponsible</b>, regular → <b>irregular</b><br>
+                🔵 <i>il-:</i> legal → <b>illegal</b>, logical → <b>illogical</b><br>
+                🔵 <i>in-:</i> dependent → <b>independent</b>, formal → <b>informal</b>, appropriate → <b>inappropriate</b><br>
+                ⚠️ С этими же словами мы строим тему: judging someone by their looks is <b>inappropriate</b>!</div>
+            <div class="rule"><b>2. Passive Voice — страдательный залог (обобщение всех времён).</b> Формула: be (в нужном времени) + V3.<br>
+                🔵 Present Simple: <i>The cake <b>is decorated</b> with flowers.</i><br>
+                🔵 Present Continuous: <i>My flat <b>is being painted</b>.</i><br>
+                🔵 Present Perfect: <i>This dress <b>has been designed</b> by Calvin Klein.</i><br>
+                🔵 Past Simple: <i>Many famous operas <b>were composed</b> by Puccini.</i><br>
+                🔵 Future Simple: <i>A pink sweater <b>will be knitted</b> for me.</i><br>
+                🔵 Past Continuous: <i>The meal <b>had been cooked</b> before the lights went off.</i><br>
+                🔵 Вопрос: <i>Where <b>was</b> the car <b>parked</b>? Who <b>was</b> the music for Cats <b>written</b> by?</i></div>
+            <div class="rule"><b>3. Фразовый глагол put.</b><br>
+                🔵 <i>put out</i> — потушить (fire): <i>The brave men managed to put out the fire.</i><br>
+                🔵 <i>put up with</i> — терпеть: <i>I can't put up with rude remarks any longer!</i><br>
+                🔵 <i>put off</i> — отложить: <i>Our school trip was put off until next week.</i><br>
+                🔵 <i>put away</i> — убрать: <i>Mum told me to put my books away.</i><br>
+                🔵 <i>put on</i> — надеть: <i>Put on a jacket — it's cold outside.</i></div>
+            <div class="rule"><b>4. Зависимые предлоги.</b><br>
+                🔵 <i>made <b>by</b> hand</i> — сделано вручную<br>
+                🔵 <i>for a change</i> — для разнообразия: <i>Why don't we go to see a musical for a change?</i><br>
+                🔵 <i>from Monday <b>to</b> Friday</i><br>
+                🔵 <i>translated <b>into</b> 10 languages</i><br>
+                🔵 <i>came <b>from</b> England</i></div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Впиши ответ, проверка появится сразу</div>
+                <div class="qrow"><label>1. Fiona hides her ______ ears behind her long hair. (оттопыренные)</label><input type="text" oninput="check(this,'protruding')" placeholder="?"></div>
+                <div class="qrow"><label>2. Tina wants to ______ a gym.</label><input type="text" oninput="check(this,'join')" placeholder="?"></div>
+                <div class="qrow"><label>3. Danny made a nasty remark about Betty's ______ eyebrows.</label><input type="text" oninput="check(this,'bushy')" placeholder="?"></div>
+                <div class="qrow"><label>4. I don't think that red hair ______ her.</label><input type="text" oninput="check(this,'suits')" placeholder="?"></div>
+                <div class="qrow"><label>5. Don't be so ______ (PATIENT) — you'll have it in a minute!</label><input type="text" oninput="check(this,'impatient')" placeholder="?"></div>
+                <div class="qrow"><label>6. Erica is very ______ (DEPENDENT) — she often travels alone.</label><input type="text" oninput="check(this,'independent')" placeholder="?"></div>
+                <div class="qrow"><label>7. This dress ______ (design) by Calvin Klein. (Passive)</label><input type="text" oninput="check(this,'was designed')" placeholder="?"></div>
+                <div class="qrow"><label>8. They are building a new bridge. → A new bridge ______ ______ ______. (3 слова, Passive)</label><input type="text" oninput="check(this,'is being built')" placeholder="?"></div>
+                <div class="qrow"><label>9. I can't put ______ his rude remarks any longer!</label><input type="text" oninput="check(this,'up with')" placeholder="?"></div>
+                <div class="qrow"><label>10. Put ______ a jacket — it's cold outside.</label><input type="text" oninput="check(this,'on')" placeholder="?"></div>
+                <div class="qrow"><label>11. The play was translated ______ 10 languages.</label><input type="text" oninput="check(this,'into')" placeholder="?"></div>
+                <div class="qrow"><label>12. Why don't we go to see a musical ______ a change?</label><input type="text" oninput="check(this,'for')" placeholder="?"></div>
+            </div>
+            <div class="card">
+                <div class="card-title">🧩 Match to form exchanges (упр. 6, с. 72): соедини реплики!</div>
+                <div class="dialog">
+                    <span class="a">1. Does this colour suit me?</span> — <span class="b">e) No, it's too bright.</span><br>
+                    <span class="a">2. These trousers are too large!</span> — <span class="b">d) Yes, you need a smaller size.</span><br>
+                    <span class="a">3. What do you think of this shirt?</span> — <span class="b">c) It doesn't go with your trousers.</span><br>
+                    <span class="a">4. Are these jeans too informal for the occasion?</span> — <span class="b">a) Yes. Why don't you wear your black dress instead?</span><br>
+                    <span class="a">5. How do you like my new haircut?</span> — <span class="b">b) Excellent! It really suits you!</span>
+                </div>
+                <p style="color:#888; font-size:0.9em;">💡 Прочитайте диалог вслух по ролям — а потом «соберите» его в сценах «В магазине» и «На вечеринке».</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. ЧТЕНИЕ -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">📖 Reading. Досье на героя: The Strange Case of Mr Hyde</div>
+            <p>Прочитай «досье» на литературного персонажа — так выглядит готовый портрет героя. Заполни пропуски!</p>
+            <div class="dialog">
+                <b>Character File: Mr Edward Hyde</b><br><br>
+                <b>Appearance:</b> Mr Hyde is <b>1)</b> <input type="text" id="R1" oninput="check(this,'slim')" placeholder="1?"> (стройный) but strong. He has got <b>2)</b> <input type="text" id="R2" oninput="check(this,'crooked')" placeholder="2?"> (кривой) fingers and a strange smile. His voice is deep and his manners are <b>3)</b> <input type="text" id="R3" oninput="check(this,'cheeky')" placeholder="3?"> (дерзкие).<br><br>
+                <b>Character:</b> Hyde is <b>4)</b> <input type="text" id="R4" oninput="check(this,'greedy')" placeholder="4?"> (жадный) and <b>5)</b> <input type="text" id="R5" oninput="check(this,'cruel')" placeholder="5?"> (жестокий). He is totally <b>6)</b> <input type="text" id="R6" oninput="check(this,'irresponsible')" placeholder="6?"> (безответственный — от responsible) and never <b>7)</b> <input type="text" id="R7" oninput="check(this,'puts up with')" placeholder="7?"> (терпит — put up with) any rules.<br><br>
+                <b>Actions:</b> In the story, terrible things <b>8)</b> <input type="text" id="R8" oninput="check(this,'are done')" placeholder="8?"> (делаются — Passive) by him at night. The detective Utterson investigates the case until the secret <b>9)</b> <input type="text" id="R9" oninput="check(this,'is discovered')" placeholder="9?"> (обнаруживается — Passive).<br><br>
+                <b>Conclusion:</b> This character shows that appearance can hide the true nature of a person. That's why it is <b>10)</b> <input type="text" id="R10" oninput="check(this,'inappropriate')" placeholder="10?"> (неправильно — от appropriate) to judge people by their looks.
+            </div>
+            <p style="color:#888; font-size:0.9em;">Ключи: 1. slim, 2. crooked, 3. cheeky, 4. greedy, 5. cruel, 6. irresponsible, 7. puts up with, 8. are done, 9. is discovered, 10. inappropriate. 💡 Это персонаж повести Р. Л. Стивенсона «Странная история доктора Джекила и мистера Хайда» — классический пример того, как внешность и характер противоречат друг другу.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Проверь понимание! Выбери правильный ответ</div>
+            <div class="quiz-q"><b>1. Как выглядит мистер Хайд?</b>
+                <div class="opt" onclick="pick(this,false)">Tall with bushy eyebrows</div>
+                <div class="opt" onclick="pick(this,true)">Slim but strong, with crooked fingers</div>
+                <div class="opt" onclick="pick(this,false)">Overweight and friendly</div>
+            </div>
+            <div class="quiz-q"><b>2. Какой черты ХАРАКТЕРА у него НЕТ?</b>
+                <div class="opt" onclick="pick(this,false)">Greedy</div>
+                <div class="opt" onclick="pick(this,false)">Cruel</div>
+                <div class="opt" onclick="pick(this,true)">Generous</div>
+            </div>
+            <div class="quiz-q"><b>3. Какой вывод делает автор досье?</b>
+                <div class="opt" onclick="pick(this,true)">It's inappropriate to judge people by their looks.</div>
+                <div class="opt" onclick="pick(this,false)">Appearance always shows character.</div>
+                <div class="opt" onclick="pick(this,false)">Hyde was a polite man.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. РАЗВИТИЕ РЕЧИ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">💬 Speaking 1. «Кто я?» — загадай персонажа (работа в парах)</div>
+            <p>Опиши литературного героя, НЕ называя его: сначала внешность, потом характер, потом поступки. Опора:</p>
+            <div class="ex"><b>Appearance:</b> I am tall / short / slim. I've got ... hair and ... eyes.</div>
+            <div class="ex"><b>Character:</b> I am brave and curious, but a bit stubborn.</div>
+            <div class="ex"><b>Actions:</b> I fight... I help... In the story, I...</div>
+            <div class="ex"><b>Quote:</b> My famous words are: "..."</div>
+            <p style="color:#888; font-size:0.9em;">💡 Идеи для загадок: Sherlock Holmes, Harry Potter, Cinderella, Tom Sawyer, Matilda, Robin Hood, Peter Pan. Класс угадывает — кто больше всех угадал, тот описывает следующего героя!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">💬 Speaking 2. Проект «Character File» (работа в группах)</div>
+            <p>Каждая группа берёт одного героя (из книги, фильма или учебника) и готовит «досье» из четырёх блоков:</p>
+            <table>
+                <tr><th>Блок</th><th>Что пишем</th><th>Пример</th></tr>
+                <tr><td>1. Appearance</td><td>волосы, глаза, фигура, одежда (5–6 черт)</td><td><i>He's got bushy eyebrows and a pointed nose.</i></td></tr>
+                <tr><td>2. Character</td><td>3 положительные + 2 отрицательные черты</td><td><i>Brave, loyal and honest, but impatient.</i></td></tr>
+                <tr><td>3. Actions</td><td>3 поступка героя в Passive или Past Simple</td><td><i>Many famous mysteries were solved by him.</i></td></tr>
+                <tr><td>4. Quote</td><td>любимая фраза героя</td><td><i>"Elementary, my dear Watson!"</i></td></tr>
+            </table>
+            <p style="color:#888; font-size:0.9em;">💡 Затем группы обмениваются досье и угадывают героев друг друга. Победитель — самое точное и смешное досье!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">💬 Speaking 3. Дискуссия: внешность vs характер</div>
+            <p>Обсудите: правда ли, что «не всё то золото, что блестит»? Опоры для аргументов:</p>
+            <ul>
+                <li><i>In fairy tales, evil characters are often ugly — but is it true in real life?</i></li>
+                <li><i>Judging someone based on their looks is inappropriate, because...</i></li>
+                <li><i>A true hero is not about looks — it's about character, because...</i></li>
+                <li><i>Put yourself in their shoes: how would you feel?</i></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 8. ИГРА-ТЕСТ -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎮 Игра: проверь себя! (5 вопросов, 1 балл за каждый)</div>
+            <div class="quiz-q"><b>1. «Густые брови» по-английски:</b>
+                <div class="opt" onclick="pick(this,false)">frizzy eyebrows</div>
+                <div class="opt" onclick="pick(this,true)">bushy eyebrows</div>
+                <div class="opt" onclick="pick(this,false)">protruding eyebrows</div>
+            </div>
+            <div class="quiz-q"><b>2. Puccini composed many famous operas. → Passive:</b>
+                <div class="opt" onclick="pick(this,true)">Many famous operas were composed by Puccini.</div>
+                <div class="opt" onclick="pick(this,false)">Many famous operas are composed by Puccini.</div>
+                <div class="opt" onclick="pick(this,false)">Many famous operas was composed by Puccini.</div>
+            </div>
+            <div class="quiz-q"><b>3. «Терпеть грубые замечания»:</b>
+                <div class="opt" onclick="pick(this,false)">put out rude remarks</div>
+                <div class="opt" onclick="pick(this,false)">put away rude remarks</div>
+                <div class="opt" onclick="pick(this,true)">put up with rude remarks</div>
+            </div>
+            <div class="quiz-q"><b>4. Загадка: «round glasses, a lightning scar, brave and loyal»:</b>
+                <div class="opt" onclick="pick(this,false)">Sherlock Holmes</div>
+                <div class="opt" onclick="pick(this,true)">Harry Potter</div>
+                <div class="opt" onclick="pick(this,false)">Cinderella</div>
+            </div>
+            <div class="quiz-q"><b>5. Подходящая по смыслу реплика к «How do you like my new haircut?»:</b>
+                <div class="opt" onclick="pick(this,false)">Yes, you need a smaller size.</div>
+                <div class="opt" onclick="pick(this,false)">No, it's too bright.</div>
+                <div class="opt" onclick="pick(this,true)">Excellent! It really suits you!</div>
+            </div>
+            <button class="big-btn" onclick="countQuiz()">Узнать результат!</button>
+            <div class="result-box" id="quizRes"></div>
+        </div>
+    </div>
+
+    <!-- 9. ИТОГИ -->
+    <div id="t9" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Рефлексия</div>
+            <p>Как ты понял(а) тему урока? Поставь звёздочки!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:#a67314; font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я могу описать внешность и характер героя: <i>yes / a little</i></li>
+                <li>Самым интересным на уроке было ________</li>
+                <li>Из всех черт характера я ценю больше всего ________</li>
+            </ul>
+            <p><b>Напутствие учителя:</b> Don't judge a book by its cover — читайте героев внимательно, а людей встречайте доброжелательно! 📚</p>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «Character File» (80–100 слов):</b> составь полное досье на любимого литературного героя по образцу из урока: Appearance → Character (с 1–2 словами на приставки im-/ir-/in-/un-) → Actions (минимум 2 предложения в Passive) → Quote.</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Двойник»:</b> напиши мини-рассказ (60–80 слов) о герое, чья внешность не совпадает с характером (как у мистера Хайда) — и заверши его выводом: <i>It's inappropriate to judge...</i></div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «Диалог в магазине»:</b> разыграй (аудио или видео) диалог из упр. 6 Progress Check 4: помощник и покупатель обсуждают одежду: Does this colour suit me? / It doesn't go with your trousers! — минимум 10 реплик.</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-US';
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        if (v === ans) { el.classList.remove('bad'); el.classList.add('good'); }
+        else if (v === '') { el.classList.remove('good','bad'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    function pick(el, isRight) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+    function countQuiz() {
+        var rights = document.querySelectorAll('.opt.right.sel').length;
+        var box = document.getElementById('quizRes');
+        box.style.display = 'block';
+        if (rights === 5) { box.className = 'result-box r-good'; box.textContent = '🎭 Блестяще! 5 из 5 — уровень: знаток героев и характеров!'; }
+        else if (rights >= 3) { box.className = 'result-box r-mid'; box.textContent = '👍 Хорошо! ' + rights + ' из 5. Загляните ещё раз в «Слова» и «Грамматику».'; }
+        else { box.className = 'result-box r-bad'; box.textContent = '💪 Не сдавайтесь! ' + rights + ' из 5. Перечитайте досье на мистера Хайда и попробуйте снова!'; }
+    }
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Отлично! Всё понял(а) — супер! 🌟';
+        else if (n >= 3) m.textContent = 'Хорошо! Но чуть-чуть ещё потренируемся.';
+        else m.textContent = 'Ничего страшного! Спросите учителя — и всё получится.';
+    }
+</script>
+</body>
+</html>
