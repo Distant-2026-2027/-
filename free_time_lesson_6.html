@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный урок, 6 класс: Досуг и развлечения. Любимые игры (Spotlight 6, Module 6a)</title>
+<style>
+    :root {
+        --primary: #5b3fa8;
+        --accent: #f5731c;
+        --success: #2e7d32;
+        --danger: #c62828;
+        --bg: #f7f5fb;
+        --card: #ffffff;
+        --light: #e0d6f2;
+        --text: #2e2947;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 980px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(91,63,168,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.5em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 10px 16px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #c9baf0; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 20px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #fbfaff; border: 2px dashed var(--light); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .warm-item { background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .warm-item:hover { border-color: var(--accent); }
+    .warm-item .tr { display: none; color: #c05a10; font-weight: 600; margin-top: 4px; }
+    .warm-item.open .tr { display: block; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(91,63,168,0.2); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; font-size: 0.95em; }
+    .t { display: none; margin-top: 4px; font-size: 0.83em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.2em; margin-top: 4px; }
+
+    .rule { background: #fdf3ec; border-left: 5px solid var(--accent); padding: 12px 15px; border-radius: 6px; margin-bottom: 12px; }
+    .ex { background: #fff; border-radius: 8px; padding: 8px 12px; margin-top: 8px; font-size: 1.02em; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 300px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 200px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .quiz-q { margin-bottom: 18px; }
+    .opt { display: block; padding: 10px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+    .opt:hover { border-color: var(--accent); }
+    .opt.sel { border-color: var(--primary); background: #f0eafb; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .result-box { display: none; margin-top: 15px; padding: 15px; border-radius: 12px; text-align: center; font-size: 1.15em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .big-btn:hover { background: #d06010; }
+
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #f0eafb; box-shadow: 0 0 0 3px rgba(91,63,168,0.15); }
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: var(--accent); }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #eee; padding: 8px 10px; text-align: left; font-size: 0.95em; }
+    th { background: var(--primary); color: #fff; }
+
+    .poll-vote { display: inline-block; background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 8px 16px; margin: 4px; cursor: pointer; font-weight: 600; }
+    .poll-vote:hover { border-color: var(--accent); }
+    .poll-vote.on { border-color: var(--accent); background: #fff1e6; box-shadow: 0 0 0 3px rgba(245,115,28,0.15); }
+    .poll-result { margin-top: 10px; font-weight: bold; color: var(--primary); display: none; }
+
+    .dialog { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 16px; line-height: 1.7; }
+    .dialog .a { color: var(--primary); font-weight: 600; }
+    .dialog .b { color: #c05a10; font-weight: 600; }
+
+    .audio-btn { display: inline-block; background: var(--primary); color: #fff; border: none; padding: 9px 18px; border-radius: 10px; font-size: 1em; cursor: pointer; margin: 4px 6px 4px 0; }
+    .audio-btn:hover { background: #432d80; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🎲 Free Time: досуг и любимые игры современного подростка</h1>
+        <p class="subtitle">Интерактивный урок английского языка • 6 класс • УМК Spotlight 6, Module 6 «Leisure Activities», Unit 6a «Free time» (ФГОС, ФРП)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">🗺 Ход урока</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">⚡ Разминка</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">✏️ Грамматика</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">📖 Чтение</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">💬 Развитие речи</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🎮 Игра‑тест</button>
+        <button class="tab-btn" onclick="openTab('t9', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока</div>
+            <p><b>Предметные:</b> освоить лексику юнита 6a «Free time» — виды отдыха (go windsurfing, go swimming, go cycling, go fishing, meet friends, paint, play computer games, play chess, read novels, go on trips, have fun); научиться говорить о вкусах и предпочтениях (enjoy, be keen on, be fond of, be interested in, be mad about, hate) и оценивать занятия (dull, tiring, awful, fun, interesting, brilliant); употреблять глаголы like/enjoy с -ing, сложные существительные, суффиксы -er/-or/-ist и союз because; прочитать листовку о школьных клубах, составить собственную афишу.</p>
+            <p><b>Метапредметные:</b> развивать умение прогнозировать содержание текста по заголовку, находить и перерабатывать информацию, проводить опрос одноклассников и представлять его результаты, аргументировать мнение с союзом because.</p>
+            <p><b>Личностные:</b> формировать осознанное отношение к свободному времени, культуру досуга, уважение к увлечениям других, умение найти занятие по душе вместо пустого скроллинга.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Задачи урока</div>
+            <ul>
+                <li>Рассказать о свободном времени: <i>I like playing computer games. I'm mad about chess.</i></li>
+                <li>Выучить слова о досуге и оценить их: <i>Chess is fun, but windsurfing is tiring.</i></li>
+                <li>Образовать слова с суффиксами: <i>write → writer, cycle → cyclist, art → artist.</i></li>
+                <li>Найти сложные слова: <i>newspaper, homework, volleyball.</i></li>
+                <li>Прочитать листовку о клубах Bolton Middle School и найти нужную информацию.</li>
+                <li>Презентовать свой клуб для одноклассников и провести опрос.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. ХОД УРОКА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">План урока (45 минут)</div>
+            <ol>
+                <li><b>Организационный момент</b> — приветствие, вводная беседа по модулю, с. 55 (3 мин).</li>
+                <li><b>Разминка</b> — угадывание темы, кластер «Free time» (5 мин).</li>
+                <li><b>Новая лексика</b> — карточки с озвучкой, шкала предпочтений (8 мин).</li>
+                <li><b>Грамматика</b> — like/enjoy + -ing, суффиксы, because (7 мин).</li>
+                <li><b>Чтение</b> — листовка «Clubs at Bolton Middle School» и текст о играх (8 мин).</li>
+                <li><b>Развитие речи</b> — диалог-расспрос, презентация «Мой клуб» (5 мин).</li>
+                <li><b>Игра‑тест</b> — самопроверка с баллами (6 мин).</li>
+                <li><b>Итоги</b> — рефлексия, домашнее задание (3 мин).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 3. РАЗМИНКА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚡ Warm-up: нажми на фразу — увидишь перевод!</div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>What do you most like doing in your free time?</b><div class="tr">Что ты больше всего любишь делать в свободное время?</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>I like playing chess. What about you?</b><div class="tr">Я люблю играть в шахматы. А ты?</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>I'm not keen on sailing, but I'm mad about computer games!</b><div class="tr">Я не увлекаюсь парусным спортом, но без ума от компьютерных игр!</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Our school trip is always great fun!</b><div class="tr">Наша школьная поездка — это всегда здорово!</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Why don't you join us for a game?</b><div class="tr">Почему бы тебе не присоединиться к нам для игры?</div></div>
+            <p style="color:#888; font-size:0.9em;">💡 Прочитай каждую фразу вслух, потом открой перевод. Попробуй угадать тему урока по этим фразам! Составьте кластер «FREE TIME» — что современные подростки делают в свободное время? Играют ли они в игры — и какие?</p>
+        </div>
+    </div>
+
+    <!-- 4. НОВЫЕ СЛОВА -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Новые слова: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">free time</div><div class="t">свободное время</div><button class="spk" onclick="speak(event,'free time')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">leisure</div><div class="t">досуг</div><button class="spk" onclick="speak(event,'leisure')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">activity</div><div class="t">занятие, деятельность</div><button class="spk" onclick="speak(event,'activity')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">go windsurfing</div><div class="t">заниматься виндсёрфингом</div><button class="spk" onclick="speak(event,'go windsurfing')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">go swimming</div><div class="t">заниматься плаванием</div><button class="spk" onclick="speak(event,'go swimming')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">go cycling</div><div class="t">заниматься велоспортом</div><button class="spk" onclick="speak(event,'go cycling')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">go fishing</div><div class="t">рыбачить</div><button class="spk" onclick="speak(event,'go fishing')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">go on trips</div><div class="t">совершать поездки</div><button class="spk" onclick="speak(event,'go on trips')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">meet my friends</div><div class="t">встречаться с друзьями</div><button class="spk" onclick="speak(event,'meet my friends')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">paint</div><div class="t">рисовать красками</div><button class="spk" onclick="speak(event,'paint')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">play computer games</div><div class="t">играть в компьютерные игры</div><button class="spk" onclick="speak(event,'play computer games')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">play chess</div><div class="t">играть в шахматы</div><button class="spk" onclick="speak(event,'play chess')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">play board games</div><div class="t">играть в настольные игры</div><button class="spk" onclick="speak(event,'play board games')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">read novels</div><div class="t">читать романы</div><button class="spk" onclick="speak(event,'read novels')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">have fun</div><div class="t">веселиться</div><button class="spk" onclick="speak(event,'have fun')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">join</div><div class="t">присоединяться (к клубу)</div><button class="spk" onclick="speak(event,'join')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">enjoy</div><div class="t">наслаждаться, получать удовольствие</div><button class="spk" onclick="speak(event,'enjoy')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">be keen on</div><div class="t">увлекаться</div><button class="spk" onclick="speak(event,'be keen on')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">be fond of</div><div class="t">любить, увлекаться</div><button class="spk" onclick="speak(event,'be fond of')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">be interested in</div><div class="t">интересоваться</div><button class="spk" onclick="speak(event,'be interested in')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">be mad about</div><div class="t">сходить с ума, безумно любить</div><button class="spk" onclick="speak(event,'be mad about')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">fun</div><div class="t">весёлый, забавный</div><button class="spk" onclick="speak(event,'fun')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">interesting</div><div class="t">интересный</div><button class="spk" onclick="speak(event,'interesting')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">brilliant</div><div class="t">потрясающий, блестящий</div><button class="spk" onclick="speak(event,'brilliant')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">dull</div><div class="t">скучный</div><button class="spk" onclick="speak(event,'dull')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">tiring</div><div class="t">утомительный</div><button class="spk" onclick="speak(event,'tiring')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">awful</div><div class="t">ужасный</div><button class="spk" onclick="speak(event,'awful')">🔊</button></div>
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Игра «Шкала предпочтений»: расположите занятия от «I hate it» до «I'm mad about it» и объясните почему: <i>I don't like fishing because it's dull. I love chess because it's interesting.</i></p>
+        </div>
+    </div>
+
+    <!-- 5. ГРАММАТИКА -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Грамматика юнита 6a</div>
+            <div class="rule"><b>1. Говорим о вкусах: like / enjoy / hate + глагол с -ing.</b><br>
+                🔵 <i>I <b>like playing</b> computer games.</i><br>
+                🔵 <i>I <b>enjoy meeting</b> my friends.</i><br>
+                🔵 <i>I <b>don't mind going</b> on trips.</i><br>
+                🔵 <i>I <b>hate getting up</b> early on Sunday!</i><br>
+                ⚠️ После like, enjoy, hate, don't mind — глагол всегда с -ing.</div>
+            <div class="rule"><b>2. Выражаем силу предпочтения.</b><br>
+                🔵 <i>I <b>am mad about</b> strategy games.</i> (безумно люблю)<br>
+                🔵 <i>I <b>am keen on</b> chess.</i> (увлекаюсь)<br>
+                🔵 <i>I <b>am fond of</b> board games.</i> (люблю)<br>
+                🔵 <i>I <b>am interested in</b> photography.</i> (интересуюсь)<br>
+                🔵 <i>I <b>am not keen on</b> sailing.</i> (не увлекаюсь)</div>
+            <div class="rule"><b>3. Суффиксы -er / -or / -ist — тот, кто делает.</b><br>
+                🔵 <i>write → <b>writer</b>, paint → <b>painter</b>, play → <b>player</b>, present → <b>presenter</b>, direct → <b>director</b>.</i><br>
+                🔵 <i>art → <b>artist</b>, cycle → <b>cyclist</b>.</i><br>
+                🔵 <i>football → <b>footballer</b>.</i></div>
+            <div class="rule"><b>4. Сложные существительные и союз because.</b><br>
+                🔵 Два слова — одно значение: <i>home + work → <b>homework</b>, news + paper → <b>newspaper</b>, volley + ball → <b>volleyball</b>.</i><br>
+                🔵 Причина с because: <i>I want to join the Chess Club <b>because</b> it's interesting.</i><br>
+                🔵 <i>I don't want to join the Drama Club <b>because</b> it's awful.</i></div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Впиши слово, ответ появится сразу</div>
+                <div class="qrow"><label>1. I enjoy ______ (play) board games with my family.</label><input type="text" oninput="check(this,'playing')" placeholder="?"></div>
+                <div class="qrow"><label>2. I ______ keen ______ chess — it's brilliant!</label><input type="text" oninput="check(this,'am keen')" placeholder="?"></div>
+                <div class="qrow"><label>3. I don't like windsurfing because it's ______ (утомительный).</label><input type="text" oninput="check(this,'tiring')" placeholder="?"></div>
+                <div class="qrow"><label>4. Му brother is mad ______ computer games.</label><input type="text" oninput="check(this,'about')" placeholder="?"></div>
+                <div class="qrow"><label>5. A person who paints pictures is a ______.</label><input type="text" oninput="check(this,'painter')" placeholder="?"></div>
+                <div class="qrow"><label>6. A person who cycles is a ______.</label><input type="text" oninput="check(this,'cyclist')" placeholder="?"></div>
+                <div class="qrow"><label>7. I want to join the Book Club ______ I love reading.</label><input type="text" oninput="check(this,'because')" placeholder="?"></div>
+                <div class="qrow"><label>8.新闻 + paper → my dad reads the ______ every morning.</label><input type="text" oninput="check(this,'newspaper')" placeholder="?"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. ЧТЕНИЕ -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">📖 Reading 1. Clubs at Bolton Middle School (листовка, упр. 3, с. 56)</div>
+            <p>Это листовка (leaflet) о школьных клубах. Сначала предположите: это статья или листовка? О чём она? Зачем написана? Сколько в ней клубов?</p>
+            <div class="dialog">
+                <b>Join Our Clubs!</b><br><br>
+                Are you looking for something fun to do after school? Come and join our clubs! There's something for everyone!<br><br>
+                <b>Drama Club</b> — Do you enjoy acting? Do you like dressing up? Join us and perform in our school play!<br>
+                <b>Sports Club</b> — Do you like football, basketball or volleyball? We play sports every Wednesday and Friday.<br>
+                <b>Music Club</b> — Are you keen on music? Do you play an instrument or love singing? Join us for the school concert!<br>
+                <b>Art Club</b> — Are you fond of painting? Bring your paints and brushes and be creative!<br>
+                <b>Photography Club</b> — Are you interested in taking photos? Bring a camera and join our photo walks!<br>
+                <b>Book Club</b> — Do you enjoy reading novels? Meet us in the library every Tuesday to talk about books.<br>
+                <b>Games Club</b> — Are you mad about games? Chess, board games, computer games — we play them all! Every Thursday in Room 12. It's always great fun!
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Сначала прочитайте, потом закройте листовку и заполните пропуски!</p>
+            <div class="qrow"><label>1. Drama, Sports and Music Clubs meet on ______ and Friday.</label><input type="text" oninput="check(this,'wednesday')" placeholder="?"></div>
+            <div class="qrow"><label>2. The Art and Photography Clubs are for people who like ______ creative.</label><input type="text" oninput="check(this,'being')" placeholder="?"></div>
+            <div class="qrow"><label>3. The Book Club meets in the ______ every Tuesday.</label><input type="text" oninput="check(this,'library')" placeholder="?"></div>
+            <div class="qrow"><label>4. The Games Club plays chess, board games and ______ games.</label><input type="text" oninput="check(this,'computer')" placeholder="?"></div>
+            <div class="qrow"><label>5. How many clubs are there in the leaflet?</label><input type="text" oninput="check(this,'seven')" placeholder="?"></div>
+        </div>
+        <div class="card">
+            <div class="card-title">📖 Reading 2. My Favourite Games</div>
+            <p>Прочитай рассказ Паши о его любимых играх и заполни пропуски по смыслу.</p>
+            <div class="dialog">
+                Hi! I'm Pasha, and I'm eleven. In my free time I <b>1)</b> <input type="text" id="G1" oninput="check(this,'playing')" placeholder="1?"> (play) games of all kinds. At home, I enjoy <b>2)</b> <input type="text" id="G2" oninput="check(this,'playing')" placeholder="2?"> (play) computer games — my favourite is a strategy game where you build your own city. It's <b>3)</b> <input type="text" id="G3" oninput="check(this,'brilliant')" placeholder="3?"> (потрясающий)! With my family, we often play board games. My grandma is fond of chess, and she <b>4)</b> <input type="text" id="G4" oninput="check(this,'wins')" placeholder="4?"> (win) every time! With my friends at the weekend, we play volleyball — it's great <b>5)</b> <input type="text" id="G5" oninput="check(this,'fun')" placeholder="5?"> (веселье), but it's also quite <b>6)</b> <input type="text" id="G6" oninput="check(this,'tiring')" placeholder="6?"> (утомительный). My little sister likes <b>7)</b> <input type="text" id="G7" oninput="check(this,'painting')" placeholder="7?"> (paint), but she thinks board games are <b>8)</b> <input type="text" id="G8" oninput="check(this,'dull')" placeholder="8?"> (скучный). I don't agree — games are brilliant, and they bring people together!
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Прочитайте рассказ Паши и ответьте: какие игры он упоминает? Какие слова-оценки он использует? Кто победитель в шахматы — и почему?</p>
+        </div>
+    </div>
+
+    <!-- 7. РАЗВИТИЕ РЕЧИ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">💬 Speaking 1. Диалог-расспрос «Free time» (упр. 7, работа в парах)</div>
+            <p><b>A:</b> What do you most like doing in your free time?<br>
+               <b>B:</b> I like playing chess. What about you?<br>
+               <b>A:</b> I'm mad about computer games!<br>
+               <b>B:</b> Really? Do you enjoy playing board games, too?<br>
+               <b>A:</b> Not really. What about windsurfing? Are you keen on it?<br>
+               <b>B:</b> Not really. I prefer swimming — but it's quite tiring!<br>
+               <b>A:</b> Why don't you join us for a game on Thursday?<br>
+               <b>B:</b> Great idea! Our school trip is always great fun!</p>
+            <p style="color:#888; font-size:0.9em;">💡 Поменяйтесь ролями и поспрашивайте друг друга: What do you enjoy? Are you fond of...? What are you mad about? Почему — добавляйте because!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">💬 Speaking 2. Проект «Мой клуб» (работа в группах)</div>
+            <p>Каждая группа придумывает свой клуб для школы (Games Club, Robot Club, Minecraft Club, Music Club, Walking Club...) и создаёт короткую листовку-приглашение:</p>
+            <ul>
+                <li><b>Название клуба</b> и слоган (например: <i>Games Club — Join the Fun!</i>)</li>
+                <li><b>Что делают</b>: <i>We play chess, board games and computer games every Thursday.</i></li>
+                <li><b>Кто приглашается</b>: <i>Are you mad about games? Join us!</i></li>
+                <li><b>Когда и где</b>: <i>Every Friday in Room 15.</i></li>
+                <li><b>Почему стоит прийти</b> (с because): <i>It's always great fun because you meet new friends and play brilliant games!</i></li>
+            </ul>
+            <p style="color:#888; font-size:0.9em;">💡 Затем все ходят по классу как на «ярмарке клубов»: каждая группа 1 минуту рекламирует свой клуб. Класс голосует за самый убедительный — тот клуб «открывается»!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">🗳 Интерактивный опрос: ваш любимый вид досуга</div>
+            <p>Кликай на вариант, который тебе ближе (можно выбрать один самый любимый):</p>
+            <span class="poll-vote" onclick="vote(this,'Computer games')">💻 Computer games</span>
+            <span class="poll-vote" onclick="vote(this,'Board games')">🎲 Board games</span>
+            <span class="poll-vote" onclick="vote(this,'Chess')">♟ Chess</span>
+            <span class="poll-vote" onclick="vote(this,'Sport')">⚽ Sport</span>
+            <span class="poll-vote" onclick="vote(this,'Reading')">📚 Reading</span>
+            <span class="poll-vote" onclick="vote(this,'Painting')">🎨 Painting</span>
+            <span class="poll-vote" onclick="vote(this,'Meeting friends')">👥 Meeting friends</span>
+            <div class="poll-result" id="pollRes"></div>
+            <p style="color:#888; font-size:0.9em;">💡 Проголосовав, скажи вслух: <i>I like ... because it's ...</i></p>
+        </div>
+    </div>
+
+    <!-- 8. ИГРА-ТЕСТ -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎮 Игра: проверь себя! (5 вопросов, 1 балл за каждый)</div>
+            <div class="quiz-q"><b>1. «Играть в шахматы» по-английски:</b>
+                <div class="opt" onclick="pick(this,false)">play cheese</div>
+                <div class="opt" onclick="pick(this,true)">play chess</div>
+                <div class="opt" onclick="pick(this,false)">go chess</div>
+            </div>
+            <div class="quiz-q"><b>2. I ______ keen on computer games.</b>
+                <div class="opt" onclick="pick(this,true)">am</div>
+                <div class="opt" onclick="pick(this,false)">is</div>
+                <div class="opt" onclick="pick(this,false)">do</div>
+            </div>
+            <div class="quiz-q"><b>3. A person who writes books is a...</b>
+                <div class="opt" onclick="pick(this,false)">painter</div>
+                <div class="opt" onclick="pick(this,true)">writer</div>
+                <div class="opt" onclick="pick(this,false)">cyclist</div>
+            </div>
+            <div class="quiz-q"><b>4. «Скучный» по-английски:</b>
+                <div class="opt" onclick="pick(this,false)">brilliant</div>
+                <div class="opt" onclick="pick(this,true)">dull</div>
+                <div class="opt" onclick="pick(this,false)">fun</div>
+            </div>
+            <div class="quiz-q"><b>5. I like painting ______ I am interested in art.</b>
+                <div class="opt" onclick="pick(this,false)">but</div>
+                <div class="opt" onclick="pick(this,true)">because</div>
+                <div class="opt" onclick="pick(this,false)">so</div>
+            </div>
+            <button class="big-btn" onclick="countQuiz()">Узнать результат!</button>
+            <div class="result-box" id="quizRes"></div>
+        </div>
+    </div>
+
+    <!-- 9. ИТОГИ -->
+    <div id="t9" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Рефлексия</div>
+            <p>Как тебе урок? Поставь звёздочки!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:#c05a10; font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я умею рассказывать о свободном времени и играх: <i>yes / a little</i></li>
+                <li>Самым интересным на уроке было ________</li>
+                <li>В какой клуб я записался(лась) бы: ________</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «Афиша клуба»:</b> закончи листовку своего клуба, начатую в классе: название, слоган, расписание, приглашение с be keen on / be fond of / be mad about и объяснение с because.</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Рассказ о любимой игре» (80–100 слов):</b> напиши о любимой игре (компьютерной, настольной или спортивной): что это, с кем играешь, почему нравится (because it's fun/interesting), какой совет можешь дать новичку.</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «Опрос-репортаж»:</b> опроси 5 друзей или родных: What do you like doing in your free time? Запиши ответы по-английски и составь короткий отчёт: <i>Two people enjoy playing computer games. One person is mad about chess...</i></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-US';
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        if (v === ans) { el.classList.remove('bad'); el.classList.add('good'); }
+        else if (v === '') { el.classList.remove('good','bad'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    function pick(el, isRight) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+    function countQuiz() {
+        var rights = document.querySelectorAll('.opt.right.sel').length;
+        var box = document.getElementById('quizRes');
+        box.style.display = 'block';
+        if (rights === 5) { box.className = 'result-box r-good'; box.textContent = '🎲 Отлично! 5 из 5 — вы мастер свободного времени!'; }
+        else if (rights >= 3) { box.className = 'result-box r-mid'; box.textContent = '👍 Хорошо! ' + rights + ' из 5. Загляните ещё раз в «Слова» и «Грамматику».'; }
+        else { box.className = 'result-box r-bad'; box.textContent = '💪 Не сдавайтесь! ' + rights + ' из 5. Перечитайте листовку и попробуйте снова!'; }
+    }
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Отлично! Всё понял(а) — супер! 🌟';
+        else if (n >= 3) m.textContent = 'Хорошо! Но чуть-чуть ещё потренируемся.';
+        else m.textContent = 'Ничего страшного! Спроси учителя — и всё получится.';
+    }
+
+    function vote(el, label) {
+        document.querySelectorAll('.poll-vote').forEach(function(v){ v.classList.remove('on'); });
+        el.classList.add('on');
+        var r = document.getElementById('pollRes');
+        r.style.display = 'block';
+        r.textContent = '🎉 Ваш выбор: ' + label + '. Скажите вслух: I like ' + label.toLowerCase() + ' because it\'s ...!';
+    }
+</script>
+</body>
+</html>
