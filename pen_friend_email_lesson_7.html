@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный урок, 7 класс: Школьная жизнь — переписка с зарубежными сверстниками (Spotlight 7, English in Use 5)</title>
+<style>
+    :root {
+        --primary: #0d6e6e;
+        --accent: #ff7f50;
+        --success: #2e7d32;
+        --danger: #c62828;
+        --bg: #f2f9f9;
+        --card: #ffffff;
+        --light: #cde9e6;
+        --text: #1f3636;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 980px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(13,110,110,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.5em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 10px 16px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #a8d8d4; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 20px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #f8fdfd; border: 2px dashed var(--light); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .warm-item { background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .warm-item:hover { border-color: var(--accent); }
+    .warm-item .tr { display: none; color: #c05a2a; font-weight: 600; margin-top: 4px; }
+    .warm-item.open .tr { display: block; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(13,110,110,0.2); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; font-size: 0.95em; }
+    .t { display: none; margin-top: 4px; font-size: 0.83em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.2em; margin-top: 4px; }
+
+    .rule { background: #f3ece6; border-left: 5px solid var(--accent); padding: 12px 15px; border-radius: 6px; margin-bottom: 12px; }
+    .ex { background: #fff; border-radius: 8px; padding: 8px 12px; margin-top: 8px; font-size: 1.02em; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 300px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 220px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .quiz-q { margin-bottom: 18px; }
+    .opt { display: block; padding: 10px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+    .opt:hover { border-color: var(--accent); }
+    .opt.sel { border-color: var(--primary); background: #eaf6f5; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .result-box { display: none; margin-top: 15px; padding: 15px; border-radius: 12px; text-align: center; font-size: 1.15em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .big-btn:hover { background: #e2632c; }
+
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #eaf6f5; box-shadow: 0 0 0 3px rgba(13,110,110,0.15); }
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: var(--accent); }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #eee; padding: 8px 10px; text-align: left; font-size: 0.95em; }
+    th { background: var(--primary); color: #fff; }
+
+    .dialog { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 16px; line-height: 1.7; }
+    .dialog .a { color: var(--primary); font-weight: 600; }
+    .dialog .b { color: #c05a2a; font-weight: 600; }
+
+    .audio-btn { display: inline-block; background: var(--primary); color: #fff; border: none; padding: 9px 18px; border-radius: 10px; font-size: 1em; cursor: pointer; margin: 4px 6px 4px 0; }
+    .audio-btn:hover { background: #085050; }
+
+    .email-frame { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 16px; line-height: 2.05; }
+    .email-frame input[type="text"] { width: 150px; padding: 4px 8px; border: 2px solid #ddd; border-radius: 6px; font-size: 0.95em; }
+
+    .step { background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 10px 14px; margin: 6px 0; cursor: pointer; font-weight: 600; }
+    .step:hover { border-color: var(--accent); }
+    .step.on { border-color: var(--primary); background: #eaf6f5; }
+    .step-right { border-color: var(--success) !important; background: #e8f5e9 !important; }
+    .step-wrong { border-color: var(--danger) !important; background: #fdeaea !important; }
+
+    .match-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; background: #fff; padding: 8px 10px; border-radius: 10px; }
+    .match-word { border: 2px solid var(--light); border-radius: 8px; padding: 6px 12px; cursor: pointer; font-weight: 600; background: #fff; }
+    .match-word.ok { border-color: var(--success); background: #e8f5e9; }
+    .match-word.err { border-color: var(--danger); background: #fdeaea; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>📧 Pen Friends: переписка с зарубежными сверстниками</h1>
+        <p class="subtitle">Интерактивный урок английского языка • 7 класс • УМК Spotlight 7, Module 5 «What the future holds», English in Use 5 «Giving instructions» (ФГОС, ФРП)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">🗺 Ход урока</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">⚡ Разминка</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">✏️ Грамматика</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">📖 Чтение и письмо</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">💬 Развитие речи</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🎮 Игра‑тест</button>
+        <button class="tab-btn" onclick="openTab('t9', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока</div>
+            <p><b>Предметные:</b> освоить лексику юнита English in Use 5 «Giving instructions» (turn on / switch on, connect to the Internet, access your email account, create a message, click on 'send', select an email address, address book, include) и лексику темы «Переписка с зарубежными сверстниками» (pen friend / pen pal, e-mail, inbox, reply, forward, attach, password, sign in, keep in touch, hear from, get to know); отработать функции языка: просьба о помощи (Can you help me...? — Sorry, can you say that again?), инструкция и последовательность действий (First of all..., Now..., Then..., Make sure you..., Got it! What's next?); научиться писать e-mail зарубежному сверстнику по правилам электронного письма; отработать звуки /ɑː/–/ʌ/ (упр. 5).</p>
+            <p><b>Метапредметные:</b> развивать умение давать и запрашивать инструкции, упорядочивать действия по алгоритму, писать связный текст по плану, работать в паре, соблюдать нормы цифрового этикета.</p>
+            <p><b>Личностные:</b> воспитывать культуру дружеской переписки, интерес к общению со сверстниками из других стран, уважение к культурным различиям, ответственное поведение в сети.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Задачи урока</div>
+            <ul>
+                <li>Попросить о помощи: <i>Can you help me send an email to my pen friend?</i></li>
+                <li>Дать инструкцию по шагам: <i>First of all, turn on your computer. Then connect to the Internet...</i></li>
+                <li>Переспросить вежливо: <i>Sorry, can you say that again? — Got it! What's next?</i></li>
+                <li>Написать письмо новому другу: <i>Dear Jack, My name is Maria. I am twelve years old...</i></li>
+                <li>Знать правила электронного письма: тема письма, приветствие, подпись.</li>
+                <li>Разыграть диалог «Как отправить СМС» (Portfolio, упр. 4).</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. ХОД УРОКА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">План урока (45 минут)</div>
+            <ol>
+                <li><b>Организационный момент</b> — приветствие, мотивация «письмо с другого конца света» (3 мин).</li>
+                <li><b>Разминка</b> — обсуждение: как подростки общаются с зарубежными друзьями? (5 мин).</li>
+                <li><b>Новая лексика</b> — карточки с озвучкой, игра «Алгоритм письма» (8 мин).</li>
+                <li><b>Грамматика/функции</b> — Imperative, порядок действий, вежливые просьбы (7 мин).</li>
+                <li><b>Чтение</b> — диалог Кэти и Марка, образец e-mail (8 мин).</li>
+                <li><b>Развитие речи</b> — диалог-инструкция, Portfolio «СМС» (5 мин).</li>
+                <li><b>Игра‑тест</b> — самопроверка с баллами (6 мин).</li>
+                <li><b>Итоги</b> — рефлексия, домашнее задание (3 мин).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 3. РАЗМИНКА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚡ Warm-up: нажми на фразу — увидишь перевод!</div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>I've got a pen friend in Australia!</b><div class="tr">У меня есть друг по переписке в Австралии!</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Can you help me send an email?</b><div class="tr">Можешь помочь мне отправить электронное письмо?</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>That was easier than I thought!</b><div class="tr">Это оказалось проще, чем я думал(а)!</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>I want to keep in touch with my friends abroad.</b><div class="tr">Я хочу поддерживать связь с зарубежными друзьями.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>I can't wait to hear from you!</b><div class="tr">Не могу дождаться твоего ответа!</div></div>
+            <p style="color:#888; font-size:0.9em;">💡 Прочитай каждую фразу вслух, потом открой перевод. Мотивация «письмо с другого конца света»: учитель показывает (реально или «конверт» на слайде) письмо от сверстника из другой страны. Обсудите: переписывались ли вы с кем-то из-за границы? Что пишут подростки в таких письмах? Составьте кластер «PEN FRIEND»: имя, возраст, страна, увлечения, вопросы.</p>
+        </div>
+    </div>
+
+    <!-- 4. НОВЫЕ СЛОВА -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Новые слова: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">pen friend / pen pal</div><div class="t">друг по переписке</div><button class="spk" onclick="speak(event,'pen friend')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">email</div><div class="t">электронное письмо</div><button class="spk" onclick="speak(event,'email')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">turn on / switch on</div><div class="t">включать</div><button class="spk" onclick="speak(event,'turn on')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">connect to the Internet</div><div class="t">подключаться к интернету</div><button class="spk" onclick="speak(event,'connect to the Internet')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">access your email account</div><div class="t">зайти в свою почту</div><button class="spk" onclick="speak(event,'access your email account')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">sign in</div><div class="t">войти (в аккаунт)</div><button class="spk" onclick="speak(event,'sign in')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">password</div><div class="t">пароль</div><button class="spk" onclick="speak(event,'password')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">create a message</div><div class="t">создать сообщение</div><button class="spk" onclick="speak(event,'create a message')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">click on 'send'</div><div class="t">нажать «отправить»</div><button class="spk" onclick="speak(event,'click on send')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">select an email address</div><div class="t">выбрать адрес электронной почты</div><button class="spk" onclick="speak(event,'select an email address')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">address book</div><div class="t">список контактов, адресная книга</div><button class="spk" onclick="speak(event,'address book')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">include</div><div class="t">включать (адрес получателя)</div><button class="spk" onclick="speak(event,'include')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">attach</div><div class="t">прикреплять (файл, фото)</div><button class="spk" onclick="speak(event,'attach')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">inbox</div><div class="t">входящие письма</div><button class="spk" onclick="speak(event,'inbox')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">reply</div><div class="t">отвечать</div><button class="spk" onclick="speak(event,'reply')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">forward</div><div class="t">пересылать</div><button class="spk" onclick="speak(event,'forward')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">keep in touch</div><div class="t">поддерживать связь</div><button class="spk" onclick="speak(event,'keep in touch')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">hear from smb</div><div class="t">получить весточку от кого-либо</div><button class="spk" onclick="speak(event,'hear from you')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">get to know</div><div class="t">узнавать (ближе)</div><button class="spk" onclick="speak(event,'get to know')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">share</div><div class="t">делиться (новостями, интересами)</div><button class="spk" onclick="speak(event,'share')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">subject</div><div class="t">тема письма</div><button class="spk" onclick="speak(event,'subject')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">Best wishes,</div><div class="t">С наилучшими пожеланиями,</div><button class="spk" onclick="speak(event,'Best wishes')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">Write back soon!</div><div class="t">Скоро отвечай!</div><button class="spk" onclick="speak(event,'Write back soon!')">🔊</button></div>
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Игра «Алгоритм письма»: разложите шаги отправки email в правильном порядке — как в упр. 3a! Нажимайте шаги в верной последовательности:</p>
+            <div class="card">
+                <div class="card-title">🧩 Порядок действий: собери алгоритм!</div>
+                <div class="step" id="st1" onclick="pickStep(this,1)">Connect to the Internet.</div>
+                <div class="step" id="st2" onclick="pickStep(this,2)">Turn on your computer.</div>
+                <div class="step" id="st3" onclick="pickStep(this,3)">Click on 'Create a message' and type the text.</div>
+                <div class="step" id="st4" onclick="pickStep(this,4)">Access your email account.</div>
+                <div class="step" id="st5" onclick="pickStep(this,5)">Select an email address and click on 'send'.</div>
+                <div class="step" id="st6" onclick="pickStep(this,6)">Sign in (enter your email address and password).</div>
+                <p id="stepMsg" style="font-weight:bold; color:var(--primary);"></p>
+                <p style="color:#888; font-size:0.9em;">Ключ (упр. 3a, с. 52): 2 → 1 → 4 → 6 → 3 → 5</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. ГРАММАТИКА -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Грамматика и функции юнита: Imperative + порядок действий + вежливые просьбы</div>
+            <div class="rule"><b>1. Инструкции — это повелительное наклонение (Imperative).</b> Глагол ставится в начале предложения, без подлежащего:<br>
+                🔵 <i><b>Turn on</b> your computer.</i> (Включи компьютер.)<br>
+                🔵 <i><b>Connect</b> to the Internet.</i> (Подключись к интернету.)<br>
+                🔵 <i><b>Make sure</b> you click on 'send'.</i> (Убедись, что нажал «отправить».)<br>
+                🔵 Отрицание: <i><b>Don't forget</b> to include the email address!</i> (Не забудь указать адрес!)<br>
+                ⚠️ По-английски так говорят роботам и людям — инструкций это касается всех: от печенья до почты 😉</div>
+            <div class="rule"><b>2. Слова-связки для порядка действий.</b><br>
+                🔵 <i><b>First of all</b>, switch on your computer.</i> (Прежде всего...)<br>
+                🔵 <i><b>Now</b> connect to the Internet. <b>Then</b> access your email account.</i> (Теперь... Потом...)<br>
+                🔵 <i><b>Next</b>, create a message.</i> (Затем...)<br>
+                🔵 <i><b>Finally</b>, click on 'send'.</i> (В конце...)</div>
+            <div class="rule"><b>3. Просьба о помощи и реакция на инструкцию.</b><br>
+                🔵 Просьба: <i><b>Can you help me</b> send an email? — Sure, no problem!</i><br>
+                🔵 Переспрос: <i><b>Sorry, can you say that again?</b></i> (Извини, повтори?)<br>
+                🔵 Подтверждение: <i><b>Got it! What's next?</b> — Anything else?</i><br>
+                🔵 Благодарность: <i><b>That was easier than I thought. Thanks!</b></i></div>
+            <div class="rule"><b>4. Фонетика юнита: /ɑː/ и /ʌ/ (упр. 5).</b><br>
+                🔵 Долгий [ɑː]: <i>class, glass, pass, address, task</i> — рот открыт широко.<br>
+                🔵 Короткий [ʌ]: <i>come, fun, up, subject, but</i> — коротко, без напряга.<br>
+                🔵 Не путайте: <i>cart [kɑːt]</i> — тележка, но <i>cut [kʌt]</i> — резать!</div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Впиши слово, ответ появится сразу</div>
+                <div class="qrow"><label>1. ______ ______, switch on your computer. (прежде всего — 2 слова)</label><input type="text" oninput="check(this,'first of all')" placeholder="?"></div>
+                <div class="qrow"><label>2. ______ you help me send an email to my pen friend?</label><input type="text" oninput="check(this,'can')" placeholder="?"></div>
+                <div class="qrow"><label>3. Now connect ______ the Internet.</label><input type="text" oninput="check(this,'to')" placeholder="?"></div>
+                <div class="qrow"><label>4. Then ______ your email account. (зайди в почту)</label><input type="text" oninput="check(this,'access')" placeholder="?"></div>
+                <div class="qrow"><label>5. Got it! What's ______?</label><input type="text" oninput="check(this,'next')" placeholder="?"></div>
+                <div class="qrow"><label>6. ______ forget to include the email address! (отрицание)</label><input type="text" oninput="check(this,'don't')" placeholder="?"></div>
+                <div class="qrow"><label>7. Make sure you click on '______' when you finish writing.</label><input type="text" oninput="check(this,'send')" placeholder="?"></div>
+                <div class="qrow"><label>8. Sorry, can you ______ that again?</label><input type="text" oninput="check(this,'say')" placeholder="?"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. ЧТЕНИЕ И ПИСЬМО -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">📖 Reading 1. Dialogue: Cathy and Mark (упр. 2, с. 52)</div>
+            <p><button class="audio-btn" onclick="speakText(event,'Cathy: Mark, do you have a minute? Mark: Sure, what do you need? Cathy: Can you help me send an email? Mark: No problem, Cathy. First of all, turn on your computer. Cathy: Okay. Mark: Now connect to the Internet. Then access your email account. Cathy: Got it! What is next? Mark: Click on Create a message and type it in. Make sure you click on send when you finish writing. Include the email address of the person you are sending it to! Cathy: That was easier than I thought. Thank you, Mark! Mark: You are welcome!')">🔊 Прослушать диалог</button></p>
+            <div class="dialog">
+                <span class="a">Cathy:</span> Mark, do you have a minute?<br>
+                <span class="b">Mark:</span> Sure, what do you need?<br>
+                <span class="a">Cathy:</span> Can you help me send an email?<br>
+                <span class="b">Mark:</span> No problem, Cathy. First of all, turn on your computer.<br>
+                <span class="a">Cathy:</span> Okay.<br>
+                <span class="b">Mark:</span> Now connect to the Internet. Then access your email account.<br>
+                <span class="a">Cathy:</span> Got it! What's next?<br>
+                <span class="b">Mark:</span> Click on 'Create a message' and type it in. Make sure you click on 'send' when you finish writing.<br>
+                <span class="b">Mark:</span> Include the email address of the person you are sending it to!<br>
+                <span class="a">Cathy:</span> That was easier than I thought. Thank you, Mark!<br>
+                <span class="b">Mark:</span> You're welcome!
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Закрой диалог и заполни пропуски — это клише юнита!</p>
+            <div class="qrow"><label>1. Cathy: Mark, do you have a ______?</label><input type="text" oninput="check(this,'minute')" placeholder="?"></div>
+            <div class="qrow"><label>2. Cathy: Can you help me send an ______?</label><input type="text" oninput="check(this,'email')" placeholder="?"></div>
+            <div class="qrow"><label>3. Mark: First of all, turn on your ______.</label><input type="text" oninput="check(this,'computer')" placeholder="?"></div>
+            <div class="qrow"><label>4. Cathy: Got it! What's ______?</label><input type="text" oninput="check(this,'next')" placeholder="?"></div>
+            <div class="qrow"><label>5. Cathy: That was easier than I ______.</label><input type="text" oninput="check(this,'thought')" placeholder="?"></div>
+        </div>
+        <div class="card">
+            <div class="card-title">📖 Reading 2. Writing: e-mail зарубежному сверстнику</div>
+            <p>Прочитай письмо Маши — так выглядит настоящее письмо pen friend'у. Заполни пропуски!</p>
+            <div class="email-frame">
+                <b>Subject:</b> <input type="text" id="M0" oninput="check(this,'hello from russia')" placeholder="тема?"><br><br>
+                <b>Dear Jack,</b><br><br>
+                My name is Maria. I am twelve years old and I am from Moscow, Russia. I have got a sister and a brother. I am in Year 7 at school.<br><br>
+                My hobbies are <input type="text" id="M1" oninput="check(this,'dancing')" placeholder="1?"> (танцы) and swimming. I also love English, so I want to <input type="text" id="M2" oninput="check(this,'get to know')" placeholder="2?"> (узнать поближе) you. Please tell me about your hobbies and your school. What do you do in your free time?<br><br>
+                I have attached a photo of my family and my dog Sharik. I hope you like it!<br><br>
+                <input type="text" id="M3" oninput="check(this,'best wishes')" placeholder="3?"> (С наилучшими пожеланиями),<br>
+                Maria
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Обратите внимание на структуру письма: Subject (тема) → Greeting (Dear...) → Introduction (кто я) → Body (обо мне и вопросы) → Closing (Best wishes + имя). Вопросы другу — обязательны: они дают ему повод ответить!</p>
+        </div>
+    </div>
+
+    <!-- 7. РАЗВИТИЕ РЕЧИ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">💬 Speaking 1. Диалог-инструкция «Помоги отправить письмо» (работа в парах)</div>
+            <p>Один «не умеет» отправлять письмо pen friend'у, второй — эксперт-помощник. Опора:</p>
+            <div class="ex"><b>A:</b> Do you have a minute? Can you help me send an email?</div>
+            <div class="ex"><b>B:</b> Sure. This is how you can send an email. First of all, ...</div>
+            <div class="ex"><b>A:</b> Got it! What's next? / Sorry, can you say that again?</div>
+            <div class="ex"><b>B:</b> Now ... Then ... Make sure you ...</div>
+            <div class="ex"><b>A:</b> That was easier than I thought. Thanks!</div>
+            <p style="color:#888; font-size:0.9em;">💡 Второй раунд — по заданию Portfolio (упр. 4): тот же диалог, но об отправке СМС: switch on your phone → go to the menu → choose 'Messages' → select 'Create Message' → write your SMS → key in the number → press 'Send'. Поменяйтесь ролями!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">💬 Speaking 2. Проект «Мой pen friend» (работа в группах)</div>
+            <p>Каждая группа придумывает зарубежного сверстника: имя, возраст, страна, увлечения. Затем составляет письменно-устную «визитку» и сценарий первого письма:</p>
+            <ul>
+                <li><b>О себе:</b> My name is... I am ... years old. I am from...</li>
+                <li><b>О семье и школе:</b> I have got... I am in Year 7...</li>
+                <li><b>Об увлечениях:</b> My hobbies are... I am keen on...</li>
+                <li><b>Вопросы другу:</b> What's your school like? What do you do in your free time?</li>
+                <li><b>Финал:</b> I hope to hear from you soon. Best wishes, ...</li>
+            </ul>
+            <p style="color:#888; font-size:0.9em;">💡 Группы обмениваются «письмами» — теперь каждая отвечает на письмо другой группы. Так рождается настоящий почтовый проект класса!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">💬 Speaking 3. Быстрый опрос: цифровая культура письма</div>
+            <p>Обсудите всем классом (по-русски, вставляя английские слова):</p>
+            <ul>
+                <li>Чем e-mail отличается от мессенджера? Когда уместно <i>Dear</i>, а когда просто «Привет»?</li>
+                <li>Почему нельзя писать пароль кому угодно, даже «друзьям друга»? 🔐</li>
+                <li>Что такое цифровой этикет: когда ответить, что не пересылать чужие письма (<i>forward</i>) без спроса?</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 8. ИГРА-ТЕСТ -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎮 Игра: проверь себя! (5 вопросов, 1 балл за каждый)</div>
+            <div class="quiz-q"><b>1. «Подключиться к интернету» по-английски:</b>
+                <div class="opt" onclick="pick(this,false)">connect with internet</div>
+                <div class="opt" onclick="pick(this,true)">connect to the Internet</div>
+                <div class="opt" onclick="pick(this,false)">switch on the Internet</div>
+            </div>
+            <div class="quiz-q"><b>2. «Понятно! Что дальше?» — это:</b>
+                <div class="opt" onclick="pick(this,false)">Sorry, can you say that again?</div>
+                <div class="opt" onclick="pick(this,true)">Got it! What's next?</div>
+                <div class="opt" onclick="pick(this,false)">Make sure you click on 'send'.</div>
+            </div>
+            <div class="quiz-q"><b>3. Первое действие при отправке письма:</b>
+                <div class="opt" onclick="pick(this,true)">Turn on your computer.</div>
+                <div class="opt" onclick="pick(this,false)">Click on 'send'.</div>
+                <div class="opt" onclick="pick(this,false)">Create a message.</div>
+            </div>
+            <div class="quiz-q"><b>4. В конце письма pen friend'у пишем:</b>
+                <div class="opt" onclick="pick(this,false)">Subject: Hello</div>
+                <div class="opt" onclick="pick(this,true)">Best wishes, + имя</div>
+                <div class="opt" onclick="pick(this,false)">Password: 12345</div>
+            </div>
+            <div class="quiz-q"><b>5. Слово subject читается со звуком:</b>
+                <div class="opt" onclick="pick(this,false)">[ɑː] — «саа́бджект»</div>
+                <div class="opt" onclick="pick(this,true)">[ʌ] — «сабджект»</div>
+                <div class="opt" onclick="pick(this,false)">[eɪ] — «сейбджект»</div>
+            </div>
+            <button class="big-btn" onclick="countQuiz()">Узнать результат!</button>
+            <div class="result-box" id="quizRes"></div>
+        </div>
+    </div>
+
+    <!-- 9. ИТОГИ -->
+    <div id="t9" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Рефлексия</div>
+            <p>Как ты понял(а) тему урока? Поставь звёздочки!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:#c05a2a; font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я умею давать инструкции по отправке письма: <i>yes / a little</i></li>
+                <li>Самым интересным на уроке было ________</li>
+                <li>С какой страны я хотел(а) бы завести pen friend'а: ________</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «Первое письмо pen friend'у» (80–100 слов):</b> напиши e-mail сверстнику из любой страны по структуре урока: Subject → Dear... → кто я, где живу, семья, школа → увлечения → 2–3 вопроса → Best wishes + имя.</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Памятка-инструкция»:</b> сделай пошаговую памятку «How to send an email» (5–6 шагов с картинками) для бабушки или первоклашек — на английском, со словами First of all, Then, Next, Finally.</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «Диалог на видео»:</b> разыграй с другом (или запиши на аудио) диалог «Помоги отправить СМС» по образцу Portfolio: минимум 8 реплик с клише Got it! What's next? и Make sure you click on 'send'.</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-US';
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+    }
+
+    function speakText(e, text) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        if (v === ans) { el.classList.remove('bad'); el.classList.add('good'); }
+        else if (v === '') { el.classList.remove('good','bad'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    function pick(el, isRight) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+    function countQuiz() {
+        var rights = document.querySelectorAll('.opt.right.sel').length;
+        var box = document.getElementById('quizRes');
+        box.style.display = 'block';
+        if (rights === 5) { box.className = 'result-box r-good'; box.textContent = '📧 Отлично! 5 из 5 — уровень: мастер электронной почты!'; }
+        else if (rights >= 3) { box.className = 'result-box r-mid'; box.textContent = '👍 Хорошо! ' + rights + ' из 5. Загляните ещё раз в «Слова» и «Грамматику».'; }
+        else { box.className = 'result-box r-bad'; box.textContent = '💪 Не сдавайтесь! ' + rights + ' из 5. Перечитайте диалог и письмо и попробуйте снова!'; }
+    }
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Отлично! Всё понял(а) — супер! 🌟';
+        else if (n >= 3) m.textContent = 'Хорошо! Но чуть-чуть ещё потренируемся.';
+        else m.textContent = 'Ничего страшного! Спросите учителя — и всё получится.';
+    }
+
+    // Игра «Алгоритм письма»
+    var stepOrder = [];
+    var correctOrder = [2, 1, 4, 6, 3, 5];
+    function pickStep(el, n) {
+        if (stepOrder.indexOf(n) !== -1) return;
+        stepOrder.push(n);
+        var pos = stepOrder.length - 1;
+        if (correctOrder[pos] === n) { el.classList.add('on', 'step-right'); }
+        else { el.classList.add('step-wrong'); }
+        var msg = document.getElementById('stepMsg');
+        if (stepOrder.length === correctOrder.length) {
+            var ok = stepOrder.every(function(v, i){ return v === correctOrder[i]; });
+            msg.textContent = ok ? '🎉 Верно! 2→1→4→6→3→5 — письмо отправлено!' : 'Почти! Правильный порядок: 2→1→4→6→3→5. Попробуйте снова после перезагрузки страницы.';
+        }
+    }
+</script>
+</body>
+</html>
