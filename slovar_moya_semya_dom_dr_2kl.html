@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Словарь: Моя семья, Мой дом, Мой день рождения (Spotlight 2)</title>
+<style>
+    :root {
+        --primary: #5b3fa8;
+        --accent: #f5731c;
+        --success: #2e7d32;
+        --bg: #f7f5fb;
+        --card: #ffffff;
+        --light: #e0d6f2;
+        --text: #2e2947;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; font-size: 19px; }
+    .container { max-width: 900px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(91,63,168,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.4em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .section-title { font-weight: bold; color: var(--accent); font-size: 1.15em; margin: 22px 0 10px; }
+    .hint { color: #888; font-size: 0.9em; margin-bottom: 12px; }
+
+    table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+    th { background: var(--primary); color: #fff; padding: 9px 12px; text-align: left; font-size: 0.95em; }
+    td { border: 1px solid #e5dff2; padding: 10px 12px; font-size: 1em; vertical-align: top; }
+    tr:nth-child(even) td { background: #fbfaff; }
+    .en { font-weight: bold; color: var(--primary); white-space: nowrap; }
+    .ipa { color: #6a5aa8; white-space: nowrap; }
+    .ru { color: #444; }
+    .spk { background: var(--light); color: var(--primary); border: none; border-radius: 8px; padding: 5px 10px; cursor: pointer; font-size: 1.1em; }
+    .spk:hover { background: #c9baf0; }
+
+    .note { background: #fff7ef; border-left: 5px solid var(--accent); border-radius: 6px; padding: 12px 15px; margin-top: 15px; font-size: 0.95em; }
+    .print-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 10px 20px; border-radius: 10px; font-size: 1em; font-weight: bold; cursor: pointer; margin-top: 15px; }
+    .print-btn:hover { background: #d06010; }
+
+    @media print {
+        body { background: #fff; padding: 0; }
+        .container { box-shadow: none; border-radius: 0; padding: 10px; max-width: 100%; }
+        .spk, .print-btn { display: none; }
+        th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>📖 Словарь: Моя семья • Мой дом • Мой день рождения</h1>
+        <p class="subtitle">Английский язык • 2 класс • УМК Spotlight 2 (Starter: My Family!, Module 1: My Home!, Module 2: My Birthday!) • нажми 🔊 — услышишь слово</p>
+    </header>
+
+    <div class="section-title">1. Моя семья (My Family!)</div>
+    <table>
+        <tr><th>Слово</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">my family</td><td class="ipa">[maɪ ˈfæməlɪ]</td><td class="ru">моя семья</td><td><button class="spk" onclick="say('my family')">🔊</button></td></tr>
+        <tr><td class="en">family</td><td class="ipa">[ˈfæməlɪ]</td><td class="ru">семья</td><td><button class="spk" onclick="say('family')">🔊</button></td></tr>
+        <tr><td class="en">mummy</td><td class="ipa">[ˈmʌmɪ]</td><td class="ru">мама</td><td><button class="spk" onclick="say('mummy')">🔊</button></td></tr>
+        <tr><td class="en">daddy</td><td class="ipa">[ˈdædɪ]</td><td class="ru">папа</td><td><button class="spk" onclick="say('daddy')">🔊</button></td></tr>
+        <tr><td class="en">grandma</td><td class="ipa">[ˈɡrænmɑː]</td><td class="ru">бабушка</td><td><button class="spk" onclick="say('grandma')">🔊</button></td></tr>
+        <tr><td class="en">grandpa</td><td class="ipa">[ˈɡrænpɑː]</td><td class="ru">дедушка</td><td><button class="spk" onclick="say('grandpa')">🔊</button></td></tr>
+        <tr><td class="en">brother</td><td class="ipa">[ˈbrʌðə]</td><td class="ru">брат</td><td><button class="spk" onclick="say('brother')">🔊</button></td></tr>
+        <tr><td class="en">sister</td><td class="ipa">[ˈsɪstə]</td><td class="ru">сестра</td><td><button class="spk" onclick="say('sister')">🔊</button></td></tr>
+        <tr><td class="en">meet</td><td class="ipa">[miːt]</td><td class="ru">знакомиться, встречать</td><td><button class="spk" onclick="say('meet')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">2. Цвета (Colours)</div>
+    <table>
+        <tr><th>Слово</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">colour</td><td class="ipa">[ˈkʌlə]</td><td class="ru">цвет</td><td><button class="spk" onclick="say('colour')">🔊</button></td></tr>
+        <tr><td class="en">red</td><td class="ipa">[red]</td><td class="ru">красный</td><td><button class="spk" onclick="say('red')">🔊</button></td></tr>
+        <tr><td class="en">yellow</td><td class="ipa">[ˈjeləʊ]</td><td class="ru">жёлтый</td><td><button class="spk" onclick="say('yellow')">🔊</button></td></tr>
+        <tr><td class="en">green</td><td class="ipa">[ɡriːn]</td><td class="ru">зелёный</td><td><button class="spk" onclick="say('green')">🔊</button></td></tr>
+        <tr><td class="en">blue</td><td class="ipa">[bluː]</td><td class="ru">голубой, синий</td><td><button class="spk" onclick="say('blue')">🔊</button></td></tr>
+        <tr><td class="en">white</td><td class="ipa">[waɪt]</td><td class="ru">белый</td><td><button class="spk" onclick="say('white')">🔊</button></td></tr>
+        <tr><td class="en">black</td><td class="ipa">[blæk]</td><td class="ru">чёрный</td><td><button class="spk" onclick="say('black')">🔊</button></td></tr>
+        <tr><td class="en">brown</td><td class="ipa">[braʊn]</td><td class="ru">коричневый</td><td><button class="spk" onclick="say('brown')">🔊</button></td></tr>
+        <tr><td class="en">pink</td><td class="ipa">[pɪŋk]</td><td class="ru">розовый</td><td><button class="spk" onclick="say('pink')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">3. Мой дом: комнаты и вещи (My Home!)</div>
+    <table>
+        <tr><th>Слово</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">home</td><td class="ipa">[həʊm]</td><td class="ru">дом (где нам хорошо, «дом родной»)</td><td><button class="spk" onclick="say('home')">🔊</button></td></tr>
+        <tr><td class="en">house</td><td class="ipa">[haʊs]</td><td class="ru">дом (здание)</td><td><button class="spk" onclick="say('house')">🔊</button></td></tr>
+        <tr><td class="en">tree house</td><td class="ipa">[ˈtriː haʊs]</td><td class="ru">домик на дереве</td><td><button class="spk" onclick="say('tree house')">🔊</button></td></tr>
+        <tr><td class="en">garden</td><td class="ipa">[ˈɡɑːdn]</td><td class="ru">сад</td><td><button class="spk" onclick="say('garden')">🔊</button></td></tr>
+        <tr><td class="en">kitchen</td><td class="ipa">[ˈkɪtʃɪn]</td><td class="ru">кухня</td><td><button class="spk" onclick="say('kitchen')">🔊</button></td></tr>
+        <tr><td class="en">bedroom</td><td class="ipa">[ˈbedruːm]</td><td class="ru">спальня</td><td><button class="spk" onclick="say('bedroom')">🔊</button></td></tr>
+        <tr><td class="en">bathroom</td><td class="ipa">[ˈbɑːθruːm]</td><td class="ru">ванная комната</td><td><button class="spk" onclick="say('bathroom')">🔊</button></td></tr>
+        <tr><td class="en">living room</td><td class="ipa">[ˈlɪvɪŋ ruːm]</td><td class="ru">гостиная</td><td><button class="spk" onclick="say('living room')">🔊</button></td></tr>
+        <tr><td class="en">bath</td><td class="ipa">[bɑːθ]</td><td class="ru">ванна</td><td><button class="spk" onclick="say('bath')">🔊</button></td></tr>
+        <tr><td class="en">table</td><td class="ipa">[ˈteɪbl]</td><td class="ru">стол</td><td><button class="spk" onclick="say('table')">🔊</button></td></tr>
+        <tr><td class="en">chair</td><td class="ipa">[tʃeə]</td><td class="ru">стул</td><td><button class="spk" onclick="say('chair')">🔊</button></td></tr>
+        <tr><td class="en">bed</td><td class="ipa">[bed]</td><td class="ru">кровать</td><td><button class="spk" onclick="say('bed')">🔊</button></td></tr>
+        <tr><td class="en">radio</td><td class="ipa">[ˈreɪdɪəʊ]</td><td class="ru">радио</td><td><button class="spk" onclick="say('radio')">🔊</button></td></tr>
+        <tr><td class="en">window</td><td class="ipa">[ˈwɪndəʊ]</td><td class="ru">окно</td><td><button class="spk" onclick="say('window')">🔊</button></td></tr>
+        <tr><td class="en">door</td><td class="ipa">[dɔː]</td><td class="ru">дверь</td><td><button class="spk" onclick="say('door')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">4. Фразы для разговора о доме</div>
+    <table>
+        <tr><th>Фраза</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">What's this?</td><td class="ipa">[wɒts ðɪs]</td><td class="ru">Что это?</td><td><button class="spk" onclick="say("What's this?")">🔊</button></td></tr>
+        <tr><td class="en">It's a chair.</td><td class="ipa">[ɪts ə tʃeə]</td><td class="ru">Это стул.</td><td><button class="spk" onclick="say("It's a chair.")">🔊</button></td></tr>
+        <tr><td class="en">Where's daddy?</td><td class="ipa">[weəz ˈdædɪ]</td><td class="ru">Где папа?</td><td><button class="spk" onclick="say("Where's daddy?")">🔊</button></td></tr>
+        <tr><td class="en">He's in the kitchen.</td><td class="ipa">[hiːz ɪn ðə ˈkɪtʃɪn]</td><td class="ru">Он на кухне.</td><td><button class="spk" onclick="say("He's in the kitchen.")">🔊</button></td></tr>
+        <tr><td class="en">She's in the bedroom.</td><td class="ipa">[ʃiːz ɪn ðə ˈbedruːm]</td><td class="ru">Она в спальне.</td><td><button class="spk" onclick="say("She's in the bedroom.")">🔊</button></td></tr>
+        <tr><td class="en">he</td><td class="ipa">[hiː]</td><td class="ru">он</td><td><button class="spk" onclick="say('he')">🔊</button></td></tr>
+        <tr><td class="en">she</td><td class="ipa">[ʃiː]</td><td class="ru">она</td><td><button class="spk" onclick="say('she')">🔊</button></td></tr>
+        <tr><td class="en">where</td><td class="ipa">[weə]</td><td class="ru">где</td><td><button class="spk" onclick="say('where')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">5. Мой день рождения: праздник и числа (My Birthday!)</div>
+    <table>
+        <tr><th>Слово</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">birthday</td><td class="ipa">[ˈbɜːθdeɪ]</td><td class="ru">день рождения</td><td><button class="spk" onclick="say('birthday')">🔊</button></td></tr>
+        <tr><td class="en">party</td><td class="ipa">[ˈpɑːtɪ]</td><td class="ru">праздник, вечеринка</td><td><button class="spk" onclick="say('party')">🔊</button></td></tr>
+        <tr><td class="en">candle</td><td class="ipa">[ˈkændl]</td><td class="ru">свеча</td><td><button class="spk" onclick="say('candle')">🔊</button></td></tr>
+        <tr><td class="en">candles</td><td class="ipa">[ˈkændlz]</td><td class="ru">свечи (много!)</td><td><button class="spk" onclick="say('candles')">🔊</button></td></tr>
+        <tr><td class="en">cake</td><td class="ipa">[keɪk]</td><td class="ru">торт</td><td><button class="spk" onclick="say('cake')">🔊</button></td></tr>
+        <tr><td class="en">happy</td><td class="ipa">[ˈhæpɪ]</td><td class="ru">счастливый, радостный</td><td><button class="spk" onclick="say('happy')">🔊</button></td></tr>
+        <tr><td class="en">sad</td><td class="ipa">[sæd]</td><td class="ru">грустный, печальный</td><td><button class="spk" onclick="say('sad')">🔊</button></td></tr>
+        <tr><td class="en">Happy Birthday to you!</td><td class="ipa">[ˈhæpɪ ˈbɜːθdeɪ tə juː]</td><td class="ru">С днём рождения тебя!</td><td><button class="spk" onclick="say('Happy Birthday to you!')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">6. Числа от 1 до 10</div>
+    <table>
+        <tr><th>Число</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">one</td><td class="ipa">[wʌn]</td><td class="ru">один</td><td><button class="spk" onclick="say('one')">🔊</button></td></tr>
+        <tr><td class="en">two</td><td class="ipa">[tuː]</td><td class="ru">два</td><td><button class="spk" onclick="say('two')">🔊</button></td></tr>
+        <tr><td class="en">three</td><td class="ipa">[θriː]</td><td class="ru">три</td><td><button class="spk" onclick="say('three')">🔊</button></td></tr>
+        <tr><td class="en">four</td><td class="ipa">[fɔː]</td><td class="ru">четыре</td><td><button class="spk" onclick="say('four')">🔊</button></td></tr>
+        <tr><td class="en">five</td><td class="ipa">[faɪv]</td><td class="ru">пять</td><td><button class="spk" onclick="say('five')">🔊</button></td></tr>
+        <tr><td class="en">six</td><td class="ipa">[sɪks]</td><td class="ru">шесть</td><td><button class="spk" onclick="say('six')">🔊</button></td></tr>
+        <tr><td class="en">seven</td><td class="ipa">[ˈsevn]</td><td class="ru">семь</td><td><button class="spk" onclick="say('seven')">🔊</button></td></tr>
+        <tr><td class="en">eight</td><td class="ipa">[eɪt]</td><td class="ru">восемь</td><td><button class="spk" onclick="say('eight')">🔊</button></td></tr>
+        <tr><td class="en">nine</td><td class="ipa">[naɪn]</td><td class="ru">девять</td><td><button class="spk" onclick="say('nine')">🔊</button></td></tr>
+        <tr><td class="en">ten</td><td class="ipa">[ten]</td><td class="ru">десять</td><td><button class="spk" onclick="say('ten')">🔊</button></td></tr>
+    </table>
+
+    <div class="note">
+        💡 <b>Подсказка по произношению:</b> в слове <i>three</i> [θriː] звук [θ] — язык между зубами, как будто дуете на язычок. В <i>bathroom</i> тоже прячется этот звук: [ˈbɑːθruːm]. В слове <i>cake</i> буква «e» на конце молчит — «кэйк». А <i>home</i> и <i>house</i> оба «дом», но <b>home</b> — это место, где мы любим быть, а <b>house</b> — просто здание. Запомнили? 😉
+    </div>
+
+    <button class="print-btn" onclick="window.print()">🖨 Распечатать словарь</button>
+</div>
+
+<script>
+    function say(word) {
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-GB';
+        u.rate = 0.8;
+        speechSynthesis.speak(u);
+    }
+</script>
+</body>
+</html>
