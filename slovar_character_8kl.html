@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Словарь урока: Appearance and Character (Spotlight 8, Progress Check 4)</title>
+<style>
+    :root {
+        --primary: #4a3b8f;
+        --accent: #d4a017;
+        --bg: #f6f4fb;
+        --card: #ffffff;
+        --light: #ddd4ef;
+        --text: #2b2440;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 900px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(74,59,143,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.4em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .section-title { font-weight: bold; color: var(--accent); font-size: 1.1em; margin: 22px 0 10px; }
+
+    table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+    th { background: var(--primary); color: #fff; padding: 9px 12px; text-align: left; font-size: 0.95em; }
+    td { border: 1px solid #e8e2f5; padding: 9px 12px; font-size: 1em; vertical-align: top; }
+    tr:nth-child(even) td { background: #fbfaff; }
+    .en { font-weight: bold; color: var(--primary); white-space: nowrap; }
+    .ipa { color: #6a55b8; white-space: nowrap; }
+    .ru { color: #444; }
+    .spk { background: var(--light); color: var(--primary); border: none; border-radius: 8px; padding: 5px 10px; cursor: pointer; font-size: 1.05em; }
+    .spk:hover { background: #c4b6e8; }
+
+    .note { background: #fdf8ec; border-left: 5px solid var(--accent); border-radius: 6px; padding: 12px 15px; margin-top: 15px; font-size: 0.95em; }
+    .print-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 10px 20px; border-radius: 10px; font-size: 1em; font-weight: bold; cursor: pointer; margin-top: 15px; }
+    .print-btn:hover { background: #b5890c; }
+
+    @media print {
+        body { background: #fff; padding: 0; }
+        .container { box-shadow: none; border-radius: 0; padding: 10px; max-width: 100%; }
+        .spk, .print-btn { display: none; }
+        th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>📖 Словарь урока: Appearance and Character / Внешность и характер героя</h1>
+        <p class="subtitle">Английский язык • 8 класс • УМК Spotlight 8, Module 4 «Be yourself», Progress Check 4 • нажми 🔊 — услышишь слово</p>
+    </header>
+
+    <div class="section-title">1. Внешность: фигура и лицо (Module 4a)</div>
+    <table>
+        <tr><th>Слово / фраза</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">appearance</td><td class="ipa">[əˈpɪərəns]</td><td class="ru">внешность</td><td><button class="spk" onclick="say('appearance')">🔊</button></td></tr>
+        <tr><td class="en">slim</td><td class="ipa">[slɪm]</td><td class="ru">стройный</td><td><button class="spk" onclick="say('slim')">🔊</button></td></tr>
+        <tr><td class="en">overweight</td><td class="ipa">[ˈəʊvəweɪt]</td><td class="ru">с лишним весом</td><td><button class="spk" onclick="say('overweight')">🔊</button></td></tr>
+        <tr><td class="en">protruding ears</td><td class="ipa">[prəˈtruːdɪŋ ɪəz]</td><td class="ru">оттопыренные уши</td><td><button class="spk" onclick="say('protruding ears')">🔊</button></td></tr>
+        <tr><td class="en">crooked nose</td><td class="ipa">[ˈkrʊkɪd nəʊz]</td><td class="ru">кривой нос</td><td><button class="spk" onclick="say('crooked nose')">🔊</button></td></tr>
+        <tr><td class="en">bushy eyebrows</td><td class="ipa">[ˈbʊʃi ˈaɪbraʊz]</td><td class="ru">густые брови</td><td><button class="spk" onclick="say('bushy eyebrows')">🔊</button></td></tr>
+        <tr><td class="en">pointed nose</td><td class="ipa">[ˈpɔɪntɪd nəʊz]</td><td class="ru">заострённый нос</td><td><button class="spk" onclick="say('pointed nose')">🔊</button></td></tr>
+        <tr><td class="en">frizzy hair</td><td class="ipa">[ˈfrɪzi heə]</td><td class="ru">пушистые, вьющиеся волосы</td><td><button class="spk" onclick="say('frizzy hair')">🔊</button></td></tr>
+        <tr><td class="en">curly hair</td><td class="ipa">[ˈkɜːlɪ heə]</td><td class="ru">кудрявые волосы</td><td><button class="spk" onclick="say('curly hair')">🔊</button></td></tr>
+        <tr><td class="en">figure</td><td class="ipa">[ˈfɪɡə]</td><td class="ru">фигура</td><td><button class="spk" onclick="say('figure')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">2. Одежда: fit, suit, try on</div>
+    <table>
+        <tr><th>Слово</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">try on</td><td class="ipa">[traɪ ɒn]</td><td class="ru">примерять</td><td><button class="spk" onclick="say('try on')">🔊</button></td></tr>
+        <tr><td class="en">fit</td><td class="ipa">[fɪt]</td><td class="ru">подходить по размеру</td><td><button class="spk" onclick="say('fit')">🔊</button></td></tr>
+        <tr><td class="en">suit</td><td class="ipa">[suːt]</td><td class="ru">идти (к лицу)</td><td><button class="spk" onclick="say('suit')">🔊</button></td></tr>
+        <tr><td class="en">go with</td><td class="ipa">[ɡəʊ wɪð]</td><td class="ru">сочетаться (с одеждой)</td><td><button class="spk" onclick="say('go with')">🔊</button></td></tr>
+        <tr><td class="en">size</td><td class="ipa">[saɪz]</td><td class="ru">размер</td><td><button class="spk" onclick="say('size')">🔊</button></td></tr>
+        <tr><td class="en">trousers</td><td class="ipa">[ˈtraʊzəz]</td><td class="ru">брюки</td><td><button class="spk" onclick="say('trousers')">🔊</button></td></tr>
+        <tr><td class="en">haircut</td><td class="ipa">[ˈheəkʌt]</td><td class="ru">стрижка</td><td><button class="spk" onclick="say('haircut')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">3. Черты характера</div>
+    <table>
+        <tr><th>Слово</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">brave</td><td class="ipa">[breɪv]</td><td class="ru">смелый</td><td><button class="spk" onclick="say('brave')">🔊</button></td></tr>
+        <tr><td class="en">stubborn</td><td class="ipa">[ˈstʌbən]</td><td class="ru">упрямый</td><td><button class="spk" onclick="say('stubborn')">🔊</button></td></tr>
+        <tr><td class="en">loyal</td><td class="ipa">[ˈlɔɪəl]</td><td class="ru">верный, преданный</td><td><button class="spk" onclick="say('loyal')">🔊</button></td></tr>
+        <tr><td class="en">greedy</td><td class="ipa">[ˈɡriːdi]</td><td class="ru">жадный</td><td><button class="spk" onclick="say('greedy')">🔊</button></td></tr>
+        <tr><td class="en">curious</td><td class="ipa">[ˈkjʊərɪəs]</td><td class="ru">любознательный</td><td><button class="spk" onclick="say('curious')">🔊</button></td></tr>
+        <tr><td class="en">honest</td><td class="ipa">[ˈɒnɪst]</td><td class="ru">честный</td><td><button class="spk" onclick="say('honest')">🔊</button></td></tr>
+        <tr><td class="en">hardworking</td><td class="ipa">[ˌhɑːdˈwɜːkɪŋ]</td><td class="ru">трудолюбивый</td><td><button class="spk" onclick="say('hardworking')">🔊</button></td></tr>
+        <tr><td class="en">generous</td><td class="ipa">[ˈdʒenərəs]</td><td class="ru">щедрый</td><td><button class="spk" onclick="say('generous')">🔊</button></td></tr>
+        <tr><td class="en">cheeky</td><td class="ipa">[ˈtʃiːki]</td><td class="ru">дерзкий, нахальный</td><td><button class="spk" onclick="say('cheeky')">🔊</button></td></tr>
+        <tr><td class="en">observant</td><td class="ipa">[əbˈzɜːvənt]</td><td class="ru">наблюдательный</td><td><button class="spk" onclick="say('observant')">🔊</button></td></tr>
+        <tr><td class="en">cruel</td><td class="ipa">[ˈkruːəl]</td><td class="ru">жестокий</td><td><button class="spk" onclick="say('cruel')">🔊</button></td></tr>
+        <tr><td class="en">selfish</td><td class="ipa">[ˈselfɪʃ]</td><td class="ru">эгоистичный</td><td><button class="spk" onclick="say('selfish')">🔊</button></td></tr>
+        <tr><td class="en">nasty remark</td><td class="ipa">[ˈnɑːstɪ rɪˈmɑːk]</td><td class="ru">грубое, неприятное замечание</td><td><button class="spk" onclick="say('nasty remark')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">4. Словообразование: приставки im- / ir- / il- / in- / un-</div>
+    <table>
+        <tr><th>Слово</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">impatient</td><td class="ipa">[ɪmˈpeɪʃnt]</td><td class="ru">нетерпеливый</td><td><button class="spk" onclick="say('impatient')">🔊</button></td></tr>
+        <tr><td class="en">immature</td><td class="ipa">[ˌɪməˈtʃʊə]</td><td class="ru">незрелый, ребячливый</td><td><button class="spk" onclick="say('immature')">🔊</button></td></tr>
+        <tr><td class="en">irresponsible</td><td class="ipa">[ˌɪrɪˈspɒnsəbl]</td><td class="ru">безответственный</td><td><button class="spk" onclick="say('irresponsible')">🔊</button></td></tr>
+        <tr><td class="en">illegal</td><td class="ipa">[ɪˈliːɡl]</td><td class="ru">нелегальный</td><td><button class="spk" onclick="say('illegal')">🔊</button></td></tr>
+        <tr><td class="en">independent</td><td class="ipa">[ˌɪndɪˈpendənt]</td><td class="ru">независимый</td><td><button class="spk" onclick="say('independent')">🔊</button></td></tr>
+        <tr><td class="en">inappropriate</td><td class="ipa">[ˌɪnəˈprəʊprɪət]</td><td class="ru">неприемлемый, неправильный</td><td><button class="spk" onclick="say('inappropriate')">🔊</button></td></tr>
+        <tr><td class="en">impossible</td><td class="ipa">[ɪmˈpɒsəbl]</td><td class="ru">невозможный</td><td><button class="spk" onclick="say('impossible')">🔊</button></td></tr>
+        <tr><td class="en">unusual</td><td class="ipa">[ʌnˈjuːʒʊəl]</td><td class="ru">необычный</td><td><button class="spk" onclick="say('unusual')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">5. Фразовый глагол put + зависимые предлоги</div>
+    <table>
+        <tr><th>Фраза</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">put out (a fire)</td><td class="ipa">[pʊt aʊt]</td><td class="ru">потушить (пожар)</td><td><button class="spk" onclick="say('put out a fire')">🔊</button></td></tr>
+        <tr><td class="en">put up with</td><td class="ipa">[pʊt ʌp wɪð]</td><td class="ru">терпеть, мириться с чем-либо</td><td><button class="spk" onclick="say('put up with')">🔊</button></td></tr>
+        <tr><td class="en">put off</td><td class="ipa">[pʊt ɒf]</td><td class="ru">отложить</td><td><button class="spk" onclick="say('put off')">🔊</button></td></tr>
+        <tr><td class="en">put away</td><td class="ipa">[pʊt əˈweɪ]</td><td class="ru">убрать на место</td><td><button class="spk" onclick="say('put away')">🔊</button></td></tr>
+        <tr><td class="en">put on</td><td class="ipa">[pʊt ɒn]</td><td class="ru">надеть</td><td><button class="spk" onclick="say('put on')">🔊</button></td></tr>
+        <tr><td class="en">made by hand</td><td class="ipa">[meɪd baɪ hænd]</td><td class="ru">сделано вручную</td><td><button class="spk" onclick="say('made by hand')">🔊</button></td></tr>
+        <tr><td class="en">for a change</td><td class="ipa">[fə ə tʃeɪndʒ]</td><td class="ru">для разнообразия</td><td><button class="spk" onclick="say('for a change')">🔊</button></td></tr>
+        <tr><td class="en">translated into</td><td class="ipa">[ˈtrænzleɪtɪd ˈɪntə]</td><td class="ru">переведено на (язык)</td><td><button class="spk" onclick="say('translated into')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">6. Фразы урока: диалог об одежде и портрет героя</div>
+    <table>
+        <tr><th>Фраза</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">Does this colour suit me?</td><td class="ipa">[dʌz ðɪs ˈkʌlə suːt miː]</td><td class="ru">Этот цвет мне идёт?</td><td><button class="spk" onclick="say('Does this colour suit me?')">🔊</button></td></tr>
+        <tr><td class="en">It doesn't go with your trousers.</td><td class="ipa">[ɪt ˈdʌznt ɡəʊ wɪð jɔː ˈtraʊzəz]</td><td class="ru">Это не сочетается с твоими брюками.</td><td><button class="spk" onclick="say('It does not go with your trousers')">🔊</button></td></tr>
+        <tr><td class="en">It really suits you!</td><td class="ipa">[ɪt ˈrɪəlɪ suːts juː]</td><td class="ru">Это тебе действительно идёт!</td><td><button class="spk" onclick="say('It really suits you!')">🔊</button></td></tr>
+        <tr><td class="en">Don't judge a book by its cover.</td><td class="ipa">[dəʊnt dʒʌdʒ ə bʊk baɪ ɪts ˈkʌvə]</td><td class="ru">Не суди о книге по обложке (о человеке — по внешности).</td><td><button class="spk" onclick="say('Don\'t judge a book by its cover')">🔊</button></td></tr>
+        <tr><td class="en">It's inappropriate to judge people by their looks.</td><td class="ipa">[ɪnts ɪnəˈprəʊprɪət tə dʒʌdʒ ˈpiːpl baɪ ðə lʊks]</td><td class="ru">Неправильно судить о людях по внешности.</td><td><button class="spk" onclick="say('It is inappropriate to judge people by their looks')">🔊</button></td></tr>
+    </table>
+
+    <div class="note">
+        💡 <b>Подсказки по произношению:</b><br>
+        🔸 В <i>crooked</i> [ˈkrʊkɪd] — два слога, «КРУкед», а не «крук!»! Так же читается <i>pointed</i>, <i>protruding</i>: прилагательные от глаголов сохраняют слог -ed.<br>
+        🔸 <i>Suit</i> [suːt] звучит как «сьют» — но «u» здесь долгая [uː], не «ю»! В <i>suitable</i> та же основа: [ˈsuːtəbl].<br>
+        🔸 <i>Honest</i> [ˈɒnɪst] — буква h молчит: «Онист». Так же и <i>hour</i>, <i>honour</i>.<br>
+        🔸 В <i>stubborn</i> [ˈstʌbən] — двойная b, но звук один: «СТАбэн».<br>
+        🔸 <i>Judge</i> [dʒʌdʒ] — звук [dʒ] в начале и в конце: «джадж». Полезно запомнить: в слове всё «дж»!<br>
+        🔸 <b>Remember:</b> fit — по размеру (<i>These shoes fit me</i>), suit — к лицу (<i>This colour suits you</i>). Не перепутайте!
+    </div>
+
+    <button class="print-btn" onclick="window.print()">🖨 Распечатать словарь</button>
+</div>
+
+<script>
+    function say(word) {
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-GB';
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+    }
+</script>
+</body>
+</html>
