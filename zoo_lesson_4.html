@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный урок, 4 класс: At the Zoo (Spotlight 4, Module 4, Unit 7a)</title>
+<style>
+    :root {
+        --primary: #2e6b8f;
+        --accent: #f2a03d;
+        --success: #2e7d32;
+        --danger: #c62828;
+        --bg: #f1f8fb;
+        --card: #ffffff;
+        --light: #cfe6f0;
+        --text: #26333f;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; font-size: 18px; }
+    .container { max-width: 980px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(46,107,143,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.5em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 10px 16px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #b4d8ec; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 20px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #fbfdfe; border: 2px dashed var(--light); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .warm-item { background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .warm-item:hover { border-color: var(--accent); }
+    .warm-item .tr { display: none; color: #b45a17; font-weight: 600; margin-top: 4px; }
+    .warm-item.open .tr { display: block; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(46,107,143,0.2); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; }
+    .t { display: none; margin-top: 4px; font-size: 0.85em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.3em; margin-top: 4px; }
+
+    .rule { background: #fdf6ee; border-left: 5px solid var(--accent); padding: 12px 15px; border-radius: 6px; margin-bottom: 12px; font-size: 1.02em; }
+    .ex { background: #fff; border-radius: 8px; padding: 8px 12px; margin-top: 8px; font-size: 1.02em; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 280px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 170px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .quiz-q { margin-bottom: 18px; }
+    .opt { display: block; padding: 10px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; font-size: 1.02em; }
+    .opt:hover { border-color: var(--accent); }
+    .opt.sel { border-color: var(--primary); background: #e7f0fa; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .result-box { display: none; margin-top: 15px; padding: 15px; border-radius: 12px; text-align: center; font-size: 1.15em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .big-btn:hover { background: #d08324; }
+
+    .audio-btn { display: inline-block; background: var(--primary); color: #fff; border: none; padding: 9px 18px; border-radius: 10px; font-size: 1em; cursor: pointer; margin: 4px 6px 4px 0; }
+    .audio-btn:hover { background: #1d5a94; }
+
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #e7f0fa; box-shadow: 0 0 0 3px rgba(46,107,143,0.15); }
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: #f0b429; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #eee; padding: 8px 10px; text-align: left; font-size: 0.95em; }
+    th { background: var(--primary); color: #fff; }
+
+    .letter { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 16px; line-height: 2.05; font-size: 1.02em; }
+    .letter input[type="text"] { width: 120px; padding: 4px 8px; border: 2px solid #ddd; border-radius: 6px; font-size: 0.95em; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🦒 At the Zoo! Funny Animals</h1>
+        <p class="subtitle">Интерактивный урок английского языка • 4 класс • УМК Spotlight 4, Module 4 «At the Zoo!», Unit 7a «Funny Animals!» (ФГОС, ФРП)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">🗺 Ход урока</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">⚡ Разминка</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">✏️ Грамматика</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">📖 Чтение и песня</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">💬 Развитие речи</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🎮 Игра‑тест</button>
+        <button class="tab-btn" onclick="openTab('t9', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока</div>
+            <p><b>Предметные:</b> освоить лексику юнита 7a «Funny Animals» — животных зоопарка (giraffe, monkey, dolphin, seal, lizard, whale, hippo, crocodile) и прилагательные, описывающие их (tall, funny, silly, clever, lazy, big, little); научиться описывать животных и их действия: <i>The giraffe is eating from a tree</i>; закрепить Present Continuous в сравнении с Present Simple; учиться сравнивать животных (степени сравнения прилагательных); слушать и петь песню «Let's go to the zoo».</p>
+            <p><b>Метапредметные:</b> развивать умение описывать объекты по признакам, находить информацию в тексте и в песне, работать в паре, оценивать себя.</p>
+            <p><b>Личностные:</b> воспитывать доброе отношение к животным, интерес к живой природе и ответственному отношению к питомцам зоопарка.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Задачи урока</div>
+            <ul>
+                <li>Узнать, какие животные живут в зоопарке: <i>a giraffe, a monkey, a dolphin...</i></li>
+                <li>Выучить слова-описания: <i>tall, funny, silly, clever, lazy, big</i>.</li>
+                <li>Сказать, что животное делает прямо сейчас: <i>The seal is clapping one, two, three!</i></li>
+                <li>Отличать Present Continuous от Present Simple: <i>Look! The monkey is laughing.</i> / <i>Monkeys laugh every day.</i></li>
+                <li>Спеть песню «Let's go to the zoo» и найти в ней всех животных.</li>
+                <li>Составить своё описание животного и загадать его классу.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. ХОД УРОКА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">План урока (45 минут)</div>
+            <ol>
+                <li><b>Организационный момент</b> — приветствие, фонетическая разминка со звуками животных (3 мин).</li>
+                <li><b>Разминка</b> — фразы о зоопарке, кластер «Animals» (5 мин).</li>
+                <li><b>Новая лексика</b> — карточки с озвучкой, игра «Кто я?» (8 мин).</li>
+                <li><b>Грамматика</b> — Present Continuous vs Present Simple (7 мин).</li>
+                <li><b>Чтение и песня</b> — рифмовка юнита, песня «Let's go to the zoo» (8 мин).</li>
+                <li><b>Развитие речи</b> — загадка-описание животного, диалог «В зоопарке» (5 мин).</li>
+                <li><b>Игра‑тест</b> — самопроверка с баллами (6 мин).</li>
+                <li><b>Итоги</b> — рефлексия, домашнее задание (3 мин).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 3. РАЗМИНКА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚡ Warm-up: нажми на фразу — увидишь перевод!</div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Let's go to the zoo! What do you see?</b><div class="tr">Пойдём в зоопарк! Что ты видишь?</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>I see a tall giraffe eating from a tree.</b><div class="tr">Я вижу высокого жирафа, который ест с дерева.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>The silly monkey is laughing at me!</b><div class="tr">Смешная обезьянка смеётся надо мной!</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>A clever little seal is clapping one, two, three.</b><div class="tr">Умный маленький тюлень хлопает: раз, два, три.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Look at me!</b><div class="tr">Посмотри на меня!</div></div>
+            <p style="color:#888; font-size:0.9em;">💡 Прочитай каждую фразу вслух, потом открой перевод. Фонетическая разминка: назовите как можно больше животных со звуком [кэ] — cat, crocodile, camel! Составьте кластер «ANIMALS» — кто какие знает.</p>
+        </div>
+    </div>
+
+    <!-- 4. НОВЫЕ СЛОВА -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Новые слова: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">giraffe</div><div class="t">жираф</div><button class="spk" onclick="speak(event,'giraffe')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">monkey</div><div class="t">обезьяна</div><button class="spk" onclick="speak(event,'monkey')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">dolphin</div><div class="t">дельфин</div><button class="spk" onclick="speak(event,'dolphin')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">seal</div><div class="t">тюлень</div><button class="spk" onclick="speak(event,'seal')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">lizard</div><div class="t">ящерица</div><button class="spk" onclick="speak(event,'lizard')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">whale</div><div class="t">кит</div><button class="spk" onclick="speak(event,'whale')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">hippo</div><div class="t">бегемот</div><button class="spk" onclick="speak(event,'hippo')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">crocodile</div><div class="t">крокодил</div><button class="spk" onclick="speak(event,'crocodile')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">zoo</div><div class="t">зоопарк</div><button class="spk" onclick="speak(event,'zoo')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">tall</div><div class="t">высокий</div><button class="spk" onclick="speak(event,'tall')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">funny</div><div class="t">смешной, забавный</div><button class="spk" onclick="speak(event,'funny')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">silly</div><div class="t">глупый, дурашливый</div><button class="spk" onclick="speak(event,'silly')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">clever</div><div class="t">умный</div><button class="spk" onclick="speak(event,'clever')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">lazy</div><div class="t">ленивый</div><button class="spk" onclick="speak(event,'lazy')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">big / little</div><div class="t">большой / маленький</div><button class="spk" onclick="speak(event,'big and little')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">baby hippo</div><div class="t">детёныш бегемота</div><button class="spk" onclick="speak(event,'baby hippo')">🔊</button></div>
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Игра «Кто я?»: учитель описывает животное — <i>I am tall. I am yellow. I am eating from a tree.</i> — а дети угадывают! Кто быстрее всех назовёт животное, тот становится ведущим.</p>
+        </div>
+    </div>
+
+    <!-- 5. ГРАММАТИКА -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Грамматика: Present Continuous и Present Simple</div>
+            <div class="rule"><b>1. Present Continuous — что происходит прямо сейчас.</b> am / is / are + глагол с -ing.<br>
+                🔵 <i>Look! The giraffe <b>is eating</b> from a tree.</i><br>
+                🔵 <i>The monkey <b>is laughing</b> at me.</i><br>
+                🔵 <i>The dolphin <b>is swimming</b> in the sea.</i><br>
+                🔵 <i>The seals <b>are clapping</b> their hands!</i><br>
+                ⚠️ Слова-подсказки: <b>now, look, listen</b> — действие происходит в момент речи!</div>
+            <div class="rule"><b>2. Present Simple — что бывает обычно.</b><br>
+                🔵 <i>Giraffes <b>eat</b> leaves. — Жирафы едят листья (всегда).</i><br>
+                🔵 <i>The seal <b>claps</b> every day.</i><br>
+                🔵 <i>Whales <b>swim</b> in the sea.</i></div>
+            <div class="rule"><b>3. Сравниваем животных: степени сравнения.</b><br>
+                🔵 <i>The giraffe is <b>taller</b> than the hippo.</i><br>
+                🔵 <i>The whale is <b>the biggest</b> animal at the zoo.</i><br>
+                🔵 <i>A dolphin is <b>faster</b> than a crocodile.</i><br>
+                ⚠️ Помни про исключения: big → bigger → the biggest, funny → funnier → the funniest.</div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Впиши слово, ответ появится сразу</div>
+                <div class="qrow"><label>1. Look! The monkey ______ ______ at me. (laugh, сейчас)</label><input type="text" oninput="check(this,'is laughing')" placeholder="?"></div>
+                <div class="qrow"><label>2. The giraffe ______ ______ from a tree now. (eat, сейчас)</label><input type="text" oninput="check(this,'is eating')" placeholder="?"></div>
+                <div class="qrow"><label>3. Dolphins ______ in the sea every day. (swim)</label><input type="text" oninput="check(this,'swim')" placeholder="?"></div>
+                <div class="qrow"><label>4. The seals ______ ______ now. (clap, сейчас — 2 слова)</label><input type="text" oninput="check(this,'are clapping')" placeholder="?"></div>
+                <div class="qrow"><label>5. The giraffe is ______ than the hippo. (tall)</label><input type="text" oninput="check(this,'taller')" placeholder="?"></div>
+                <div class="qrow"><label>6. The whale is the ______ animal. (big)</label><input type="text" oninput="check(this,'biggest')" placeholder="?"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. ЧТЕНИЕ И ПЕСНЯ -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">📖 Reading. A Day at the Zoo</div>
+            <p>Прочитай текст и заполни пропуски!</p>
+            <div class="letter">
+                Hi! My name is Kate. Today my class and I <input type="text" id="L1" oninput="check(this,'are visiting')" placeholder="1?"> (visit, сейчас) the zoo. It is a sunny day, and all the animals are happy. Look — the tall giraffe <input type="text" id="L2" oninput="check(this,'is eating')" placeholder="2?"> (eat, сейчас) leaves from a tree. The silly monkey <input type="text" id="L3" oninput="check(this,'is laughing')" placeholder="3?"> (laugh, сейчас) at us! In the pool a big dolphin <input type="text" id="L4" oninput="check(this,'is swimming')" placeholder="4?"> (swim, сейчас) with its friends. The clever seal is clapping one, two, three — what a show! The lazy lizard is sitting in the sun, and the baby hippo is learning how to run. We <input type="text" id="L5" oninput="check(this,'love')" placeholder="5?"> (love) the zoo!
+            </div>
+            <p style="color:#888; font-size:0.9em;">Ключи для самопроверки: 1. are visiting, 2. is eating, 3. is laughing, 4. is swimming, 5. love.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">🎵 Song. Let's Go to the Zoo (песенка юнита 7a)</div>
+            <p><button class="audio-btn" onclick="speakText(event,'Let us go to the zoo! What do you see? Look at me. I see a tall giraffe eating from a tree. I see a silly monkey laughing at me. I see a dolphin swimming in the sea. I see a clever little seal clapping one, two, three. I see a lazy lizard sitting in the sun, having lots of fun. I see a big whale and a baby hippo learning how to run. One crocodile crying on its own!')">🔊 Прослушать песню</button></p>
+            <div class="letter">
+                Let's go to the zoo! What do you see? Look at me!<br>
+                A <b>tall giraffe</b> — eating from a tree.<br>
+                A <b>silly monkey</b> — laughing at me.<br>
+                A <b>dolphin</b> — swimming in the sea.<br>
+                A <b>clever little seal</b> — clapping one, two, three!<br>
+                A <b>lazy lizard</b> — sitting in the sun, having lots of fun.<br>
+                A <b>big whale</b> and a <b>baby hippo</b> — learning how to run.<br>
+                One <b>crocodile</b> — crying on its own!
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Спойте песню хором! Затем задание: кто какое действие делает в песне? Жираф — ест, обезьянка — смеётся, дельфин — плавает, тюлень — хлопает, ящерица — сидит, бегемот — учится бегать, крокодил — плачет 😢</p>
+        </div>
+    </div>
+
+    <!-- 7. РАЗВИТИЕ РЕЧИ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">💬 Speaking 1. Загадка «Кто я?» (работа в парах)</div>
+            <p>Загадай классу животное по образцу — не называя его! Одноклассники угадывают:</p>
+            <div class="ex"><b>I am tall.</b> (Я высокий.)</div>
+            <div class="ex"><b>I am yellow and brown.</b> (Я жёлто-коричневый.)</div>
+            <div class="ex"><b>I am eating from a tree now.</b> (Я сейчас ем с дерева.)</div>
+            <div class="ex"><b>Who am I?</b> — <i>A giraffe!</i></div>
+            <p style="color:#888; font-size:0.9em;">💡 Второй раунд: <i>I am clever. I live in the sea. I am clapping now. Who am I?</i> — A seal! Придумайте по три признака на животное.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">💬 Speaking 2. Диалог «В зоопарке» (работа в парах)</div>
+            <p><b>A:</b> Let's go to the zoo! What do you see?<br>
+               <b>B:</b> I see a tall giraffe! It is eating from a tree.<br>
+               <b>A:</b> Look at the monkey! It is so silly — it is laughing at you!<br>
+               <b>B:</b> Ha-ha! And look at the dolphin. It is swimming in the sea.<br>
+               <b>A:</b> I love dolphins. They are clever and funny.<br>
+               <b>B:</b> Look! The clever seal is clapping one, two, three!<br>
+               <b>A:</b> Wonderful! And the baby hippo is learning how to run. How sweet!<br>
+               <b>B:</b> I love the zoo!</p>
+            <p style="color:#888; font-size:0.9em;">💡 Поменяйтесь ролями и «пройдитесь» по другой части зоопарка: крокодил, кит, ящерица. Не забывайте Present Continuous — животные сейчас что-то делают!</p>
+        </div>
+    </div>
+
+    <!-- 8. ИГРА-ТЕСТ -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎮 Игра: проверь себя! (5 вопросов, 1 балл за каждый)</div>
+            <div class="quiz-q"><b>1. «Жираф» по-английски:</b>
+                <div class="opt" onclick="pick(this,false)">giraffa</div>
+                <div class="opt" onclick="pick(this,true)">giraffe</div>
+                <div class="opt" onclick="pick(this,false)">jiraffe</div>
+            </div>
+            <div class="quiz-q"><b>2. Look! The monkey ______ at me.</b>
+                <div class="opt" onclick="pick(this,false)">laugh</div>
+                <div class="opt" onclick="pick(this,true)">is laughing</div>
+                <div class="opt" onclick="pick(this,false)">laughs now</div>
+            </div>
+            <div class="quiz-q"><b>3. Кто «clapping one, two, three» в песне?</b>
+                <div class="opt" onclick="pick(this,false)">The monkey</div>
+                <div class="opt" onclick="pick(this,false)">The hippo</div>
+                <div class="opt" onclick="pick(this,true)">The seal</div>
+            </div>
+            <div class="quiz-q"><b>4. «Ленивый» по-английски:</b>
+                <div class="opt" onclick="pick(this,true)">lazy</div>
+                <div class="opt" onclick="pick(this,false)">clever</div>
+                <div class="opt" onclick="pick(this,false)">silly</div>
+            </div>
+            <div class="quiz-q"><b>5. The whale is the ______ animal at the zoo.</b>
+                <div class="opt" onclick="pick(this,false)">bigger</div>
+                <div class="opt" onclick="pick(this,false)">big</div>
+                <div class="opt" onclick="pick(this,true)">biggest</div>
+            </div>
+            <button class="big-btn" onclick="countQuiz()">Узнать результат!</button>
+            <div class="result-box" id="quizRes"></div>
+        </div>
+    </div>
+
+    <!-- 9. ИТОГИ -->
+    <div id="t9" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Рефлексия</div>
+            <p>Как тебе урок? Поставь звёздочки!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:#c07a18; font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я умею называть животных зоопарка: <i>yes / a little</i></li>
+                <li>Самым смешным на уроке было ________</li>
+                <li>Мне нужно ещё потренировать ________</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «Рисунок-загадка»:</b> нарисуй своё любимое животное зоопарка и подпиши по-английски 3–4 признака: <i>I am tall. I am clever. I am eating now.</i> На следующем уроке загадаем!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Песня своими словами»:</b> выучи куплет песни «Let's go to the zoo» и спой его дома. Запиши в тетрадь, какое животное что делает: The giraffe is eating... The seal is clapping...</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «Сравни животных»:</b> напиши 5 предложений со сравнениями: <i>A dolphin is faster than a crocodile. A giraffe is taller than a monkey.</i></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-US';
+        u.rate = 0.8;
+        speechSynthesis.speak(u);
+    }
+
+    function speakText(e, text) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        if (v === ans) { el.classList.remove('bad'); el.classList.add('good'); }
+        else if (v === '') { el.classList.remove('good','bad'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    function pick(el, isRight) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+    function countQuiz() {
+        var rights = document.querySelectorAll('.opt.right.sel').length;
+        var box = document.getElementById('quizRes');
+        box.style.display = 'block';
+        if (rights === 5) { box.className = 'result-box r-good'; box.textContent = '🦁 Блестяще! 5 из 5 — ты настоящий друг животных!'; }
+        else if (rights >= 3) { box.className = 'result-box r-mid'; box.textContent = '👍 Хорошо! ' + rights + ' из 5. Загляни ещё раз в «Слова» и «Грамматику»!'; }
+        else { box.className = 'result-box r-bad'; box.textContent = '💪 Не сдавайся! ' + rights + ' из 5. Перечитай текст и песню и попробуй снова!'; }
+    }
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Работалось легко и весело! 🌟';
+        else if (n >= 3) m.textContent = 'Нормально! Часть заданий была непростой.';
+        else m.textContent = 'Было трудно? Ничего — потренируемся и всё получится!';
+    }
+</script>
+</body>
+</html>
