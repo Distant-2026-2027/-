@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Словарь урока: Pen Friends (Spotlight 7, English in Use 5)</title>
+<style>
+    :root {
+        --primary: #0d6e6e;
+        --accent: #ff7f50;
+        --bg: #f2f9f9;
+        --card: #ffffff;
+        --light: #cde9e6;
+        --text: #1f3636;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 900px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(13,110,110,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.4em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .section-title { font-weight: bold; color: var(--accent); font-size: 1.1em; margin: 22px 0 10px; }
+
+    table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+    th { background: var(--primary); color: #fff; padding: 9px 12px; text-align: left; font-size: 0.95em; }
+    td { border: 1px solid #dcecea; padding: 9px 12px; font-size: 1em; vertical-align: top; }
+    tr:nth-child(even) td { background: #f8fdfd; }
+    .en { font-weight: bold; color: var(--primary); white-space: nowrap; }
+    .ipa { color: #2a8a86; white-space: nowrap; }
+    .ru { color: #444; }
+    .spk { background: var(--light); color: var(--primary); border: none; border-radius: 8px; padding: 5px 10px; cursor: pointer; font-size: 1.05em; }
+    .spk:hover { background: #a8d8d4; }
+
+    .note { background: #fff4ef; border-left: 5px solid var(--accent); border-radius: 6px; padding: 12px 15px; margin-top: 15px; font-size: 0.95em; }
+    .print-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 10px 20px; border-radius: 10px; font-size: 1em; font-weight: bold; cursor: pointer; margin-top: 15px; }
+    .print-btn:hover { background: #e2632c; }
+
+    @media print {
+        body { background: #fff; padding: 0; }
+        .container { box-shadow: none; border-radius: 0; padding: 10px; max-width: 100%; }
+        .spk, .print-btn { display: none; }
+        th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>📖 Словарь урока: Pen Friends / Переписка с зарубежным другом</h1>
+        <p class="subtitle">Английский язык • 7 класс • УМК Spotlight 7, Module 5, English in Use 5 «Giving instructions» • нажми 🔊 — услышишь слово</p>
+    </header>
+
+    <div class="section-title">1. Отправляем письмо: действия компьютера (лексика юнита)</div>
+    <table>
+        <tr><th>Слово / фраза</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">turn on / switch on</td><td class="ipa">[tɜːn ɒn]</td><td class="ru">включать</td><td><button class="spk" onclick="say('turn on')">🔊</button></td></tr>
+        <tr><td class="en">connect to the Internet</td><td class="ipa">[kəˈnekt tə ði ˈɪntənet]</td><td class="ru">подключаться к интернету</td><td><button class="spk" onclick="say('connect to the Internet')">🔊</button></td></tr>
+        <tr><td class="en">access your email account</td><td class="ipa">[ˈækses jɔː ˈiːmeɪl əˈkaʊnt]</td><td class="ru">зайти в свою почту</td><td><button class="spk" onclick="say('access your email account')">🔊</button></td></tr>
+        <tr><td class="en">sign in</td><td class="ipa">[saɪn ɪn]</td><td class="ru">войти (в аккаунт)</td><td><button class="spk" onclick="say('sign in')">🔊</button></td></tr>
+        <tr><td class="en">password</td><td class="ipa">[ˈpɑːswɜːd]</td><td class="ru">пароль</td><td><button class="spk" onclick="say('password')">🔊</button></td></tr>
+        <tr><td class="en">create a message</td><td class="ipa">[kriˈeɪt ə ˈmesɪdʒ]</td><td class="ru">создать сообщение</td><td><button class="spk" onclick="say('create a message')">🔊</button></td></tr>
+        <tr><td class="en">type it in</td><td class="ipa">[taɪp ɪt ɪn]</td><td class="ru">ввести (текст)</td><td><button class="spk" onclick="say('type it in')">🔊</button></td></tr>
+        <tr><td class="en">click on 'send'</td><td class="ipa">[klɪk ɒn send]</td><td class="ru">нажать «отправить»</td><td><button class="spk" onclick="say('click on send')">🔊</button></td></tr>
+        <tr><td class="en">select an email address</td><td class="ipa">[sɪˈlekt ən ˈiːmeɪl əˈdres]</td><td class="ru">выбрать адрес электронной почты</td><td><button class="spk" onclick="say('select an email address')">🔊</button></td></tr>
+        <tr><td class="en">address book</td><td class="ipa">[əˈdres bʊk]</td><td class="ru">адресная книга, список контактов</td><td><button class="spk" onclick="say('address book')">🔊</button></td></tr>
+        <tr><td class="en">include</td><td class="ipa">[ɪnˈkluːd]</td><td class="ru">включать (адрес получателя)</td><td><button class="spk" onclick="say('include')">🔊</button></td></tr>
+        <tr><td class="en">attach</td><td class="ipa">[əˈtætʃ]</td><td class="ru">прикреплять (файл, фото)</td><td><button class="spk" onclick="say('attach')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">2. Почта и переписка</div>
+    <table>
+        <tr><th>Слово</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">email</td><td class="ipa">[ˈiːmeɪl]</td><td class="ru">электронное письмо</td><td><button class="spk" onclick="say('email')">🔊</button></td></tr>
+        <tr><td class="en">pen friend / pen pal</td><td class="ipa">[ˈpen frend]</td><td class="ru">друг по переписке</td><td><button class="spk" onclick="say('pen friend')">🔊</button></td></tr>
+        <tr><td class="en">inbox</td><td class="ipa">[ˈɪnbɒks]</td><td class="ru">входящие письма</td><td><button class="spk" onclick="say('inbox')">🔊</button></td></tr>
+        <tr><td class="en">reply</td><td class="ipa">[rɪˈplaɪ]</td><td class="ru">отвечать; ответ</td><td><button class="spk" onclick="say('reply')">🔊</button></td></tr>
+        <tr><td class="en">forward</td><td class="ipa">[ˈfɔːwəd]</td><td class="ru">пересылать</td><td><button class="spk" onclick="say('forward')">🔊</button></td></tr>
+        <tr><td class="en">subject</td><td class="ipa">[ˈsʌbdʒɪkt]</td><td class="ru">тема письма</td><td><button class="spk" onclick="say('subject')">🔊</button></td></tr>
+        <tr><td class="en">SMS / text message</td><td class="ipa">[ˌes es ˈem]</td><td class="ru">СМС, текстовое сообщение</td><td><button class="spk" onclick="say('text message')">🔊</button></td></tr>
+        <tr><td class="en">key in the number</td><td class="ipa">[kiː ɪn ðə ˈnʌmbə]</td><td class="ru">набрать номер</td><td><button class="spk" onclick="say('key in the number')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">3. Дружба и общение</div>
+    <table>
+        <tr><th>Слово / фраза</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">keep in touch</td><td class="ipa">[kiːp ɪn tʌtʃ]</td><td class="ru">поддерживать связь</td><td><button class="spk" onclick="say('keep in touch')">🔊</button></td></tr>
+        <tr><td class="en">hear from smb</td><td class="ipa">[hɪə frəm]</td><td class="ru">получить весточку от кого-либо</td><td><button class="spk" onclick="say('hear from you')">🔊</button></td></tr>
+        <tr><td class="en">get to know</td><td class="ipa">[ɡet tə nəʊ]</td><td class="ru">узнавать (ближе)</td><td><button class="spk" onclick="say('get to know')">🔊</button></td></tr>
+        <tr><td class="en">share</td><td class="ipa">[ʃeə]</td><td class="ru">делиться (новостями, интересами)</td><td><button class="spk" onclick="say('share')">🔊</button></td></tr>
+        <tr><td class="en">abroad</td><td class="ipa">[əˈbrɔːd]</td><td class="ru">за границей, за рубежом</td><td><button class="spk" onclick="say('abroad')">🔊</button></td></tr>
+        <tr><td class="en">Best wishes,</td><td class="ipa">[best ˈwɪʃɪz]</td><td class="ru">С наилучшими пожеланиями,</td><td><button class="spk" onclick="say('Best wishes')">🔊</button></td></tr>
+        <tr><td class="en">Write back soon!</td><td class="ipa">[raɪt bæk suːn]</td><td class="ru">Скоро отвечай!</td><td><button class="spk" onclick="say('Write back soon')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">4. Клише диалога-инструкции</div>
+    <table>
+        <tr><th>Фраза</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">Do you have a minute?</td><td class="ipa">[duː ju hæv ə ˈmɪnɪt]</td><td class="ru">Есть минутка?</td><td><button class="spk" onclick="say('Do you have a minute?')">🔊</button></td></tr>
+        <tr><td class="en">Can you help me ...?</td><td class="ipa">[kæn ju help miː]</td><td class="ru">Можешь помочь мне ...?</td><td><button class="spk" onclick="say('Can you help me?')">🔊</button></td></tr>
+        <tr><td class="en">First of all, ...</td><td class="ipa">[fɜːst əv ɔːl]</td><td class="ru">Прежде всего, ...</td><td><button class="spk" onclick="say('First of all')">🔊</button></td></tr>
+        <tr><td class="en">Now ... Then ... Next, ...</td><td class="ipa">[naʊ / ðen / neks]</td><td class="ru">Теперь... Потом... Затем...</td><td><button class="spk" onclick="say('Now. Then. Next.')">🔊</button></td></tr>
+        <tr><td class="en">Make sure you ...</td><td class="ipa">[meɪk ʃʊə ju]</td><td class="ru">Убедись, что ты ...</td><td><button class="spk" onclick="say('Make sure you click on send')">🔊</button></td></tr>
+        <tr><td class="en">Got it! What's next?</td><td class="ipa">[ɡɒt ɪt wɒts neks]</td><td class="ru">Понятно! Что дальше?</td><td><button class="spk" onclick="say('Got it! What is next?')">🔊</button></td></tr>
+        <tr><td class="en">Sorry, can you say that again?</td><td class="ipa">[ˈsɒri kæn ju seɪ ðæt əˈɡen]</td><td class="ru">Извини, можешь повторить?</td><td><button class="spk" onclick="say('Sorry, can you say that again?')">🔊</button></td></tr>
+        <tr><td class="en">That was easier than I thought!</td><td class="ipa">[ðæt wɒz ˈiːzɪə ðən aɪ θɔːt]</td><td class="ru">Это было проще, чем я думал(а)!</td><td><button class="spk" onclick="say('That was easier than I thought')">🔊</button></td></tr>
+        <tr><td class="en">Finally, ...</td><td class="ipa">[ˈfaɪnəlɪ]</td><td class="ru">В конце концов, ...</td><td><button class="spk" onclick="say('Finally')">🔊</button></td></tr>
+    </table>
+
+    <div class="note">
+        💡 <b>Подсказки по произношению и письму:</b><br>
+        🔸 В <i>password</i> [ˈpɑːswɜːd] ударение на ПЕРВЫЙ слог — «ПАсвёрд», и звук «а» долгий [ɑː].<br>
+        🔸 <i>Subject</i> читается «САбджект» с коротким [ʌ] — как в паре <i>cart/cut</i> из упражнения 5 юнита: <i>address</i> [əˈdres] со звуком [ɑː], но <i>cut</i> [kʌt] со звуком [ʌ].<br>
+        🔸 <i>Attach</i> [əˈtætʃ] — ударение на второй слог, «эттЭч». Похоже на русский «аппарат» по ритму!<br>
+        🔸 <i>Hear</i> [hɪə] и <i>here</i> [hɪə] звучат одинаково, но <b>hear</b> — «слышать», <b>here</b> — «здесь». В фразе <i>I can't wait to hear from you</i> — именно hear!<br>
+        🔸 В письме после <i>Dear Jack,</i> ставим запятую, а следующая строка — с заглавной буквы: <i>My name is...</i> После <i>Best wishes</i> тоже запятая, а ниже — подпись.
+    </div>
+
+    <button class="print-btn" onclick="window.print()">🖨 Распечатать словарь</button>
+</div>
+
+<script>
+    function say(word) {
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-GB';
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+    }
+</script>
+</body>
+</html>
