@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Словарь урока: Free time (Spotlight 6, Module 6a)</title>
+<style>
+    :root {
+        --primary: #5b3fa8;
+        --accent: #f5731c;
+        --success: #2e7d32;
+        --bg: #f7f5fb;
+        --card: #ffffff;
+        --light: #e0d6f2;
+        --text: #2e2947;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 900px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(91,63,168,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.4em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .section-title { font-weight: bold; color: var(--accent); font-size: 1.1em; margin: 20px 0 10px; }
+    .hint { color: #888; font-size: 0.9em; margin-bottom: 12px; }
+
+    table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+    th { background: var(--primary); color: #fff; padding: 9px 12px; text-align: left; font-size: 0.95em; }
+    td { border: 1px solid #e5dff2; padding: 9px 12px; font-size: 1em; vertical-align: top; }
+    tr:nth-child(even) td { background: #fbfaff; }
+    .en { font-weight: bold; color: var(--primary); white-space: nowrap; }
+    .ipa { color: #6a5aa8; font-family: 'Segoe UI', Verdana, sans-serif; font-style: normal; white-space: nowrap; }
+    .ru { color: #444; }
+    .spk { background: var(--light); color: var(--primary); border: none; border-radius: 8px; padding: 4px 9px; cursor: pointer; font-size: 1em; }
+    .spk:hover { background: #c9baf0; }
+
+    .note { background: #fff7ef; border-left: 5px solid var(--accent); border-radius: 6px; padding: 12px 15px; margin-top: 15px; font-size: 0.95em; }
+    .print-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 10px 20px; border-radius: 10px; font-size: 1em; font-weight: bold; cursor: pointer; margin-top: 15px; }
+    .print-btn:hover { background: #d06010; }
+
+    @media print {
+        body { background: #fff; padding: 0; }
+        .container { box-shadow: none; border-radius: 0; padding: 10px; max-width: 100%; }
+        .spk, .print-btn { display: none; }
+        th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>📖 Словарь урока: Free time / Досуг и любимые игры</h1>
+        <p class="subtitle">Английский язык • 6 класс • УМК Spotlight 6, Module 6a «Free time» • нажми 🔊 — услышишь слово</p>
+    </header>
+
+    <div class="section-title">1. Занятия в свободное время</div>
+    <table>
+        <tr><th>Слово</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">free time</td><td class="ipa">[friː ˈtaɪm]</td><td class="ru">свободное время</td><td><button class="spk" onclick="say('free time')">🔊</button></td></tr>
+        <tr><td class="en">leisure</td><td class="ipa">[ˈleʒə]</td><td class="ru">досуг</td><td><button class="spk" onclick="say('leisure')">🔊</button></td></tr>
+        <tr><td class="en">activity</td><td class="ipa">[ækˈtɪvəti]</td><td class="ru">занятие, деятельность</td><td><button class="spk" onclick="say('activity')">🔊</button></td></tr>
+        <tr><td class="en">go windsurfing</td><td class="ipa">[ɡəʊ ˈwɪndsɜːfɪŋ]</td><td class="ru">заниматься виндсёрфингом</td><td><button class="spk" onclick="say('windsurfing')">🔊</button></td></tr>
+        <tr><td class="en">go swimming</td><td class="ipa">[ɡəʊ ˈswɪmɪŋ]</td><td class="ru">заниматься плаванием</td><td><button class="spk" onclick="say('go swimming')">🔊</button></td></tr>
+        <tr><td class="en">go cycling</td><td class="ipa">[ɡəʊ ˈsaɪklɪŋ]</td><td class="ru">заниматься велоспортом</td><td><button class="spk" onclick="say('go cycling')">🔊</button></td></tr>
+        <tr><td class="en">go fishing</td><td class="ipa">[ɡəʊ ˈfɪʃɪŋ]</td><td class="ru">рыбачить</td><td><button class="spk" onclick="say('go fishing')">🔊</button></td></tr>
+        <tr><td class="en">go on trips</td><td class="ipa">[ɡəʊ ɒn trɪps]</td><td class="ru">совершать поездки</td><td><button class="spk" onclick="say('go on trips')">🔊</button></td></tr>
+        <tr><td class="en">meet my friends</td><td class="ipa">[miːt maɪ ˈfrendz]</td><td class="ru">встречаться с друзьями</td><td><button class="spk" onclick="say('meet my friends')">🔊</button></td></tr>
+        <tr><td class="en">paint</td><td class="ipa">[peɪnt]</td><td class="ru">рисовать красками</td><td><button class="spk" onclick="say('paint')">🔊</button></td></tr>
+        <tr><td class="en">play computer games</td><td class="ipa">[pleɪ kəmˈpjuːtə ɡeɪmz]</td><td class="ru">играть в компьютерные игры</td><td><button class="spk" onclick="say('play computer games')">🔊</button></td></tr>
+        <tr><td class="en">play chess</td><td class="ipa">[pleɪ tʃes]</td><td class="ru">играть в шахматы</td><td><button class="spk" onclick="say('play chess')">🔊</button></td></tr>
+        <tr><td class="en">play board games</td><td class="ipa">[pleɪ bɔːd ɡeɪmz]</td><td class="ru">играть в настольные игры</td><td><button class="spk" onclick="say('play board games')">🔊</button></td></tr>
+        <tr><td class="en">read novels</td><td class="ipa">[riːd ˈnɒvəlz]</td><td class="ru">читать романы</td><td><button class="spk" onclick="say('read novels')">🔊</button></td></tr>
+        <tr><td class="en">have fun</td><td class="ipa">[hæv fʌn]</td><td class="ru">веселиться</td><td><button class="spk" onclick="say('have fun')">🔊</button></td></tr>
+        <tr><td class="en">join</td><td class="ipa">[dʒɔɪn]</td><td class="ru">присоединяться (к клубу)</td><td><button class="spk" onclick="say('join')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">2. Говорим о вкусах и предпочтениях</div>
+    <table>
+        <tr><th>Слово / выражение</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">enjoy</td><td class="ipa">[ɪnˈdʒɔɪ]</td><td class="ru">наслаждаться, получать удовольствие</td><td><button class="spk" onclick="say('enjoy')">🔊</button></td></tr>
+        <tr><td class="en">be keen on</td><td class="ipa">[biː ˈkiːn ɒn]</td><td class="ru">увлекаться (чем-либо)</td><td><button class="spk" onclick="say('be keen on')">🔊</button></td></tr>
+        <tr><td class="en">be fond of</td><td class="ipa">[biː ˈfɒnd əv]</td><td class="ru">любить, увлекаться</td><td><button class="spk" onclick="say('be fond of')">🔊</button></td></tr>
+        <tr><td class="en">be interested in</td><td class="ipa">[biː ˈɪntrəstɪd ɪn]</td><td class="ru">интересоваться</td><td><button class="spk" onclick="say('be interested in')">🔊</button></td></tr>
+        <tr><td class="en">be mad about</td><td class="ipa">[biː ˈmæd əˈbaʊt]</td><td class="ru">быть без ума от</td><td><button class="spk" onclick="say('be mad about')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">3. Слова-оценки</div>
+    <table>
+        <tr><th>Слово</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">fun</td><td class="ipa">[fʌn]</td><td class="ru">весёлый, забавный</td><td><button class="spk" onclick="say('fun')">🔊</button></td></tr>
+        <tr><td class="en">interesting</td><td class="ipa">[ˈɪntrəstɪŋ]</td><td class="ru">интересный</td><td><button class="spk" onclick="say('interesting')">🔊</button></td></tr>
+        <tr><td class="en">brilliant</td><td class="ipa">[ˈbrɪliənt]</td><td class="ru">потрясающий, блестящий</td><td><button class="spk" onclick="say('brilliant')">🔊</button></td></tr>
+        <tr><td class="en">dull</td><td class="ipa">[dʌl]</td><td class="ru">скучный</td><td><button class="spk" onclick="say('dull')">🔊</button></td></tr>
+        <tr><td class="en">tiring</td><td class="ipa">[ˈtaɪərɪŋ]</td><td class="ru">утомительный</td><td><button class="spk" onclick="say('tiring')">🔊</button></td></tr>
+        <tr><td class="en">awful</td><td class="ipa">[ˈɔːfl]</td><td class="ru">ужасный</td><td><button class="spk" onclick="say('awful')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">4. Словообразование: суффиксы -er / -or / -ist</div>
+    <table>
+        <tr><th>Слово</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">writer</td><td class="ipa">[ˈraɪtə]</td><td class="ru">писатель</td><td><button class="spk" onclick="say('writer')">🔊</button></td></tr>
+        <tr><td class="en">painter</td><td class="ipa">[ˈpeɪntə]</td><td class="ru">художник</td><td><button class="spk" onclick="say('painter')">🔊</button></td></tr>
+        <tr><td class="en">player</td><td class="ipa">[ˈpleɪə]</td><td class="ru">игрок</td><td><button class="spk" onclick="say('player')">🔊</button></td></tr>
+        <tr><td class="en">cyclist</td><td class="ipa">[ˈsaɪklɪst]</td><td class="ru">велосипедист</td><td><button class="spk" onclick="say('cyclist')">🔊</button></td></tr>
+        <tr><td class="en">artist</td><td class="ipa">[ˈɑːtɪst]</td><td class="ru">художник; артист</td><td><button class="spk" onclick="say('artist')">🔊</button></td></tr>
+        <tr><td class="en">presenter</td><td class="ipa">[prɪˈzentə]</td><td class="ru">ведущий (программы)</td><td><button class="spk" onclick="say('presenter')">🔊</button></td></tr>
+        <tr><td class="en">director</td><td class="ipa">[dəˈrektə]</td><td class="ru">режиссёр, директор</td><td><button class="spk" onclick="say('director')">🔊</button></td></tr>
+        <tr><td class="en">footballer</td><td class="ipa">[ˈfʊtbɔːlə]</td><td class="ru">футболист</td><td><button class="spk" onclick="say('footballer')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">5. Сложные слова</div>
+    <table>
+        <tr><th>Слово</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">newspaper</td><td class="ipa">[ˈnjuːzpeɪpə]</td><td class="ru">газета</td><td><button class="spk" onclick="say('newspaper')">🔊</button></td></tr>
+        <tr><td class="en">homework</td><td class="ipa">[ˈhəʊmwɜːk]</td><td class="ru">домашнее задание</td><td><button class="spk" onclick="say('homework')">🔊</button></td></tr>
+        <tr><td class="en">volleyball</td><td class="ipa">[ˈvɒlibɔːl]</td><td class="ru">волейбол</td><td><button class="spk" onclick="say('volleyball')">🔊</button></td></tr>
+        <tr><td class="en">windsurfing</td><td class="ipa">[ˈwɪndsɜːfɪŋ]</td><td class="ru">виндсёрфинг</td><td><button class="spk" onclick="say('windsurfing')">🔊</button></td></tr>
+    </table>
+
+    <div class="note">
+        💡 <b>Подсказка по произношению:</b> в слове <i>leisure</i> [ˈleʒə] звук [ʒ] — как в русском «ж»: «лЭжэ». В <i>chess</i> [tʃes] — звук «ч», а не «ш» или «кс»! А <i>be mad about</i> означает «без ума от чего-то» — о самом сильном увлечении. В <i>brilliant</i> [ˈbrɪliənt] ударение на первый слог: «БРИлиант».
+    </div>
+
+    <button class="print-btn" onclick="window.print()">🖨 Распечатать словарь</button>
+</div>
+
+<script>
+    function say(word) {
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-GB';
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+    }
+</script>
+</body>
+</html>
