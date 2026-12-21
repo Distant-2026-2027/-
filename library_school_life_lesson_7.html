@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный урок, 7 класс: The Library of Tomorrow (Spotlight 7, Module 5, Extensive Reading 5)</title>
+<style>
+    :root {
+        --primary: #2e5d43;
+        --accent: #c8942a;
+        --success: #2e7d32;
+        --danger: #c62828;
+        --bg: #f4f6f1;
+        --card: #ffffff;
+        --light: #d5e3d8;
+        --text: #1f3527;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 980px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(46,93,67,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.5em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 10px 16px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #bcd8c4; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 20px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #fafcf9; border: 2px dashed var(--light); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .warm-item { background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .warm-item:hover { border-color: var(--accent); }
+    .warm-item .tr { display: none; color: #a67314; font-weight: 600; margin-top: 4px; }
+    .warm-item.open .tr { display: block; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(46,93,67,0.2); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; font-size: 0.95em; }
+    .t { display: none; margin-top: 4px; font-size: 0.83em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.2em; margin-top: 4px; }
+
+    .rule { background: #faf6ea; border-left: 5px solid var(--accent); padding: 12px 15px; border-radius: 6px; margin-bottom: 12px; }
+    .ex { background: #fff; border-radius: 8px; padding: 8px 12px; margin-top: 8px; font-size: 1.02em; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 320px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 220px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .quiz-q { margin-bottom: 18px; }
+    .opt { display: block; padding: 10px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+    .opt:hover { border-color: var(--accent); }
+    .opt.sel { border-color: var(--primary); background: #eef4ef; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .result-box { display: none; margin-top: 15px; padding: 15px; border-radius: 12px; text-align: center; font-size: 1.15em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .big-btn:hover { background: #a67915; }
+
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #eef4ef; box-shadow: 0 0 0 3px rgba(46,93,67,0.15); }
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: var(--accent); }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #eee; padding: 8px 10px; text-align: left; font-size: 0.95em; }
+    th { background: var(--primary); color: #fff; }
+
+    .dialog { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 16px; line-height: 1.75; }
+    .dialog .a { color: var(--primary); font-weight: 600; }
+    .dialog .b { color: #8a5a00; font-weight: 600; }
+
+    .audio-btn { display: inline-block; background: var(--primary); color: #fff; border: none; padding: 9px 18px; border-radius: 10px; font-size: 1em; cursor: pointer; margin: 4px 6px 4px 0; }
+    .audio-btn:hover { background: #1e3f2d; }
+
+    .text-read { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 18px; line-height: 1.85; }
+    .check { display: block; margin: 8px 0; font-size: 1em; }
+    ul { line-height: 1.7; }
+
+    .look-word { display: inline-block; background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 8px 14px; margin: 4px; cursor: pointer; font-weight: 600; }
+    .look-word:hover { border-color: var(--accent); }
+    .look-word.up { border-color: var(--success); background: #e8f5e9; }
+    .look-word.for { border-color: var(--primary); background: #eef4ef; }
+    .look-word.after { border-color: #c8942a; background: #faf6ea; }
+    .look-word.fwd { border-color: #b3478a; background: #faf2f7; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>📚 The Library of Tomorrow: школьная библиотека сегодня и в будущем</h1>
+        <p class="subtitle">Интерактивный урок • 7 класс • УМК Spotlight 7, Module 5 «What the future holds», Extensive Reading 5 (с. 53) (ФГОС, ФРП)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">🗺 Ход урока</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">⚡ Разминка</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">✏️ Грамматика</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">📖 Чтение</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">💬 Развитие речи</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🎮 Игра‑тест</button>
+        <button class="tab-btn" onclick="openTab('t9', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока (на основе Module 5)</div>
+            <p><b>Предметные:</b> активизировать лексику школьной жизни и библиотеки (library, librarian, borrow, return, reference book, fiction, encyclopaedia, reading room) и лексику модуля 5 (prediction, virtual, simulate, gadget, e-book, digital, futuristic); обобщить грамматику модуля — Future Simple (will/won't) для предсказаний, be going to для планов, Present Continuous для ближайших планов, zero и first conditional [web_609_0_0_1]; отработать фразовый глагол look (look up, look for, look after, look forward to) и зависимые предлоги (borrow from, return to, full of, interested in); закрепить материал Extensive Reading 5 «Simulating Reality» (с. 53); научиться вести диалог «В библиотеке» и рассказывать о библиотеке будущего.</p>
+            <p><b>Метапредметные:</b> развивать умение читать с поиском конкретной информации, делать предсказания и аргументировать мнение, работать в паре и группе, проводить самооценку.</p>
+            <p><b>Личностные:</b> воспитывать любовь к чтению и бережное отношение к книге, осознание ценности библиотеки как центра знаний и живого общения.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Задачи урока</div>
+            <ul>
+                <li>Рассказать о библиотеке: <i>I often go to the school library. I borrow books and return them on time.</i></li>
+                <li>Сделать предсказание: <i>In the future, libraries will have e-books and virtual tours.</i></li>
+                <li>Рассказать о планах: <i>I am going to read this novel for the literature lesson.</i></li>
+                <li>Использовать conditional: <i>If you look up new words in the dictionary, you will learn faster.</i></li>
+                <li>Вести диалог: <i>— Can I borrow this book? — Of course, it's due back in two weeks.</i></li>
+                <li>Спроектировать библиотеку будущего по образцу Project 5.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. ХОД УРОКА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">План урока (45 минут)</div>
+            <ol>
+                <li><b>Организационный момент</b> — приветствие, мотивация «книгопад» (3 мин).</li>
+                <li><b>Разминка</b> — вопросы о библиотеке, кластер «In the Library» (5 мин).</li>
+                <li><b>Лексика</b> — карточки, сортировка «Бумажное или цифровое?» (8 мин).</li>
+                <li><b>Грамматика</b> — will / be going to, conditionals, phrasal verb look (8 мин).</li>
+                <li><b>Чтение</b> — «The Library of Tomorrow» + Simulating Reality (с. 53) (8 мин).</li>
+                <li><b>Развитие речи</b> — диалог «В библиотеке», дискуссия, проект (6 мин).</li>
+                <li><b>Игра‑тест</b> — самопроверка с баллами (5 мин).</li>
+                <li><b>Итоги</b> — рефлексия, домашнее задание (2 мин).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 3. РАЗМИНКА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚡ Warm-up: нажми на фразу — увидишь перевод!</div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>The library is my favourite place at school.</b><div class="tr">Библиотека — моё любимое место в школе.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>I borrow books and return them on time.</b><div class="tr">Я беру книги и вовремя их возвращаю.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>I'm looking forward to the reading week!</b><div class="tr">Я с нетерпением жду недели чтения!</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>What will libraries look like in 50 years?</b><div class="tr">Как будут выглядеть библиотеки через 50 лет?</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>A library is a place where knowledge lives.</b><div class="tr">Библиотека — это место, где живёт знание.</div></div>
+            <p style="color:#888; font-size:0.9em;">💡 Мотивация «книгопад»: учитель показывает стопку книг и просит — «что изменится в библиотеке, когда вам будет 60?» Составьте кластер «IN THE LIBRARY»: кто там работает? что можно там делать? А теперь — вопрос-крючок: в 2100 году, как пишут ваши сверстники из учебника (с. 46), школы станут совсем другими. Какой будет библиотека? Записываем предсказания на доске — вернёмся к ним в конце урока!</p>
+        </div>
+    </div>
+
+    <!-- 4. НОВЫЕ СЛОВА -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Слова урока: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">library</div><div class="t">библиотека</div><button class="spk" onclick="speak(event,'library')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">librarian</div><div class="t">библиотекарь</div><button class="spk" onclick="speak(event,'librarian')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">borrow</div><div class="t">брать (на время)</div><button class="spk" onclick="speak(event,'borrow')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">return</div><div class="t">возвращать</div><button class="spk" onclick="speak(event,'return')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">renew</div><div class="t">продлевать (книгу)</div><button class="spk" onclick="speak(event,'renew')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">reference book</div><div class="t">справочник</div><button class="spk" onclick="speak(event,'reference book')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">fiction</div><div class="t">художественная литература</div><button class="spk" onclick="speak(event,'fiction')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">novel</div><div class="t">роман</div><button class="spk" onclick="speak(event,'novel')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">encyclopaedia</div><div class="t">энциклопедия</div><button class="spk" onclick="speak(event,'encyclopaedia')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">bookshelf</div><div class="t">книжная полка</div><button class="spk" onclick="speak(event,'bookshelf')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">reading room</div><div class="t">читальный зал</div><button class="spk" onclick="speak(event,'reading room')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">catalogue</div><div class="t">каталог</div><button class="spk" onclick="speak(event,'catalogue')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">author</div><div class="t">автор, писатель</div><button class="spk" onclick="speak(event,'author')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">prediction</div><div class="t">предсказание</div><button class="spk" onclick="speak(event,'prediction')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">virtual</div><div class="t">виртуальный</div><button class="spk" onclick="speak(event,'virtual')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">simulate</div><div class="t">имитировать, моделировать</div><button class="spk" onclick="speak(event,'simulate')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">gadget</div><div class="t">гаджет</div><button class="spk" onclick="speak(event,'gadget')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">e-book</div><div class="t">электронная книга</div><button class="spk" onclick="speak(event,'e-book')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">digital</div><div class="t">цифровой</div><button class="spk" onclick="speak(event,'digital')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">futuristic</div><div class="t">футуристичный</div><button class="spk" onclick="speak(event,'futuristic')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">screen</div><div class="t">экран</div><button class="spk" onclick="speak(event,'screen')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">online learning</div><div class="t">дистанционное обучение</div><button class="spk" onclick="speak(event,'online learning')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">engineer</div><div class="t">инженер</div><button class="spk" onclick="speak(event,'engineer')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">save lives</div><div class="t">спасать жизни</div><button class="spk" onclick="speak(event,'save lives')">🔊</button></div>
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Игра «Бумажное или цифровое?»: кликни по слову — зелёный, если это про БУМАЖНУЮ библиотеку, синий, если про ЦИФРОВУЮ:</p>
+            <div class="card">
+                <div class="card-title">📗💻 Сортировка: Paper или Digital?</div>
+                <span class="look-word" onclick="this.classList.toggle('up'); this.classList.remove('for');">bookshelf</span>
+                <span class="look-word" onclick="this.classList.toggle('for'); this.classList.remove('up');">e-book</span>
+                <span class="look-word" onclick="this.classList.toggle('up'); this.classList.remove('for');">reading room</span>
+                <span class="look-word" onclick="this.classList.toggle('for'); this.classList.remove('up');">virtual tour</span>
+                <span class="look-word" onclick="this.classList.toggle('up'); this.classList.remove('for');">catalogue drawer</span>
+                <span class="look-word" onclick="this.classList.toggle('for'); this.classList.remove('up');">digital catalogue</span>
+                <span class="look-word" onclick="this.classList.toggle('up'); this.classList.remove('for');">paper novel</span>
+                <span class="look-word" onclick="this.classList.toggle('for'); this.classList.remove('up');">screen</span>
+                <span class="look-word" onclick="this.classList.toggle('up'); this.classList.remove('for');">librarian</span>
+                <span class="look-word" onclick="this.classList.toggle('for'); this.classList.remove('up');">simulator</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. ГРАММАТИКА -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Грамматика Module 5: будущее и условие — на примере библиотеки</div>
+            <div class="rule"><b>1. Future Simple (will) — предсказания.</b> Мы используем will, чтобы предсказывать будущее на основе того, что мы думаем или представляем. Часто с <i>I think, I believe, I'm sure, perhaps, probably</i> [web_609_0_0_6].<br>
+                🔵 <i>I think libraries <b>will</b> look different in 2100.</i><br>
+                🔵 <i>People <b>won't</b> read only paper books.</i> (won't = will not)<br>
+                🔵 <i>Students <b>will be able to</b> visit a virtual library from home.</i></div>
+            <div class="rule"><b>2. Be going to — планы и намерения.</b> Мы уже что-то решили или видим признаки будущего [web_609_0_0_8].<br>
+                🔵 <i>I <b>am going to</b> read this novel for the literature lesson.</i><br>
+                🔵 <i>Our school <b>is going to</b> open a new reading room.</i></div>
+            <div class="rule"><b>3. Zero conditional — общие истины.</b> <i>If + Present Simple, Present Simple.</i><br>
+                🔵 <i><b>If</b> you read books, you <b>learn</b> new words.</i><br>
+                🔵 <i><b>If</b> a library has a good catalogue, readers <b>find</b> books fast.</i></div>
+            <div class="rule"><b>4. First conditional — реальное будущее.</b> <i>If + Present Simple, will + V</i> [web_609_0_0_5].<br>
+                🔵 <i><b>If</b> I finish my homework, I <b>will go</b> to the library.</i><br>
+                🔵 <i><b>If</b> you look up new words in the dictionary, you <b>will learn</b> faster.</i></div>
+            <div class="rule"><b>5. Фразовый глагол look — главные значения из Module 5</b> [web_609_0_0_7].<br>
+                🔵 <i><b>look up</b> a word</i> — искать слово (в словаре, справочнике)<br>
+                🔵 <i><b>look for</b> a book</i> — искать (книгу)<br>
+                🔵 <i><b>look after</b> the books</i> — присматривать, заботиться<br>
+                🔵 <i><b>look forward to</b> the reading week</i> — ждать с нетерпением (to + глагол с -ing!)</div>
+            <div class="rule"><b>6. Зависимые предлоги.</b><br>
+                🔵 <i>borrow a book <b>from</b> the library</i><br>
+                🔵 <i>return it <b>to</b> the library</i><br>
+                🔵 <i>full <b>of</b> knowledge</i><br>
+                🔵 <i>be interested <b>in</b> fiction</i><br>
+                🔵 <i>famous <b>for</b> its reading room</i></div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Впиши ответ, проверка появится сразу (апострофы не нужны: пиши wont, dont)</div>
+                <div class="qrow"><label>1. I think libraries ______ (be) very different in 2100. (will be)</label><input type="text" oninput="check(this,['will be'])" placeholder="?"></div>
+                <div class="qrow"><label>2. People ______ (not / read) only paper books in the future. (2 слова: wont read)</label><input type="text" oninput="check(this,['wont read','will not read'])" placeholder="?"></div>
+                <div class="qrow"><label>3. I ______ (go) to the library tomorrow — my plan is already fixed. (be going to)</label><input type="text" oninput="check(this,['am going to'])" placeholder="?"></div>
+                <div class="qrow"><label>4. ______ you ______ (use) the digital catalogue tomorrow? (1 слово — вспомогательный глагол)</label><input type="text" oninput="check(this,['will'])" placeholder="?"></div>
+                <div class="qrow"><label>5. If you read books, you ______ (learn) new words. (zero conditional)</label><input type="text" oninput="check(this,['learn'])" placeholder="?"></div>
+                <div class="qrow"><label>6. If I finish my homework, I ______ (go) to the library. (first conditional)</label><input type="text" oninput="check(this,['will go','go'])" placeholder="?"></div>
+                <div class="qrow"><label>7. Can I ______ a book from the library? (брать на время)</label><input type="text" oninput="check(this,['borrow'])" placeholder="?"></div>
+                <div class="qrow"><label>8. I ______ up the new word in the dictionary. (фразовый глагол)</label><input type="text" oninput="check(this,['look'])" placeholder="?"></div>
+                <div class="qrow"><label>9. I am looking ______ to the reading week! (жду с нетерпением)</label><input type="text" oninput="check(this,['forward'])" placeholder="?"></div>
+                <div class="qrow"><label>10. You must return the book ______ the library on time.</label><input type="text" oninput="check(this,['to'])" placeholder="?"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. ЧТЕНИЕ -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">📖 Reading 1. The Library of Tomorrow (текст по лексике модуля 5)</div>
+            <p><button class="audio-btn" onclick="speakText(event,'The Library of Tomorrow. What will libraries look like in fifty years? Many people believe that libraries will not disappear, but they will change a lot. There will still be paper books, but there will also be e-books, digital catalogues and virtual tours. Students will borrow books with a digital card and return them to special smart shelves. If the book is not available, a reader will order it online and the library will send it home. The librarian of the future will be like a guide to knowledge: a person who helps you look for information, teaches you how to check facts and shows you how to use digital tools. Some libraries already use simulators. Pilots and engineers use flight simulators to practise their skills in safety. In the future, school libraries may use simulators to teach science too. A library is not only about books: it is a place where knowledge lives, where people meet ideas and where the future begins.')">🔊 Прослушать текст</button></p>
+            <p>Прочитай текст и заполни пропуски!</p>
+            <div class="text-read">
+                <b>The Library of Tomorrow</b><br><br>
+                What will libraries look like in fifty years? Many people believe that libraries will not <b>1)</b> <input type="text" id="R1" oninput="check(this,['disappear'])" placeholder="1?"> (исчезнут), but they will change a lot. There will still be paper books, but there will also be <b>2)</b> <input type="text" id="R2" oninput="check(this,['e-books','ebooks'])" placeholder="2?"> (электронные книги), digital catalogues and <b>3)</b> <input type="text" id="R3" oninput="check(this,['virtual'])" placeholder="3?"> (виртуальные) tours.<br><br>
+                Students will borrow books with a digital card and return them to special <b>4)</b> <input type="text" id="R4" oninput="check(this,['smart'])" placeholder="4?"> (умные) shelves. If the book is not available, a reader will <b>5)</b> <input type="text" id="R5" oninput="check(this,['order'])" placeholder="5?"> (заказать) it online and the library will send it home.<br><br>
+                The librarian of the future will be like a guide to <b>6)</b> <input type="text" id="R6" oninput="check(this,['knowledge'])" placeholder="6?"> (знание): a person who helps you look <b>7)</b> <input type="text" id="R7" oninput="check(this,['for'])" placeholder="7?"> (искать) information, teaches you how to check facts and shows you how to use digital tools.<br><br>
+                Some libraries already use <b>8)</b> <input type="text" id="R8" oninput="check(this,['simulators'])" placeholder="8?"> (симуляторы). Pilots and engineers use flight simulators to practise their skills in <b>9)</b> <input type="text" id="R9" oninput="check(this,['safety'])" placeholder="9?"> (безопасности). In the future, school libraries may use simulators to teach science too. A library is not only about books: it is a place where <b>10)</b> <input type="text" id="R10" oninput="check(this,['future'])" placeholder="10?"> (будущее) begins.
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Ключи: disappear, e-books, virtual, smart, order, knowledge, for, simulators, safety, future. Слово «simulators» — мостик к тексту учебника: пилоты и инженеры уже используют симуляции!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">📖 Reading 2. Из учебника: Simulating Reality (с. 53) — проверь себя</div>
+            <p>Откройте учебник: текст о компьютерных симуляциях — Sim City, The Sims, MS Flight Simulator. Игроки строят в Sim City целый город, который выглядит и работает как настоящий; пилоты тренируются на авиасимуляторах; инженеры испытывают новые продукты и находят опасные неисправности в машинах и зданиях — и тем самым спасают жизни [web_609_0_0_10]. Ключи к упр. 2а: 1-B, 2-C, 3-B, 4-B, 5-B [web_609_0_0_12].</p>
+            <div class="quiz-q"><b>1. Что такое компьютерная симуляция?</b>
+                <div class="opt" onclick="pick(this,false)">A video game for children only</div>
+                <div class="opt" onclick="pick(this,true)">A computer program that simulates reality for study and testing</div>
+                <div class="opt" onclick="pick(this,false)">A type of library catalogue</div>
+            </div>
+            <div class="quiz-q"><b>2. Почему симуляции полезны?</b>
+                <div class="opt" onclick="pick(this,false)">They make games more expensive</div>
+                <div class="opt" onclick="pick(this,false)">They replace paper books</div>
+                <div class="opt" onclick="pick(this,true)">They let us study and test things without risking people's lives</div>
+            </div>
+            <div class="quiz-q"><b>3. Кто может использовать симуляции?</b>
+                <div class="opt" onclick="pick(this,false)">Only librarians</div>
+                <div class="opt" onclick="pick(this,true)">Pilots, engineers and players</div>
+                <div class="opt" onclick="pick(this,false)">Only children</div>
+            </div>
+            <div class="quiz-q"><b>4. Как связаны библиотека и симуляции?</b>
+                <div class="opt" onclick="pick(this,true)">Both help us learn and test ideas safely</div>
+                <div class="opt" onclick="pick(this,false)">Libraries will disappear because of games</div>
+                <div class="opt" onclick="pick(this,false)">Simulators are a type of novel</div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-title">✅ True or False? По тексту «The Library of Tomorrow»</div>
+            <div class="check"><b>1.</b> The author believes libraries will disappear. <i>(False — они изменятся!)</i></div>
+            <div class="check"><b>2.</b> There will still be paper books in future libraries. <i>(True)</i></div>
+            <div class="check"><b>3.</b> Students will borrow books with a digital card. <i>(True)</i></div>
+            <div class="check"><b>4.</b> The librarian of the future will not help readers. <i>(False — это guide to knowledge!)</i></div>
+            <div class="check"><b>5.</b> Pilots practise skills using flight simulators. <i>(True — и это из учебника!)</i></div>
+        </div>
+    </div>
+
+    <!-- 7. РАЗВИТИЕ РЕЧИ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">💬 Speaking 1. Диалог «В библиотеке» (работа в парах)</div>
+            <p>Один — читатель, второй — библиотекарь. Разыграйте сценку! Опора:</p>
+            <div class="dialog">
+                <span class="a">Reader:</span> Good morning! Can I borrow this novel?<br>
+                <span class="b">Librarian:</span> Of course! Have you got your library card?<br>
+                <span class="a">Reader:</span> Yes, here it is. How long can I keep it?<br>
+                <span class="b">Librarian:</span> Two weeks. You can renew it if you need more time.<br>
+                <span class="a">Reader:</span> Great! Where can I find books about space?<br>
+                <span class="b">Librarian:</span> Look for the section with non-fiction — it's next to the reading room.<br>
+                <span class="a">Reader:</span> Thank you! I'm looking forward to reading it!
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 В диалоге прячутся сразу три фразовых глагола look: look for (ищу раздел), look forward to (жду с нетерпением). Найдите четвёртый — look up — в грамматике!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">💬 Speaking 2. Дискуссия: Paper vs Digital</div>
+            <p>Обсудите в группах: что лучше — бумажные или электронные книги? А что будет с библиотеками? Опоры:</p>
+            <ul>
+                <li><i>I think paper books will always exist because ...</i></li>
+                <li><i>In my opinion, e-books are convenient because ...</i></li>
+                <li><i>However, some people believe that libraries will close. I disagree because ...</i></li>
+                <li><i>If libraries use digital catalogues, students will find books faster.</i></li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-title">💬 Speaking 3. Проект «Design the Library of the Future» (работа в группах)</div>
+            <p>Это адаптация Project 5 из учебника: там проектировали город будущего — здесь проектируем библиотеку будущего! Нарисуйте и представьте:</p>
+            <table>
+                <tr><th>Блок</th><th>Что рассказываем</th><th>Пример</th></tr>
+                <tr><td>1. The building</td><td>как выглядит</td><td><i>Our library has a futuristic glass dome.</i></td></tr>
+                <tr><td>2. The technology</td><td>что там есть</td><td><i>Readers will borrow e-books and use virtual tours.</i></td></tr>
+                <tr><td>3. The rules</td><td>как это работает</td><td><i>If you lose a book, you will repair three others!</i></td></tr>
+                <tr><td>4. The people</td><td>кто помогает</td><td><i>The librarian will be a guide to knowledge.</i></td></tr>
+            </table>
+            <p style="color:#888; font-size:0.9em;">💡 Группы голосуют за самую необычную библиотеку — победившая идея «получает грант» на создание макета!</p>
+        </div>
+    </div>
+
+    <!-- 8. ИГРА-ТЕСТ -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎮 Игра: проверь себя! (5 вопросов, 1 балл за каждый)</div>
+            <div class="quiz-q"><b>1. Как сказать «искать слово в словаре»?</b>
+                <div class="opt" onclick="pick(this,false)">look after a word</div>
+                <div class="opt" onclick="pick(this,true)">look up a word</div>
+                <div class="opt" onclick="pick(this,false)">look forward to a word</div>
+            </div>
+            <div class="quiz-q"><b>2. «I think people will read e-books» — это предсказание или план?</b>
+                <div class="opt" onclick="pick(this,true)">Предсказание (prediction)</div>
+                <div class="opt" onclick="pick(this,false)">План (intention)</div>
+                <div class="opt" onclick="pick(this,false)">Общая истина</div>
+            </div>
+            <div class="quiz-q"><b>3. I ______ to the library tomorrow — my plan is fixed.</b>
+                <div class="opt" onclick="pick(this,false)">will go</div>
+                <div class="opt" onclick="pick(this,true)">am going</div>
+                <div class="opt" onclick="pick(this,false)">go</div>
+            </div>
+            <div class="quiz-q"><b>4. If you read books, you ______ new words. (zero conditional)</b>
+                <div class="opt" onclick="pick(this,true)">learn</div>
+                <div class="opt" onclick="pick(this,false)">will learn</div>
+                <div class="opt" onclick="pick(this,false)">learned</div>
+            </div>
+            <div class="quiz-q"><b>5. Что делает компьютерная симуляция (с. 53)?</b>
+                <div class="opt" onclick="pick(this,false)">Заменяет библиотеки</div>
+                <div class="opt" onclick="pick(this,true)">Позволяет тестировать опасное безопасно</div>
+                <div class="opt" onclick="pick(this,false)">Печатает бумажные книги</div>
+            </div>
+            <button class="big-btn" onclick="countQuiz()">Узнать результат!</button>
+            <div class="result-box" id="quizRes"></div>
+        </div>
+    </div>
+
+    <!-- 9. ИТОГИ -->
+    <div id="t9" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Рефлексия</div>
+            <p>Как ты понял(а) тему урока? Поставь звёздочки!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:#a67314; font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я могу вести диалог в библиотеке: <i>yes / a little</i></li>
+                <li>Самым интересным на уроке было ________</li>
+                <li>В библиотеке будущего я обязательно поставлю ________</li>
+            </ul>
+            <p><b>Напутствие учителя:</b> Библиотеки меняются, но знание остаётся. Читайте — бумажно или цифрово, но читайте! 📚</p>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «Библиотека будущего» (80–100 слов):</b> опиши свою библиотеку будущего: <i>In the future, libraries will ... If you ..., you will ...</i> — минимум 2 предсказания с will, 1 план с be going to, 1 предложение с conditional.</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Моя библиотека»:</b> напиши (60–80 слов) о своей школьной или городской библиотеке: что там есть, что ты берёшь, как пользуешься каталогом — и вставь все 4 фразовых глагола look.</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «Интервью у библиотекаря»:</b> запиши 4 вопроса библиотекарю по-английски (<i>What do you do every day? Will libraries change?</i>) и запиши его ответ — самый неожиданный факт расскажем на следующем уроке!</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-GB';
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+    }
+
+    function speakText(e, text) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-GB';
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        var ok = Array.isArray(ans) ? ans.indexOf(v) !== -1 : v === ans;
+        if (v === '') { el.classList.remove('good','bad'); }
+        else if (ok) { el.classList.remove('bad'); el.classList.add('good'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    function pick(el, isRight) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+
+    function countQuiz() {
+        var rights = document.querySelectorAll('.opt.right.sel').length;
+        var box = document.getElementById('quizRes');
+        box.style.display = 'block';
+        if (rights === 5) { box.className = 'result-box r-good'; box.textContent = '📚 Блестяще! 5 из 5 — настоящий знаток библиотек и будущего!'; }
+        else if (rights >= 3) { box.className = 'result-box r-mid'; box.textContent = '👍 Хорошо! ' + rights + ' из 5. Загляни ещё раз в «Слова» и «Грамматику».'; }
+        else { box.className = 'result-box r-bad'; box.textContent = '💪 Не сдавайтесь! ' + rights + ' из 5. Перечитайте «The Library of Tomorrow» и попробуйте снова!'; }
+    }
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Отлично! Всё понял(а) — супер! 🌟';
+        else if (n >= 3) m.textContent = 'Хорошо! Но чуть-чуть ещё потренируемся.';
+        else m.textContent = 'Ничего страшного! Спросите учителя — и всё получится.';
+    }
+</script>
+</body>
+</html>
