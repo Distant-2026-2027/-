@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный урок, 9 класс: Gaming as a Hobby (Spotlight 9, Module 4, Unit 4c)</title>
+<style>
+    :root {
+        --primary: #4527a0;
+        --accent: #00bfa5;
+        --gold: #ffd600;
+        --success: #2e7d32;
+        --danger: #c62828;
+        --bg: #f3f2fb;
+        --card: #ffffff;
+        --light: #d9d2f0;
+        --text: #241a45;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 980px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(69,39,160,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.5em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 10px 16px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #c0b2e8; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 20px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #faf9fe; border: 2px dashed var(--light); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .warm-item { background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .warm-item:hover { border-color: var(--accent); }
+    .warm-item .tr { display: none; color: #00796b; font-weight: 600; margin-top: 4px; }
+    .warm-item.open .tr { display: block; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(69,39,160,0.2); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; font-size: 0.95em; }
+    .t { display: none; margin-top: 4px; font-size: 0.83em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.2em; margin-top: 4px; }
+
+    .rule { background: #f0fbf8; border-left: 5px solid var(--accent); padding: 12px 15px; border-radius: 6px; margin-bottom: 12px; }
+    .ex { background: #fff; border-radius: 8px; padding: 8px 12px; margin-top: 8px; font-size: 1.02em; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 320px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 220px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .quiz-q { margin-bottom: 18px; }
+    .opt { display: block; padding: 10px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+    .opt:hover { border-color: var(--accent); }
+    .opt.sel { border-color: var(--primary); background: #eeebfa; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .result-box { display: none; margin-top: 15px; padding: 15px; border-radius: 12px; text-align: center; font-size: 1.15em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .big-btn:hover { background: #009e88; }
+
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #eeebfa; box-shadow: 0 0 0 3px rgba(69,39,160,0.15); }
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: var(--gold); }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #eee; padding: 8px 10px; text-align: left; font-size: 0.95em; }
+    th { background: var(--primary); color: #fff; }
+
+    .dialog { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 16px; line-height: 1.75; }
+    .dialog .a { color: var(--primary); font-weight: 600; }
+    .dialog .b { color: #00796b; font-weight: 600; }
+
+    .audio-btn { display: inline-block; background: var(--primary); color: #fff; border: none; padding: 9px 18px; border-radius: 10px; font-size: 1em; cursor: pointer; margin: 4px 6px 4px 0; }
+    .audio-btn:hover { background: #2e169e; }
+
+    .text-read { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 18px; line-height: 1.85; }
+    .check { display: block; margin: 8px 0; font-size: 1em; }
+    ul { line-height: 1.7; }
+
+    .tag-word { display: inline-block; background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 8px 14px; margin: 4px; cursor: pointer; font-weight: 600; }
+    .tag-word:hover { border-color: var(--accent); }
+    .tag-word.pro { border-color: var(--success); background: #e8f5e9; }
+    .tag-word.con { border-color: var(--danger); background: #fdeaea; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🎮 Level Up: компьютерные игры как хобби</h1>
+        <p class="subtitle">Интерактивный урок • 9 класс • УМК Spotlight 9, Module 4 «Technology!», Unit 4c «Ways of Talking About the Future» (ФГОС, ФРП)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">🗺 Ход урока</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">⚡ Разминка</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">✏️ Грамматика</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">📖 Чтение</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">💬 Развитие речи</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🎮 Игра‑тест</button>
+        <button class="tab-btn" onclick="openTab('t9', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока (на основе Unit 4c)</div>
+            <p><b>Предметные:</b> активизировать лексику досуга и компьютерных игр (hobby, leisure, entertainment, console, controller, multiplayer, virtual, simulation, addiction, let off steam, develop skills) и технологическую лексику модуля 4 (gadget, software, crash, freeze, reboot, download); отработать грамматику 4c — все способы выражения будущего: Future Simple (will) для предсказаний и спонтанных решений, be going to для планов, Future Continuous и Future Perfect, а также time clauses (as soon as, until, by the time, whenever, once), clauses of purpose (in order to, so as to, so that) и clauses of result (as a result) [web_612_0_0_10][web_612_0_0_12]; научиться вести диалог о проблемах с компьютером по образцу 4b и писать for-and-against essay о компьютерных играх по материалу модуля (с. 114) [web_612_0_0_5].</p>
+            <p><b>Метапредметные:</b> развивать умение аргументировать мнение за и против, читать с извлечением конкретной информации, планировать своё время (в том числе игровое) и оценивать результаты.</p>
+            <p><b>Личностные:</b> формировать осознанное отношение к досугу — умение сочетать игры с учёбой, спортом и живым общением.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Задачи урока</div>
+            <ul>
+                <li>Рассказать о своём хобби: <i>Playing computer games is my favourite way to relax and let off steam.</i></li>
+                <li>Сделать предсказание: <i>By 2035, gamers will have explored entire virtual worlds.</i></li>
+                <li>Рассказать о планах: <i>As soon as I finish my homework, I'm going to join my friends online.</i></li>
+                <li>Объяснить цель: <i>I set a timer so that I don't play for too long.</i></li>
+                <li>Решить проблему: <i>— My computer keeps freezing. — Try rebooting it.</i></li>
+                <li>Написать for-and-against essay: <i>Computer games: a waste of time or a useful hobby?</i></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. ХОД УРОКА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">План урока (45 минут)</div>
+            <ol>
+                <li><b>Организационный момент</b> — приветствие, мотивация «инвентарь геймера» (3 мин).</li>
+                <li><b>Разминка</b> — опрос «Сколько часов в неделю?», кластер «Gaming» (5 мин).</li>
+                <li><b>Лексика</b> — карточки, сортировка «Плюс или минус?» (8 мин).</li>
+                <li><b>Грамматика</b> — future forms, time clauses, purpose/result (8 мин).</li>
+                <li><b>Чтение</b> — «Level Up» + материалы модуля (8 мин).</li>
+                <li><b>Развитие речи</b> — диалог «Computer problems» (4b), дебаты, план эссе (6 мин).</li>
+                <li><b>Игра‑тест</b> — самопроверка с баллами (5 мин).</li>
+                <li><b>Итоги</b> — рефлексия, домашнее задание (2 мин).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 3. РАЗМИНКА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚡ Warm-up: нажми на фразу — увидишь перевод!</div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>What do you do in your free time?</b><div class="tr">Чем ты занимаешься в свободное время?</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Playing computer games helps me let off steam.</b><div class="tr">Компьютерные игры помогают мне сбросить напряжение.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>As soon as I finish my homework, I'll join my friends online.</b><div class="tr">Как только я закончу уроки, я присоединюсь к друзьям онлайн.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Is gaming a real hobby or just a waste of time?</b><div class="tr">Игры — это настоящее хобби или просто трата времени?</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>By the time I'm 20, I will have been gaming for ten years!</b><div class="tr">К тому времени, когда мне будет 20, я буду играть уже десять лет!</div></div>
+            <p style="color:#888; font-size:0.9em;">💡 Мотивация «инвентарь геймера»: учитель показывает картинку игрового компьютера/консоли — «что это и что оно говорит о владельце?» Составьте кластер «GAMING»: какие жанры вы знаете? сколько часов в неделю вы играете? играете ли ваши родители? А потом — вопрос-крючок: в прошлом веке «хобби подростка» звучало совсем иначе. Каким, по-вашему, будет хобби подростка через 20 лет? Записываем — вернёмся в грамматике!</p>
+        </div>
+    </div>
+
+    <!-- 4. НОВЫЕ СЛОВА -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Слова урока: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">leisure</div><div class="t">досуг</div><button class="spk" onclick="speak(event,'leisure')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">hobby</div><div class="t">хобби, увлечение</div><button class="spk" onclick="speak(event,'hobby')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">entertainment</div><div class="t">развлечение</div><button class="spk" onclick="speak(event,'entertainment')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">let off steam</div><div class="t">сбрасывать пар, расслабляться</div><button class="spk" onclick="speak(event,'let off steam')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">console</div><div class="t">игровая приставка</div><button class="spk" onclick="speak(event,'console')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">controller</div><div class="t">геймпад, пульт</div><button class="spk" onclick="speak(event,'controller')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">multiplayer</div><div class="t">многопользовательский</div><button class="spk" onclick="speak(event,'multiplayer')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">simulation</div><div class="t">симулятор, имитация</div><button class="spk" onclick="speak(event,'simulation')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">virtual</div><div class="t">виртуальный</div><button class="spk" onclick="speak(event,'virtual')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">virtual friends</div><div class="t">виртуальные друзья</div><button class="spk" onclick="speak(event,'virtual friends')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">download</div><div class="t">скачивать</div><button class="spk" onclick="speak(event,'download')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">gain popularity</div><div class="t">набирать популярность</div><button class="spk" onclick="speak(event,'gain popularity')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">develop skills</div><div class="t">развивать навыки</div><button class="spk" onclick="speak(event,'develop skills')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">logical thinking</div><div class="t">логическое мышление</div><button class="spk" onclick="speak(event,'logical thinking')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">co-ordination</div><div class="t">координация</div><button class="spk" onclick="speak(event,'co-ordination')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">addiction</div><div class="t">зависимость</div><button class="spk" onclick="speak(event,'addiction')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">violent</div><div class="t">жестокий, насильственный</div><button class="spk" onclick="speak(event,'violent')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">harmful effect</div><div class="t">вредное воздействие</div><button class="spk" onclick="speak(event,'harmful effect')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">spoil one's eyesight</div><div class="t">портить зрение</div><button class="spk" onclick="speak(event,'spoil one\'s eyesight')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">gadget</div><div class="t">гаджет</div><button class="spk" onclick="speak(event,'gadget')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">crash</div><div class="t">зависать, вылетать (о технике)</div><button class="spk" onclick="speak(event,'crash')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">freeze</div><div class="t">зависать, замирать</div><button class="spk" onclick="speak(event,'freeze')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">reboot</div><div class="t">перезагружать</div><button class="spk" onclick="speak(event,'reboot')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">run a scan</div><div class="t">запускать проверку</div><button class="spk" onclick="speak(event,'run a scan')">🔊</button></div>
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Игра «Плюс или минус?»: кликни по слову — зелёный, если это ПОЛЬЗА игр, красный, если ВРЕД:</p>
+            <div class="card">
+                <div class="card-title">➕➖ Сортировка: Pro или Con?</div>
+                <span class="tag-word" onclick="this.classList.toggle('pro'); this.classList.remove('con');">develop memory</span>
+                <span class="tag-word" onclick="this.classList.toggle('con'); this.classList.remove('pro');">an addiction</span>
+                <span class="tag-word" onclick="this.classList.toggle('pro'); this.classList.remove('con');">logical thinking</span>
+                <span class="tag-word" onclick="this.classList.toggle('con'); this.classList.remove('pro');">spoil eyesight</span>
+                <span class="tag-word" onclick="this.classList.toggle('pro'); this.classList.remove('con');">let off steam</span>
+                <span class="tag-word" onclick="this.classList.toggle('con'); this.classList.remove('pro');">violent behaviour</span>
+                <span class="tag-word" onclick="this.classList.toggle('pro'); this.classList.remove('con');">make virtual friends</span>
+                <span class="tag-word" onclick="this.classList.toggle('con'); this.classList.remove('pro');">take up too much time</span>
+                <span class="tag-word" onclick="this.classList.toggle('pro'); this.classList.remove('con');">build co-ordination</span>
+                <span class="tag-word" onclick="this.classList.toggle('con'); this.classList.remove('pro');">a harmful effect on health</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. ГРАММАТИКА -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Грамматика 4c: Ways of Talking About the Future — в мире игр</div>
+            <div class="rule"><b>1. Future Simple (will) — предсказания и спонтанные решения.</b> Часто с <i>I think, I'm sure, probably, perhaps</i>.<br>
+                🔵 <i>I think games <b>will become</b> even more realistic.</i><br>
+                🔵 <i>Don't worry about the frozen game — I <b>'ll reboot</b> it!</i> (решение на месте)</div>
+            <div class="rule"><b>2. Be going to — планы и намерения.</b> Решение уже принято.<br>
+                🔵 <i>This weekend I <b>'m going to</b> complete the new quest.</i><br>
+                🔵 <i>Our team <b>is going to</b> take part in an e-sports tournament.</i></div>
+            <div class="rule"><b>3. Present Continuous — фиксированные договорённости.</b><br>
+                🔵 <i>I <b>'m meeting</b> my friends online at 7 pm.</i> (встреча уже назначена!)</div>
+            <div class="rule"><b>4. Future Continuous — будет в процессе.</b> <i>will be + V-ing</i><br>
+                🔵 <i>At 9 pm tonight I <b>will be playing</b> the final match.</i></div>
+            <div class="rule"><b>5. Future Perfect — будет завершено к моменту.</b> <i>will have + V3</i><br>
+                🔵 <i>By 2035, gamers <b>will have explored</b> entire virtual worlds.</i><br>
+                🔵 <i>By Friday, I <b>will have finished</b> all levels of the game.</i></div>
+            <div class="rule"><b>6. Time clauses — придаточные времени</b> [web_612_0_0_12]. После <i>as soon as, until, by the time, whenever, once, while, as long as</i> — <b>Present Simple</b>, не will!<br>
+                🔵 <i><b>As soon as</b> I finish my homework, I'll join the match.</i><br>
+                🔵 <i>I won't play <b>until</b> I've done my chores.</i><br>
+                🔵 <i><b>Whenever</b> I play strategy games, I think faster.</i><br>
+                ⚠️ Главная ловушка: НЕ пишем will в придаточной части!</div>
+            <div class="rule"><b>7. Clauses of purpose — цели</b> [web_612_0_0_12].<br>
+                🔵 <i>I set a timer <b>in order to</b> / <b>so as to</b> limit my gaming.</i><br>
+                🔵 <i>Parents set limits <b>so that</b> teenagers don't stay up all night.</i></div>
+            <div class="rule"><b>8. Clauses of result — следствия.</b><br>
+                🔵 <i><b>As a result</b> of late-night gaming, he felt tired at school.</i><br>
+                🔵 <i>Games are very engaging; <b>as a result</b>, time flies.</i></div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Впиши ответ (апострофы не нужны: пиши ll → will, dont → do not)</div>
+                <div class="qrow"><label>1. I think virtual reality ______ (become) part of everyday gaming.</label><input type="text" oninput="check(this,['will become'])" placeholder="?"></div>
+                <div class="qrow"><label>2. The game keeps freezing — I ______ (reboot) it right now! (спонтанное решение)</label><input type="text" oninput="check(this,['will reboot','ll reboot','will'])" placeholder="?"></div>
+                <div class="qrow"><label>3. This weekend I ______ (play) in an e-sports tournament — it's my plan. (2 слова)</label><input type="text" oninput="check(this,['am going to','m going to'])" placeholder="?"></div>
+                <div class="qrow"><label>4. At 9 pm tonight I ______ (test) the new multiplayer mode. (2 слова: Future Continuous)</label><input type="text" oninput="check(this,['will be testing','ll be testing'])" placeholder="?"></div>
+                <div class="qrow"><label>5. By 2035, developers ______ (create) games indistinguishable from reality. (2 слова: Future Perfect)</label><input type="text" oninput="check(this,['will have created','ll have created'])" placeholder="?"></div>
+                <div class="qrow"><label>6. As soon as the update ______ (be) ready, we'll download it.</label><input type="text" oninput="check(this,['is','is ready'])" placeholder="? (Present Simple!)"></div>
+                <div class="qrow"><label>7. I won't start the game ______ I finish my homework. (до тех пор пока)</label><input type="text" oninput="check(this,['until','till'])" placeholder="?"></div>
+                <div class="qrow"><label>8. I keep a gaming diary ______ to / so as to track my time. (2 слова: in order)</label><input type="text" oninput="check(this,['in order'])" placeholder="?"></div>
+                <div class="qrow"><label>9. Parents set time limits so ______ teenagers get enough sleep. (чтобы)</label><input type="text" oninput="check(this,['that'])" placeholder="?"></div>
+                <div class="qrow"><label>10. He played until 3 am. ______ result, he fell asleep at school. (as a ...)</label><input type="text" oninput="check(this,['as'])" placeholder="?"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. ЧТЕНИЕ -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">📖 Reading. Level Up: Gaming as a Hobby (текст по лексике модуля 4)</div>
+            <p><button class="audio-btn" onclick="speakText(event,'Level Up: Gaming as a Hobby. For many teenagers today, playing computer games is not just entertainment, it is a real hobby. Gamers develop logical thinking, react quickly and learn to work in a team, because multiplayer games need cooperation. Studies show that moderate gaming can also let off steam after a difficult school day. However, experts warn: games gain popularity so quickly that some teenagers cannot stop playing. As a result, they suffer from lack of sleep, and long hours in front of the screen may spoil their eyesight. Doctors recommend setting a timer so that gaming does not take up too much time. The future looks bright and a little scary at the same time. By 2035, developers will have created virtual worlds that feel completely real. I think games will become more useful than ever: simulation games already teach future pilots and engineers. But one thing is certain: the healthiest hobby is a balanced one. Play, enjoy, learn, but remember: real life has the best graphics of all!')">🔊 Прослушать текст</button></p>
+            <p>Прочитай текст и заполни пропуски!</p>
+            <div class="text-read">
+                <b>Level Up: Gaming as a Hobby</b><br><br>
+                For many teenagers today, playing computer games is not just entertainment, it is a real <b>1)</b> <input type="text" id="R1" oninput="check(this,['hobby'])" placeholder="1?"> (хобби). Gamers develop <b>2)</b> <input type="text" id="R2" oninput="check(this,['logical'])" placeholder="2?"> (логическое) thinking, react quickly and learn to work in a team, because <b>3)</b> <input type="text" id="R3" oninput="check(this,['multiplayer'])" placeholder="3?"> (многопользовательские) games need cooperation. Moderate gaming can also let off <b>4)</b> <input type="text" id="R4" oninput="check(this,['steam'])" placeholder="4?"> (пар) after a difficult school day.<br><br>
+                However, experts warn: games gain <b>5)</b> <input type="text" id="R5" oninput="check(this,['popularity'])" placeholder="5?"> (популярность) so quickly that some teenagers cannot stop playing. <b>As a result</b>, they suffer from lack of sleep, and long hours in front of the screen may spoil their <b>6)</b> <input type="text" id="R6" oninput="check(this,['eyesight'])" placeholder="6?"> (зрение). Doctors recommend setting a timer <b>so that</b> gaming does not take up too much <b>7)</b> <input type="text" id="R7" oninput="check(this,['time'])" placeholder="7?"> (времени).<br><br>
+                The future looks bright and a little scary at the same time. By 2035, developers <b>will have</b> <b>8)</b> <input type="text" id="R8" oninput="check(this,['created'])" placeholder="8?"> (создадут) virtual worlds that feel completely real. I think games will become more <b>9)</b> <input type="text" id="R9" oninput="check(this,['useful'])" placeholder="9?"> (полезными) than ever: simulation games already teach future pilots and engineers. But the healthiest hobby is a <b>10)</b> <input type="text" id="R10" oninput="check(this,['balanced'])" placeholder="10?"> (сбалансированное) one. Remember: real life has the best graphics of all!
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Ключи: hobby, logical, multiplayer, steam, popularity, eyesight, time, created, useful, balanced. Обратите внимание: Future Perfect (will have created) и clauses of purpose (so that) — прямо из грамматики 4c!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">✅ True or False? По тексту «Level Up»</div>
+            <div class="check"><b>1.</b> Multiplayer games teach cooperation. <i>(True)</i></div>
+            <div class="check"><b>2.</b> Gaming always has a harmful effect. <i>(False — только без меры!)</i></div>
+            <div class="check"><b>3.</b> Long hours in front of the screen may spoil eyesight. <i>(True)</i></div>
+            <div class="check"><b>4.</b> Doctors recommend playing without limits. <i>(False — they recommend setting a timer!)</i></div>
+            <div class="check"><b>5.</b> By 2035, developers will have created completely real-feeling virtual worlds. <i>(True)</i></div>
+        </div>
+    </div>
+
+    <!-- 7. РАЗВИТИЕ РЕЧИ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">💬 Speaking 1. Диалог «Computer problems» (по образцу 4b, с. 60–61)</div>
+            <p>Один — игрок, второй — друг, который шарит в технике. Разыграйте сценку! Опора (лексика 4b):</p>
+            <div class="dialog">
+                <span class="a">Player:</span> Nick, can you give me a hand? My computer keeps <b>freezing</b>!<br>
+                <span class="b">Friend:</span> What exactly happens?<br>
+                <span class="a">Player:</span> The <b>cursor</b> gets stuck and then the whole system <b>crashes</b>.<br>
+                <span class="b">Friend:</span> Have you tried <b>rebooting</b> it?<br>
+                <span class="a">Player:</span> Yes, twice. Same thing!<br>
+                <span class="b">Friend:</span> Then <b>run a full scan</b> with <b>anti-virus software</b> — it might be a virus.<br>
+                <span class="a">Player:</span> Good idea! As soon as the scan <b>finishes</b>, I'll text you.<br>
+                <span class="b">Friend:</span> Sure! And don't forget to <b>save</b> your progress next time!
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Обратите внимание: в реплике игрока спрятан time clause — «as soon as the scan finishes (не will finish!), I'll text you». Это и есть грамматика 4c в живой речи!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">💬 Speaking 2. Дебаты: «Gaming — hobby or addiction?»</div>
+            <p>Две группы — «за» и «против». Опоры (соединяем с for-and-against эссе модуля, с. 114):</p>
+            <table>
+                <tr><th>Team PRO 🎮</th><th>Team CON ⚠️</th></tr>
+                <tr><td><i>Gaming develops memory and logical thinking.</i></td><td><i>Some games are too violent.</i></td></tr>
+                <tr><td><i>Shooting games help develop co-ordination skills.</i></td><td><i>Game playing can become an addiction.</i></td></tr>
+                <tr><td><i>Gaming is a great way to let off steam.</i></td><td><i>It has a harmful effect on health and eyesight.</i></td></tr>
+                <tr><td><i>Simulation games teach real professions.</i></td><td><i>As a result of late-night gaming, teenagers sleep badly.</i></td></tr>
+            </table>
+            <p style="color:#888; font-size:0.9em;">💡 Формула аргумента из учебника: thesis → justification → example. Например: <i>Gaming builds skills (thesis) — strategy games train planning (justification) — for example, chess strategies work in city-building games (example)</i>.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">💬 Speaking 3. План эссе «Computer games: pro or con?» (подготовка к Writing модуля)</div>
+            <p>По структуре for-and-against essay из Spotlight 9 (с. 114): <i>Nowadays computer games are becoming increasingly popular. However, whether they are a useful hobby or a waste of time is a matter of debate.</i></p>
+            <ul>
+                <li><b>Introduction</b> — общая фраза + проблема (1–2 предложения).</li>
+                <li><b>Main body 1 (pro)</b> — topic sentence: <i>There are some advantages to playing computer games.</i> + 2–3 justification с примером (skills, reaction, teamwork).</li>
+                <li><b>Main body 2 (con)</b> — topic sentence: <i>On the other hand, there are some arguments against gaming.</i> + justification (addiction, violence, health) со связками <i>as a result, consequently</i>.</li>
+                <li><b>Conclusion</b> — <i>To sum up, although gaming has its drawbacks, I believe ...</i> + личное мнение.</li>
+            </ul>
+            <p style="color:#888; font-size:0.9em;">💡 Полный текст эссе с образцами абзацев — в учебнике, Writing section, с. 114 [web_612_0_0_5]. План здесь — каркас для его написания.</p>
+        </div>
+    </div>
+
+    <!-- 8. ИГРА-ТЕСТ -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎮 Игра: проверь себя! (5 вопросов, 1 балл за каждый)</div>
+            <div class="quiz-q"><b>1. «К 2035 году разработчики создадут виртуальные миры» — это:</b>
+                <div class="opt" onclick="pick(this,false)">Future Continuous</div>
+                <div class="opt" onclick="pick(this,true)">Future Perfect (will have created)</div>
+                <div class="opt" onclick="pick(this,false)">Present Simple</div>
+            </div>
+            <div class="quiz-q"><b>2. Выбери правильное предложение с time clause:</b>
+                <div class="opt" onclick="pick(this,false)">As soon as the scan will finish, I'll text you.</div>
+                <div class="opt" onclick="pick(this,true)">As soon as the scan finishes, I'll text you.</div>
+                <div class="opt" onclick="pick(this,false)">As soon as the scan finished, I'll text you.</div>
+            </div>
+            <div class="quiz-q"><b>3. «Компьютер зависает» — это:</b>
+                <div class="opt" onclick="pick(this,true)">My computer freezes.</div>
+                <div class="opt" onclick="pick(this,false)">My computer downloads.</div>
+                <div class="opt" onclick="pick(this,false)">My computer saves.</div>
+            </div>
+            <div class="quiz-q"><b>4. I set a timer ______ limit my gaming time.</b>
+                <div class="opt" onclick="pick(this,true)">in order to</div>
+                <div class="opt" onclick="pick(this,false)">so that</div>
+                <div class="opt" onclick="pick(this,false)">as a result</div>
+            </div>
+            <div class="quiz-q"><b>5. Что значит «let off steam»?</b>
+                <div class="opt" onclick="pick(this,false)">скачать игру</div>
+                <div class="opt" onclick="pick(this,false)">заработать очки</div>
+                <div class="opt" onclick="pick(this,true)">сбросить напряжение, разрядиться</div>
+            </div>
+            <button class="big-btn" onclick="countQuiz()">Узнать результат!</button>
+            <div class="result-box" id="quizRes"></div>
+        </div>
+    </div>
+
+    <!-- 9. ИТОГИ -->
+    <div id="t9" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Рефлексия</div>
+            <p>Как ты понял(а) тему урока? Поставь звёздочки!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:#00796b; font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я могу рассказать о своём хобби по-английски: <i>yes / a little</i></li>
+                <li>Самым интересным на уроке было ________</li>
+                <li>Чтобы играть и учиться в балансе, я буду ________</li>
+            </ul>
+            <p><b>Напутствие учителя:</b> Хорошая игра, как и хорошая жизнь, — это про баланс. Level up в реальности тоже стоит играть! 🎮</p>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «For-and-against essay» (120–150 слов):</b> напиши эссе по плану из Speaking 3: <i>Computer games: a useful hobby or a waste of time?</i> — обязательно вставь 1 time clause, 1 clause of purpose и 1 Future Perfect.</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Моя любимая игра» (80–100 слов):</b> опиши свою любимую игру: жанр, что развивает, сколько времени играешь — и сделай 2 предсказания о её будущем (<i>By next year, I will have completed ...</i>).</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «Геймерский баланс недели»:</b> составь расписание недели, где игры и учёба в равновесии, и опиши его по-английски с time clauses: <i>As soon as I do my homework, I'll play for an hour. I won't play until all my tasks are done.</i></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-GB';
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+    }
+
+    function speakText(e, text) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-GB';
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        var ok = Array.isArray(ans) ? ans.indexOf(v) !== -1 : v === ans;
+        if (v === '') { el.classList.remove('good','bad'); }
+        else if (ok) { el.classList.remove('bad'); el.classList.add('good'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    function pick(el, isRight) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+
+    function countQuiz() {
+        var rights = document.querySelectorAll('.opt.right.sel').length;
+        var box = document.getElementById('quizRes');
+        box.style.display = 'block';
+        if (rights === 5) { box.className = 'result-box r-good'; box.textContent = '🎮 Блестяще! 5 из 5 — уровень «геймер-грамматик» пройден!'; }
+        else if (rights >= 3) { box.className = 'result-box r-mid'; box.textContent = '👍 Хорошо! ' + rights + ' из 5. Загляни ещё раз в «Грамматику» — там главные баллы.'; }
+        else { box.className = 'result-box r-bad'; box.textContent = '💪 Reload! ' + rights + ' из 5. Перечитай «Level Up» и правила будущего — и попробуй снова!'; }
+    }
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Отлично! Всё понял(а) — супер! 🌟';
+        else if (n >= 3) m.textContent = 'Хорошо! Но чуть-чуть ещё потренируемся.';
+        else m.textContent = 'Ничего страшного! Спросите учителя — и всё получится.';
+    }
+</script>
+</body>
+</html>
