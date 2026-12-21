@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Словарь урока: Everybody likes presents! (Spotlight 3)</title>
+<style>
+    :root {
+        --primary: #1565c0;
+        --accent: #e53935;
+        --gold: #f9a825;
+        --bg: #f0f6fd;
+        --card: #ffffff;
+        --light: #d3e4f7;
+        --text: #173049;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; font-size: 19px; }
+    .container { max-width: 900px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(21,101,192,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--gold); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.4em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .section-title { font-weight: bold; color: var(--accent); font-size: 1.1em; margin: 22px 0 10px; }
+
+    table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+    th { background: var(--primary); color: #fff; padding: 9px 12px; text-align: left; font-size: 0.95em; }
+    td { border: 1px solid #e2edf8; padding: 9px 12px; font-size: 1em; vertical-align: top; }
+    tr:nth-child(even) td { background: #f8fbfe; }
+    .en { font-weight: bold; color: var(--primary); white-space: nowrap; }
+    .ipa { color: #2a6fb0; white-space: nowrap; }
+    .ru { color: #444; }
+    .spk { background: var(--light); color: var(--primary); border: none; border-radius: 8px; padding: 5px 10px; cursor: pointer; font-size: 1.05em; }
+    .spk:hover { background: #b5d3f0; }
+
+    .flag { font-size: 1.1em; margin-right: 4px; }
+
+    .note { background: #fdf9ef; border-left: 5px solid var(--gold); border-radius: 6px; padding: 12px 15px; margin-top: 15px; font-size: 0.95em; }
+    .print-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 10px 20px; border-radius: 10px; font-size: 1em; font-weight: bold; cursor: pointer; margin-top: 15px; }
+    .print-btn:hover { background: #c62828; }
+
+    @media print {
+        body { background: #fff; padding: 0; }
+        .container { box-shadow: none; border-radius: 0; padding: 10px; max-width: 100%; }
+        .spk, .print-btn { display: none; }
+        th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>📖 Словарь урока: Everybody likes presents!</h1>
+        <p class="subtitle">Английский язык • 3 класс • УМК Spotlight 3, Spotlight on Russia 4 + Spotlight on the UK • нажми 🔊 — услышишь слово</p>
+    </header>
+
+    <div class="section-title">1. Праздники двух стран</div>
+    <table>
+        <tr><th>Слово</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en"><span class="flag">🇷🇺</span>New Year</td><td class="ipa">[njuː jɪə]</td><td class="ru">Новый год</td><td><button class="spk" onclick="say('New Year')">🔊</button></td></tr>
+        <tr><td class="en"><span class="flag">🇬🇧</span>Christmas</td><td class="ipa">[ˈkrɪsməs]</td><td class="ru">Рождество</td><td><button class="spk" onclick="say('Christmas')">🔊</button></td></tr>
+        <tr><td class="en">holiday</td><td class="ipa">[ˈhɒlədeɪ]</td><td class="ru">праздник</td><td><button class="spk" onclick="say('holiday')">🔊</button></td></tr>
+        <tr><td class="en"><span class="flag">🇬🇧</span>Christmas tree</td><td class="ipa">[ˈkrɪsməs triː]</td><td class="ru">рождественская ёлка</td><td><button class="spk" onclick="say('Christmas tree')">🔊</button></td></tr>
+        <tr><td class="en">wonderful</td><td class="ipa">[ˈwʌndəfl]</td><td class="ru">чудесный, замечательный</td><td><button class="spk" onclick="say('wonderful')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">2. Волшебные герои праздников</div>
+    <table>
+        <tr><th>Слово</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en"><span class="flag">🇷🇺</span>Father Frost</td><td class="ipa">[ˈfɑːðə frɒst]</td><td class="ru">Дед Мороз</td><td><button class="spk" onclick="say('Father Frost')">🔊</button></td></tr>
+        <tr><td class="en"><span class="flag">🇷🇺</span>Snowmaiden</td><td class="ipa">[ˈsnəʊˌmeɪdən]</td><td class="ru">Снегурочка</td><td><button class="spk" onclick="say('Snowmaiden')">🔊</button></td></tr>
+        <tr><td class="en"><span class="flag">🇬🇧</span>Santa Claus</td><td class="ipa">[ˈsæntə klɔːz]</td><td class="ru">Санта-Клаус</td><td><button class="spk" onclick="say('Santa Claus')">🔊</button></td></tr>
+        <tr><td class="en"><span class="flag">🇬🇧</span>reindeer</td><td class="ipa">[ˈreɪndɪə]</td><td class="ru">северный олень</td><td><button class="spk" onclick="say('reindeer')">🔊</button></td></tr>
+        <tr><td class="en">granddaughter</td><td class="ipa">[ˈɡrændɔːtə]</td><td class="ru">внучка</td><td><button class="spk" onclick="say('granddaughter')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">3. Подарки</div>
+    <table>
+        <tr><th>Слово</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">present</td><td class="ipa">[ˈprezənt]</td><td class="ru">подарок</td><td><button class="spk" onclick="say('present')">🔊</button></td></tr>
+        <tr><td class="en">toy</td><td class="ipa">[tɔɪ]</td><td class="ru">игрушка</td><td><button class="spk" onclick="say('toy')">🔊</button></td></tr>
+        <tr><td class="en">computer game</td><td class="ipa">[kəmˈpjuːtə ɡeɪm]</td><td class="ru">компьютерная игра</td><td><button class="spk" onclick="say('computer game')">🔊</button></td></tr>
+        <tr><td class="en">book</td><td class="ipa">[bʊk]</td><td class="ru">книга</td><td><button class="spk" onclick="say('book')">🔊</button></td></tr>
+        <tr><td class="en">chocolate</td><td class="ipa">[ˈtʃɒklət]</td><td class="ru">шоколад</td><td><button class="spk" onclick="say('chocolate')">🔊</button></td></tr>
+        <tr><td class="en">ball</td><td class="ipa">[bɔːl]</td><td class="ru">мяч</td><td><button class="spk" onclick="say('ball')">🔊</button></td></tr>
+        <tr><td class="en">teddy bear</td><td class="ipa">[ˈtedi beə]</td><td class="ru">мишка-игрушка</td><td><button class="spk" onclick="say('teddy bear')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">4. Письмо Деду Морозу</div>
+    <table>
+        <tr><th>Слово / фраза</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">letter</td><td class="ipa">[ˈletə]</td><td class="ru">письмо</td><td><button class="spk" onclick="say('letter')">🔊</button></td></tr>
+        <tr><td class="en">write a letter</td><td class="ipa">[raɪt ə ˈletə]</td><td class="ru">писать письмо</td><td><button class="spk" onclick="say('write a letter')">🔊</button></td></tr>
+        <tr><td class="en">Dear Father Frost,</td><td class="ipa">[dɪə ˈfɑːðə frɒst]</td><td class="ru">Дорогой Дед Мороз,</td><td><button class="spk" onclick="say('Dear Father Frost')">🔊</button></td></tr>
+        <tr><td class="en">I'd like ...</td><td class="ipa">[aɪd laɪk]</td><td class="ru">Я хотел(а) бы...</td><td><button class="spk" onclick="say('I would like a toy car')">🔊</button></td></tr>
+        <tr><td class="en">Thank you very much!</td><td class="ipa">[θæŋk ju ˈveri mʌtʃ]</td><td class="ru">Большое спасибо!</td><td><button class="spk" onclick="say('Thank you very much')">🔊</button></td></tr>
+        <tr><td class="en">Yours,</td><td class="ipa">[jɔːz]</td><td class="ru">С уважением (подпись в письме)</td><td><button class="spk" onclick="say('Yours')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">5. Семья и места</div>
+    <table>
+        <tr><th>Слово</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">parents</td><td class="ipa">[ˈpeərənts]</td><td class="ru">родители</td><td><button class="spk" onclick="say('parents')">🔊</button></td></tr>
+        <tr><td class="en">grandparents</td><td class="ipa">[ˈɡrænpəərənts]</td><td class="ru">бабушка и дедушка</td><td><button class="spk" onclick="say('grandparents')">🔊</button></td></tr>
+        <tr><td class="en">friends</td><td class="ipa">[frendz]</td><td class="ru">друзья</td><td><button class="spk" onclick="say('friends')">🔊</button></td></tr>
+        <tr><td class="en">wooden house</td><td class="ipa">[ˈwʊdn haʊs]</td><td class="ru">деревянный дом</td><td><button class="spk" onclick="say('wooden house')">🔊</button></td></tr>
+        <tr><td class="en">country</td><td class="ipa">[ˈkʌntrɪ]</td><td class="ru">страна</td><td><button class="spk" onclick="say('country')">🔊</button></td></tr>
+        <tr><td class="en"><span class="flag">🇷🇺</span>Russia</td><td class="ipa">[ˈrʌʃə]</td><td class="ru">Россия</td><td><button class="spk" onclick="say('Russia')">🔊</button></td></tr>
+        <tr><td class="en"><span class="flag">🇬🇧</span>the UK</td><td class="ipa">[ðə ˌjuː ˈkeɪ]</td><td class="ru">Великобритания</td><td><button class="spk" onclick="say('the UK')">🔊</button></td></tr>
+    </table>
+
+    <div class="note">
+        💡 <b>Подсказки по произношению:</b><br>
+        🔸 <i>Christmas</i> [ˈkrɪsməs] — буква t молчит: «КРИсмэс»! Никакого «кристмас» 🙂<br>
+        🔸 <i>Reindeer</i> [ˈreɪndɪə] — два слога, «РЕЙндиэ»: rein + deer («олень»). Олень в слове спрятался дважды!<br>
+        🔸 <i>Chocolate</i> [ˈtʃɒklət] — читается всего в два слога: «ЧОклит». Средний слог почти исчезает!<br>
+        🔸 <i>Frost</i> [frɒst] — тот же «мороз», что в зимнем слове <i>frosty</i> (морозный): «Frosty the Snowman» — знакомая песенка!<br>
+        🔸 Не путайте: <b>like</b> — «люблю вообще» (<i>I like presents</i>), а <b>I'd like</b> — «хотел(а) бы получить» (<i>I'd like a toy car</i>). В письме Деду Морозу просим именно через I'd like!
+    </div>
+
+    <button class="print-btn" onclick="window.print()">🖨 Распечатать словарь</button>
+</div>
+
+<script>
+    function say(word) {
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-GB';
+        u.rate = 0.8;
+        speechSynthesis.speak(u);
+    }
+</script>
+</body>
+</html>
