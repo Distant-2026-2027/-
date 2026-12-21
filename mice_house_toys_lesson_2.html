@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный урок, 2 класс: Любимые игрушки моей семьи (Spotlight 2, The Town Mouse and the Country Mouse, с. 40–41, 58–59)</title>
+<style>
+    :root {
+        --primary: #6a4bb5;
+        --accent: #f48fb1;
+        --gold: #ffb300;
+        --success: #43a047;
+        --danger: #e53935;
+        --bg: #f7f3fc;
+        --card: #ffffff;
+        --light: #e2d8f5;
+        --text: #33254f;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; font-size: 20px; }
+    .container { max-width: 960px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(106,75,181,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.5em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 10px 16px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #cfc0ee; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 20px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #faf8fe; border: 2px dashed var(--light); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .warm-item { background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .warm-item:hover { border-color: var(--accent); }
+    .warm-item .tr { display: none; color: #b3478a; font-weight: 600; margin-top: 4px; }
+    .warm-item.open .tr { display: block; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(106,75,181,0.2); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; font-size: 1em; }
+    .t { display: none; margin-top: 4px; font-size: 0.85em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.25em; margin-top: 4px; }
+
+    .rule { background: #fff8ef; border-left: 5px solid var(--gold); padding: 12px 15px; border-radius: 6px; margin-bottom: 12px; }
+    .ex { background: #fff; border-radius: 8px; padding: 8px 12px; margin-top: 8px; font-size: 1.05em; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 280px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 200px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .quiz-q { margin-bottom: 18px; }
+    .opt { display: block; padding: 10px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+    .opt:hover { border-color: var(--accent); }
+    .opt.sel { border-color: var(--primary); background: #f2edfb; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .result-box { display: none; margin-top: 15px; padding: 15px; border-radius: 12px; text-align: center; font-size: 1.15em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .big-btn:hover { background: #d95f92; }
+
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #f2edfb; box-shadow: 0 0 0 3px rgba(106,75,181,0.15); }
+    .stars span { font-size: 1.9em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: var(--gold); }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #eee; padding: 9px 10px; text-align: left; font-size: 0.95em; }
+    th { background: var(--primary); color: #fff; }
+
+    .dialog { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 16px; line-height: 1.85; }
+    .dialog .a { color: var(--primary); font-weight: 600; }
+    .dialog .b { color: #b3478a; font-weight: 600; }
+
+    .audio-btn { display: inline-block; background: var(--primary); color: #fff; border: none; padding: 9px 18px; border-radius: 10px; font-size: 1em; cursor: pointer; margin: 4px 6px 4px 0; }
+    .audio-btn:hover { background: #4e338c; }
+
+    .story { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 16px; line-height: 2.1; }
+    .story input[type="text"] { width: 140px; padding: 4px 8px; border: 2px solid #ddd; border-radius: 6px; font-size: 0.95em; }
+    .story .who { font-weight: bold; }
+    .story .cm { color: var(--success); }
+    .story .tm { color: var(--primary); }
+
+    .tf-row { background: #fff; border: 1px solid #eee; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .tf-row .txt { flex: 1 1 240px; }
+    .tf-btn { padding: 6px 16px; border: 2px solid var(--light); background: #fff; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .tf-btn.right { border-color: var(--success); background: #e8f5e9; }
+    .tf-btn.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .sort-word { display: inline-block; background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 8px 14px; margin: 4px; cursor: pointer; font-weight: 600; }
+    .sort-word:hover { border-color: var(--gold); }
+    .sort-word.house { border-color: var(--primary); background: #f2edfb; }
+    .sort-word.food { border-color: var(--success); background: #e8f5e9; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🐭 The Town Mouse and the Country Mouse: дом, обед и подарки</h1>
+        <p class="subtitle">Интерактивный урок • 2 класс • УМК Spotlight 2, Reader «The Town Mouse and the Country Mouse» (с. 40–41, Module 1; с. 58–59, Module 2) (ФГОС, ФРП)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">🗺 Ход урока</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">⚡ Разминка</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">✏️ Грамматика</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">📖 Сказка</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">💬 Развитие речи</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🎮 Игра‑тест</button>
+        <button class="tab-btn" onclick="openTab('t9', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока</div>
+            <p><b>Предметные:</b> познакомить со сказкой ридера Spotlight 2 «The Town Mouse and the Country Mouse» (эпизоды с. 40–41 и 58–59); активизировать лексику сказки (house, small, nice, bare, table, chair, bedroom, bathroom, kitchen, home, meat, bread, cheese, honey, bees, city, pretty) и лексику семьи и игрушек из части 1 (mum, dad, grandma, grandpa, toy, teddy bear, ball); закрепить структуры <i>Where's ...?, This is..., I've got..., I like / I don't like...</i>; научиться читать сказку по ролям и разыгрывать сценки.</p>
+            <p><b>Метапредметные:</b> развивать умение слушать и понимать простую историю, сравнивать (дом в деревне и в городе, моя семья и семья мышки), разыгрывать диалог по ролям, работать в паре.</p>
+            <p><b>Личностные:</b> воспитывать дружелюбие и гостеприимство (как Country Mouse!), бережное отношение к вещам, уважение к различиям — мышки разные, но дружат.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Задачи урока</div>
+            <ul>
+                <li>Поздороваться с гостем: <i>Welcome to my house!</i></li>
+                <li>Найти предметы в доме: <i>Where's the table? Where's the chair?</i></li>
+                <li>Сказать, что не нравится: <i>I don't like it here!</i></li>
+                <li>Позвать обедать: <i>Come along, Town Mouse. Time to eat!</i></li>
+                <li>Рассказать, что ешь: <i>I eat bread and cheese, and honey from bees.</i></li>
+                <li>Подарить мышкам игрушки своей семьи: <i>I give Country Mouse a teddy bear!</i></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. ХОД УРОКА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">План урока (45 минут)</div>
+            <ol>
+                <li><b>Организационный момент</b> — приветствие, мотивация «приглашение от мышек» (3 мин).</li>
+                <li><b>Разминка</b> — вопросы «Где ты живёшь? Что у тебя дома?», кластер «My House» (5 мин).</li>
+                <li><b>Лексика</b> — карточки с озвучкой, игра «Дом или еда?» (8 мин).</li>
+                <li><b>Грамматика</b> — Where's...?, This is..., I've got..., I like / I don't like (7 мин).</li>
+                <li><b>Сказка</b> — слушание и чтение 4 эпизодов по ролям, True/False (8 мин).</li>
+                <li><b>Развитие речи</b> — сценка, проект «Подарки для мышек», «Игрушки моей семьи» (6 мин).</li>
+                <li><b>Игра‑тест</b> — самопроверка с баллами (5 мин).</li>
+                <li><b>Итоги</b> — рефлексия, домашнее задание (3 мин).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 3. РАЗМИНКА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚡ Warm-up: нажми на фразу — увидишь перевод!</div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Welcome to my house!</b><div class="tr">Добро пожаловать в мой дом!</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>It's very small, but it's very nice.</b><div class="tr">Он очень маленький, но очень милый.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Where's the table? Where's the chair?</b><div class="tr">Где стол? Где стул?</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Come along! Time to eat!</b><div class="tr">Идём скорее! Время обедать!</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Let's go to the city!</b><div class="tr">Пойдём в город!</div></div>
+            <p style="color:#888; font-size:0.9em;">💡 Мотивация «приглашение от мышек»: учитель показывает «письмо» — <i>Welcome to my house!</i> — от Country Mouse. Кто приглашает нас в гости? Составьте кластер «MY HOUSE»: какие комнаты и предметы есть у вас дома? А что есть у мышки в деревенском домике? Что, по-вашему, она может предложить гостю на обед? 🐭</p>
+        </div>
+    </div>
+
+    <!-- 4. НОВЫЕ СЛОВА -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Слова урока: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">mouse</div><div class="t">мышка</div><button class="spk" onclick="speak(event,'mouse')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">mice</div><div class="t">мышки (много)</div><button class="spk" onclick="speak(event,'mice')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">town mouse</div><div class="t">городская мышка</div><button class="spk" onclick="speak(event,'town mouse')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">country mouse</div><div class="t">деревенская мышка</div><button class="spk" onclick="speak(event,'country mouse')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">town</div><div class="t">город</div><button class="spk" onclick="speak(event,'town')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">country</div><div class="t">деревня</div><button class="spk" onclick="speak(event,'country')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">city</div><div class="t">большой город</div><button class="spk" onclick="speak(event,'city')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">house</div><div class="t">дом</div><button class="spk" onclick="speak(event,'house')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">home</div><div class="t">дом (мой, родной)</div><button class="spk" onclick="speak(event,'home')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">small</div><div class="t">маленький</div><button class="spk" onclick="speak(event,'small')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">nice</div><div class="t">милый, хороший</div><button class="spk" onclick="speak(event,'nice')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">lovely</div><div class="t">прелестный</div><button class="spk" onclick="speak(event,'lovely')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">bare</div><div class="t">пустой, голый (о доме)</div><button class="spk" onclick="speak(event,'bare')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">pretty</div><div class="t">красивый</div><button class="spk" onclick="speak(event,'pretty')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">table</div><div class="t">стол</div><button class="spk" onclick="speak(event,'table')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">chair</div><div class="t">стул</div><button class="spk" onclick="speak(event,'chair')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">bedroom</div><div class="t">спальня</div><button class="spk" onclick="speak(event,'bedroom')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">bathroom</div><div class="t">ванная</div><button class="spk" onclick="speak(event,'bathroom')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">kitchen</div><div class="t">кухня</div><button class="spk" onclick="speak(event,'kitchen')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">meat</div><div class="t">мясо</div><button class="spk" onclick="speak(event,'meat')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">bread</div><div class="t">хлеб</div><button class="spk" onclick="speak(event,'bread')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">cheese</div><div class="t">сыр</div><button class="spk" onclick="speak(event,'cheese')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">honey</div><div class="t">мёд</div><button class="spk" onclick="speak(event,'honey')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">bees</div><div class="t">пчёлы</div><button class="spk" onclick="speak(event,'bees')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">toy</div><div class="t">игрушка</div><button class="spk" onclick="speak(event,'toy')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">teddy bear</div><div class="t">мишка-игрушка</div><button class="spk" onclick="speak(event,'teddy bear')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">ball</div><div class="t">мяч</div><button class="spk" onclick="speak(event,'ball')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">mum</div><div class="t">мама</div><button class="spk" onclick="speak(event,'mum')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">dad</div><div class="t">папа</div><button class="spk" onclick="speak(event,'dad')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">grandma</div><div class="t">бабушка</div><button class="spk" onclick="speak(event,'grandma')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">grandpa</div><div class="t">дедушка</div><button class="spk" onclick="speak(event,'grandpa')">🔊</button></div>
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Игра «Дом или еда?»: кликни по слову — фиолетовый, если это из ДОМА, зелёный, если это ЕДА:</p>
+            <div class="card">
+                <div class="card-title">🏠🍎 Сортировка: House или Food?</div>
+                <span class="sort-word" onclick="this.classList.toggle('house'); this.classList.remove('food');">table</span>
+                <span class="sort-word" onclick="this.classList.toggle('food'); this.classList.remove('house');">bread</span>
+                <span class="sort-word" onclick="this.classList.toggle('house'); this.classList.remove('food');">chair</span>
+                <span class="sort-word" onclick="this.classList.toggle('food'); this.classList.remove('house');">cheese</span>
+                <span class="sort-word" onclick="this.classList.toggle('house'); this.classList.remove('food');">bedroom</span>
+                <span class="sort-word" onclick="this.classList.toggle('food'); this.classList.remove('house');">meat</span>
+                <span class="sort-word" onclick="this.classList.toggle('house'); this.classList.remove('food');">kitchen</span>
+                <span class="sort-word" onclick="this.classList.toggle('food'); this.classList.remove('house');">honey</span>
+                <span class="sort-word" onclick="this.classList.toggle('house'); this.classList.remove('food');">bathroom</span>
+                <span class="sort-word" onclick="this.classList.toggle('food'); this.classList.remove('house');">jam</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. ГРАММАТИКА -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Грамматика: структуры 2 класса в сказке</div>
+            <div class="rule"><b>1. Where's ...? = Where is ...? — Где...?</b><br>
+                🔵 <i><b>Where's</b> the table?</i> — Где стол?<br>
+                🔵 <i><b>Where's</b> the chair?</i> — Где стул?<br>
+                🔵 <i><b>Where's</b> the bedroom?</i> — Где спальня?<br>
+                ⚠️ Where's — это Where is, говорят быстро: «уэриз»!</div>
+            <div class="rule"><b>2. I've got ... — у меня есть...</b><br>
+                🔵 <i>I'<b>ve got</b> cheese.</i> — У меня есть сыр.<br>
+                🔵 <i>Country Mouse <b>has got</b> a small house.</i> — У деревенской мышки маленький дом.</div>
+            <div class="rule"><b>3. I like / I don't like ... — мне нравится / не нравится...</b><br>
+                🔵 <i>I <b>like</b> cheese!</i> — Мне нравится сыр!<br>
+                🔵 <i>I <b>don't like</b> it here!</i> — Мне здесь не нравится!<br>
+                🔵 <i>I don't like meat.</i> — Мне не нравится мясо. (дон'т = do not)</div>
+            <div class="rule"><b>4. This is ... — это...</b><br>
+                🔵 <i><b>This is</b> Country Mouse.</i> — Это деревенская мышка.<br>
+                🔵 <i><b>This is</b> my house. It's small!</i></div>
+            <div class="rule"><b>5. I want to go home — я хочу домой.</b><br>
+                🔵 <i>I <b>want</b> to go home.</i> — Я хочу пойти домой.<br>
+                🔵 <i><b>Let's go</b> to the city!</i> — Пойдём в город!</div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Впиши слово, ответ появится сразу</div>
+                <div class="qrow"><label>1. ______ is the table? (где?)</label><input type="text" oninput="check(this,'where')" placeholder="?"></div>
+                <div class="qrow"><label>2. ______ is the chair?</label><input type="text" oninput="check(this,'where')" placeholder="?"></div>
+                <div class="qrow"><label>3. Country Mouse has ______ cheese. (у неё есть сыр)</label><input type="text" oninput="check(this,'got')" placeholder="?"></div>
+                <div class="qrow"><label>4. I don't ______ it here! (не нравится)</label><input type="text" oninput="check(this,'like')" placeholder="?"></div>
+                <div class="qrow"><label>5. The house is very ______, but it's nice. (маленький)</label><input type="text" oninput="check(this,'small')" placeholder="?"></div>
+                <div class="qrow"><label>6. Town Mouse wants to go ______. (домой)</label><input type="text" oninput="check(this,'home')" placeholder="?"></div>
+                <div class="qrow"><label>7. I eat bread and ______. (сыр)</label><input type="text" oninput="check(this,'cheese')" placeholder="?"></div>
+                <div class="qrow"><label>8. Honey from ______! (пчёлы)</label><input type="text" oninput="check(this,'bees')" placeholder="?"></div>
+                <div class="qrow"><label>9. Let's go to the ______! (город)</label><input type="text" oninput="check(this,'city')" placeholder="?"></div>
+                <div class="qrow"><label>10. This ______ my house!</label><input type="text" oninput="check(this,'is')" placeholder="?"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. СКАЗКА -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">📖 Story. The Town Mouse and the Country Mouse (ридер Spotlight 2, с. 40–41 и 58–59)</div>
+            <p><button class="audio-btn" onclick="speakText(event,'Country Mouse: Hello, Town Mouse! Welcome to my house! It is very small, but it is very nice. A lovely house for two small mice! Town Mouse: Oh no! It is very bare! Where is the table? Where is the chair? No bedroom, no bathroom, no kitchen — oh dear! I want to go home. I do not like it here! Country Mouse: Come along, Town Mouse. Time to eat! Town Mouse: But Country Mouse, where is the meat? Country Mouse: Oh dear! No meat for me. I am a country mouse, you see. I eat bread and cheese, and honey from bees. Town Mouse: Yuk, yuk! No, thank you! This place is not pretty. Come with me, let us go to the city!')">🔊 Прослушать всю сказку</button></p>
+            <p>Слушай, читай по ролям и заполняй пропуски!</p>
+            <div class="story">
+                <b class="cm">Country Mouse:</b> Hello, Town Mouse. <b>1)</b> <input type="text" id="S1" oninput="check(this,'welcome')" placeholder="1?"> (добро пожаловать) to my house! It's very small, but it's very nice. A <b>2)</b> <input type="text" id="S2" oninput="check(this,'lovely')" placeholder="2?"> (прелестный) house for two small mice!<br><br>
+                <b class="tm">Town Mouse:</b> Oh no! It's very <b>3)</b> <input type="text" id="S3" oninput="check(this,'bare')" placeholder="3?"> (пустой)! Where's the <b>4)</b> <input type="text" id="S4" oninput="check(this,'table')" placeholder="4?"> (стол)? Where's the chair? No bedroom, no bathroom, no <b>5)</b> <input type="text" id="S5" oninput="check(this,'kitchen')" placeholder="5?"> (кухня) — oh, dear! I want to go <b>6)</b> <input type="text" id="S6" oninput="check(this,'home')" placeholder="6?"> (домой). I don't like it here!<br><br>
+                <b class="cm">Country Mouse:</b> Come along, Town Mouse. Time to <b>7)</b> <input type="text" id="S7" oninput="check(this,'eat')" placeholder="7?"> (есть)!<br>
+                <b class="tm">Town Mouse:</b> But Country Mouse, where's the <b>8)</b> <input type="text" id="S8" oninput="check(this,'meat')" placeholder="8?"> (мясо)?<br>
+                <b class="cm">Country Mouse:</b> Oh dear! No meat for me. I'm a country mouse, you see. I eat <b>9)</b> <input type="text" id="S9" oninput="check(this,'bread')" placeholder="9?"> (хлеб) and cheese, and honey from bees!<br><br>
+                <b class="tm">Town Mouse:</b> Yuk, yuk! No, thank you! This place isn't pretty. Come with me, let's go to the <b>10)</b> <input type="text" id="S10" oninput="check(this,'city')" placeholder="10?"> (город)!
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Это подлинный текст ридера Spotlight 2: эпизоды 1–2 — с. 40–41 (Module 1), эпизоды 3–4 — с. 58–59 (Module 2) [input_file_1]. Ключи: welcome, lovely, bare, table, kitchen, home, eat, meat, bread, city.</p>
+            <p style="margin-top:12px;"><b>Проверь понимание! True or False?</b></p>
+            <div class="tf-row"><span class="txt"><b>1.</b> Country Mouse's house is very small.</span><button class="tf-btn" onclick="tfPick(this,true)">✔ True</button><button class="tf-btn" onclick="tfPick(this,false)">✘ False</button></div>
+            <div class="tf-row"><span class="txt"><b>2.</b> Town Mouse likes the small house.</span><button class="tf-btn" onclick="tfPick(this,false)">✔ True</button><button class="tf-btn" onclick="tfPick(this,true)">✘ False</button></div>
+            <div class="tf-row"><span class="txt"><b>3.</b> There is no kitchen in Country Mouse's house.</span><button class="tf-btn" onclick="tfPick(this,true)">✔ True</button><button class="tf-btn" onclick="tfPick(this,false)">✘ False</button></div>
+            <div class="tf-row"><span class="txt"><b>4.</b> Country Mouse eats bread, cheese and honey.</span><button class="tf-btn" onclick="tfPick(this,true)">✔ True</button><button class="tf-btn" onclick="tfPick(this,false)">✘ False</button></div>
+            <div class="tf-row"><span class="txt"><b>5.</b> Town Mouse likes the meat.</span><button class="tf-btn" onclick="tfPick(this,false)">✔ True</button><button class="tf-btn" onclick="tfPick(this,true)">✘ False</button></div>
+            <div class="tf-row"><span class="txt"><b>6.</b> At the end, Town Mouse invites Country Mouse to the city.</span><button class="tf-btn" onclick="tfPick(this,true)">✔ True</button><button class="tf-btn" onclick="tfPick(this,false)">✘ False</button></div>
+        </div>
+    </div>
+
+    <!-- 7. РАЗВИТИЕ РЕЧИ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">💬 Speaking 1. Сценка по ролям (работа в парах)</div>
+            <p>Один — Country Mouse, второй — Town Mouse. Разыграйте всю историю! Опора:</p>
+            <div class="ex"><b>Country Mouse:</b> Welcome to my house!</div>
+            <div class="ex"><b>Town Mouse:</b> Oh no! Where's the table? Where's the chair?</div>
+            <div class="ex"><b>Country Mouse:</b> Come along! Time to eat!</div>
+            <div class="ex"><b>Town Mouse:</b> Where's the meat?</div>
+            <div class="ex"><b>Country Mouse:</b> I eat bread and cheese, and honey from bees!</div>
+            <div class="ex"><b>Town Mouse:</b> Yuk! Let's go to the city!</div>
+            <p style="color:#888; font-size:0.9em;">💡 Можно надеть маски мышек, «дом» обозначить стульями, а еду — картинками: bread, cheese, honey. Стихи сказки легко превратить в мини-спектакль с хлопками в рифму!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">💬 Speaking 2. Проект «Подарки для мышек» (работа в группах)</div>
+            <p>Дом Country Mouse пустой — «bare»! Давайте поможем мышкам: каждая группа «приносит» игрушки и вещи из своего дома. Опора:</p>
+            <div class="ex"><b>Это для дома:</b> <i>This is a table. This is a chair.</i></div>
+            <div class="ex"><b>Это игрушка:</b> <i>I give Country Mouse a teddy bear!</i></div>
+            <div class="ex"><b>Это игрушка моей семьи:</b> <i>This ball is my dad's favourite toy!</i></div>
+            <div class="ex"><b>Реакция мышки:</b> <i>Thank you! It's lovely! A lovely house for two small mice!</i></div>
+            <p style="color:#888; font-size:0.9em;">💡 Группы «продают» или дарят подарки, а «Town Mouse» решает, что взять с собой в город. Победитель — самый щедрый подарок для мышек!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">💬 Speaking 3. Рассказ «Игрушки моей семьи»</div>
+            <p>Расскажи о любимых игрушках своей семьи (toy, teddy bear, ball — из «First Steps to Reading», с. 70):</p>
+            <div class="ex"><b>Я:</b> I've got a teddy bear. It's brown. I like it!</div>
+            <div class="ex"><b>Мама:</b> My mum's favourite toy is a ball.</div>
+            <div class="ex"><b>Папа:</b> My dad's favourite toy is a toy car.</div>
+            <div class="ex"><b>Бабушка и дедушка:</b> My grandma and grandpa like this puppet... oh sorry — this <b>toy</b>!</div>
+            <div class="ex"><b>Мышки:</b> Town Mouse and Country Mouse like toys too!</div>
+            <p style="color:#888; font-size:0.9em;">💡 Можно принести игрушку «из детства» родителей и рассказать: <i>This is my mum's favourite toy.</i> А в конце каждый «дарит» мышкам одну игрушку из своего рассказа!</p>
+        </div>
+    </div>
+
+    <!-- 8. ИГРА-ТЕСТ -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎮 Игра: проверь себя! (5 вопросов, 1 балл за каждый)</div>
+            <div class="quiz-q"><b>1. Чей дом очень маленький?</b>
+                <div class="opt" onclick="pick(this,true)">Country Mouse's</div>
+                <div class="opt" onclick="pick(this,false)">Town Mouse's</div>
+                <div class="opt" onclick="pick(this,false)">Mum's</div>
+            </div>
+            <div class="quiz-q"><b>2. Что ест Country Mouse?</b>
+                <div class="opt" onclick="pick(this,false)">Meat and honey</div>
+                <div class="opt" onclick="pick(this,true)">Bread, cheese and honey</div>
+                <div class="opt" onclick="pick(this,false)">Table and chair</div>
+            </div>
+            <div class="quiz-q"><b>3. «Where's the table?» — это:</b>
+                <div class="opt" onclick="pick(this,false)">Куда идёт стол?</div>
+                <div class="opt" onclick="pick(this,true)">Где стол?</div>
+                <div class="opt" onclick="pick(this,false)">Вот стол!</div>
+            </div>
+            <div class="quiz-q"><b>4. Куда Town Mouse зовёт Country Mouse в конце?</b>
+                <div class="opt" onclick="pick(this,false)">To the country</div>
+                <div class="opt" onclick="pick(this,false)">Home</div>
+                <div class="opt" onclick="pick(this,true)">To the city</div>
+            </div>
+            <div class="quiz-q"><b>5. Как сказать «Мне здесь не нравится»?</b>
+                <div class="opt" onclick="pick(this,false)">I like it here!</div>
+                <div class="opt" onclick="pick(this,true)">I don't like it here!</div>
+                <div class="opt" onclick="pick(this,false)">I want to go home!</div>
+            </div>
+            <button class="big-btn" onclick="countQuiz()">Узнать результат!</button>
+            <div class="result-box" id="quizRes"></div>
+        </div>
+    </div>
+
+    <!-- 9. ИТОГИ -->
+    <div id="t9" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Рефлексия</div>
+            <p>Как ты понял(а) тему урока? Поставь звёздочки!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:#b3478a; font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я могу рассказать про дом мышек: <i>yes / a little</i></li>
+                <li>Самым интересным на уроке было ________</li>
+                <li>Мой подарок для мышек — это ________</li>
+            </ul>
+            <p><b>Напутствие учителя:</b> House может быть маленьким, а дружба — большая! Как у двух мышек 🐭🐭</p>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «Дом для мышек»:</b> нарисуй дом Country Mouse и добавь туда 3 предмета или игрушки (из своей семьи!), подпишись по-английски: <i>a table, a chair, a teddy bear.</i></div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Спроси у семьи»:</b> узнайте у мамы, папы, бабушки или дедушки, какая игрушка была у них любимой, и запишите 1 предложение: <i>My mum's favourite toy is a ball.</i></div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «Сценка для семьи»:</b> разыграйте дома историю мышек по ролям (можно с игрушками и масками) и расскажите родителям, что ест Country Mouse и почему Town Mouse сказал «Yuk!»</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-GB';
+        u.rate = 0.75;
+        speechSynthesis.speak(u);
+    }
+
+    function speakText(e, text) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-GB';
+        u.rate = 0.75;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        var ok = Array.isArray(ans) ? ans.indexOf(v) !== -1 : v === ans;
+        if (v === '') { el.classList.remove('good','bad'); }
+        else if (ok) { el.classList.remove('bad'); el.classList.add('good'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    function pick(el, isRight) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+
+    function tfPick(btn, isRight) {
+        var row = btn.parentElement;
+        row.querySelectorAll('.tf-btn').forEach(function(b){ b.classList.remove('right','wrong'); });
+        if (isRight) btn.classList.add('right'); else btn.classList.add('wrong');
+    }
+
+    function countQuiz() {
+        var rights = document.querySelectorAll('.opt.right.sel').length;
+        var box = document.getElementById('quizRes');
+        box.style.display = 'block';
+        if (rights === 5) { box.className = 'result-box r-good'; box.textContent = '🐭 Ура! 5 из 5 — настоящий друг мышек!'; }
+        else if (rights >= 3) { box.className = 'result-box r-mid'; box.textContent = '👍 Хорошо! ' + rights + ' из 5. Загляни ещё раз в «Слова» и «Сказка».'; }
+        else { box.className = 'result-box r-bad'; box.textContent = '💪 Не грусти! ' + rights + ' из 5. Послушай сказку ещё раз и попробуй снова!'; }
+    }
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Отлично! Всё понял(а) — молодец! 🌟';
+        else if (n >= 3) m.textContent = 'Хорошо! Но чуть-чуть ещё потренируемся.';
+        else m.textContent = 'Ничего страшного! Спроси учителя — и всё получится.';
+    }
+</script>
+</body>
+</html>
