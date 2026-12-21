@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный урок, 3 класс: Моя страна и страны изучаемого языка (Spotlight 3, Spotlight on Russia 4)</title>
+<style>
+    :root {
+        --primary: #1565c0;
+        --accent: #e53935;
+        --gold: #f9a825;
+        --success: #2e7d32;
+        --danger: #c62828;
+        --bg: #f0f6fd;
+        --card: #ffffff;
+        --light: #d3e4f7;
+        --text: #173049;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; font-size: 19px; }
+    .container { max-width: 960px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(21,101,192,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--gold); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.5em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 10px 16px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #b5d3f0; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 20px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #f8fbfe; border: 2px dashed var(--light); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .warm-item { background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .warm-item:hover { border-color: var(--accent); }
+    .warm-item .tr { display: none; color: #b03030; font-weight: 600; margin-top: 4px; }
+    .warm-item.open .tr { display: block; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(21,101,192,0.2); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; font-size: 0.95em; }
+    .t { display: none; margin-top: 4px; font-size: 0.85em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.2em; margin-top: 4px; }
+
+    .rule { background: #fdf9ef; border-left: 5px solid var(--gold); padding: 12px 15px; border-radius: 6px; margin-bottom: 12px; }
+    .ex { background: #fff; border-radius: 8px; padding: 8px 12px; margin-top: 8px; font-size: 1.02em; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 300px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 210px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .quiz-q { margin-bottom: 18px; }
+    .opt { display: block; padding: 10px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+    .opt:hover { border-color: var(--accent); }
+    .opt.sel { border-color: var(--primary); background: #e8f0fb; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .result-box { display: none; margin-top: 15px; padding: 15px; border-radius: 12px; text-align: center; font-size: 1.15em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .big-btn:hover { background: #c62828; }
+
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #e8f0fb; box-shadow: 0 0 0 3px rgba(21,101,192,0.15); }
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: var(--gold); }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #eee; padding: 9px 10px; text-align: left; font-size: 0.95em; }
+    th { background: var(--primary); color: #fff; }
+
+    .dialog { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 16px; line-height: 1.8; }
+    .dialog .a { color: var(--primary); font-weight: 600; }
+    .dialog .b { color: #b03030; font-weight: 600; }
+
+    .audio-btn { display: inline-block; background: var(--primary); color: #fff; border: none; padding: 9px 18px; border-radius: 10px; font-size: 1em; cursor: pointer; margin: 4px 6px 4px 0; }
+    .audio-btn:hover { background: #0d4a94; }
+
+    .letter { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 16px; line-height: 2.05; }
+    .letter input[type="text"] { width: 150px; padding: 4px 8px; border: 2px solid #ddd; border-radius: 6px; font-size: 0.95em; }
+
+    .flag-word { display: inline-block; background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 8px 14px; margin: 4px; cursor: pointer; font-weight: 600; }
+    .flag-word:hover { border-color: var(--gold); }
+    .flag-word.rus { border-color: #2e7d32; background: #e8f5e9; }
+    .flag-word.uk { border-color: #1565c0; background: #e8f0fb; }
+
+    .tf-row { background: #fff; border: 1px solid #eee; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .tf-row .txt { flex: 1 1 260px; }
+    .tf-btn { padding: 6px 16px; border: 2px solid var(--light); background: #fff; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .tf-btn.right { border-color: var(--success); background: #e8f5e9; }
+    .tf-btn.wrong { border-color: var(--danger); background: #fdeaea; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🎄 My Country and Other Countries: подарки и праздники</h1>
+        <p class="subtitle">Интерактивный урок-обобщение • 3 класс • УМК Spotlight 3, Spotlight on Russia 4 «Everybody likes presents!» + Spotlight on the UK (ФГОС, ФРП)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">🗺 Ход урока</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">⚡ Разминка</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">✏️ Грамматика</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">📖 Чтение</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">💬 Развитие речи</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🎮 Игра‑тест</button>
+        <button class="tab-btn" onclick="openTab('t9', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока (обобщение)</div>
+            <p><b>Предметные:</b> обобщить материал разделов Spotlight on Russia и Spotlight on the UK: рассказывать о Новом годе в России (Father Frost, Snowmaiden, Veliky Ustyug, letters, presents) и о Рождестве в Великобритании (Santa Claus, reindeer, Christmas tree, Tesco superstore); активизировать лексику подарков (toy, computer game, book, chocolate, ball, present); закрепить структуры <i>I like..., I'd like..., have got</i>; научиться сравнивать праздники двух стран; написать письмо Деду Морозу по образцу учебника.</p>
+            <p><b>Метапредметные:</b> развивать умение сравнивать культуру своей страны и страны изучаемого языка, читать текст с поиском конкретной информации, работать в паре и группе, оценивать себя.</p>
+            <p><b>Личностные:</b> воспитывать любовь к родной стране и уважение к культуре других народов, радость дарения подарков.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Задачи урока</div>
+            <ul>
+                <li>Рассказать о Новом годе в России: <i>Russian children like New Year because they get a lot of presents.</i></li>
+                <li>Узнать, где живёт Дед Мороз: <i>He lives in Veliky Ustyug in a beautiful wooden house.</i></li>
+                <li>Сравнить с Рождеством в Великобритании: <i>In the UK children get presents from Santa Claus.</i></li>
+                <li>Сказать, какой подарок хочешь: <i>I'd like a toy car, a ball and a lot of chocolate.</i></li>
+                <li>Написать письмо Деду Морозу: <i>Dear Father Frost, ...</i></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. ХОД УРОКА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">План урока (45 минут)</div>
+            <ol>
+                <li><b>Организационный момент</b> — приветствие, мотивация «волшебный конверт» (3 мин).</li>
+                <li><b>Разминка</b> — вопросы о подарках, кластер «Presents» (5 мин).</li>
+                <li><b>Лексика</b> — карточки «подарки и праздники», сортировка Россия/UK (8 мин).</li>
+                <li><b>Грамматика</b> — like / I'd like / have got (7 мин).</li>
+                <li><b>Чтение</b> — текст «Everybody likes presents!», True/False (8 мин).</li>
+                <li><b>Развитие речи</b> — сравнение праздников, письмо Деду Морозу (6 мин).</li>
+                <li><b>Игра‑тест</b> — самопроверка с баллами (5 мин).</li>
+                <li><b>Итоги</b> — рефлексия, домашнее задание (3 мин).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 3. РАЗМИНКА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚡ Warm-up: нажми на фразу — увидишь перевод!</div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Do you like presents? — Yes, I do!</b><div class="tr">Ты любишь подарки? — Да!</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>What presents do you like best?</b><div class="tr">Какие подарки тебе нравятся больше всего?</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Who gives you presents?</b><div class="tr">Кто дарит тебе подарки?</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>New Year is a wonderful holiday!</b><div class="tr">Новый год — чудесный праздник!</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>In Russia children get presents from Father Frost.</b><div class="tr">В России дети получают подарки от Деда Мороза.</div></div>
+            <p style="color:#888; font-size:0.9em;">💡 Мотивация «волшебный конверт»: учитель показывает конверт с письмом — «кто, по-вашему, получает больше всего писем в декабре?» Составьте кластер «PRESENTS»: какие подарки вы получали? Кто их дарит? Какие подарки дарят дети в Великобритании? Обсудите: у нас подарки на Новый год, а в Великобритании — на Рождество!</p>
+        </div>
+    </div>
+
+    <!-- 4. НОВЫЕ СЛОВА -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Слова урока: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">present</div><div class="t">подарок</div><button class="spk" onclick="speak(event,'present')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">New Year</div><div class="t">Новый год</div><button class="spk" onclick="speak(event,'New Year')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">Christmas</div><div class="t">Рождество</div><button class="spk" onclick="speak(event,'Christmas')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">Father Frost</div><div class="t">Дед Мороз</div><button class="spk" onclick="speak(event,'Father Frost')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">Snowmaiden</div><div class="t">Снегурочка</div><button class="spk" onclick="speak(event,'Snowmaiden')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">Santa Claus</div><div class="t">Санта-Клаус</div><button class="spk" onclick="speak(event,'Santa Claus')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">reindeer</div><div class="t">северный олень</div><button class="spk" onclick="speak(event,'reindeer')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">Christmas tree</div><div class="t">рождественская ёлка</div><button class="spk" onclick="speak(event,'Christmas tree')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">wooden house</div><div class="t">деревянный дом</div><button class="spk" onclick="speak(event,'wooden house')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">letter</div><div class="t">письмо</div><button class="spk" onclick="speak(event,'letter')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">toy</div><div class="t">игрушка</div><button class="spk" onclick="speak(event,'toy')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">computer game</div><div class="t">компьютерная игра</div><button class="spk" onclick="speak(event,'computer game')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">book</div><div class="t">книга</div><button class="spk" onclick="speak(event,'book')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">chocolate</div><div class="t">шоколад</div><button class="spk" onclick="speak(event,'chocolate')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">ball</div><div class="t">мяч</div><button class="spk" onclick="speak(event,'ball')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">grandparents</div><div class="t">бабушка и дедушка</div><button class="spk" onclick="speak(event,'grandparents')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">wonderful</div><div class="t">чудесный, замечательный</div><button class="spk" onclick="speak(event,'wonderful')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">supermarket</div><div class="t">супермаркет</div><button class="spk" onclick="speak(event,'supermarket')">🔊</button></div>
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Игра «Чья это страна?»: кликни по слову — зелёный, если это про РОССИЮ, синий, если про ВЕЛИКОБРИТАНИЮ:</p>
+            <div class="card">
+                <div class="card-title">🇷🇺🇬🇧 Сортировка: Россия или Великобритания?</div>
+                <span class="flag-word" onclick="this.classList.toggle('rus'); this.classList.remove('uk');">Father Frost</span>
+                <span class="flag-word" onclick="this.classList.toggle('uk'); this.classList.remove('rus');">Santa Claus</span>
+                <span class="flag-word" onclick="this.classList.toggle('rus'); this.classList.remove('uk');">Snowmaiden</span>
+                <span class="flag-word" onclick="this.classList.toggle('uk'); this.classList.remove('rus');">reindeer</span>
+                <span class="flag-word" onclick="this.classList.toggle('rus'); this.classList.remove('uk');">New Year tree</span>
+                <span class="flag-word" onclick="this.classList.toggle('uk'); this.classList.remove('rus');">Christmas tree</span>
+                <span class="flag-word" onclick="this.classList.toggle('rus'); this.classList.remove('uk');">Veliky Ustyug</span>
+                <span class="flag-word" onclick="this.classList.toggle('uk'); this.classList.remove('rus');">Tesco superstore</span>
+                <span class="flag-word" onclick="this.classList.toggle('rus'); this.classList.remove('uk');">wooden palace</span>
+                <span class="flag-word" onclick="this.classList.toggle('uk'); this.classList.remove('rus');">Christmas stockings</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. ГРАММАТИКА -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Грамматика: повторяем структуры 3 класса</div>
+            <div class="rule"><b>1. I like ... — мне нравится...</b> (о том, что любишь всегда)<br>
+                🔵 <i>I <b>like</b> presents.</i> — Я люблю подарки.<br>
+                🔵 <i>Russian children <b>like</b> New Year.</i> — Русские дети любят Новый год.<br>
+                🔵 He/she + <b>likes</b>: <i>My sister <b>likes</b> toys.</i></div>
+            <div class="rule"><b>2. I'd like ... — я хотел(а) бы...</b> (о подарке, который хочешь получить!)<br>
+                🔵 <i>I'<b>d like</b> a toy car and a ball.</i> — Я хотел(а) бы машинку и мяч.<br>
+                🔵 <i>I'd like a lot of chocolate!</i> — много шоколада!<br>
+                ⚠️ like — просто люблю, I'd like — хочу (об этом можно попросить!).</div>
+            <div class="rule"><b>3. have got / has got — у меня есть...</b><br>
+                🔵 <i>I <b>have got</b> a dog.</i> — У меня есть собака.<br>
+                🔵 <i>He <b>has got</b> a wooden house.</i> — У него деревянный дом. (he/she/it — has got!)</div>
+            <div class="rule"><b>4. This is ... / These are ... — представляем!</b><br>
+                🔵 <i><b>This is</b> Father Frost.</i> <i><b>These are</b> his reindeer.</i></div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Впиши слово, ответ появится сразу</div>
+                <div class="qrow"><label>1. Russian children ______ New Year. (лююбят)</label><input type="text" oninput="check(this,'like')" placeholder="?"></div>
+                <div class="qrow"><label>2. My sister ______ toys. (he/she/it — не забудь s!)</label><input type="text" oninput="check(this,'likes')" placeholder="?"></div>
+                <div class="qrow"><label>3. I ______ like a computer game for New Year. (сокращение)</label><input type="text" oninput="check(this,"'d")" placeholder="?"></div>
+                <div class="qrow"><label>4. Father Frost ______ got a beautiful wooden house. (he!)</label><input type="text" oninput="check(this,'has')" placeholder="?"></div>
+                <div class="qrow"><label>5. I ______ got a lot of books.</label><input type="text" oninput="check(this,'have')" placeholder="?"></div>
+                <div class="qrow"><label>6. Children write ______ to Father Frost. (письма)</label><input type="text" oninput="check(this,'letters')" placeholder="?"></div>
+                <div class="qrow"><label>7. ______ is Snowmaiden, Father Frost's granddaughter.</label><input type="text" oninput="check(this,'this')" placeholder="?"></div>
+                <div class="qrow"><label>8. I'd like a toy car, a ball and a lot of ______. (шоколад!)</label><input type="text" oninput="check(this,'chocolate')" placeholder="?"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. ЧТЕНИЕ -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">📖 Reading. Everybody likes presents! (по тексту учебника, с. 85)</div>
+            <p><button class="audio-btn" onclick="speakText(event,'New Year is a wonderful holiday. Russian children like it because they get a lot of presents. They get them from their parents, grandparents, friends and Father Frost! Father Frost and Snowmaiden, his granddaughter, live in Veliky Ustyug. They live in a beautiful wooden house. Children write letters to Father Frost and ask him to bring them presents: toys, computer games, chocolates and books. Some children come to Veliky Ustyug to see Father Frost and Snowmaiden and give them presents too!')">🔊 Прослушать текст</button></p>
+            <p>Прочитай текст и заполни пропуски!</p>
+            <div class="letter">
+                <b>Everybody likes presents!</b><br><br>
+                New Year is a <b>1)</b> <input type="text" id="R1" oninput="check(this,'wonderful')" placeholder="1?"> (чудесный) holiday. Russian children like it because they get a lot of <b>2)</b> <input type="text" id="R2" oninput="check(this,'presents')" placeholder="2?"> (подарков). They get them from their parents, grandparents, friends and ... <b>3)</b> <input type="text" id="R3" oninput="check(this,'father frost')" placeholder="3?"> (Дед Мороз)!<br><br>
+                Father Frost and <b>4)</b> <input type="text" id="R4" oninput="check(this,'snowmaiden')" placeholder="4?"> (Снегурочка), his granddaughter, live in <b>5)</b> <input type="text" id="R5" oninput="check(this,'veliky ustyug')" placeholder="5?"> (Великий Устюг). They live in a beautiful <b>6)</b> <input type="text" id="R6" oninput="check(this,'wooden')" placeholder="6?"> (деревянном) house. Children write <b>7)</b> <input type="text" id="R7" oninput="check(this,'letters')" placeholder="7?"> (письма) to Father Frost and ask him to bring them presents: toys, computer games, <b>8)</b> <input type="text" id="R8" oninput="check(this,'chocolates')" placeholder="8?"> (шоколад) and books.
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Это настоящий текст учебника Spotlight on Russia 4! Ключи: 1. wonderful, 2. presents, 3. Father Frost, 4. Snowmaiden, 5. Veliky Ustyug, 6. wooden, 7. letters, 8. chocolates [web_602_0_0_4].</p>
+            <p style="margin-top:12px;"><b>Соедини две части предложения! (задание по учебнику)</b></p>
+            <div class="tf-row"><span class="txt"><b>1)</b> Russian children like New Year because...</span><span class="tf-btn" onclick="tfPick(this,false)">a) ...to Veliky Ustyug.</span></div>
+            <div class="tf-row"><span class="txt"><b>2)</b> Father Frost and Snowmaiden live...</span><span class="tf-btn" onclick="tfPick(this,false)">b) ...they fly on reindeer.</span></div>
+            <div class="tf-row"><span class="txt"><b>3)</b> Some children come...</span><span class="tf-btn" onclick="tfPick(this,true)">c) ...they get a lot of presents.</span></div>
+            <p style="color:#888; font-size:0.9em;">💡 Ключ: 1c, 2b (в деревянном доме!), 3a [web_602_0_0_0][web_602_0_0_3]. Нажимай на правую часть — зелёный или красный?</p>
+        </div>
+        <div class="card">
+            <div class="card-title">✅ True or False? Прочитай утверждение и реши!</div>
+            <div class="tf-row"><span class="txt"><b>1.</b> Father Frost lives in Veliky Ustyug.</span><button class="tf-btn" onclick="tfPick(this,true)">✔ True</button><button class="tf-btn" onclick="tfPick(this,false)">✘ False</button></div>
+            <div class="tf-row"><span class="txt"><b>2.</b> Snowmaiden is Father Frost's granddaughter.</span><button class="tf-btn" onclick="tfPick(this,true)">✔ True</button><button class="tf-btn" onclick="tfPick(this,false)">✘ False</button></div>
+            <div class="tf-row"><span class="txt"><b>3.</b> Father Frost lives in a brick house in London.</span><button class="tf-btn" onclick="tfPick(this,false)">✔ True</button><button class="tf-btn" onclick="tfPick(this,true)">✘ False</button></div>
+            <div class="tf-row"><span class="txt"><b>4.</b> Children ask Father Frost to bring toys, games, chocolates and books.</span><button class="tf-btn" onclick="tfPick(this,true)">✔ True</button><button class="tf-btn" onclick="tfPick(this,false)">✘ False</button></div>
+            <div class="tf-row"><span class="txt"><b>5.</b> In the UK children get presents from Santa Claus.</span><button class="tf-btn" onclick="tfPick(this,true)">✔ True</button><button class="tf-btn" onclick="tfPick(this,false)">✘ False</button></div>
+            <div class="tf-row"><span class="txt"><b>6.</b> Russian children write letters to Santa Claus.</span><button class="tf-btn" onclick="tfPick(this,false)">✔ True</button><button class="tf-btn" onclick="tfPick(this,true)">✘ False</button></div>
+        </div>
+    </div>
+
+    <!-- 7. РАЗВИТИЕ РЕЧИ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">💬 Speaking 1. Сравни праздники! (работа в парах)</div>
+            <p>Один рассказывает про Новый год в России, второй — про Рождество в Великобритании. Потом поменяйтесь! Опора:</p>
+            <table>
+                <tr><th>В России 🇷🇺</th><th>В Великобритании 🇬🇧</th></tr>
+                <tr><td>New Year — 31 December</td><td>Christmas — 25 December</td></tr>
+                <tr><td>Father Frost</td><td>Santa Claus</td></tr>
+                <tr><td>Snowmaiden</td><td>reindeer</td></tr>
+                <tr><td>Veliky Ustyug</td><td>the North Pole</td></tr>
+                <tr><td>New Year tree</td><td>Christmas tree</td></tr>
+            </table>
+            <div class="ex"><b>Рассказ:</b> In Russia children like New Year because they get a lot of presents. Father Frost lives in Veliky Ustyug...</div>
+            <div class="ex"><b>Великобритания:</b> In the UK children like Christmas because... Santa Claus flies with his reindeer...</div>
+        </div>
+        <div class="card">
+            <div class="card-title">💬 Speaking 2. Письмо Деду Морозу (по образцу учебника)</div>
+            <p>Составьте устно, а потом запишите письмо по образцу: <i>Dear Father Frost, I'd like a toy soldier, a toy car, a ball and a lot of chocolate for New Year. Thank you very much.</i> [web_602_0_0_8]</p>
+            <div class="letter">
+                Dear Father Frost,<br><br>
+                I'd like <input type="text" oninput="check(this,'a toy car')" placeholder="1?">, <input type="text" oninput="check(this,'a ball')" placeholder="2?"> and <input type="text" oninput="check(this,'a lot of chocolate')" placeholder="3?"> for New Year.<br><br>
+                Thank you very much.<br>
+                Yours, <input type="text" oninput="check(this,['your name','name'])" placeholder="твоё имя?">
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 В письме обязательно: Dear + имя, что хочешь получить (I'd like...), благодарность (Thank you very much) и подпись. Заметь: этот же шаблон подходит и для письма Санта-Клаусу!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">💬 Speaking 3. Проект «Подарки моей страны» (работа в группах)</div>
+            <p>Какие сувениры и подарки дарят в России? Матрёшка, балалайка, платок, мёд, открытки с Москвой! Каждая группа «открывает сувенирную лавку» и представляет один подарок зарубежным гостям:</p>
+            <ul>
+                <li><b>Что это:</b> <i>This is a matryoshka — a doll with little dolls inside!</i></li>
+                <li><b>Кому дарят:</b> <i>I give it to my grandparents. They like it!</i></li>
+                <li><b>Почему замечательный:</b> <i>It is a wonderful present from Russia!</i></li>
+            </ul>
+            <p style="color:#888; font-size:0.9em;">💡 Гости «путешествуют» по лавкам и выбирают, какой подарок им больше нравится: <i>I like this present because...</i></p>
+        </div>
+    </div>
+
+    <!-- 8. ИГРА-ТЕСТ -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎮 Игра: проверь себя! (5 вопросов, 1 балл за каждый)</div>
+            <div class="quiz-q"><b>1. Где живёт Father Frost?</b>
+                <div class="opt" onclick="pick(this,false)">In London</div>
+                <div class="opt" onclick="pick(this,true)">In Veliky Ustyug</div>
+                <div class="opt" onclick="pick(this,false)">In Moscow</div>
+            </div>
+            <div class="quiz-q"><b>2. «Я хотел(а) бы машинку» — это:</b>
+                <div class="opt" onclick="pick(this,false)">I like a toy car.</div>
+                <div class="opt" onclick="pick(this,true)">I'd like a toy car.</div>
+                <div class="opt" onclick="pick(this,false)">I have got a toy car.</div>
+            </div>
+            <div class="quiz-q"><b>3. Как сказать «Рождественская ёлка»?</b>
+                <div class="opt" onclick="pick(this,true)">Christmas tree</div>
+                <div class="opt" onclick="pick(this,false)">New Year house</div>
+                <div class="opt" onclick="pick(this,false)">wooden tree</div>
+            </div>
+            <div class="quiz-q"><b>4. Кто везёт подарки Санта-Клаусу?</b>
+                <div class="opt" onclick="pick(this,false)">Snowmaiden</div>
+                <div class="opt" onclick="pick(this,true)">Reindeer</div>
+                <div class="opt" onclick="pick(this,false)">Grandparents</div>
+            </div>
+            <div class="quiz-q"><b>5. Father Frost ______ got a beautiful wooden house.</b>
+                <div class="opt" onclick="pick(this,true)">has</div>
+                <div class="opt" onclick="pick(this,false)">have</div>
+                <div class="opt" onclick="pick(this,false)">is</div>
+            </div>
+            <button class="big-btn" onclick="countQuiz()">Узнать результат!</button>
+            <div class="result-box" id="quizRes"></div>
+        </div>
+    </div>
+
+    <!-- 9. ИТОГИ -->
+    <div id="t9" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Рефлексия</div>
+            <p>Как ты понял(а) тему урока? Поставь звёздочки!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:#b03030; font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я могу рассказать про Новый год в России: <i>yes / a little</i></li>
+                <li>Самым интересным на уроке было ________</li>
+                <li>Лучший подарок для моего друга — это ________</li>
+            </ul>
+            <p><b>Напутствие учителя:</b> Everybody likes presents — но самый главный подарок — это время, которое мы дарим близким! 🎁</p>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «Письмо Деду Морозу»:</b> напиши настоящее письмо по образцу из урока (5–6 предложений): Dear Father Frost, I'd like... — укрась его рисунком!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Две страны — два праздника»:</b> нарисуй две картинки (или сделай коллаж): Новый год в России и Рождество в Великобритании, и подпиши их по-английски: Father Frost, Snowmaiden, New Year tree / Santa Claus, reindeer, Christmas tree.</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «Рассказ для родителей»:</b> расскажи дома, что узнал(а) о супермаркетах Tesco и Деде Морозе, и запиши 3 предложения по-английски: <i>Now I know that...</i></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-GB';
+        u.rate = 0.8;
+        speechSynthesis.speak(u);
+    }
+
+    function speakText(e, text) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-GB';
+        u.rate = 0.8;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        var ok = Array.isArray(ans) ? ans.indexOf(v) !== -1 : v === ans;
+        if (v === '') { el.classList.remove('good','bad'); }
+        else if (ok) { el.classList.remove('bad'); el.classList.add('good'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    function pick(el, isRight) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+
+    function tfPick(btn, isRight) {
+        var row = btn.parentElement;
+        row.querySelectorAll('.tf-btn').forEach(function(b){ b.classList.remove('right','wrong'); });
+        if (isRight) btn.classList.add('right'); else btn.classList.add('wrong');
+    }
+
+    function countQuiz() {
+        var rights = document.querySelectorAll('.opt.right.sel').length;
+        var box = document.getElementById('quizRes');
+        box.style.display = 'block';
+        if (rights === 5) { box.className = 'result-box r-good'; box.textContent = '🎄 Супер! 5 из 5 — настоящий знаток праздников и стран!'; }
+        else if (rights >= 3) { box.className = 'result-box r-mid'; box.textContent = '👍 Хорошо! ' + rights + ' из 5. Загляни ещё раз в «Слова» и «Чтение».'; }
+        else { box.className = 'result-box r-bad'; box.textContent = '💪 Не грусти! ' + rights + ' из 5. Перечитай про Деда Мороза и попробуй снова!'; }
+    }
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Отлично! Всё понял(а) — молодец! 🌟';
+        else if (n >= 3) m.textContent = 'Хорошо! Но чуть-чуть ещё потренируемся.';
+        else m.textContent = 'Ничего страшного! Спроси учителя — и всё получится.';
+    }
+</script>
+</body>
+</html>
