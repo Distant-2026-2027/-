@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Словарь урока: The Library of Tomorrow (Spotlight 7, Module 5)</title>
+<style>
+    :root {
+        --primary: #2e5d43;
+        --accent: #c8942a;
+        --bg: #f4f6f1;
+        --card: #ffffff;
+        --light: #d5e3d8;
+        --text: #1f3527;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 900px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(46,93,67,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.4em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .section-title { font-weight: bold; color: var(--accent); font-size: 1.1em; margin: 22px 0 10px; }
+
+    table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+    th { background: var(--primary); color: #fff; padding: 9px 12px; text-align: left; font-size: 0.95em; }
+    td { border: 1px solid #e4ece6; padding: 9px 12px; font-size: 1em; vertical-align: top; }
+    tr:nth-child(even) td { background: #fafcf9; }
+    .en { font-weight: bold; color: var(--primary); white-space: nowrap; }
+    .ipa { color: #4a7a5e; white-space: nowrap; }
+    .ru { color: #444; }
+    .spk { background: var(--light); color: var(--primary); border: none; border-radius: 8px; padding: 5px 10px; cursor: pointer; font-size: 1.05em; }
+    .spk:hover { background: #bcd8c4; }
+
+    .note { background: #faf6ea; border-left: 5px solid var(--accent); border-radius: 6px; padding: 12px 15px; margin-top: 15px; font-size: 0.95em; }
+    .print-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 10px 20px; border-radius: 10px; font-size: 1em; font-weight: bold; cursor: pointer; margin-top: 15px; }
+    .print-btn:hover { background: #a67915; }
+
+    @media print {
+        body { background: #fff; padding: 0; }
+        .container { box-shadow: none; border-radius: 0; padding: 10px; max-width: 100%; }
+        .spk, .print-btn { display: none; }
+        th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>📖 Словарь урока: The Library of Tomorrow</h1>
+        <p class="subtitle">Английский язык • 7 класс • УМК Spotlight 7, Module 5 «What the future holds», Extensive Reading 5 • нажми 🔊 — услышишь слово</p>
+    </header>
+
+    <div class="section-title">1. В библиотеке</div>
+    <table>
+        <tr><th>Слово / фраза</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">library</td><td class="ipa">[ˈlaɪbrəri]</td><td class="ru">библиотека</td><td><button class="spk" onclick="say('library')">🔊</button></td></tr>
+        <tr><td class="en">librarian</td><td class="ipa">[laɪˈbreərɪən]</td><td class="ru">библиотекарь</td><td><button class="spk" onclick="say('librarian')">🔊</button></td></tr>
+        <tr><td class="en">borrow</td><td class="ipa">[ˈbɒrəʊ]</td><td class="ru">брать (на время)</td><td><button class="spk" onclick="say('borrow')">🔊</button></td></tr>
+        <tr><td class="en">return</td><td class="ipa">[rɪˈtɜːn]</td><td class="ru">возвращать</td><td><button class="spk" onclick="say('return')">🔊</button></td></tr>
+        <tr><td class="en">renew</td><td class="ipa">[rɪˈnjuː]</td><td class="ru">продлевать (книгу)</td><td><button class="spk" onclick="say('renew')">🔊</button></td></tr>
+        <tr><td class="en">reference book</td><td class="ipa">[ˈrefərəns bʊk]</td><td class="ru">справочник</td><td><button class="spk" onclick="say('reference book')">🔊</button></td></tr>
+        <tr><td class="en">fiction</td><td class="ipa">[ˈfɪkʃən]</td><td class="ru">художественная литература</td><td><button class="spk" onclick="say('fiction')">🔊</button></td></tr>
+        <tr><td class="en">novel</td><td class="ipa">[ˈnɒvəl]</td><td class="ru">роман</td><td><button class="spk" onclick="say('novel')">🔊</button></td></tr>
+        <tr><td class="en">encyclopaedia</td><td class="ipa">[ɪnˌsaɪkləˈpiːdiə]</td><td class="ru">энциклопедия</td><td><button class="spk" onclick="say('encyclopaedia')">🔊</button></td></tr>
+        <tr><td class="en">bookshelf</td><td class="ipa">[ˈbʊkʃelf]</td><td class="ru">книжная полка</td><td><button class="spk" onclick="say('bookshelf')">🔊</button></td></tr>
+        <tr><td class="en">reading room</td><td class="ipa">[ˈriːdɪŋ ruːm]</td><td class="ru">читальный зал</td><td><button class="spk" onclick="say('reading room')">🔊</button></td></tr>
+        <tr><td class="en">catalogue</td><td class="ipa">[ˈkætəlɒɡ]</td><td class="ru">каталог</td><td><button class="spk" onclick="say('catalogue')">🔊</button></td></tr>
+        <tr><td class="en">author</td><td class="ipa">[ˈɔːθə]</td><td class="ru">автор, писатель</td><td><button class="spk" onclick="say('author')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">2. Будущее и технологии (лексика Module 5)</div>
+    <table>
+        <tr><th>Слово</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">prediction</td><td class="ipa">[prɪˈdɪkʃən]</td><td class="ru">предсказание</td><td><button class="spk" onclick="say('prediction')">🔊</button></td></tr>
+        <tr><td class="en">virtual</td><td class="ipa">[ˈvɜːtʃʊəl]</td><td class="ru">виртуальный</td><td><button class="spk" onclick="say('virtual')">🔊</button></td></tr>
+        <tr><td class="en">simulate</td><td class="ipa">[ˈsɪmjʊleɪt]</td><td class="ru">имитировать, моделировать</td><td><button class="spk" onclick="say('simulate')">🔊</button></td></tr>
+        <tr><td class="en">simulator</td><td class="ipa">[ˈsɪmjʊleɪtə]</td><td class="ru">симулятор, тренажёр</td><td><button class="spk" onclick="say('simulator')">🔊</button></td></tr>
+        <tr><td class="en">gadget</td><td class="ipa">[ˈɡædʒɪt]</td><td class="ru">гаджет</td><td><button class="spk" onclick="say('gadget')">🔊</button></td></tr>
+        <tr><td class="en">e-book</td><td class="ipa">[ˈiːbʊk]</td><td class="ru">электронная книга</td><td><button class="spk" onclick="say('e-book')">🔊</button></td></tr>
+        <tr><td class="en">digital</td><td class="ipa">[ˈdɪdʒɪtəl]</td><td class="ru">цифровой</td><td><button class="spk" onclick="say('digital')">🔊</button></td></tr>
+        <tr><td class="en">futuristic</td><td class="ipa">[ˌfjuːtʃəˈrɪstɪk]</td><td class="ru">футуристичный</td><td><button class="spk" onclick="say('futuristic')">🔊</button></td></tr>
+        <tr><td class="en">screen</td><td class="ipa">[skriːn]</td><td class="ru">экран</td><td><button class="spk" onclick="say('screen')">🔊</button></td></tr>
+        <tr><td class="en">online learning</td><td class="ipa">[ˈɒnlaɪn ˈlɜːnɪŋ]</td><td class="ru">дистанционное обучение</td><td><button class="spk" onclick="say('online learning')">🔊</button></td></tr>
+        <tr><td class="en">engineer</td><td class="ipa">[ˌendʒɪˈnɪə]</td><td class="ru">инженер</td><td><button class="spk" onclick="say('engineer')">🔊</button></td></tr>
+        <tr><td class="en">save lives</td><td class="ipa">[seɪv laɪvz]</td><td class="ru">спасать жизни</td><td><button class="spk" onclick="say('save lives')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">3. Фразовый глагол look</div>
+    <table>
+        <tr><th>Фраза</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">look up (a word)</td><td class="ipa">[lʊk ʌp]</td><td class="ru">искать слово (в словаре)</td><td><button class="spk" onclick="say('look up a word in the dictionary')">🔊</button></td></tr>
+        <tr><td class="en">look for (a book)</td><td class="ipa">[lʊk fə]</td><td class="ru">искать (книгу)</td><td><button class="spk" onclick="say('look for a book')">🔊</button></td></tr>
+        <tr><td class="en">look after</td><td class="ipa">[lʊk ˈɑːftə]</td><td class="ru">присматривать, заботиться</td><td><button class="spk" onclick="say('look after the books')">🔊</button></td></tr>
+        <tr><td class="en">look forward to</td><td class="ipa">[lʊk ˈfɔːwəd tə]</td><td class="ru">ждать с нетерпением</td><td><button class="spk" onclick="say('I am looking forward to the reading week')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">4. Зависимые предлоги</div>
+    <table>
+        <tr><th>Фраза</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">borrow a book from</td><td class="ipa">[ˈbɒrəʊ frɒm]</td><td class="ru">взять книгу из...</td><td><button class="spk" onclick="say('borrow a book from the library')">🔊</button></td></tr>
+        <tr><td class="en">return it to</td><td class="ipa">[rɪˈtɜːn tuː]</td><td class="ru">вернуть в...</td><td><button class="spk" onclick="say('return it to the library')">🔊</button></td></tr>
+        <tr><td class="en">full of</td><td class="ipa">[fʊl ɒv]</td><td class="ru">полный (чего-либо)</td><td><button class="spk" onclick="say('full of knowledge')">🔊</button></td></tr>
+        <tr><td class="en">interested in</td><td class="ipa">[ˈɪntrəstɪd ɪn]</td><td class="ru">заинтересованный в</td><td><button class="spk" onclick="say('I am interested in fiction')">🔊</button></td></tr>
+        <tr><td class="en">famous for</td><td class="ipa">[ˈfeɪməs fə]</td><td class="ru">известный чем-либо</td><td><button class="spk" onclick="say('famous for its reading room')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">5. Фразы урока: диалог в библиотеке</div>
+    <table>
+        <tr><th>Фраза</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">Can I borrow this book?</td><td class="ipa">[kæn aɪ ˈbɒrəʊ ðɪs bʊk]</td><td class="ru">Можно взять эту книгу?</td><td><button class="spk" onclick="say('Can I borrow this book?')">🔊</button></td></tr>
+        <tr><td class="en">How long can I keep it?</td><td class="ipa">[haʊ lɒŋ kæn aɪ kiːp ɪt]</td><td class="ru">На сколько времени можно её взять?</td><td><button class="spk" onclick="say('How long can I keep it?')">🔊</button></td></tr>
+        <tr><td class="en">It's due back in two weeks.</td><td class="ipa">[ɪts djuː bæk ɪn tuː wiːks]</td><td class="ru">Её нужно вернуть через две недели.</td><td><button class="spk" onclick="say('It is due back in two weeks')">🔊</button></td></tr>
+        <tr><td class="en">Have you got your library card?</td><td class="ipa">[hæv ju ɡɒt jɔː ˈlaɪbrəri kɑːd]</td><td class="ru">У вас есть читательский билет?</td><td><button class="spk" onclick="say('Have you got your library card?')">🔊</button></td></tr>
+        <tr><td class="en">If you read books, you learn new words.</td><td class="ipa">[ɪf ju riːd bʊks]</td><td class="ru">Если ты читаешь книги, ты учишь новые слова.</td><td><button class="spk" onclick="say('If you read books, you learn new words')">🔊</button></td></tr>
+        <tr><td class="en">A library is a place where knowledge lives.</td><td class="ipa">[ə ˈlaɪbrərɪ ɪz ə pleɪs]</td><td class="ru">Библиотека — это место, где живёт знание.</td><td><button class="spk" onclick="say('A library is a place where knowledge lives')">🔊</button></td></tr>
+    </table>
+
+    <div class="note">
+        💡 <b>Подсказки по произношению:</b><br>
+        🔸 <i>Library</i> [ˈlaɪbrəri] — ударение на первый слог: «ЛАЙбрэри». А в <i>librarian</i> ударение перескакивает: [laɪˈbreərɪən] — «лайБРЭриэн». Не перепутайте!<br>
+        🔸 <i>Borrow</i> [ˈbɒrəʊ] — «БОроу» (как «боро» в Москве), а не «бэрроу»!<br>
+        🔸 <i>Borrow</i> vs <i>keep</i>: borrow — «взять на время» (попросить), keep — «держать у себя». В библиотеке спрашивают <i>How long can I <b>keep</b> it?</i> — потому что книгу вы уже взяли.<br>
+        🔸 <i>Look forward to</i> — после to идёт <b>-ing</b>: <i>I look forward to <b>reading</b></i>. Это единственный «to» из фразового глагола look, который так себя ведёт!<br>
+        🔸 <i>Catalogue</i> [ˈkætəlɒɡ] — на конце [ɡ], а не «каталог» с глухим «к» на конце: «КАтэлог».<br>
+        🔸 <i>Encyclopaedia</i> [ɪnˌsaɪkləˈpiːdiə] — самое длинное слово урока: «инСАйклоПИдиэ». Ударение на «пи»!<br>
+        🔸 <b>Remember:</b> borrow from / return to — книга всегда «из» библиотеки выходит и «в» библиотеку возвращается. Отсюда и предлоги!
+    </div>
+
+    <button class="print-btn" onclick="window.print()">🖨 Распечатать словарь</button>
+</div>
+
+<script>
+    function say(word) {
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-GB';
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+    }
+</script>
+</body>
+</html>
