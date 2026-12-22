@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный урок, 6 класс: Game On! — свободное время и игры (Spotlight 6, Module 6, Unit 6b)</title>
+<style>
+    :root {
+        --primary: #e65100;
+        --accent: #00897b;
+        --gold: #fdd835;
+        --success: #2e7d32;
+        --danger: #c62828;
+        --bg: #fff8f0;
+        --card: #ffffff;
+        --light: #ffe0b2;
+        --text: #3e2723;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 980px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(230,81,0,0.16); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.5em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 10px 16px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #ffcc80; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 20px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #fffaf4; border: 2px dashed var(--light); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .warm-item { background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .warm-item:hover { border-color: var(--accent); }
+    .warm-item .tr { display: none; color: #00695c; font-weight: 600; margin-top: 4px; }
+    .warm-item.open .tr { display: block; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(230,81,0,0.18); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; font-size: 0.95em; }
+    .t { display: none; margin-top: 4px; font-size: 0.83em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.2em; margin-top: 4px; }
+
+    .rule { background: #e8f6f4; border-left: 5px solid var(--accent); padding: 12px 15px; border-radius: 6px; margin-bottom: 12px; }
+    .ex { background: #fff; border-radius: 8px; padding: 8px 12px; margin-top: 8px; font-size: 1.02em; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 320px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 220px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .quiz-q { margin-bottom: 18px; }
+    .opt { display: block; padding: 10px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+    .opt:hover { border-color: var(--accent); }
+    .opt.sel { border-color: var(--primary); background: #fff3e0; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .result-box { display: none; margin-top: 15px; padding: 15px; border-radius: 12px; text-align: center; font-size: 1.15em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .big-btn:hover { background: #00695c; }
+
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #fff3e0; box-shadow: 0 0 0 3px rgba(230,81,0,0.15); }
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: var(--gold); }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #eee; padding: 8px 10px; text-align: left; font-size: 0.95em; }
+    th { background: var(--primary); color: #fff; }
+
+    .dialog { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 16px; line-height: 1.75; }
+    .dialog .a { color: var(--primary); font-weight: 600; }
+    .dialog .b { color: #00695c; font-weight: 600; }
+
+    .audio-btn { display: inline-block; background: var(--primary); color: #fff; border: none; padding: 9px 18px; border-radius: 10px; font-size: 1em; cursor: pointer; margin: 4px 6px 4px 0; }
+    .audio-btn:hover { background: #a63c00; }
+
+    .text-read { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 18px; line-height: 1.85; }
+    .check { display: block; margin: 8px 0; font-size: 1em; }
+    ul { line-height: 1.7; }
+
+    .sort-tag { display: inline-block; background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 8px 14px; margin: 4px; cursor: pointer; font-weight: 600; }
+    .sort-tag:hover { border-color: var(--accent); }
+    .sort-tag.board { border-color: var(--primary); background: #fff3e0; }
+    .sort-tag.two { border-color: var(--accent); background: #e8f6f4; }
+    .sort-tag.team { border-color: #7b1fa2; background: #f3e5f5; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🎲 Game On!: свободное время, хобби и игры</h1>
+        <p class="subtitle">Интерактивный урок • 6 класс • УМК Spotlight 6, Module 6 «Leisure activities», Unit 6b «Game on!» (с. 58–59) (ФГОС, ФРП)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">🗺 Ход урока</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">⚡ Разминка</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">✏️ Грамматика</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">📖 Чтение</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">💬 Развитие речи</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🎮 Игра‑тест</button>
+        <button class="tab-btn" onclick="openTab('t9', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока (на основе Unit 6b)</div>
+            <p><b>Предметные:</b> активизировать лексику досуга и свободного времени модуля 6 (free time, pastime, hobby, go cycling, go windsurfing, collect stamps, keep pets, meet friends, play computer games) и названия игр из 6b (chess, draughts, dominoes, backgammon, marbles, Scrabble, Monopoly, jigsaw puzzle, billiards, bowling, darts) [web_624_0_0_5]; отработать грамматику 6b — Present Simple (рутина и постоянное состояние) vs Present Continuous (действие сейчас, запланированное будущее, раздражение с always) [web_624_0_0_8], а также глаголы состояния (like, love, hate, prefer, want, know); выучить разговорные формулы диалога о играх (Like what?, I don't mind, That's not fair!, How about ...?); научиться вести диалог «какую игру выберем» и рассказывать о своих занятиях в свободное время.</p>
+            <p><b>Метапредметные:</b> развивать умение сравнивать и классифицировать (настоящие времена, виды игр), договариваться в паре, извлекать информацию из диалога.</p>
+            <p><b>Личностные:</b> формировать культуру досуга: умение интересно проводить свободное время офлайн и уважать вкусы товарищей.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Задачи урока</div>
+            <ul>
+                <li>Рассказать о досуге: <i>In my free time I go cycling and collect stamps. I'm keen on chess.</i></li>
+                <li>Сказать, что происходит сейчас: <i>Look! They are playing draughts.</i></li>
+                <li>Отличить «каждый день» от «прямо сейчас»: <i>I play chess every day — I am playing chess now.</i></li>
+                <li>Пожаловаться с always: <i>You are always losing your keys!</i></li>
+                <li>Договориться об игре: <i>— How about a board game? — Like what? — I don't mind.</i></li>
+                <li>Придумать свою настольную игру и её правила.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. ХОД УРОКА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">План урока (45 минут)</div>
+            <ol>
+                <li><b>Организационный момент</b> — приветствие, мотивация «волшебный ящик с играми» (3 мин).</li>
+                <li><b>Разминка</b> — «что ты делаешь в свободное время?», кластер «Игры» (5 мин).</li>
+                <li><b>Лексика</b> — карточки, сортировка игр «Board / Two / Team» (8 мин).</li>
+                <li><b>Грамматика</b> — Present Simple vs Present Continuous, глаголы состояния (9 мин).</li>
+                <li><b>Чтение</b> — диалог Тома и Джима (Ex. 2–3) + значения слов из текста (8 мин).</li>
+                <li><b>Развитие речи</b> — диалог «Что поиграем?», опрос досуга, проект «Своя игра» (6 мин).</li>
+                <li><b>Игра‑тест</b> — самопроверка с баллами (4 мин).</li>
+                <li><b>Итоги</b> — рефлексия, домашнее задание (2 мин).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 3. РАЗМИНКА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚡ Warm-up: нажми на фразу — увидишь перевод!</div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>What do you do in your free time?</b><div class="tr">Что ты делаешь в свободное время?</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>I'm keen on playing chess.</b><div class="tr">Я увлекаюсь игрой в шахматы.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Let's play a board game!</b><div class="tr">Давайте сыграем в настольную игру!</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>I usually meet my friends at the weekend.</b><div class="tr">Обычно я встречаюсь с друзьями на выходных.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Look! They are playing dominoes right now.</b><div class="tr">Смотри! Они прямо сейчас играют в домино.</div></div>
+            <p style="color:#888; font-size:0.9em;">💡 Мотивация «волшебный ящик с играми»: учитель приносит (или показывает картинки) настоящие игры — шахматы, домино, пазл. «Что общего у всех этих предметов?» Составьте кластер «GAMES»: какие игры вы знаете? во что играете дома? в телефоне? А теперь вопрос-крючок: одни и те же глаголы — play, go, do — скажут и о хобби, и о том, что происходит прямо сейчас. Как? Разберёмся в грамматике!</p>
+        </div>
+    </div>
+
+    <!-- 4. НОВЫЕ СЛОВА -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Слова урока: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">chess</div><div class="t">шахматы</div><button class="spk" onclick="speak(event,'chess')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">draughts</div><div class="t">шашки</div><button class="spk" onclick="speak(event,'draughts')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">dominoes</div><div class="t">домино</div><button class="spk" onclick="speak(event,'dominoes')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">backgammon</div><div class="t">нарды</div><button class="spk" onclick="speak(event,'backgammon')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">marbles</div><div class="t">шарики (игра)</div><button class="spk" onclick="speak(event,'marbles')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">Scrabble</div><div class="t">«Скрэббл» (игра в слова)</div><button class="spk" onclick="speak(event,'Scrabble')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">Monopoly</div><div class="t">«Монополия»</div><button class="spk" onclick="speak(event,'Monopoly')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">jigsaw puzzle</div><div class="t">пазл, мозаика</div><button class="spk" onclick="speak(event,'jigsaw puzzle')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">billiards</div><div class="t">бильярд</div><button class="spk" onclick="speak(event,'billiards')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">bowling</div><div class="t">боулинг</div><button class="spk" onclick="speak(event,'bowling')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">darts</div><div class="t">дартс</div><button class="spk" onclick="speak(event,'darts')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">board game</div><div class="t">настольная игра</div><button class="spk" onclick="speak(event,'board game')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">free time</div><div class="t">свободное время</div><button class="spk" onclick="speak(event,'free time')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">pastime</div><div class="t">развлечение, времяпрепровождение</div><button class="spk" onclick="speak(event,'pastime')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">hobby</div><div class="t">хобби, увлечение</div><button class="spk" onclick="speak(event,'hobby')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">go cycling</div><div class="t">кататься на велосипеде</div><button class="spk" onclick="speak(event,'go cycling')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">go windsurfing</div><div class="t">заниматься виндсёрфингом</div><button class="spk" onclick="speak(event,'go windsurfing')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">collect stamps</div><div class="t">коллекционировать марки</div><button class="spk" onclick="speak(event,'collect stamps')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">keep pets</div><div class="t">держать домашних животных</div><button class="spk" onclick="speak(event,'keep pets')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">be keen on</div><div class="t">увлекаться (чем-то)</div><button class="spk" onclick="speak(event,'I am keen on chess')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">be fond of</div><div class="t">любить, быть поклонником</div><button class="spk" onclick="speak(event,'I am fond of reading')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">be mad about</div><div class="t">быть без ума от</div><button class="spk" onclick="speak(event,'I am mad about computer games')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">for a change</div><div class="t">для разнообразия</div><button class="spk" onclick="speak(event,'let us play darts for a change')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">fair</div><div class="t">честный, справедливый</div><button class="spk" onclick="speak(event,'that is not fair')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">bored</div><div class="t">скучающий</div><button class="spk" onclick="speak(event,'I am bored')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">suggest</div><div class="t">предлагать (идею)</div><button class="spk" onclick="speak(event,'What do you suggest?')">🔊</button></div>
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Сортировка из учебника (Ex. 1, с. 58): кликни по игре — оранжевый, если это НАСТОЛЬНАЯ игра, бирюзовый, если игра ДЛЯ ДВОИХ, фиолетовый, если КОМАНДНАЯ (одна игра может попасть в две категории — как в учебнике!):</p>
+            <div class="card">
+                <div class="card-title">🎲 Сортировка: Board / Two players / Team</div>
+                <span class="sort-tag" onclick="cycleSort(this)">chess</span>
+                <span class="sort-tag" onclick="cycleSort(this)">backgammon</span>
+                <span class="sort-tag" onclick="cycleSort(this)">Scrabble</span>
+                <span class="sort-tag" onclick="cycleSort(this)">jigsaw puzzle</span>
+                <span class="sort-tag" onclick="cycleSort(this)">dominoes</span>
+                <span class="sort-tag" onclick="cycleSort(this)">marbles</span>
+                <span class="sort-tag" onclick="cycleSort(this)">darts</span>
+                <span class="sort-tag" onclick="cycleSort(this)">billiards</span>
+                <p style="color:#888; font-size:0.88em; margin-top:10px;">💡 Ключи учебника: настольные — backgammon, Scrabble, chess, jigsaw puzzle; для двоих — backgammon, billiards, chess; командные — dominoes, marbles, Scrabble, darts, billiards, jigsaw puzzle.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. ГРАММАТИКА -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Грамматика 6b: Present Simple vs Present Continuous — играем правильно</div>
+            <div class="rule"><b>Present Simple — «каждый день» и «вообще».</b> Две функции из учебника:<br>
+                🔵 <i>daily routine / habit:</i> <i>We usually meet in the library at 3 o'clock. My father plays chess every afternoon.</i><br>
+                🔵 <i>a permanent state:</i> <i>Ben is rich. He drives a Mercedes.</i><br>
+                ⚙️ Формула: V/V-s; отрицание и вопрос — don't/doesn't, do/does: <i>Does Mary speak French well?</i></div>
+            <div class="rule"><b>Present Continuous — «прямо сейчас» и не только.</b> Три функции из учебника:<br>
+                🔵 <i>an action happening now:</i> <i>Jim, are you doing anything? I am listening to music and waiting for the rain to stop.</i><br>
+                🔵 <i>a fixed arrangement in the near future (запланировано!):</i> <i>I'm playing baseball at 5:00. I am having dinner with my grandparents tonight.</i><br>
+                🔵 <i>annoyance (раздражение) — с always:</i> <i>You are always losing your keys! You're always playing with your friends.</i></div>
+            <div class="rule"><b>Глаголы состояния (state verbs) — НЕ в Continuous!</b><br>
+                🔵 like, love, hate, prefer, want, know, believe, understand, agree.<br>
+                🔵 <i>I love chess</i> (не <i>I am loving</i>!), <i>We don't always agree</i>, <i>He prefers Scrabble.</i><br>
+                ⚠️ Главная ловушка: <i>have</i> в значении «владеть» — Simple (<i>He has a bike</i>), а <i>have dinner</i> — действие: <i>I am having dinner now.</i></div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Впиши ответ (апострофы не нужны: пиши isnt, dont, isnt coming)</div>
+                <div class="qrow"><label>1. Jason ______ with us tonight. (not/come — план! 2 слова)</label><input type="text" oninput="check(this,['isnt coming','is not coming'])" placeholder="?"></div>
+                <div class="qrow"><label>2. What ______ you ______ in your free time? (2 слова через пробел)</label><input type="text" oninput="check(this,['do you do'])" placeholder="?"></div>
+                <div class="qrow"><label>3. We ______ (usually / meet) in the library at 3 o'clock.</label><input type="text" oninput="check(this,['usually meet'])" placeholder="?"></div>
+                <div class="qrow"><label>4. Greg ______ (learn) to play chess today.</label><input type="text" oninput="check(this,['is learning'])" placeholder="?"></div>
+                <div class="qrow"><label>5. ______ Mary ______ French well? (2 слова через пробел)</label><input type="text" oninput="check(this,['does mary speak'])" placeholder="?"></div>
+                <div class="qrow"><label>6. I ______ (not / often / go) skiing. (2 слова)</label><input type="text" oninput="check(this,['dont often go','do not often go'])" placeholder="?"></div>
+                <div class="qrow"><label>7. It ______ (rain) at the moment.</label><input type="text" oninput="check(this,['is raining'])" placeholder="?"></div>
+                <div class="qrow"><label>8. You ______ always ______ your keys! (раздражение, 2 слова)</label><input type="text" oninput="check(this,['are losing','are always losing'])" placeholder="?"></div>
+                <div class="qrow"><label>9. My father ______ (play) chess every afternoon.</label><input type="text" oninput="check(this,['plays'])" placeholder="?"></div>
+                <div class="qrow"><label>10. I ______ (have) dinner with my grandparents tonight. (план, 2 слова)</label><input type="text" oninput="check(this,['am having','am having dinner'])" placeholder="?"></div>
+                <div class="qrow"><label>11. Tom ______ (not / want) to play backgammon. (2 слова)</label><input type="text" oninput="check(this,['doesnt want','does not want'])" placeholder="?"></div>
+                <div class="qrow"><label>12. Look! The boys ______ (play) darts right now. (2 слова)</label><input type="text" oninput="check(this,['are playing'])" placeholder="?"></div>
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Упражнения 1–10 повторяют предложения из Ex. 6, с. 59 учебника (ключи методички), 11–12 — из диалога урока.</p>
+        </div>
+    </div>
+
+    <!-- 6. ЧТЕНИЕ -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">📖 Reading. Диалог Тома и Джима (по Ex. 2–3, с. 58)</div>
+            <p><button class="audio-btn" onclick="speakText(event,'Jim: This is boring. What shall we do? Tom: Well, what about a board game? Jim: Such as? Tom: Scrabble, backgammon, Monopoly. Jim: I don\'t feel like Scrabble. What about darts for a change? Tom: Darts? That\'s not fair. You always win! Jim: You\'re always losing. Practice makes perfect! Tom: Oh, all right. I don\'t mind. Let\'s play darts. Jim: Great! I\'ll get the darts while you set up the board.')" type="button">🔊 Прослушать диалог</button></p>
+            <div class="text-read">
+                <b>Game On! (after Spotlight 6)</b><br><br>
+                <b>Jim:</b> This is boring. What shall we do?<br>
+                <b>Tom:</b> Well, what about a board game? <b>Scrabble</b>, <b>backgammon</b>, <b>Monopoly</b>?<br>
+                <b>Jim:</b> Such as? Hmm, I don't feel like Scrabble. What about <b>darts</b> for a change?<br>
+                <b>Tom:</b> Darts? That's not fair. You always win!<br>
+                <b>Jim:</b> You're always losing. Practice makes perfect!<br>
+                <b>Tom:</b> Oh, all right. I don't mind. Let's play darts.<br>
+                <b>Jim:</b> Great! Let's do it!
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Вопрос из учебника: сколько игр назвали мальчики? (5: baseball упоминается в полной версии диалога, Monopoly, backgammon, Scrabble, darts) — и во что они решают сыграть в итоге? [web_624_1_0_0]</p>
+        </div>
+        <div class="card">
+            <div class="card-title">🧩 Слова из диалога: что они значат? Кликни и проверь!</div>
+            <p>В тексте учебника выделены слова в жирном — их значения нужно угадать из контекста (Ex. 3b, с. 58):</p>
+            <span class="sort-tag" onclick="this.classList.toggle('two')">waiting for the rain to stop</span>
+            <span class="sort-tag" onclick="this.classList.toggle('two')">for a change</span>
+            <span class="sort-tag" onclick="this.classList.toggle('two')">bored</span>
+            <span class="sort-tag" onclick="this.classList.toggle('two')">lose</span>
+            <span class="sort-tag" onclick="this.classList.toggle('two')">suggest</span>
+            <span class="sort-tag" onclick="this.classList.toggle('two')">fair</span>
+            <p style="color:#888; font-size:0.88em; margin-top:10px;">💡 Ключи: waiting for the rain to stop — жду, пока перестанет дождь; for a change — для разнообразия; bored — скучаю, мне скучно; lose — проигрывать (не выигрывать!); suggest — предлагать идею; fair — честный, справедливый [web_624_1_0_0].</p>
+        </div>
+        <div class="card">
+            <div class="card-title">✅ True or False? По диалогу</div>
+            <div class="check"><b>1.</b> Jim suggests playing Scrabble. <i>(False — это Tom предлагает Scrabble, а Jim хочет дартс!)</i></div>
+            <div class="check"><b>2.</b> The boys are at home and bored. <i>(True)</i></div>
+            <div class="check"><b>3.</b> Tom usually wins at darts. <i>(False — Jim always wins!)</i></div>
+            <div class="check"><b>4.</b> «You're always losing» — это Present Continuous для раздражения. <i>(True)</i></div>
+            <div class="check"><b>5.</b> В итоге мальчики играют в дартс. <i>(True)</i></div>
+        </div>
+        <div class="card">
+            <div class="card-title">💬 Разговорные формулы диалога (Ex. 3c, с. 58)</div>
+            <table>
+                <tr><th>Фраза из диалога</th><th>Значение</th></tr>
+                <tr><td><i>Such as?</i></td><td>Like what? — Например?</td></tr>
+                <tr><td><i>I don't mind.</i></td><td>I don't care — Мне всё равно / не против</td></tr>
+                <tr><td><i>That's not right!</i></td><td>That's not fair — Это нечестно!</td></tr>
+                <tr><td><i>What about ...?</i></td><td>How about ...? — Как насчёт ...?</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- 7. РАЗВИТИЕ РЕЧИ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">💬 Speaking 1. Диалог «What shall we play?» (по образцу Ex. 4, с. 59)</div>
+            <p>Вы дома, дождь за окном, скучно. Выберите игру вместе! Опора — настоящий диалог учебника и фразы Ex. 3c:</p>
+            <div class="dialog">
+                <span class="a">You:</span> I'm bored. What shall we do?<br>
+                <span class="b">Friend:</span> How about a board game?<br>
+                <span class="a">You:</span> Such as?<br>
+                <span class="b">Friend:</span> Chess, draughts, Monopoly ...<br>
+                <span class="a">You:</span> I don't feel like chess. What about dominoes for a change?<br>
+                <span class="b">Friend:</span> Dominoes? That's not fair. You always win!<br>
+                <span class="a">You:</span> You're always losing. Practice makes perfect!<br>
+                <span class="b">Friend:</span> Oh, all right. I don't mind. Let's play dominoes.
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Обратите внимание: в диалоге оба времени! «You always win» — Present Simple (постоянное состояние), «You're always losing» — Present Continuous для раздражения. Одни и те же слова — разный смысл!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">💬 Speaking 2. Опрос «Free time survey» (по образцу 6a)</div>
+            <p>Расспросите соседа и заполните карточку. Опоры для ответов — выражения увлечения из 6a:</p>
+            <table>
+                <tr><th>Вопрос</th><th>Начало ответа</th></tr>
+                <tr><td>What do you do in your free time?</td><td><i>I usually ... / I like ...-ing.</i></td></tr>
+                <tr><td>Are you keen on any games?</td><td><i>I'm keen on ... / I'm fond of ... / I'm mad about ...</i></td></tr>
+                <tr><td>What are you doing right now (after school)?</td><td><i>Right now I'm ... -ing.</i></td></tr>
+                <tr><td>What are you doing this weekend?</td><td><i>This weekend I'm ... -ing (запланировано!).</i></td></tr>
+            </table>
+        </div>
+        <div class="card">
+            <div class="card-title">💬 Speaking 3. Проект «Design your own board game» (по образцу Ex. 10, с. 59 и Snakes and Ladders)</div>
+            <p>В парах придумайте свою настольную игру о свободном времени! План презентации:</p>
+            <table>
+                <tr><th>Шаг</th><th>Что рассказываем</th><th>Пример</th></tr>
+                <tr><td>1. Name</td><td>как называется</td><td><i>Our game is called Free Time Fun!</i></td></tr>
+                <tr><td>2. Players</td><td>сколько игроков</td><td><i>It's a game for two or four players.</i></td></tr>
+                <tr><td>3. Rules</td><td>как играть</td><td><i>You roll the dice and move your piece. When you land on a square, you say a free-time activity.</i></td></tr>
+                <tr><td>4. Win</td><td>как победить</td><td><i>The player with the most squares wins!</i></td></tr>
+            </table>
+            <p style="color:#888; font-size:0.9em;">💡 Фразы для игры (с. 60, по материалам модуля): <i>roll the dice, move the pieces, throw darts, form words, pick up cards</i>. Группы меняются играми и играют друг в друга — как Snakes and Ladders из Culture Corner!</p>
+        </div>
+    </div>
+
+    <!-- 8. ИГРА-ТЕСТ -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎮 Игра: проверь себя! (5 вопросов, 1 балл за каждый)</div>
+            <div class="quiz-q"><b>1. Во что решают играть Том и Джим?</b>
+                <div class="opt" onclick="pick(this,false)">Scrabble</div>
+                <div class="opt" onclick="pick(this,false)">Monopoly</div>
+                <div class="opt" onclick="pick(this,true)">Darts</div>
+            </div>
+            <div class="quiz-q"><b>2. «I'm having dinner tonight» — это:</b>
+                <div class="opt" onclick="pick(this,false)">действие прямо сейчас</div>
+                <div class="opt" onclick="pick(this,true)">запланированное будущее</div>
+                <div class="opt" onclick="pick(this,false)">постоянное состояние</div>
+            </div>
+            <div class="quiz-q"><b>3. Какой глагол НЕ употребляется в Continuous?</b>
+                <div class="opt" onclick="pick(this,false)">play</div>
+                <div class="opt" onclick="pick(this,true)">prefer</div>
+                <div class="opt" onclick="pick(this,false)">win</div>
+            </div>
+            <div class="quiz-q"><b>4. «I don't mind» означает:</b>
+                <div class="opt" onclick="pick(this,false)">мне это нравится</div>
+                <div class="opt" onclick="pick(this,false)">это нечестно</div>
+                <div class="opt" onclick="pick(this,true)">я не против / мне всё равно</div>
+            </div>
+            <div class="quiz-q"><b>5. Пазл по-английски — это:</b>
+                <div class="opt" onclick="pick(this,true)">jigsaw puzzle</div>
+                <div class="opt" onclick="pick(this,false)">marbles</div>
+                <div class="opt" onclick="pick(this,false)">draughts</div>
+            </div>
+            <button class="big-btn" onclick="countQuiz()">Узнать результат!</button>
+            <div class="result-box" id="quizRes"></div>
+        </div>
+    </div>
+
+    <!-- 9. ИТОГИ -->
+    <div id="t9" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Рефлексия</div>
+            <p>Как ты понял(а) тему урока? Поставь звёздочки!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:#00695c; font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я могу рассказать о своих занятиях в свободное время: <i>yes / a little</i></li>
+                <li>Самым интересным на уроке было ________</li>
+                <li>Игра, в которую я предложу поиграть друзьям: ________ (и скажу это по-английски!)</li>
+            </ul>
+            <p><b>Напутствие учителя:</b> Лучшие игры — те, в которые играют вместе. Отложите телефон — попросите друзей сыграть в настольную игру. Game on! 🎲</p>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «Моя настольная игра» (60–80 слов):</b> опиши свою придуманную игру из проекта: название, игроки, правила — используй Present Simple для правил и Present Continuous для примеров действий.</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Досуг моей семьи»:</b> запиши 5 предложений о том, что делают члены семьи в свободное время (Present Simple) и что они делают прямо сейчас вечером (Present Continuous).</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «Диалог в дождливый день»:</b> запиши свой диалог «What shall we play?» (6–8 реплик) со всеми фразами из Ex. 3c: Such as?, I don't mind, That's not fair!, How about ...?</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-GB';
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+    }
+
+    function speakText(e, text) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-GB';
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        var ok = Array.isArray(ans) ? ans.indexOf(v) !== -1 : v === ans;
+        if (v === '') { el.classList.remove('good','bad'); }
+        else if (ok) { el.classList.remove('bad'); el.classList.add('good'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    function pick(el, isRight) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+
+    function countQuiz() {
+        var rights = document.querySelectorAll('.opt.right.sel').length;
+        var box = document.getElementById('quizRes');
+        box.style.display = 'block';
+        if (rights === 5) { box.className = 'result-box r-good'; box.textContent = '🎲 Блестяще! 5 из 5 — ты настоящий master of games!'; }
+        else if (rights >= 3) { box.className = 'result-box r-mid'; box.textContent = '👍 Хорошо! ' + rights + ' из 5. Загляни ещё раз в «Грамматику» — там главные баллы.'; }
+        else { box.className = 'result-box r-bad'; box.textContent = '💪 Ещё партию! ' + rights + ' из 5. Перечитай диалог Тома и Джима и правила времён!'; }
+    }
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Отлично! Всё понял(а) — супер! 🌟';
+        else if (n >= 3) m.textContent = 'Хорошо! Но чуть-чуть ещё потренируемся.';
+        else m.textContent = 'Ничего страшного! Спросите учителя — и всё получится.';
+    }
+
+    function cycleSort(el) {
+        var classes = ['', 'board', 'two', 'team'];
+        var current = classes.indexOf(el.classList.contains('board') ? 'board' : el.classList.contains('two') ? 'two' : el.classList.contains('team') ? 'team' : '');
+        var next = classes[(current + 1) % classes.length];
+        el.classList.remove('board', 'two', 'team');
+        if (next) el.classList.add(next);
+    }
+</script>
+</body>
+</html>
