@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Онлайн-экскурсия, 10 класс: Nature Reserves of Russia (Spotlight 10, Module 4 «Earth Alert!»)</title>
+<style>
+    :root {
+        --primary: #1b5e20;
+        --accent: #7cb342;
+        --gold: #fdd835;
+        --success: #2e7d32;
+        --danger: #c62828;
+        --bg: #f1f7ee;
+        --card: #ffffff;
+        --light: #c8e6c9;
+        --text: #1a2b1c;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 980px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(27,94,32,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.45em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 10px 16px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #a5d6a7; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 20px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #f6faf4; border: 2px dashed var(--light); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(27,94,32,0.18); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; font-size: 0.95em; }
+    .t { display: none; margin-top: 4px; font-size: 0.83em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.2em; margin-top: 4px; }
+
+    .rule { background: #f4f9ee; border-left: 5px solid var(--accent); padding: 12px 15px; border-radius: 6px; margin-bottom: 12px; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 320px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 220px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .quiz-q { margin-bottom: 18px; }
+    .opt { display: block; padding: 10px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+    .opt:hover { border-color: var(--accent); }
+    .opt.sel { border-color: var(--primary); background: #f1f8e9; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .result-box { display: none; margin-top: 15px; padding: 15px; border-radius: 12px; text-align: center; font-size: 1.15em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .big-btn:hover { background: #558b2f; }
+
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #f1f8e9; box-shadow: 0 0 0 3px rgba(27,94,32,0.15); }
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: var(--gold); }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #eee; padding: 8px 10px; text-align: left; font-size: 0.95em; }
+    th { background: var(--primary); color: #fff; }
+
+    .dialog { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 16px; line-height: 1.75; }
+
+    .audio-btn { display: inline-block; background: var(--primary); color: #fff; border: none; padding: 9px 18px; border-radius: 10px; font-size: 1em; cursor: pointer; margin: 4px 6px 4px 0; }
+    .audio-btn:hover { background: #103d13; }
+
+    .text-read { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 18px; line-height: 1.85; }
+    ul { line-height: 1.7; }
+    .hint { color: #888; font-size: 0.9em; }
+
+    /* ЭКСКУРСИЯ */
+    .route { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .stop-btn { padding: 9px 16px; background: #fff; border: 2px solid var(--light); border-radius: 20px; cursor: pointer; font-weight: 600; color: var(--primary); font-size: 0.92em; }
+    .stop-btn:hover { border-color: var(--accent); }
+    .stop-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .stop { display: none; }
+    .stop.active { display: block; }
+    .stop-card { background: #fff; border: 2px solid var(--light); border-left: 6px solid var(--primary); border-radius: 12px; padding: 16px 18px; line-height: 1.8; margin-bottom: 12px; }
+    .stop-card .ttl { font-weight: bold; color: var(--primary); font-size: 1.1em; margin-bottom: 6px; }
+    .fact { background: #f1f8e9; border-radius: 8px; padding: 7px 12px; margin-top: 8px; font-size: 0.95em; }
+    .stop input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 200px; font-size: 1em; }
+    .stamp { display: inline-block; background: var(--light); color: var(--primary); border: 2px dashed var(--primary); border-radius: 10px; padding: 8px 14px; margin: 4px; cursor: pointer; font-weight: 600; opacity: 0.55; }
+    .stamp.on { background: var(--primary); color: #fff; opacity: 1; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🏞️ Protecting Russia's Wilderness: онлайн-экскурсия по заповедникам</h1>
+        <p class="subtitle">Интерактивный урок (20 минут) • 10 класс • УМК Spotlight 10, Module 4 «Earth Alert!»: Culture Corner 4 «Lake Baikal» + 4a «Environmental protection» (ФГОС, ФРП)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели и план</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">⚡ Разминка</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">🏞 Экскурсия</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">✏️ Грамматика</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">💬 Развитие речи</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">🎮 Тест</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ И ПЛАН -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока (на основе Module 4)</div>
+            <p><b>Предметные:</b> активизировать лексику защиты окружающей среды 4a (protect the environment, conservation, endangered species, wildlife, habitat, eco-friendly) и лексику Culture Corner 4 (breathtaking beauty, crystal clear, precious Russian jewel, contain a wealth of biodiversity, be threatened by, declare a reserve, endemics, mountain ranges); отработать модальные глаголы 4c для правил заповедника (must, mustn't, have to, should, may) и отрицательные прилагательные il-/im-/in-/ir- (illegal, irreversible, invaluable); научиться читать текст с извлечением фактов и чисел, проводить фрагмент экскурсии на английском языке.</p>
+            <p><b>Метапредметные:</b> развивать умение работать с информацией (факты, числа, карты), аргументировать позицию, сотрудничать в паре при подготовке мини-экскурсии.</p>
+            <p><b>Личностные:</b> формировать чувство гордости за природное наследие России и личную ответственность за его сохранение.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">План урока (20 минут) и маршрут экскурсии</div>
+            <ol>
+                <li><b>Приветствие</b> — «вас приветствует наш экскурсовод» (2 мин).</li>
+                <li><b>Разминка</b> — блиц «How green are you?» (3 мин).</li>
+                <li><b>Лексика</b> — карточки, маршрутные талоны (3 мин).</li>
+                <li><b>Экскурсия</b> — 4 остановки: Байкал, Алтай, Кавказ, Бузулукский бор (6 мин).</li>
+                <li><b>Грамматика</b> — правила заповедника: must/mustn't + отрицательные прилагательные (3 мин).</li>
+                <li><b>Речь</b> — мини-экскурсия «аудиогид» (2 мин).</li>
+                <li><b>Тест и итоги</b> — самопроверка, рефлексия, ДЗ (1 мин).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 2. РАЗМИНКА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚡ Блиц «How green are you?» — по духу открытых уроков Module 4</div>
+            <p>Кликай по ответу — и сразу видишь, «зелёный» ли ты!</p>
+            <div class="quiz-q"><b>1. The Golden Rule of Ecology is:</b>
+                <div class="opt" onclick="pick(this,false)">Read, relax, run</div>
+                <div class="opt" onclick="pick(this,true)">Reduce, reuse, recycle</div>
+                <div class="opt" onclick="pick(this,false)">Ride, rest, remember</div>
+            </div>
+            <div class="quiz-q"><b>2. Which organisations work to protect the environment?</b>
+                <div class="opt" onclick="pick(this,true)">Greenpeace and WWF</div>
+                <div class="opt" onclick="pick(this,false)">Facebook and TikTok</div>
+                <div class="opt" onclick="pick(this,false)">NASA and SpaceX</div>
+            </div>
+            <div class="quiz-q"><b>3. A nature reserve is a place where:</b>
+                <div class="opt" onclick="pick(this,false)">everything is built with concrete</div>
+                <div class="opt" onclick="pick(this,true)">nature is protected by law</div>
+                <div class="opt" onclick="pick(this,false)">only tourists are allowed</div>
+            </div>
+            <div class="quiz-q"><b>4. How long does a plastic bottle live in nature?</b>
+                <div class="opt" onclick="pick(this,false)">2–5 weeks</div>
+                <div class="opt" onclick="pick(this,false)">1 year</div>
+                <div class="opt" onclick="pick(this,true)">up to 500 years</div>
+            </div>
+            <p class="hint">💡 Мотивация: «Вы — участники экологического конгресса» (как на реальных уроках по Module 4). Сегодня мы летим на виртуальную экскурсию по заповедникам России — и наша задача не просто посмотреть, а научиться рассказывать о них по-английски.</p>
+        </div>
+    </div>
+
+    <!-- 3. СЛОВА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Слова урока: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">nature reserve</div><div class="t">заповедник</div><button class="spk" onclick="speak(event,'nature reserve')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">national park</div><div class="t">национальный парк</div><button class="spk" onclick="speak(event,'national park')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">conservation</div><div class="t">охрана природы, сохранение</div><button class="spk" onclick="speak(event,'conservation')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">protect the environment</div><div class="t">защищать окружающую среду</div><button class="spk" onclick="speak(event,'protect the environment')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">endangered species</div><div class="t">исчезающие виды</div><button class="spk" onclick="speak(event,'endangered species')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">wildlife</div><div class="t">дикая природа, животный мир</div><button class="spk" onclick="speak(event,'wildlife')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">habitat</div><div class="t">среда обитания</div><button class="spk" onclick="speak(event,'habitat')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">biodiversity</div><div class="t">биоразнообразие</div><button class="spk" onclick="speak(event,'biodiversity')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">endemic</div><div class="t">эндемик — живёт только здесь</div><button class="spk" onclick="speak(event,'endemic species')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">crystal clear</div><div class="t">кристально чистый</div><button class="spk" onclick="speak(event,'crystal clear water')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">breathtaking</div><div class="t">захватывающий дух</div><button class="spk" onclick="speak(event,'breathtaking beauty')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">precious jewel</div><div class="t">драгоценная жемчужина</div><button class="spk" onclick="speak(event,'a precious jewel of Russia')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">mountain ranges</div><div class="t">горные хребты</div><button class="spk" onclick="speak(event,'mountain ranges')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">fresh water</div><div class="t">пресная вода</div><button class="spk" onclick="speak(event,'fresh water')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">be threatened by</div><div class="t">находиться под угрозой (от чего-то)</div><button class="spk" onclick="speak(event(''))">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">declare</div><div class="t">объявлять, провозглашать</div><button class="spk" onclick="speak(event,'it was declared a UNESCO World Heritage Site')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">UNESCO World Heritage Site</div><div class="t">объект Всемирного наследия ЮНЕСКО</div><button class="spk" onclick="speak(event,'UNESCO World Heritage Site')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">future generations</div><div class="t">будущие поколения</div><button class="spk" onclick="speak(event,'for future generations')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">eco-friendly</div><div class="t">экологичный, не вредящий природе</div><button class="spk" onclick="speak(event,'eco-friendly')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">ranger</div><div class="t">смотритель, инспектор заповедника</div><button class="spk" onclick="speak(event,'ranger')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">fragile ecosystem</div><div class="t">хрупкая экосистема</div><button class="spk" onclick="speak(event,'a fragile ecosystem')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">preserve</div><div class="t">сохранять, охранять</div><button class="spk" onclick="speak(event,'preserve the nature')">🔊</button></div>
+            </div>
+            <p class="hint">💡 Маршрутный талон: кликни по каждой остановке, когда «побываешь» на ней, — талон станет гербовым. Собери все 4!</p>
+            <div class="card">
+                <div class="card-title">🎟️ Мой маршрутный талон</div>
+                <span class="stamp" onclick="this.classList.toggle('on')">🥁 Stop 1: Baikal</span>
+                <span class="stamp" onclick="this.classList.toggle('on')">⛰️ Stop 2: Altai</span>
+                <span class="stamp" onclick="this.classList.toggle('on')">🏔️ Stop 3: Caucasus</span>
+                <span class="stamp" onclick="this.classList.toggle('on')">🌲 Stop 4: Buzuluksky Bor</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. ЭКСКУРСИЯ -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏞️ Онлайн-экскурсия: выбирай остановку на маршруте!</div>
+            <div class="route">
+                <button class="stop-btn active" onclick="openStop('s1', this)">🥁 1. Baikal</button>
+                <button class="stop-btn" onclick="openStop('s2', this)">⛰️ 2. Altai</button>
+                <button class="stop-btn" onclick="openStop('s3', this)">🏔️ 3. Caucasus</button>
+                <button class="stop-btn" onclick="openStop('s4', this)">🌲 4. Buzuluksky Bor</button>
+            </div>
+
+            <div id="s1" class="stop active">
+                <p><button class="audio-btn" onclick="speakText(event,'Lake Baikal is one of the most famous lakes in the world and one of Russia\'s greatest landmarks. It is a miracle of nature. The water is crystal clear — you can see the shimmering stones on the bottom. It is the deepest lake on Earth and it contains more water than all the Great Lakes of America put together. Lake Baikal is surrounded by magnificent mountain ranges. In 1996, Baikal was declared a UNESCO World Heritage Site. However, this precious Russian jewel is threatened by industry and pollution. Remember: every person\'s contribution matters!')">🔊 Аудиогид: остановка 1</button></p>
+                <div class="stop-card">
+                    <div class="ttl">🥁 Остановка 1. Lake Baikal — precious Russian jewel (Culture Corner 4)</div>
+                    Lake Baikal, in eastern Siberia, is a <b>miracle of nature</b>. The water is <b>crystal clear</b> — you can see the shimmering stones on the bottom. It is the <b>deepest lake on Earth</b> and it contains more water than all the Great Lakes of America put together. Baikal is surrounded by magnificent <b>mountain ranges</b>. Two thirds of all animal and water plant species are <b>endemic</b> — they live only here and nowhere else on Earth. In <b>1996</b>, Baikal was <b>declared</b> a UNESCO World Heritage Site. But today this <b>precious jewel</b> is <b>threatened by</b> pollution: the waters of the Selenga River are heavily polluted, and tourists sometimes leave litter on the shores. Governments and IT institutions work hard to protect it — but <b>every person's contribution matters</b>!
+                </div>
+                <div class="fact"><b>Числа остановки:</b> 1996 — год включения в список ЮНЕСКО; 2/3 — доля эндемиков; deepest lake on Earth — самое глубокое озеро планеты [web_632_0_0_6][web_632_0_0_7].</div>
+            </div>
+
+            <div id="s2" class="stop">
+                <div class="stop-card">
+                    <div class="ttl">⛰️ Остановка 2. The Altai Nature Reserve</div>
+                    In the Altai Mountains, in the south of Siberia, the Altai Nature Reserve is situated. It includes the 30-kilometre-long east bank of Lake Teletskoye. The reserve protects the snow leopard, the argali (a wild mountain sheep) and hundreds of rare plants. The landscapes are simply <b>breathtaking</b>: blue lakes, waterfalls and ancient cedar forests.
+                </div>
+                <div class="fact"><b>Задание:</b> The Altai Reserve includes the ___-km-long east bank of Teletskoye. <input type="text" oninput="check(this,['30'])" placeholder="?"></div>
+            </div>
+
+            <div id="s3" class="stop">
+                <div class="stop-card">
+                    <div class="ttl">🏔️ Остановка 3. The Kabardino-Balkarski Nature Reserve</div>
+                    The Kabardino-Balkarski Nature Reserve is situated in the Caucasus Mountains. It contains all of the mountains in Europe over 5,000 metres high — including Mount Elbrus! Here, in the high mountain valleys, live ibex, chamois and the majestic bearded vulture. The reserve was created to preserve the unique mountain ecosystems of the Caucasus for future generations.
+                </div>
+                <div class="fact"><b>Задание:</b> The reserve contains all of the mountains in Europe over ______ metres high. <input type="text" oninput="check(this,['5000','5,000'])" placeholder="?"></div>
+            </div>
+
+            <div id="s4" class="stop">
+                <div class="stop-card">
+                    <div class="ttl">🌲 Остановка 4. Buzuluksky Bor National Park</div>
+                    The National Park Buzuluksky Bor is situated on the Eastern Russian Plain, between the Volga River and the Ural Mountains. It is a unique pine forest standing on sand dunes — a real desert turned forest! The park protects rare birds and the cleanest air of the steppe region. In national parks (unlike in reserves) some tourism is allowed — but only along special routes.
+                </div>
+                <div class="fact"><b>Задание:</b> Buzuluksky Bor is situated between the ______ River and the ______ Mountains. <input type="text" oninput="check(this,['volga and ural','volga ural','volga and the ural'])" placeholder="?"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. ГРАММАТИКА -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Грамматика 4c: правила заповедника — modals + отрицательные прилагательные</div>
+            <div class="rule"><b>1. Модальные глаголы — язык правил экскурсии (4c):</b><br>
+                🔵 <i>must</i> — обязанность и убеждение: <i>We must protect endangered species.</i><br>
+                🔵 <i>mustn't</i> — запрет: <i>You mustn't pick rare flowers!</i><br>
+                🔵 <i>have to</i> — внешняя необходимость: <i>Visitors have to follow the marked routes.</i><br>
+                🔵 <i>should</i> — совет: <i>You should keep to the paths.</i><br>
+                🔵 <i>may</i> — разрешение: <i>You may take photos, but not flash photography.</i></div>
+            <div class="rule"><b>2. Отрицательные прилагательные (4c):</b><br>
+                🔵 <b>in-</b>: <i>invaluable</i> (бесценный), <i>incomplete</i>;<br>
+                🔵 <b>il-</b>: <i>illegal</i> hunting/fishing — незаконная охота и рыбалка (беда Байкала!) [web_632_0_0_6];<br>
+                🔵 <b>im-</b>: <i>impossible</i>, <i>imperfect</i>;<br>
+                🔵 <b>ir-</b>: <i>irreversible</i> damage — непоправимый ущерб, <i>irreplaceable</i> — незаменимый.<br>
+                ⚠️ Ловушка: <i>invaluable</i> = «бесценный» (очень ценный!), а не «ничего не стоит».</div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Впиши ответ (апострофы не нужны: пиши mustnt, dont)</div>
+                <div class="qrow"><label>1. Visitors ______ follow the marked routes. (обязанность — 2 слова)</label><input type="text" oninput="check(this,['have to'])" placeholder="?"></div>
+                <div class="qrow"><label>2. You ______ pick rare flowers in the reserve! (запрет — 2 слова)</label><input type="text" oninput="check(this,['mustnt','must not'])" placeholder="?"></div>
+                <div class="qrow"><label>3. You ______ take photos of the lake. (разрешение — 1 слово)</label><input type="text" oninput="check(this,['may','can'])" placeholder="?"></div>
+                <div class="qrow"><label>4. We ______ protect endangered species. (убеждение — 1 слово)</label><input type="text" oninput="check(this,['must','should'])" placeholder="?"></div>
+                <div class="qrow"><label>5. ______ hunting and fishing are banned in the reserve. (прилагательное: незаконная)</label><input type="text" oninput="check(this,['illegal'])" placeholder="?"></div>
+                <div class="qrow"><label>6. Pollution causes ______ damage to the fragile ecosystem. (непоправимый)</label><input type="text" oninput="check(this,['irreversible'])" placeholder="?"></div>
+                <div class="qrow"><label>7. Baikal is an ______ jewel of Russia. (бесценный)</label><input type="text" oninput="check(this,['invaluable'])" placeholder="?"></div>
+                <div class="qrow"><label>8. It is ______ to replace a lost species. (невозможно)</label><input type="text" oninput="check(this,['impossible'])" placeholder="?"></div>
+            </div>
+            <p class="hint">💡 Эти же формулировки встречаются в дополнительных упражнениях к модулю 4: «I must/can't do something to help the environment», «Animals shouldn't be kept in captivity» [web_632_0_0_8].</p>
+        </div>
+    </div>
+
+    <!-- 6. РАЗВИТИЕ РЕЧИ -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">💬 Speaking 1. Проект «Аудиогид заповедника» (по духу Culture Corner 4)</div>
+            <p>В парах: один — экскурсовод, другой — турист с вопросами. Сценарий:</p>
+            <div class="dialog">
+                <b>Guide:</b> Welcome to Lake Baikal, the precious Russian jewel! Look how crystal clear the water is!<br>
+                <b>Tourist:</b> Wow! How deep is the lake?<br>
+                <b>Guide:</b> It is the deepest lake on Earth. And two thirds of the species here are endemic!<br>
+                <b>Tourist:</b> Can I swim here?<br>
+                <b>Guide:</b> You may swim, but you mustn't throw anything into the water. Every person's contribution matters!
+            </div>
+            <p class="hint">💡 Поменяйтесь ролями и «поведите» экскурсию на другой остановке маршрута!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">💬 Speaking 2. Дискуссия «Which reserve would you like to visit?»</div>
+            <ul>
+                <li><i>I would like to visit ... because ...</i></li>
+                <li><i>The main threat to this place is ... — so we must ...</i></li>
+                <li><i>Tourism should / shouldn't be allowed in reserves because ...</i></li>
+                <li><i>For future generations it is important to preserve ...</i></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 7. ТЕСТ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎮 Тест «Certified Explorer» (5 вопросов, 1 балл за каждый)</div>
+            <div class="quiz-q"><b>1. In 1996, Baikal was declared ...</b>
+                <div class="opt" onclick="pick(this,false)">a national park</div>
+                <div class="opt" onclick="pick(this,true)">a UNESCO World Heritage Site</div>
+                <div class="opt" onclick="pick(this,false)">a fishing zone</div>
+            </div>
+            <div class="quiz-q"><b>2. «Живёт только здесь и больше нигде» — это:</b>
+                <div class="opt" onclick="pick(this,false)">endangered</div>
+                <div class="opt" onclick="pick(this,true)">endemic</div>
+                <div class="opt" onclick="pick(this,false)">extinct</div>
+            </div>
+            <div class="quiz-q"><b>3. The Kabardino-Balkarski Reserve contains mountains over:</b>
+                <div class="opt" onclick="pick(this,false)">500 m</div>
+                <div class="opt" onclick="pick(this,false)">1,000 m</div>
+                <div class="opt" onclick="pick(this,true)">5,000 m</div>
+            </div>
+            <div class="quiz-q"><b>4. «Незаконная охота» — это:</b>
+                <div class="opt" onclick="pick(this,false)">immoral hunting</div>
+                <div class="opt" onclick="pick(this,true)">illegal hunting</div>
+                <div class="opt" onclick="pick(this,false)">irregular hunting</div>
+            </div>
+            <div class="quiz-q"><b>5. В заповеднике туристам:</b>
+                <div class="opt" onclick="pick(this,true)">нельзя мусорить — mustn't leave litter</div>
+                <div class="opt" onclick="pick(this,false)">можно всё — may do everything</div>
+                <div class="opt" onclick="pick(this,false)">нужно охотиться — have to hunt</div>
+            </div>
+            <button class="big-btn" onclick="countQuiz()">Узнать результат!</button>
+            <div class="result-box" id="quizRes"></div>
+        </div>
+    </div>
+
+    <!-- 8. ИТОГИ -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Рефлексия</div>
+            <p>Как тебе экскурсия? Поставь звёздочки!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:#558b2f; font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я могу провести мини-экскурсию по заповеднику: <i>yes / a little</i></li>
+                <li>Самым интересным на уроке было ________</li>
+                <li>Заповедник, куда я хотел(а) бы поехать: ________ и почему</li>
+            </ul>
+            <p><b>Напутствие учителя:</b> Заповедники сохраняют то, что нельзя купить заново. Irreversible damage is easy, conservation is hard — and it starts with us. 🏞️</p>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «Эссе» (120–150 слов):</b> «Should tourism be allowed in national parks?» — напиши for-and-against эссе со словами-связками (4e: on the one hand, however, to sum up), 2 слова из Culture Corner и 1 модальный глагол.</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Аудиогид»:</b> напиши текст экскурсии (60–80 слов) для любого заповедника России: 3 факта, 2 правила для туристов (must/mustn't) и 1 эмоциональная фраза (breathtaking, precious jewel).</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «Карточка заповедника»:</b> найди информацию о любом заповеднике России (не из урока) и заполни: название, где находится, что охраняет, почему важно, 1 правило для посетителей — всё по-английски.</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function openStop(id, btn) {
+        document.querySelectorAll('.stop').forEach(function(s){ s.classList.remove('active'); });
+        document.querySelectorAll('.stop-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-GB';
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+    }
+
+    function speakText(e, text) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-GB';
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        var ok = Array.isArray(ans) ? ans.indexOf(v) !== -1 : v === ans;
+        if (v === '') { el.classList.remove('good','bad'); }
+        else if (ok) { el.classList.remove('bad'); el.classList.add('good'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    function pick(el, isRight) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+
+    function countQuiz() {
+        var rights = document.querySelectorAll('.opt.right.sel').length;
+        var box = document.getElementById('quizRes');
+        box.style.display = 'block';
+        if (rights === 5) { box.className = 'result-box r-good'; box.textContent = '🏞️ 5 из 5 — Certified Explorer! Ты готов вести экскурсию сам!'; }
+        else if (rights >= 3) { box.className = 'result-box r-mid'; box.textContent = '👍 ' + rights + ' из 5. Прогуляйся по маршруту ещё раз — и идеально!'; }
+        else { box.className = 'result-box r-bad'; box.textContent = '💪 ' + rights + ' из 5. Вернись на остановки — эскурсия ждёт повторного визита!'; }
+    }
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Отлично! Всё понял(а) — супер! 🌟';
+        else if (n >= 3) m.textContent = 'Хорошо! Но чуть-чуть ещё потренируемся.';
+        else m.textContent = 'Ничего страшного! Спросите учителя — и всё получится.';
+    }
+</script>
+</body>
+</html>
