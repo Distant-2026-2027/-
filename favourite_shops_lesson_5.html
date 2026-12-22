@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный урок, 5 класс: My Favourite Shops (Spotlight 5, Module 9 «Modern living»)</title>
+<style>
+    :root {
+        --primary: #c2185b;
+        --accent: #ff8f00;
+        --gold: #fdd835;
+        --success: #2e7d32;
+        --danger: #c62828;
+        --bg: #fdf3f6;
+        --card: #ffffff;
+        --light: #f8d3e0;
+        --text: #3a1024;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 940px; margin: 0 auto; background: var(--card); padding: 22px; border-radius: 16px; box-shadow: 0 6px 16px rgba(194,24,91,0.16); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 14px; margin-bottom: 18px; }
+    h1 { color: var(--primary); font-size: 1.4em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 9px 14px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #f3b5cd; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 18px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #fdf7f9; border: 2px dashed var(--light); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 12px 8px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(194,24,91,0.18); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; font-size: 0.95em; }
+    .t { display: none; margin-top: 4px; font-size: 0.83em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.2em; margin-top: 4px; }
+
+    .rule { background: #fff3e0; border-left: 5px solid var(--accent); padding: 11px 14px; border-radius: 6px; margin-bottom: 11px; }
+    .ex { background: #fff; border-radius: 8px; padding: 7px 12px; margin-top: 7px; font-size: 1.02em; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; background: #fff; padding: 9px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 300px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 200px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .quiz-q { margin-bottom: 16px; }
+    .opt { display: block; padding: 9px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+    .opt:hover { border-color: var(--accent); }
+    .opt.sel { border-color: var(--primary); background: #fdeef4; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .result-box { display: none; margin-top: 14px; padding: 14px; border-radius: 12px; text-align: center; font-size: 1.1em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 11px 24px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 10px; }
+    .big-btn:hover { background: #c76c00; }
+
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 13px; margin-bottom: 9px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #fdeef4; box-shadow: 0 0 0 3px rgba(194,24,91,0.15); }
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: var(--gold); }
+
+    .dialog { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 13px 15px; line-height: 1.75; }
+    .dialog .a { color: var(--primary); font-weight: 600; }
+    .dialog .b { color: #c76c00; font-weight: 600; }
+
+    .audio-btn { display: inline-block; background: var(--primary); color: #fff; border: none; padding: 8px 16px; border-radius: 10px; font-size: 0.95em; cursor: pointer; margin: 4px 6px 4px 0; }
+    .audio-btn:hover { background: #8a0f40; }
+
+    .text-read { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 13px 16px; line-height: 1.9; }
+    ul { line-height: 1.7; }
+    .hint { color: #888; font-size: 0.9em; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🛍️ Shopping Time: мои любимые магазины</h1>
+        <p class="subtitle">Интерактивный урок (20 минут) • 5 класс • УМК Spotlight 5, Module 9 «Modern living»: 9a «Going shopping» + грамматика Past Simple (9b–9c) (ФГОС, ФРП)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели и ход</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">⚡ Разминка</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">✏️ Грамматика</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">📖 Чтение</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">💬 Речь</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">🎮 Тест</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ И ХОД -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока (на основе Module 9)</div>
+            <p><b>Предметные:</b> активизировать лексику магазинов и покупок (bakery, florist's, chemist's, newsagent's, greengrocer's, toy shop, bookshop, shoe shop, clothes shop, jeweller's, music shop, café, fast food restaurant) [web_626_0_0_9]; отработать артикли a/an/the и глагол to be в Past Simple (was/were) с указателями времени (yesterday, last week, two days ago) [web_626_0_0_8]; использовать правильные и нерегулярные глаголы в Past Simple (visited, walked, bought, went, saw) для рассказа о поездке по магазинам; вести диалог в магазине (Excuse me, how much are these ...?); научиться описывать любимый магазин.</p>
+            <p><b>Метапредметные:</b> развивать умение соотносить товар и магазин, восстанавливать хронологию событий, извлекать информацию из диалога.</p>
+            <p><b>Личностные:</b> формировать культуру покупателя: разумный выбор, умение сравнивать цены и планировать траты.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">План урока (20 минут)</div>
+            <ol>
+                <li><b>Приветствие и цель</b> — «секретный пакет покупателя» (2 мин).</li>
+                <li><b>Разминка</b> — викторина «Где это купить?» (3 мин).</li>
+                <li><b>Лексика</b> — карточки магазинов, сортировка «Товар → магазин» (4 мин).</li>
+                <li><b>Грамматика</b> — a/an/the + was/were + Past Simple (4 мин).</li>
+                <li><b>Чтение</b> — «My Favourite Shops» с пропусками (3 мин).</li>
+                <li><b>Речь</b> — диалог в магазине, опрос «Любимый магазин» (2 мин).</li>
+                <li><b>Тест и итоги</b> — самопроверка, рефлексия, ДЗ (2 мин).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 2. РАЗМИНКА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚡ Викторина «Where can you buy it?» — классическая задача модуля</div>
+            <div class="quiz-q"><b>1. You can buy aspirin and shampoo here.</b></div>
+            <div class="opt" onclick="pick(this,false)">the baker's</div>
+            <div class="opt" onclick="pick(this,true)">the chemist's</div>
+            <div class="opt" onclick="pick(this,false)">the newsagent's</div>
+            <div class="quiz-q"><b>2. You can buy fruit and vegetables here.</b></div>
+            <div class="opt" onclick="pick(this,true)">the greengrocer's</div>
+            <div class="opt" onclick="pick(this,false)">the florist's</div>
+            <div class="opt" onclick="pick(this,false)">the jeweller's</div>
+            <div class="quiz-q"><b>3. You can send a parcel here.</b></div>
+            <div class="opt" onclick="pick(this,false)">the café</div>
+            <div class="opt" onclick="pick(this,false)">the music shop</div>
+            <div class="opt" onclick="pick(this,true)">the post office</div>
+            <div class="quiz-q"><b>4. You can buy shorts and trousers here.</b></div>
+            <div class="opt" onclick="pick(this,false)">the toy shop</div>
+            <div class="opt" onclick="pick(this,true)">the clothes shop</div>
+            <div class="opt" onclick="pick(this,false)">the bakery</div>
+            <p class="hint">💡 Мотивация «секретный пакет покупателя»: учитель достаёт пакет с предметами (лекарство, цветы, журнал, кроссовок, игрушка) — «где я это купил?». Класс угадывает магазин — а дальше все слова разберём по карточкам!</p>
+        </div>
+    </div>
+
+    <!-- 3. СЛОВА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Слова урока: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">bakery</div><div class="t">булочная, пекарня</div><button class="spk" onclick="speak(event,'bakery')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">florist's</div><div class="t">цветочный магазин</div><button class="spk" onclick="speak(event,'florist')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">café</div><div class="t">кафе, кофейня</div><button class="spk" onclick="speak(event,'cafe')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">shoe shop</div><div class="t">магазин обуви</div><button class="spk" onclick="speak(event,'shoe shop')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">newsagent's</div><div class="t">газетный киоск</div><button class="spk" onclick="speak(event,'newsagent')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">greengrocer's</div><div class="t">овощная лавка</div><button class="spk" onclick="speak(event,'greengrocer')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">toy shop</div><div class="t">магазин игрушек</div><button class="spk" onclick="speak(event,'toy shop')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">bookshop</div><div class="t">книжный магазин</div><button class="spk" onclick="speak(event,'bookshop')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">chemist's</div><div class="t">аптека</div><button class="spk" onclick="speak(event,'chemist')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">music shop</div><div class="t">музыкальный магазин</div><button class="spk" onclick="speak(event,'music shop')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">fast food restaurant</div><div class="t">ресторан быстрого питания</div><button class="spk" onclick="speak(event,'fast food restaurant')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">clothes shop</div><div class="t">магазин одежды</div><button class="spk" onclick="speak(event,'clothes shop')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">jeweller's</div><div class="t">ювелирная лавка</div><button class="spk" onclick="speak(event,'jeweller')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">mall</div><div class="t">торговый центр</div><button class="spk" onclick="speak(event,'mall')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">expensive</div><div class="t">дорогой</div><button class="spk" onclick="speak(event,'expensive')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">cheap</div><div class="t">дешёвый</div><button class="spk" onclick="speak(event,'cheap')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">sale</div><div class="t">распродажа</div><button class="spk" onclick="speak(event,'sale')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">a pair of shoes</div><div class="t">пара обуви</div><button class="spk" onclick="speak(event,'a pair of shoes')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">some tulips</div><div class="t">несколько тюльпанов</div><button class="spk" onclick="speak(event,'some tulips')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">have a snack</div><div class="t">перекусить</div><button class="spk" onclick="speak(event,'let us have a snack')">🔊</button></div>
+            </div>
+            <p class="hint">💡 Сортировка «Товар → магазин»: кликни по товару и назови магазин вслух — карточка подсветится:</p>
+            <div class="card">
+                <div class="card-title">🛒 Что где продаётся?</div>
+                <span class="vocab-card" style="display:inline-block;" onclick="this.classList.toggle('flip')">bread → bakery</span>
+                <span class="vocab-card" style="display:inline-block;" onclick="this.classList.toggle('flip')">flowers → florist's</span>
+                <span class="vocab-card" style="display:inline-block;" onclick="this.classList.toggle('flip')">pills → chemist's</span>
+                <span class="vocab-card" style="display:inline-block;" onclick="this.classList.toggle('flip')">a magazine → newsagent's</span>
+                <span class="vocab-card" style="display:inline-block;" onclick="this.classList.toggle('flip')">a book → bookshop</span>
+                <span class="vocab-card" style="display:inline-block;" onclick="this.classList.toggle('flip')">a CD → music shop</span>
+                <span class="vocab-card" style="display:inline-block;" onclick="this.classList.toggle('flip')">a teddy bear → toy shop</span>
+                <span class="vocab-card" style="display:inline-block;" onclick="this.classList.toggle('flip')">a ring → jeweller's</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. ГРАММАТИКА -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Грамматика модуля 9: a/an/the + Past Simple (was/were, правильные и нерегулярные глаголы)</div>
+            <div class="rule"><b>1. Артикли a/an/the.</b> Впервые упоминаем предмет — <b>a/an</b>; второй раз или это конкретный известный магазин — <b>the</b>.<br>
+                🔵 <i>I bought <b>a</b> book. <b>The</b> book was interesting.</i><br>
+                🔵 <i>We went to <b>the</b> shoe shop near our house.</i> (этот конкретный магазин)</div>
+            <div class="rule"><b>2. To be в Past Simple: was / were.</b><br>
+                🔵 I / he / she / it → <b>was</b>; you / we / they → <b>were</b>.<br>
+                🔵 Отрицания: <b>wasn't / weren't</b>; вопросы: <b>Was he...? Were you...?</b><br>
+                🔵 <i>The shoes <b>were</b> expensive. I <b>wasn't</b> at home yesterday.</i><br>
+                ⚙️ Указатели времени: <i>yesterday, last week, last Saturday, two days ago, at 3 o'clock yesterday</i> [web_626_0_0_8].</div>
+            <div class="rule"><b>3. Правильные глаголы (+ -ed):</b> <i>visit → visit<b>ed</b>, walk → walk<b>ed</b>, watch → watch<b>ed</b>, paint → paint<b>ed</b>, skate → skat<b>ed</b></i>. Орфография: e → +d (<i>cried</i>), согласная+y → ied (<i>studied</i>) [web_626_0_0_8].</div>
+            <div class="rule"><b>4. Нерегулярные глаголы из 9c</b> [web_626_0_0_5] — покупателям без них нельзя:<br>
+                🔵 buy → <b>bought</b> (купил), go → <b>went</b> (ходил), see → <b>saw</b> (видел), have → <b>had</b> (имел), eat → <b>ate</b> (ел), spend → <b>spent</b> (потратил).</div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Впиши ответ (апострофы не нужны: пиши wasnt, werent)</div>
+                <div class="qrow"><label>1. I ______ at the mall yesterday.</label><input type="text" oninput="check(this,['was'])" placeholder="?"></div>
+                <div class="qrow"><label>2. Where ______ you last Saturday?</label><input type="text" oninput="check(this,['were'])" placeholder="?"></div>
+                <div class="qrow"><label>3. The florist's ______ opened two days ago.</label><input type="text" oninput="check(this,['was'])" placeholder="?"></div>
+                <div class="qrow"><label>4. We ______ at the toy shop yesterday. (были — 1 слово)</label><input type="text" oninput="check(this,['were'])" placeholder="?"></div>
+                <div class="qrow"><label>5. The shoes ______ expensive, but they were on sale. (1 слово)</label><input type="text" oninput="check(this,['were'])" placeholder="?"></div>
+                <div class="qrow"><label>6. Yesterday I ______ (go) to the shopping centre.</label><input type="text" oninput="check(this,['went'])" placeholder="?"></div>
+                <div class="qrow"><label>7. I ______ (buy) some tulips at the florist's.</label><input type="text" oninput="check(this,['bought'])" placeholder="?"></div>
+                <div class="qrow"><label>8. We ______ (visit) the bakery and had a snack.</label><input type="text" oninput="check(this,['visited'])" placeholder="?"></div>
+                <div class="qrow"><label>9. I bought a magazine. ______ magazine was cheap. (артикль!)</label><input type="text" oninput="check(this,['the'])" placeholder="?"></div>
+                <div class="qrow"><label>10. I ______ (see) my friend at the café yesterday.</label><input type="text" oninput="check(this,['saw'])" placeholder="?"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. ЧТЕНИЕ -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">📖 Reading. My Favourite Shops</div>
+            <p><button class="audio-btn" onclick="speakText(event,'My Favourite Shops. Hi! I am Kate. Last Saturday I was at the shopping centre with my mum. First, we went to the clothes shop. I bought a pair of shoes. They were cheap, because there was a sale — only fourteen pounds! Then I visited the bookshop and bought a book about animals. The book was interesting. After that, we went to the bakery and had a snack there. The cakes were tasty but expensive! On Sunday, I walked to the florist\'s and bought some tulips for my mum. I also saw my best friend at the chemist\'s — she bought some pills for her little brother. Shopping is great fun!')">🔊 Прослушать текст</button></p>
+            <p>Прочитай и заполни пропуски!</p>
+            <div class="text-read">
+                <b>My Favourite Shops</b><br><br>
+                Hi! I'm Kate. Last Saturday I <b>1)</b> <input type="text" id="R1" oninput="check(this,['was'])" placeholder="1?"> at the shopping centre with my mum. First, we <b>2)</b> <input type="text" id="R2" oninput="check(this,['went'])" placeholder="2?"> (go) to the clothes shop. I <b>3)</b> <input type="text" id="R3" oninput="check(this,['bought'])" placeholder="3?"> (buy) a pair of shoes. They were <b>4)</b> <input type="text" id="R4" oninput="check(this,['cheap'])" placeholder="4?"> (дешёвые), because there was a sale — only £14! Then I visited the <b>5)</b> <input type="text" id="R5" oninput="check(this,['bookshop'])" placeholder="5?"> (книжный магазин) and bought a book about animals. The book was interesting. After that, we went to the <b>6)</b> <input type="text" id="R6" oninput="check(this,['bakery'])" placeholder="6?"> (булочная) and had a snack there. The cakes were tasty but expensive!<br><br>
+                On Sunday, I walked to the <b>7)</b> <input type="text" id="R7" oninput="check(this,['florist'])" placeholder="7?"> (цветочный магазин) and bought some tulips for my mum. I also <b>8)</b> <input type="text" id="R8" oninput="check(this,['saw'])" placeholder="8?"> (see) my best friend at the <b>9)</b> <input type="text" id="R9" oninput="check(this,['chemist'])" placeholder="9?"> (аптека) — she bought some pills for her little brother. Shopping is great fun!
+            </div>
+            <p class="hint">💡 Ключи: was, went, bought, cheap, bookshop, bakery, florist('s), saw, chemist('s). В тексте — вся грамматика модуля: was/were, was/went/bought/saw и артикли!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">✅ True or False? По тексту</div>
+            <div class="check" style="display:block; margin:8px 0;"><b>1.</b> Kate was at the shopping centre last Saturday. <i>(True)</i></div>
+            <div class="check" style="display:block; margin:8px 0;"><b>2.</b> The shoes were expensive. <i>(False — cheap, на распродаже!)</i></div>
+            <div class="check" style="display:block; margin:8px 0;"><b>3.</b> Kate bought a book about animals. <i>(True)</i></div>
+            <div class="check" style="display:block; margin:8px 0;"><b>4.</b> Kate bought flowers for her friend. <i>(False — для мамы!)</i></div>
+            <div class="check" style="display:block; margin:8px 0;"><b>5.</b> Kate saw her best friend at the chemist's. <i>(True)</i></div>
+        </div>
+    </div>
+
+    <!-- 6. РЕЧЬ -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">💬 Диалог «In the shoe shop» (по материалам 9a и Progress Check)</div>
+            <div class="dialog">
+                <span class="a">Customer:</span> Excuse me, how much are these shoes?<br>
+                <span class="b">Assistant:</span> They're £20.<br>
+                <span class="a">Customer:</span> That's expensive! Are they on sale?<br>
+                <span class="b">Assistant:</span> Yes! This pair was £30 last week.<br>
+                <span class="a">Customer:</span> Great! I'll buy them. Thank you!<br>
+                <span class="b">Assistant:</span> Thank you! Have a nice day!
+            </div>
+            <p class="hint">💡 Вопрос «Excuse me, how much are these shorts?» — из Progress Check модуля 9 [web_626_0_0_0]. Разыграйте диалог, поменяв товар и цены!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">💬 Опрос «What's your favourite shop?»</div>
+            <ul>
+                <li><i>What's your favourite shop? — My favourite shop is ... because ...</i></li>
+                <li><i>How often do you go shopping? — I go shopping ...</i></li>
+                <li><i>What did you buy last weekend? — I went to ... and bought ...</i></li>
+                <li><i>Is it expensive or cheap? — It's ...</i></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 7. ТЕСТ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎮 Проверь себя! (5 вопросов, 1 балл за каждый)</div>
+            <div class="quiz-q"><b>1. Где покупают таблетки и шампунь?</b>
+                <div class="opt" onclick="pick(this,false)">the florist's</div>
+                <div class="opt" onclick="pick(this,true)">the chemist's</div>
+                <div class="opt" onclick="pick(this,false)">the bakery</div>
+            </div>
+            <div class="quiz-q"><b>2. Where ______ you at 3 o'clock yesterday?</b>
+                <div class="opt" onclick="pick(this,false)">was</div>
+                <div class="opt" onclick="pick(this,true)">were</div>
+                <div class="opt" onclick="pick(this,false)">is</div>
+            </div>
+            <div class="quiz-q"><b>3. Второй раз о книге говорим:</b>
+                <div class="opt" onclick="pick(this,true)">the book</div>
+                <div class="opt" onclick="pick(this,false)">a book</div>
+                <div class="opt" onclick="pick(this,false)">an book</div>
+            </div>
+            <div class="quiz-q"><b>4. buy → ?</b>
+                <div class="opt" onclick="pick(this,false)">buyed</div>
+                <div class="opt" onclick="pick(this,true)">bought</div>
+                <div class="opt" onclick="pick(this,false)">buys</div>
+            </div>
+            <div class="quiz-q"><b>5. «Дешёвый» — это:</b>
+                <div class="opt" onclick="pick(this,false)">expensive</div>
+                <div class="opt" onclick="pick(this,false)">sale</div>
+                <div class="opt" onclick="pick(this,true)">cheap</div>
+            </div>
+            <button class="big-btn" onclick="countQuiz()">Узнать результат!</button>
+            <div class="result-box" id="quizRes"></div>
+        </div>
+    </div>
+
+    <!-- 8. ИТОГИ -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Рефлексия</div>
+            <p>Как ты понял(а) тему урока? Поставь звёздочки!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:#c76c00; font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я могу назвать любимый магазин по-английски: <i>yes / a little</i></li>
+                <li>Самым интересным на уроке было ________</li>
+                <li>My favourite shop is ________ because ________</li>
+            </ul>
+            <p><b>Напутствие учителя:</b> Хороший покупатель — тот, кто знает, куда идёт и зачем. Happy shopping! 🛍️</p>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «Мой любимый магазин» (50–60 слов):</b> опиши любимый магазин: как называется, что там покупают, дорого ли. Используй a/the и 2 глагола в Past Simple (<i>I went ... / I bought ...</i>).</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Моя поездка по магазинам»:</b> запиши 5 предложений о том, что ты делал(а) в прошлые выходные (<i>Yesterday I was ... I visited ... I bought ...</i>) — с указателями времени (yesterday, last week).</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «Товар → магазин»:</b> нарисуй/запиши список из 8 товаров и напиши рядом, в каком магазине их покупают (по-английски, со словарём из урока).</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-GB';
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+    }
+
+    function speakText(e, text) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-GB';
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        var ok = Array.isArray(ans) ? ans.indexOf(v) !== -1 : v === ans;
+        if (v === '') { el.classList.remove('good','bad'); }
+        else if (ok) { el.classList.remove('bad'); el.classList.add('good'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    function pick(el, isRight) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+
+    function countQuiz() {
+        var rights = document.querySelectorAll('.opt.right.sel').length;
+        var box = document.getElementById('quizRes');
+        box.style.display = 'block';
+        if (rights === 5) { box.className = 'result-box r-good'; box.textContent = '🛍️ Отлично! 5 из 5 — ты настоящий expert shopper!'; }
+        else if (rights >= 3) { box.className = 'result-box r-mid'; box.textContent = '👍 Хорошо! ' + rights + ' из 5. Загляни ещё раз в «Грамматику» — там главные баллы.'; }
+        else { box.className = 'result-box r-bad'; box.textContent = '💪 Ещё заход! ' + rights + ' из 5. Перечитай текст «My Favourite Shops» и правила was/were!'; }
+    }
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Отлично! Всё понял(а) — супер! 🌟';
+        else if (n >= 3) m.textContent = 'Хорошо! Но чуть-чуть ещё потренируемся.';
+        else m.textContent = 'Ничего страшного! Спросите учителя — и всё получится.';
+    }
+</script>
+</body>
+</html>
