@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Контроль: Внешность и характер литературного персонажа (Spotlight 8, Module 4)</title>
+<style>
+    :root {
+        --primary: #1a3a6b;
+        --accent: #b23a48;
+        --gold: #d9a521;
+        --success: #2e7d32;
+        --bg: #eef1f6;
+        --card: #ffffff;
+        --light: #cdd8e8;
+        --text: #16233d;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 900px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(26,58,107,0.2); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.35em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    /* ЭКРАН СТАРТА */
+    .start-rules { background: #fdf3f0; border: 2px solid var(--accent); border-radius: 12px; padding: 15px 18px; margin-bottom: 15px; }
+    .start-rules b { color: var(--accent); }
+    .start-rules li { margin: 8px 0; line-height: 1.55; }
+    .name-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .name-row input { flex: 1 1 220px; padding: 10px 14px; border: 2px solid var(--light); border-radius: 10px; font-size: 1em; }
+    .big-btn { display: inline-block; background: var(--primary); color: #fff; border: none; padding: 13px 30px; border-radius: 12px; font-size: 1.1em; font-weight: bold; cursor: pointer; }
+    .big-btn:hover { background: #122748; }
+    .big-btn:disabled { background: #9aa7bd; cursor: not-allowed; }
+    .teacher-note { color: #888; font-size: 0.88em; margin-top: 14px; border-top: 1px dashed #ddd; padding-top: 10px; }
+
+    /* ЭКРАН ТЕСТА */
+    .test-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: var(--primary); color: #fff; border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; }
+    .who { font-weight: 600; }
+    .timer { font-size: 1.35em; font-weight: bold; font-variant-numeric: tabular-nums; background: rgba(255,255,255,0.15); padding: 6px 16px; border-radius: 10px; }
+    .timer.late { background: var(--accent); }
+    .progress { font-size: 0.95em; opacity: 0.95; }
+
+    .section-title { font-weight: bold; color: var(--accent); font-size: 1.08em; margin: 24px 0 6px; }
+    .section-hint { color: #888; font-size: 0.9em; margin-bottom: 10px; }
+
+    .q { background: #f7f9fc; border: 2px solid var(--light); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+    .q.done { border-color: var(--light); opacity: 0.92; }
+    .q .qtext { font-weight: 600; margin-bottom: 8px; }
+    .q .qnum { color: var(--accent); }
+    .q input[type="text"] { padding: 8px 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1em; width: 230px; user-select: text; -webkit-user-select: text; }
+
+    .opt { display: block; padding: 9px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; transition: 0.15s; }
+    .opt:hover { border-color: var(--primary); }
+    .opt.locked { cursor: not-allowed; opacity: 0.45; }
+    .opt.locked.chosen { opacity: 1; border-color: var(--primary); background: #e8effa; box-shadow: 0 0 0 3px rgba(26,58,107,0.15); cursor: not-allowed; }
+    .opt .lock-tag { display: none; color: var(--accent); font-weight: bold; font-size: 0.85em; margin-left: 6px; }
+    .opt.locked.chosen .lock-tag { display: inline; }
+
+    .reading-box { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 16px 18px; line-height: 1.85; margin-bottom: 14px; user-select: none; -webkit-user-select: none; }
+    .reading-box .ttl { font-weight: bold; color: var(--primary); text-align: center; margin-bottom: 8px; }
+
+    .submit-row { text-align: center; margin: 22px 0 8px; }
+    .submit-warn { color: #888; font-size: 0.9em; margin-top: 8px; }
+
+    /* ЭКРАН РЕЗУЛЬТАТА */
+    .result-hero { text-align: center; padding: 20px; border-radius: 14px; margin-bottom: 18px; }
+    .res-5 { background: #e8f5e9; border: 2px solid var(--success); color: var(--success); }
+    .res-4 { background: #eef4ef; border: 2px solid #7cb342; color: #558b2f; }
+    .res-3 { background: #fff6e0; border: 2px solid var(--gold); color: #a67c00; }
+    .res-2 { background: #fdeaea; border: 2px solid var(--accent); color: var(--accent); }
+    .res-score { font-size: 2.4em; font-weight: bold; }
+    .res-mark { font-size: 1.5em; font-weight: bold; margin-top: 4px; }
+    .review-item { background: #f7f9fc; border: 1px solid var(--light); border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; font-size: 0.95em; line-height: 1.5; }
+    .rev-ok { border-left: 5px solid var(--success); }
+    .rev-no { border-left: 5px solid var(--accent); }
+    .rev-ans-correct { color: var(--success); font-weight: 600; }
+    .rev-ans-wrong { color: var(--accent); font-weight: 600; text-decoration: line-through; }
+    .print-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 10px 22px; border-radius: 10px; font-size: 1em; font-weight: bold; cursor: pointer; margin-top: 14px; }
+    @media print {
+        body { background: #fff; padding: 0; }
+        .container { box-shadow: none; }
+        .print-btn { display: none; }
+    }
+
+    /* ЗАЩИТА ОТ КОПИРОВАНИЯ (визуальная часть) */
+    .no-copy { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+</style>
+</head>
+<body>
+<div class="container">
+
+    <!-- ЭКРАН 1: СТАРТ -->
+    <div id="screenStart">
+        <header>
+            <h1>📝 Контрольная работа: Внешность и характер литературного персонажа</h1>
+            <p class="subtitle">Английский язык • 8 класс • УМК Spotlight 8, Module 4 «Be Yourself» • ФГОС, ФРП</p>
+        </header>
+        <div class="start-rules">
+            <b>Правила проведения контроля (20 минут):</b>
+            <ul>
+                <li>На работу отводится <b>20 минут</b>. Таймер запускается сразу после старта — по истечении времени работа завершится автоматически.</li>
+                <li>Всего <b>20 заданий</b> (3 раздела: лексика, грамматика, чтение). 1 балл за каждое — максимум <b>20 баллов</b>.</li>
+                <li>Вариант ответа выбирается <b>один раз и навсегда</b>: после клика ответ блокируется, изменить его нельзя.</li>
+                <li>Правильность ответа показывается <b>только после сдачи работы</b>. До этого — никаких подсказок.</li>
+                <li>Копирование запрещено: выделение текста, правая кнопка мыши и горячие клавиши копирования отключены.</li>
+                <li>Шкала: <b>18–20 — «5», 14–17 — «4», 10–13 — «3», 9 и меньше — «2»</b>.</li>
+            </ul>
+        </div>
+        <div class="name-row">
+            <input type="text" id="inpName" placeholder="Фамилия и имя" autocomplete="off">
+            <input type="text" id="inpClass" placeholder="Класс (например, 8А)" autocomplete="off">
+        </div>
+        <button class="big-btn" id="btnStart" onclick="startTest()" disabled>Начать контроль →</button>
+        <div class="teacher-note">
+            📋 <b>Учителю:</b> контроль проверяет лексику Module 4 «Be Yourself» (внешность, одежда, характер), грамматику 4c (Passive Voice, Causative have something done, too/enough, приставки im-/in-/il-/ir-, фразовый глагол put, идиомы) и чтение — описание внешности и характера персонажа ридера Spotlight 8 «The Canterville Ghost» (О. Уайльд). Порядок вариантов ответов перемешивается при каждом запуске. Защита от копирования — браузерная: надёжнее посадить детей на собственные устройства и следить за работой на 20 минут, как на обычной контрольной.
+        </div>
+    </div>
+
+    <!-- ЭКРАН 2: ТЕСТ -->
+    <div id="screenTest" class="no-copy" style="display:none;">
+        <div class="test-top">
+            <span class="who" id="whoLine"></span>
+            <span class="progress" id="progLine">Отвечено: 0 / 20</span>
+            <span class="timer" id="timerBox">20:00</span>
+        </div>
+
+        <div class="section-title">A. Лексика: внешность, одежда, характер</div>
+        <div class="section-hint">Выбери один ответ — изменить его будет нельзя.</div>
+        <div id="secA"></div>
+
+        <div class="section-title">B. Грамматика: Passive Voice, Causative, too/enough, приставки, идиомы</div>
+        <div class="section-hint">Выбери один ответ — изменить его будет нельзя.</div>
+        <div id="secB"></div>
+
+        <div class="section-title">C. Чтение: The Canterville Ghost (риder Spotlight 8)</div>
+        <div class="section-hint">Прочитай отрывок и ответь на 5 вопросов.</div>
+        <div class="reading-box">
+            <div class="ttl">The Canterville Ghost (after Oscar Wilde)</div>
+            The Canterville Ghost was a tall, thin old man with long grey hair and a beard, and fiery red eyes. He wore heavy rusty chains, and his clothes were old and torn. By nature, he was proud and dramatic: he loved to moan loudly and appear suddenly in dark corridors. However, he was not brave at all. He wanted to frighten the Otis family, but this modern American family was not afraid of him. Day after day, his tricks failed, and the lonely ghost felt sad and useless. In the end, he proved to be kind and generous: he told Virginia about the prophecy, and she helped him to find peace.
+        </div>
+        <div id="secC"></div>
+
+        <div class="submit-row">
+            <button class="big-btn" id="btnSubmit" onclick="finishTest(false)">Сдать работу</button>
+            <div class="submit-warn">⚠️ После сдачи работа заканчивается окончательно — вернуться и дописать будет нельзя.</div>
+        </div>
+    </div>
+
+    <!-- ЭКРАН 3: РЕЗУЛЬТАТ -->
+    <div id="screenResult" class="no-copy" style="display:none;">
+        <header>
+            <h1>📊 Результат контрольной работы</h1>
+            <p class="subtitle" id="resWho"></p>
+        </header>
+        <div class="result-hero" id="resHero">
+            <div class="res-score" id="resScore"></div>
+            <div class="res-mark" id="resMark"></div>
+            <div id="resTime" style="margin-top:6px; font-size:0.95em;"></div>
+        </div>
+        <div id="resReview"></div>
+        <div style="text-align:center;">
+            <button class="print-btn" onclick="window.print()">🖨 Распечатать результат (для учителя)</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// ============ ЗАЩИТА ОТ КОПИРОВАНИЯ ============
+document.addEventListener('contextmenu', function(e){ e.preventDefault(); return false; });
+document.addEventListener('copy', function(e){ e.preventDefault(); return false; });
+document.addEventListener('cut', function(e){ e.preventDefault(); return false; });
+document.addEventListener('dragstart', function(e){ e.preventDefault(); return false; });
+document.addEventListener('keydown', function(e){
+    if (state === 'test') {
+        if ((e.ctrlKey || e.metaKey) && ['c','x','s','p','u','a'].indexOf(e.key.toLowerCase()) !== -1) { e.preventDefault(); return false; }
+        if (e.key === 'PrintScreen') { e.preventDefault(); return false; }
+    }
+});
+
+// ============ ВОПРОСЫ ============
+// A — лексика (7), B — грамматика (8), C — чтение (5). correct — индекс в исходном порядке.
+var questions = [
+    // ===== A =====
+    { sec: 'A', q: 'Someone who never gives away your secrets is ______.', opts: ['reliable', 'stubborn', 'selfish', 'bossy'], correct: 0 },
+    { sec: 'A', q: 'A person who always wants everything done their way is ______.', opts: ['bossy', 'generous', 'modest', 'creative'], correct: 0 },
+    { sec: 'A', q: 'He wears long hair to hide his ______ ears.', opts: ['protruding', 'curly', 'slim', 'spotted'], correct: 0 },
+    { sec: 'A', q: 'Clothes that people wear now are said to be ______.', opts: ['in fashion', 'out of fashion', 'torn', 'baggy'], correct: 0 },
+    { sec: 'A', q: 'The true value of a friend is not looks — what matters is being ______ and generous.', opts: ['reliable', 'polka-dot', 'checked', 'skinny'], correct: 0 },
+    { sec: 'A', q: 'My cousin is so ______: one minute he is happy, the next he is sad and quiet.', opts: ['moody', 'proud', 'brave', 'neat'], correct: 0 },
+    { sec: 'A', q: 'This jacket really ______ you — the colour is perfect for your face!', opts: ['suits', 'tries', 'fits on', 'matches to'], correct: 0 },
+    // ===== B =====
+    { sec: 'B', q: 'Many houses ______ in our town every year.', opts: ['are built', 'are building', 'built', 'is built'], correct: 0 },
+    { sec: 'B', q: 'This text ______ at the last lesson.', opts: ['was translated', 'translated', 'is translating', 'will translate'], correct: 0 },
+    { sec: 'B', q: 'Tim ______ to the meeting next week.', opts: ['will be invited', 'will invite', 'is inviting', 'invites'], correct: 0 },
+    { sec: 'B', q: 'Emily ______ her newspaper ______ every morning. (causative)', opts: ['has … delivered', 'delivers … to', 'is … delivered', 'have … delivered'], correct: 0 },
+    { sec: 'B', q: 'I ______ my hair cut short last week because I needed a change.', opts: ['had', 'have', 'was having', 'made'], correct: 0 },
+    { sec: 'B', q: 'Betsy should put on a little weight; she is ______ skinny.', opts: ['too', 'enough', 'very much', 'so much'], correct: 0 },
+    { sec: 'B', q: 'It is ______ for you to finish the project on time. (POSSIBLE)', opts: ['impossible', 'impossibly', 'unpossible', 'dispossible'], correct: 0 },
+    { sec: 'B', q: 'She couldn\'t put ______ his rudeness any longer.', opts: ['up with', 'up on', 'out of', 'down up'], correct: 0 },
+    { sec: 'B', q: 'I want to curl my hair. Can you please give me a ______?', opts: ['hand', 'foot', 'finger', 'head'], correct: 0 },
+    // ===== C =====
+    { sec: 'C', q: 'The Canterville Ghost looked like ______.', opts: ['a tall, thin old man with grey hair', 'a young handsome boy', 'a fat short man in a uniform', 'a tall woman in white'], correct: 0 },
+    { sec: 'C', q: 'By nature, the ghost was ______.', opts: ['proud and dramatic', 'shy and quiet', 'lazy and stupid', 'kind from the very beginning'], correct: 0 },
+    { sec: 'C', q: 'The ghost was not brave at all.', opts: ['True', 'False', 'Not stated'], correct: 0 },
+    { sec: 'C', q: 'The Otis family was very afraid of the ghost.', opts: ['False', 'True', 'Not stated'], correct: 0 },
+    { sec: 'C', q: 'At the end of the story, ______.', opts: ['Virginia helped the ghost find peace', 'the family moved to another house', 'the ghost ran away forever', 'the ghost became famous'] , correct: 0 }
+];
+
+var TEST_SECONDS = 20 * 60;
+var state = 'start';
+var answers = [];
+var shuffled = [];
+var timeLeft = TEST_SECONDS;
+var timerId = null;
+var startTime = null;
+
+// ============ СТАРТ ============
+var inpName = document.getElementById('inpName');
+var inpClass = document.getElementById('inpClass');
+function checkInputs() {
+    document.getElementById('btnStart').disabled = !(inpName.value.trim().length > 1 && inpClass.value.trim().length > 0);
+}
+inpName.addEventListener('input', checkInputs);
+inpClass.addEventListener('input', checkInputs);
+inpName.addEventListener('paste', function(e){ e.preventDefault(); });
+inpClass.addEventListener('paste', function(e){ e.preventDefault(); });
+
+function startTest() {
+    var name = inpName.value.trim();
+    var cls = inpClass.value.trim();
+    if (name.length < 2 || cls.length < 1) return;
+    document.getElementById('whoLine').textContent = name + ', ' + cls;
+    document.getElementById('resWho').textContent = name + ', ' + cls;
+    shuffled = questions.map(function(item) {
+        var idx = item.opts.map(function(_, i){ return i; });
+        for (var i = idx.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var t = idx[i]; idx[i] = idx[j]; idx[j] = t;
+        }
+        return idx;
+    });
+    answers = new Array(questions.length).fill(null);
+    renderQuestions();
+    document.getElementById('screenStart').style.display = 'none';
+    document.getElementById('screenTest').style.display = 'block';
+    state = 'test';
+    startTime = Date.now();
+    timerId = setInterval(tick, 1000);
+    window.addEventListener('beforeunload', beforeUnload);
+}
+
+function beforeUnload(e) {
+    if (state === 'test') { e.preventDefault(); e.returnValue = ''; }
+}
+
+function renderQuestions() {
+    ['A', 'B', 'C'].forEach(function(letter) {
+        var box = document.getElementById('sec' + letter);
+        box.innerHTML = '';
+        questions.forEach(function(item, qi) {
+            if (item.sec !== letter) return;
+            var div = document.createElement('div');
+            div.className = 'q';
+            div.id = 'q' + qi;
+            var optsHtml = shuffled[qi].map(function(oi, pos) {
+                return '<div class="opt" data-pos="' + pos + '" onclick="choose(' + qi + ',' + pos + ',this)">'
+                    + String.fromCharCode(65 + pos) + ') ' + item.opts[oi]
+                    + '<span class="lock-tag">🔒 зафиксировано</span></div>';
+            }).join('');
+            div.innerHTML = '<div class="qtext"><span class="qnum">' + (qi + 1) + '.</span> ' + item.q + '</div>' + optsHtml;
+            box.appendChild(div);
+        });
+    });
+}
+
+function choose(qi, pos, el) {
+    if (state !== 'test' || answers[qi] !== null) return;
+    var qDiv = document.getElementById('q' + qi);
+    qDiv.querySelectorAll('.opt').forEach(function(o) {
+        o.classList.add('locked');
+        o.classList.remove('chosen');
+    });
+    el.classList.add('chosen');
+    answers[qi] = pos;
+    var answered = answers.filter(function(a){ return a !== null; }).length;
+    document.getElementById('progLine').textContent = 'Отвечено: ' + answered + ' / ' + questions.length;
+}
+
+// ============ ТАЙМЕР ============
+function tick() {
+    timeLeft--;
+    var m = Math.floor(timeLeft / 60);
+    var s = timeLeft % 60;
+    var box = document.getElementById('timerBox');
+    box.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    if (timeLeft <= 120) box.classList.add('late');
+    if (timeLeft <= 0) { finishTest(true); }
+}
+
+// ============ ЗАВЕРШЕНИЕ ============
+function finishTest(auto) {
+    if (state !== 'test') return;
+    if (!auto) {
+        var unanswered = answers.filter(function(a){ return a === null; }).length;
+        if (unanswered > 0) {
+            if (!confirm('Осталось не отвечено заданий: ' + unanswered + '. Сдать работу и завершить окончательно?')) return;
+        }
+    }
+    state = 'done';
+    clearInterval(timerId);
+    window.removeEventListener('beforeunload', beforeUnload);
+    var spent = Math.round((TEST_SECONDS - Math.max(timeLeft, 0)));
+    var mins = Math.floor(spent / 60), secs = spent % 60;
+    var score = 0;
+    var review = '';
+    questions.forEach(function(item, qi) {
+        var chosenPos = answers[qi];
+        var ok = false, chosenText = '— не отвечено';
+        if (chosenPos !== null) {
+            ok = (shuffled[qi][chosenPos] === item.correct);
+            chosenText = item.opts[shuffled[qi][chosenPos]];
+        }
+        if (ok) score++;
+        review += '<div class="review-item ' + (ok ? 'rev-ok' : 'rev-no') + '">'
+            + '<b>' + (qi + 1) + '.</b> ' + item.q + '<br>'
+            + (ok ? '✔ Ваш ответ: ' : '✘ Ваш ответ: <span class="rev-ans-wrong">' + chosenText + '</span><br>Правильный ответ: ')
+            + (ok ? '<span class="rev-ans-correct">' + chosenText + '</span>' : '<span class="rev-ans-correct">' + item.opts[item.correct] + '</span>')
+            + '</div>';
+    });
+    var mark = (score >= 18) ? 5 : (score >= 14) ? 4 : (score >= 10) ? 3 : 2;
+    var hero = document.getElementById('resHero');
+    hero.className = 'result-hero res-' + mark;
+    document.getElementById('resScore').textContent = score + ' / 20 баллов';
+    document.getElementById('resMark').textContent = 'Отметка: ' + mark;
+    document.getElementById('resTime').textContent = (auto ? '⏰ Время истекло — работа завершена автоматически.' : '✅ Работа сдана вручную.') + ' Затрачено времени: ' + mins + ' мин ' + secs + ' сек.';
+    document.getElementById('resReview').innerHTML = '<div class="section-title">Разбор заданий</div>' + review;
+    document.getElementById('screenTest').style.display = 'none';
+    document.getElementById('screenResult').style.display = 'block';
+}
+</script>
+</body>
+</html>
