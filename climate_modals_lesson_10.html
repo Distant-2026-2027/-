@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный урок, 10 класс: Earth Alert! — климат и модальные глаголы (Spotlight 10, Module 4, Unit 4c)</title>
+<style>
+    :root {
+        --primary: #00695c;
+        --accent: #ef6c00;
+        --gold: #f9a825;
+        --success: #2e7d32;
+        --danger: #c62828;
+        --bg: #f0f5f4;
+        --card: #ffffff;
+        --light: #cfe5e1;
+        --text: #12332e;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 980px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(0,105,92,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.5em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 10px 16px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #a9d3cb; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 20px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #f8fcfb; border: 2px dashed var(--light); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .warm-item { background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .warm-item:hover { border-color: var(--accent); }
+    .warm-item .tr { display: none; color: #b35c00; font-weight: 600; margin-top: 4px; }
+    .warm-item.open .tr { display: block; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(0,105,92,0.2); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; font-size: 0.95em; }
+    .t { display: none; margin-top: 4px; font-size: 0.83em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.2em; margin-top: 4px; }
+
+    .rule { background: #fdf3e7; border-left: 5px solid var(--accent); padding: 12px 15px; border-radius: 6px; margin-bottom: 12px; }
+    .ex { background: #fff; border-radius: 8px; padding: 8px 12px; margin-top: 8px; font-size: 1.02em; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 320px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 220px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .quiz-q { margin-bottom: 18px; }
+    .opt { display: block; padding: 10px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+    .opt:hover { border-color: var(--accent); }
+    .opt.sel { border-color: var(--primary); background: #eaf4f2; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .result-box { display: none; margin-top: 15px; padding: 15px; border-radius: 12px; text-align: center; font-size: 1.15em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .big-btn:hover { background: #c45700; }
+
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #eaf4f2; box-shadow: 0 0 0 3px rgba(0,105,92,0.15); }
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: var(--gold); }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #eee; padding: 8px 10px; text-align: left; font-size: 0.95em; }
+    th { background: var(--primary); color: #fff; }
+
+    .dialog { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 16px; line-height: 1.75; }
+    .dialog .a { color: var(--primary); font-weight: 600; }
+    .dialog .b { color: #b35c00; font-weight: 600; }
+
+    .audio-btn { display: inline-block; background: var(--primary); color: #fff; border: none; padding: 9px 18px; border-radius: 10px; font-size: 1em; cursor: pointer; margin: 4px 6px 4px 0; }
+    .audio-btn:hover { background: #00463e; }
+
+    .text-read { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 18px; line-height: 1.85; }
+    .check { display: block; margin: 8px 0; font-size: 1em; }
+    ul { line-height: 1.7; }
+
+    .sign { display: inline-block; background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 8px 14px; margin: 4px; cursor: pointer; font-weight: 600; text-align: center; }
+    .sign:hover { border-color: var(--accent); }
+    .sign.off { border-color: var(--danger); background: #fdeaea; }
+    .sign.adv { border-color: var(--success); background: #e8f5e9; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🌍 Earth Alert!: изменение климата — причины, последствия, действия</h1>
+        <p class="subtitle">Интерактивный урок • 10 класс • УМК Spotlight 10, Module 4 «Earth Alert!», Unit 4c «Grammar in Use: Modals» (с. 68) (ФГОС, ФРП)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">🗺 Ход урока</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">⚡ Разминка</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">✏️ Грамматика</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">📖 Чтение</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">💬 Развитие речи</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🎮 Игра‑тест</button>
+        <button class="tab-btn" onclick="openTab('t9', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока (на основе Unit 4c)</div>
+            <p><b>Предметные:</b> активизировать экологическую лексику модуля 4 (climate change, global warming, CO₂ emissions, greenhouse effect, endangered species, wildlife habitats, natural resources, flood, drought, deforestation, renewable energy, carbon footprint) и лексику 4a–4b (cut down, recycle, reuse, waste, packaging) [web_616_0_0_6]; систематизировать грамматику 4c — модальные глаголы: обязанность (must, have to), запрет (mustn't, can't), отсутствие необходимости (don't have to), советы (should, ought to, had better), возможность и просьбы (can, could, may, might), а также past modals (could/may/might have + V3) и фразовый глагол run [web_616_1_0_3][web_616_1_0_4]; научиться говорить о причинах и последствиях изменения климата и давать рекомендации по защите планеты.</p>
+            <p><b>Метапредметные:</b> развивать умение устанавливать причинно-следственные связи (действие → последствие), аргументировать позицию, читать с извлечением конкретной информации, работать в паре и группе.</p>
+            <p><b>Личностные:</b> формировать экологическое сознание и ответственное поведение в отношении природы и климата.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Задачи урока</div>
+            <ul>
+                <li>Объяснить причинно-следственную цепочку: <i>Power stations increase CO₂ emissions, which cause global warming and climate change.</i></li>
+                <li>Сказать об обязанности: <i>We must reduce the amount of waste we produce.</i></li>
+                <li>Запретить и посоветовать: <i>You mustn't leave the tap running. You should switch off the lights.</i></li>
+                <li>Отличить «не обязательно» от «нельзя»: <i>I don't have to use my car every day ≠ I mustn't use my car.</i></li>
+                <li>Рассуждать о прошлом: <i>The polar bear may have lost its habitat because of melting ice.</i></li>
+                <li>Вести диалог «Environmental Awareness Day» по образцу с. 68.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. ХОД УРОКА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">План урока (45 минут)</div>
+            <ol>
+                <li><b>Организационный момент</b> — приветствие, мотивация «чёрный ящик планеты» (3 мин).</li>
+                <li><b>Разминка</b> — цитата учебника «We never know the worth of water till the well is dry», цепочка «причина → последствие» (5 мин).</li>
+                <li><b>Лексика</b> — карточки, сортировка «Причина или последствие?» (8 мин).</li>
+                <li><b>Грамматика</b> — модальные глаголы 4c, фразовый глагол run (9 мин).</li>
+                <li><b>Чтение</b> — «The Climate We Are Changing» + материалы 4a–4b (8 мин).</li>
+                <li><b>Развитие речи</b> — диалог «Awareness Day» (4c, с. 68), знаки-вывески (Ex. 3), план действий школы (6 мин).</li>
+                <li><b>Игра‑тест</b> — самопроверка с баллами (4 мин).</li>
+                <li><b>Итоги</b> — рефлексия, домашнее задание (2 мин).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 3. РАЗМИНКА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚡ Warm-up: нажми на фразу — увидишь перевод!</div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>We never know the worth of water till the well is dry.</b><div class="tr">Мы не знаем цены воде, пока колодец не пересохнет. (Т. Фуллер — цитата с с. 66)</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>Climate change is the defining issue of our time.</b><div class="tr">Изменение климата — ключевая проблема нашего времени.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>We must act now, before it is too late.</b><div class="tr">Мы должны действовать сейчас, пока не поздно.</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>What can we do to save the planet?</b><div class="tr">Что мы можем сделать, чтобы спасти планету?</div></div>
+            <div class="warm-item" onclick="this.classList.toggle('open')"><b>The Earth is under threat — and so are we.</b><div class="tr">Земля под угрозой — и мы тоже.</div></div>
+            <p style="color:#888; font-size:0.9em;">💡 Мотивация «чёрный ящик планеты»: учитель показывает изображение/businessman с картинки с. 66 — человек поднимается по лестнице, опирающейся на Землю, которая выглядит уставшей. О чём говорит эта картинка? Составьте цепочку «действие → последствие» (по образцу Ex. 1b, с. 66): вырубка лесов → разрушение мест обитания; электростанции → выбросы CO₂ → глобальное потепление; транспорт → пробки и загрязнение. А потом вопрос-крючок: к какому звену цепочки относятся «вы»? Записываем свои следы на доске — вернёмся в грамматике!</p>
+        </div>
+    </div>
+
+    <!-- 4. НОВЫЕ СЛОВА -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Слова урока: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">climate change</div><div class="t">изменение климата</div><button class="spk" onclick="speak(event,'climate change')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">global warming</div><div class="t">глобальное потепление</div><button class="spk" onclick="speak(event,'global warming')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">CO₂ emissions</div><div class="t">выбросы углекислого газа</div><button class="spk" onclick="speak(event,'carbon dioxide emissions')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">greenhouse effect</div><div class="t">парниковый эффект</div><button class="spk" onclick="speak(event,'greenhouse effect')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">carbon footprint</div><div class="t">углеродный след</div><button class="spk" onclick="speak(event,'carbon footprint')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">pollution</div><div class="t">загрязнение</div><button class="spk" onclick="speak(event,'pollution')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">natural resources</div><div class="t">природные ресурсы</div><button class="spk" onclick="speak(event,'natural resources')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">endangered species</div><div class="t">исчезающие виды</div><button class="spk" onclick="speak(event,'endangered species')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">wildlife habitat</div><div class="t">естественная среда обитания животных</div><button class="spk" onclick="speak(event,'wildlife habitat')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">deforestation</div><div class="t">вырубка лесов, обезлесение</div><button class="spk" onclick="speak(event,'deforestation')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">flood</div><div class="t">наводнение</div><button class="spk" onclick="speak(event,'flood')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">drought</div><div class="t">засуха</div><button class="spk" onclick="speak(event,'drought')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">melting ice caps</div><div class="t">тающие ледники</div><button class="spk" onclick="speak(event,'melting ice caps')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">rising sea levels</div><div class="t">повышение уровня моря</div><button class="spk" onclick="speak(event,'rising sea levels')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">extreme weather</div><div class="t">экстремальные погодные явления</div><button class="spk" onclick="speak(event,'extreme weather')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">fossil fuels</div><div class="t">ископаемое топливо</div><button class="spk" onclick="speak(event,'fossil fuels')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">renewable energy</div><div class="t">возобновляемая энергия</div><button class="spk" onclick="speak(event,'renewable energy')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">recycle</div><div class="t">перерабатывать</div><button class="spk" onclick="speak(event,'recycle')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">reuse</div><div class="t">использовать повторно</div><button class="spk" onclick="speak(event,'reuse')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">cut down (on)</div><div class="t">сокращать, уменьшать</div><button class="spk" onclick="speak(event,'cut down on waste')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">waste</div><div class="t">отходы; тратить впустую</div><button class="spk" onclick="speak(event,'waste')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">excessive packaging</div><div class="t">чрезмерная упаковка</div><button class="spk" onclick="speak(event,'excessive packaging')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">power station</div><div class="t">электростанция</div><button class="spk" onclick="speak(event,'power station')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">genetically modified crops</div><div class="t">генетически модифицированные культуры</div><button class="spk" onclick="speak(event,'genetically modified crops')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">awareness</div><div class="t">осведомлённость, информированность</div><button class="spk" onclick="speak(event,'environmental awareness')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">sustainable</div><div class="t">экологически устойчивый</div><button class="spk" onclick="speak(event,'sustainable')">🔊</button></div>
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Игра «Причина или последствие?»: кликни по слову — оранжевый, если это ПРИЧИНА климата, зелёный, если ПОСЛЕДСТВИЕ:</p>
+            <div class="card">
+                <div class="card-title">🔥➡️🌊 Сортировка: Cause или Consequence?</div>
+                <span class="sign" onclick="this.classList.toggle('off'); this.classList.remove('adv');">burning fossil fuels</span>
+                <span class="sign" onclick="this.classList.toggle('adv'); this.classList.remove('off');">melting ice caps</span>
+                <span class="sign" onclick="this.classList.toggle('off'); this.classList.remove('adv');">deforestation</span>
+                <span class="sign" onclick="this.classList.toggle('adv'); this.classList.remove('off');">floods</span>
+                <span class="sign" onclick="this.classList.toggle('off'); this.classList.remove('adv');">CO₂ emissions</span>
+                <span class="sign" onclick="this.classList.toggle('adv'); this.classList.remove('off');">droughts</span>
+                <span class="sign" onclick="this.classList.toggle('off'); this.classList.remove('adv');">car exhaust fumes</span>
+                <span class="sign" onclick="this.classList.toggle('adv'); this.classList.remove('off');">rising sea levels</span>
+                <span class="sign" onclick="this.classList.toggle('off'); this.classList.remove('adv');">power stations</span>
+                <span class="sign" onclick="this.classList.toggle('adv'); this.classList.remove('off');">endangered species losing habitats</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. ГРАММАТИКА -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Грамматика 4c: Modals — говорим о планете правильно</div>
+            <div class="rule"><b>1. Must / have to — обязанность и необходимость.</b><br>
+                🔵 <i>We <b>must</b> try to save energy at home and at work.</i> (с. 68: важно сделать — личное убеждение)<br>
+                🔵 <i>You <b>have to</b> have a licence to own an exotic pet.</i> (с. 68: это закон — внешняя обязанность)<br>
+                ⚠️ В вопросах и отрицаниях — do/does: <i>Why <b>do</b> you <b>have to</b> close the door?</i></div>
+            <div class="rule"><b>2. Mustn't / can't — запрет.</b><br>
+                🔵 <i>You <b>mustn't</b> drop litter in the streets.</i> — Запрещено!<br>
+                🔵 <i>You <b>can't</b> use your camera in here.</i> — Нет разрешения.</div>
+            <div class="rule"><b>3. Don't have to — отсутствие необходимости.</b> Это НЕ запрет, а «можно, но не нужно»!<br>
+                🔵 <i>I <b>don't have to</b> use my car every day.</i> — Не обязательно каждый день ездить на машине.<br>
+                ⚠️ Главная ловушка: <i>mustn't</i> = «нельзя», а <i>don't have to</i> = «не нужно». Разница огромная!</div>
+            <div class="rule"><b>4. Should / ought to / had better — советы.</b><br>
+                🔵 <i>We <b>should</b> / <b>ought to</b> / <b>had better</b> cycle to school.</i> (с. 68: это лучший вариант)<br>
+                🔵 <i>You <b>shouldn't</b> leave the tap running when you're brushing your teeth.</i> (с. 68: не рекомендую)<br>
+                ⚠️ <i>had better</i> звучит жёстче: «лучше бы..., иначе будут последствия».</div>
+            <div class="rule"><b>5. Can / could / may / might — возможность и просьбы.</b><br>
+                🔵 <i><b>Can</b> you help me?</i> — просьба. 🔵 <i><b>Could</b> you pass me some sugar?</i> — вежливая просьба.<br>
+                🔵 <i>Take an umbrella. It <b>may/might</b> rain.</i> — might = меньше уверенности.<br>
+                🔵 <i><b>Can/May</b> I use your bike for today?</i> — разрешение.</div>
+            <div class="rule"><b>6. Past modals — предположения о прошлом (Ex. 5, с. 68).</b><br>
+                🔵 <i>He <b>can't have</b> opened the window — it was stuck.</i> (не мог открыть — уверен)<br>
+                🔵 <i>She <b>may/might have</b> moved to Africa.</i> (возможно, переехала — не уверен)<br>
+                🔵 Экология: <i>The river <b>must have been</b> polluted by the factory.</i></div>
+            <div class="rule"><b>7. Фразовый глагол run (4c, с. 68).</b><br>
+                🔵 <i><b>run out of</b> water</i> — закончиться (о ресурсах!)<br>
+                🔵 <i><b>run into</b> an old friend</i> — случайно встретить<br>
+                🔵 <i><b>run through</b> the plan</i> — быстро повторить/прогнать<br>
+                🔵 <i><b>run over</b> an animal</i> — сбить (машиной)</div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Впиши ответ (апострофы не нужны: пиши mustnt, dont have to)</div>
+                <div class="qrow"><label>1. We ______ save energy at home — it's important! (1 слово)</label><input type="text" oninput="check(this,['must'])" placeholder="?"></div>
+                <div class="qrow"><label>2. You ______ drop litter in the streets — it's not allowed! (1 слово)</label><input type="text" oninput="check(this,['mustnt'])" placeholder="?"></div>
+                <div class="qrow"><label>3. I don't ______ to use my car every day — I can cycle. (1 слово)</label><input type="text" oninput="check(this,['have'])" placeholder="?"></div>
+                <div class="qrow"><label>4. You ______ cycle to school — it's the best thing to do. (1 слово)</label><input type="text" oninput="check(this,['should','ought'])" placeholder="? (should или ought to)"></div>
+                <div class="qrow"><label>5. Why do you ______ to close the door? (1 слово)</label><input type="text" oninput="check(this,['have'])" placeholder="?"></div>
+                <div class="qrow"><label>6. Take an umbrella — it ______ rain. (2 варианта: may или might)</label><input type="text" oninput="check(this,['may','might'])" placeholder="?"></div>
+                <div class="qrow"><label>7. She may ______ moved to Africa — I haven't seen her for ages. (1 слово)</label><input type="text" oninput="check(this,['have'])" placeholder="?"></div>
+                <div class="qrow"><label>8. He ______ have opened the window — it was stuck! (не мог — 1 слово)</label><input type="text" oninput="check(this,['cant'])" placeholder="?"></div>
+                <div class="qrow"><label>9. Soon we will ______ out of fresh water in some regions. (фразовый глагол)</label><input type="text" oninput="check(this,['run'])" placeholder="?"></div>
+                <div class="qrow"><label>10. You ______ recycle paper — the Earth will thank you! (совет, 1 слово)</label><input type="text" oninput="check(this,['should','ought'])" placeholder="? (should или ought to)"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. ЧТЕНИЕ -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">📖 Reading. The Climate We Are Changing (текст по лексике Module 4)</div>
+            <p><button class="audio-btn" onclick="speakText(event,'The Climate We Are Changing. The climate of our planet is changing, and the reasons are clear. Burning fossil fuels such as coal, oil and gas at power stations increases carbon dioxide emissions. Cutting down forests destroys the trees that absorb carbon dioxide, and modern transport congests and pollutes our towns. As a result, the greenhouse effect grows stronger and the planet warms up. The consequences are already visible. Ice caps are melting, sea levels are rising and extreme weather events such as floods and droughts are becoming more common. Endangered species are losing their natural habitats, and if nothing changes, many of them will become extinct. So what must we do? Scientists say that we have to cut down on fossil fuels and switch to renewable energy. We should reduce, reuse and recycle: cut down on the amount of paper and packaging we use, switch off the lights in empty rooms and never leave the tap running. We must not pretend that the problem will go away on its own. The Earth is the only home we have. As the old saying goes: we never know the worth of water till the well is dry. Let us not wait until the well is dry.')">🔊 Прослушать текст</button></p>
+            <p>Прочитай текст и заполни пропуски!</p>
+            <div class="text-read">
+                <b>The Climate We Are Changing</b><br><br>
+                The climate of our planet is changing, and the reasons are clear. Burning <b>1)</b> <input type="text" id="R1" oninput="check(this,['fossil fuels','fossil'])" placeholder="1?"> (ископаемое топливо) such as coal, oil and gas at power stations increases carbon dioxide <b>2)</b> <input type="text" id="R2" oninput="check(this,['emissions'])" placeholder="2?"> (выбросы). Cutting down forests destroys the trees that absorb CO₂, and modern transport congests and pollutes our towns. As a <b>3)</b> <input type="text" id="R3" oninput="check(this,['result'])" placeholder="3?"> (результат), the greenhouse effect grows stronger and the planet warms up.<br><br>
+                The consequences are already visible. Ice caps are <b>4)</b> <input type="text" id="R4" oninput="check(this,['melting'])" placeholder="4?"> (тают), sea levels are rising and extreme weather events such as <b>5)</b> <input type="text" id="R5" oninput="check(this,['floods'])" placeholder="5?"> (наводнения) and droughts are becoming more common. Endangered species are losing their natural <b>6)</b> <input type="text" id="R6" oninput="check(this,['habitats'])" placeholder="6?"> (среда обитания), and if nothing changes, many of them will become extinct.<br><br>
+                So what must we do? Scientists say that we have to cut down on fossil fuels and switch to <b>7)</b> <input type="text" id="R7" oninput="check(this,['renewable'])" placeholder="7?"> (возобновляемая) energy. We should reduce, reuse and <b>8)</b> <input type="text" id="R8" oninput="check(this,['recycle'])" placeholder="8?"> (перерабатывать), switch off the lights in empty rooms and never leave the tap <b>9)</b> <input type="text" id="R9" oninput="check(this,['running'])" placeholder="9?"> (включённый кран — running!). We must not pretend that the problem will go away on its own.<br><br>
+                We never know the worth of water till the well is <b>10)</b> <input type="text" id="R10" oninput="check(this,['dry'])" placeholder="10?"> (сухой). Let us not wait until the well is dry.
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Ключи: fossil fuels, emissions, result, melting, floods, habitats, renewable, recycle, running, dry. Обратите внимание: в тексте — вся грамматика 4c (must, mustn't, have to, should) и связка «as a result» из 4b!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">📖 Reading 2. По учебнику: цепочка «действие → последствие» (с. 66, Ex. 1b)</div>
+            <p>В учебнике 4b уже есть готовая логика урока: вырубка деревьев даёт древесину и место для дорог, но разрушает места обитания и увеличивает загрязнение воздуха; ГМ-культуры улучшают качество еды, но могут плохо влиять на среду; электростанции дают электричество, но увеличивают выбросы CO₂, вызывающие глобальное потепление и изменение климата; транспорт экономит время, но создаёт пробки и загрязняет города [web_616_1_0_9]. Проверьте себя:</p>
+            <div class="quiz-q"><b>1. Что вызывает глобальное потепление по учебнику (с. 66)?</b>
+                <div class="opt" onclick="pick(this,false)">Cutting down trees</div>
+                <div class="opt" onclick="pick(this,true)">CO₂ emissions from power stations</div>
+                <div class="opt" onclick="pick(this,false)">Recycling paper</div>
+            </div>
+            <div class="quiz-q"><b>2. Цитата «We never know the worth of water till the well is dry» означает:</b>
+                <div class="opt" onclick="pick(this,true)">Мы понимаем ценность ресурса, только когда он заканчивается</div>
+                <div class="opt" onclick="pick(this,false)">Воду нужно экономить летом</div>
+                <div class="opt" onclick="pick(this,false)">Колодцы следует закрывать</div>
+            </div>
+            <div class="quiz-q"><b>3. К чему приводит вырубка лесов?</b>
+                <div class="opt" onclick="pick(this,true)">Разрушает места обитания животных и увеличивает загрязнение воздуха</div>
+                <div class="opt" onclick="pick(this,false)">Уменьшает количество выбросов CO₂</div>
+                <div class="opt" onclick="pick(this,false)">Повышает качество продуктов</div>
+            </div>
+            <div class="quiz-q"><b>4. Три правила из текста 4a «Use Less Stuff» (с. 64–65):</b>
+                <div class="opt" onclick="pick(this,false)">read, write, speak</div>
+                <div class="opt" onclick="pick(this,true)">reduce, reuse, recycle</div>
+                <div class="opt" onclick="pick(this,false)">protect, prevent, punish</div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-title">✅ True or False? По тексту «The Climate We Are Changing»</div>
+            <div class="check"><b>1.</b> Burning fossil fuels increases CO₂ emissions. <i>(True)</i></div>
+            <div class="check"><b>2.</b> Trees absorb carbon dioxide, so deforestation makes the problem worse. <i>(True)</i></div>
+            <div class="check"><b>3.</b> Melting ice caps cause sea levels to fall. <i>(False — rising!)</i></div>
+            <div class="check"><b>4.</b> Scientists recommend switching to renewable energy. <i>(True — и это have to!)</i></div>
+            <div class="check"><b>5.</b> The author says we may wait until the well is dry. <i>(False — Let us not wait!)</i></div>
+        </div>
+    </div>
+
+    <!-- 7. РАЗВИТИЕ РЕЧИ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">💬 Speaking 1. Диалог «Environmental Awareness Day» (по образцу Ex. 2, с. 68)</div>
+            <p>В учебнике — диалог двух школьников о дне экологической грамотности [web_616_1_0_1]. Разыграйте его или свою версию! Опора:</p>
+            <div class="dialog">
+                <span class="a">A:</span> We're having an environmental awareness day at school tomorrow.<br>
+                <span class="b">B:</span> Environmental awareness day? What's that?<br>
+                <span class="a">A:</span> It's a special day when we learn about all the things we <b>should</b> do to protect the environment. You know, how we <b>can</b> help to save the planet.<br>
+                <span class="b">B:</span> That sounds interesting. What do you do?<br>
+                <span class="a">A:</span> Well, for a start, everybody <b>should</b> walk or cycle to school so that we don't pollute the air. And we <b>must</b> make sure we don't waste energy.<br>
+                <span class="b">B:</span> How do you do that?<br>
+                <span class="a">A:</span> To begin with, we remind everybody what they <b>can</b> do to save energy — like turning lights off in empty rooms.<br>
+                <span class="b">B:</span> Goodness, I never thought of that. I think we <b>have to</b> have an awareness day at my school too!
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 В диалоге — вся палитра модальных глаголов 4c: should (совет), can (возможность), must (обязанность), have to (необходимость). Найдите каждый!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">💬 Speaking 2. Игра «Знаки» (по образцу Ex. 3, с. 68)</div>
+            <p>Кликни по знаку — он подсветится. Объясни каждый знак модальным глаголом (как в учебнике):</p>
+            <span class="sign" onclick="this.classList.toggle('off')">🚫 NO LITTER</span>
+            <span class="sign" onclick="this.classList.toggle('off')">🚭 NO SMOKING</span>
+            <span class="sign" onclick="this.classList.toggle('off')">⛔ NO ENTRY</span>
+            <span class="sign" onclick="this.classList.toggle('off')">🚱 NO SWIMMING</span>
+            <span class="sign" onclick="this.classList.toggle('adv')">♻️ RECYCLE</span>
+            <span class="sign" onclick="this.classList.toggle('adv')">💡 SWITCH OFF THE LIGHTS</span>
+            <p>Опоры: <i>You mustn't leave litter here. / You can't go in. / You should recycle paper and plastic.</i> А теперь придумайте знаки для школы: «NO PLASTIC BOTTLES», «SAVE ENERGY», «SWITCH OFF THE TAP»!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">💬 Speaking 3. Проект «Climate Action Plan: 5 правил нашего класса»</div>
+            <p>Каждая группа составляет план действий от имени класса — только модальные глаголы! Шаблон:</p>
+            <table>
+                <tr><th>Правило</th><th>Модальный глагол</th><th>Пример</th></tr>
+                <tr><td>1. Обязанность</td><td>must / have to</td><td><i>We must switch off the lights when we leave.</i></td></tr>
+                <tr><td>2. Запрет</td><td>mustn't / can't</td><td><i>We mustn't leave the tap running.</i></td></tr>
+                <tr><td>3. Совет</td><td>should / ought to</td><td><i>We should cycle or walk to school.</i></td></tr>
+                <tr><td>4. Необязательно</td><td>don't have to</td><td><i>We don't have to print every document.</i></td></tr>
+                <tr><td>5. Возможность</td><td>can / could / may</td><td><i>We can swap books and clothes instead of buying new ones.</i></td></tr>
+            </table>
+            <p style="color:#888; font-size:0.9em;">💡 Группы голосуют за самый реалистичный план — победивший план класса «принимается законом» и вывешивается на доску объявлений! Связь с 4a: кампания «Use Less Stuff» из текста учебника [web_616_0_0_6].</p>
+        </div>
+    </div>
+
+    <!-- 8. ИГРА-ТЕСТ -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎮 Игра: проверь себя! (5 вопросов, 1 балл за каждый)</div>
+            <div class="quiz-q"><b>1. Какое предложение выражает запрет?</b>
+                <div class="opt" onclick="pick(this,false)">I don't have to use my car every day.</div>
+                <div class="opt" onclick="pick(this,false)">You should cycle to school.</div>
+                <div class="opt" onclick="pick(this,true)">You mustn't drop litter in the streets.</div>
+            </div>
+            <div class="quiz-q"><b>2. «It's possible but not certain» — какой модальный глагол?</b>
+                <div class="opt" onclick="pick(this,false)">must</div>
+                <div class="opt" onclick="pick(this,true)">may / might</div>
+                <div class="opt" onclick="pick(this,false)">have to</div>
+            </div>
+            <div class="quiz-q"><b>3. По учебнику (с. 66), электростанции увеличивают выбросы CO₂, которые вызывают:</b>
+                <div class="opt" onclick="pick(this,false)">floods only</div>
+                <div class="opt" onclick="pick(this,true)">global warming and climate change</div>
+                <div class="opt" onclick="pick(this,false)">better air quality</div>
+            </div>
+            <div class="quiz-q"><b>4. We will soon ______ out of fresh water in some regions.</b>
+                <div class="opt" onclick="pick(this,true)">run</div>
+                <div class="opt" onclick="pick(this,false)">go</div>
+                <div class="opt" onclick="pick(this,false)">cut</div>
+            </div>
+            <div class="quiz-q"><b>5. «She might have moved to Africa» означает:</b>
+                <div class="opt" onclick="pick(this,true)">Возможно, она переехала (не уверен)</div>
+                <div class="opt" onclick="pick(this,false)">Она обязательно переедет</div>
+                <div class="opt" onclick="pick(this,false)">Ей следует переехать</div>
+            </div>
+            <button class="big-btn" onclick="countQuiz()">Узнать результат!</button>
+            <div class="result-box" id="quizRes"></div>
+        </div>
+    </div>
+
+    <!-- 9. ИТОГИ -->
+    <div id="t9" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Рефлексия</div>
+            <p>Как ты понял(а) тему урока? Поставь звёздочки!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:#b35c00; font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я могу объяснить причины изменения климата: <i>yes / a little</i></li>
+                <li>Самым интересным на уроке было ________</li>
+                <li>Правило, которое я обязуюсь соблюдать: <i>I must ________</i></li>
+            </ul>
+            <p><b>Напутствие учителя:</b> Колодец ещё не пересох — значит, у нас есть время. Пользуйтесь им! 🌍</p>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «For-and-against essay» (150–180 слов):</b> по структуре Writing 4e напишите эссе «Climate change: is it our problem to solve?» — обязательные элементы: 3 разных модальных глагола (must/should/may), 1 цепочка «причина → последствие» (as a result) и цитата «We never know the worth of water till the well is dry».</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Экопамятка школы»:</b> создайте постер из 6 правил для школы — по одному на каждый тип модального глагола (must, mustn't, have to, don't have to, should, can) — и объясните, какую экологическую проблему решает каждое.</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «Мой углеродный след»:</b> запишите 5 своих ежедневных действий, влияющих на климат, и перепишите их с модальными глаголами: <i>I should cut down on ..., I mustn't ..., I don't have to ...</i></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-GB';
+        u.rate = 0.88;
+        speechSynthesis.speak(u);
+    }
+
+    function speakText(e, text) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-GB';
+        u.rate = 0.88;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        var ok = Array.isArray(ans) ? ans.indexOf(v) !== -1 : v === ans;
+        if (v === '') { el.classList.remove('good','bad'); }
+        else if (ok) { el.classList.remove('bad'); el.classList.add('good'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    function pick(el, isRight) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+
+    function countQuiz() {
+        var rights = document.querySelectorAll('.opt.right.sel').length;
+        var box = document.getElementById('quizRes');
+        box.style.display = 'block';
+        if (rights === 5) { box.className = 'result-box r-good'; box.textContent = '🌍 Блестяще! 5 из 5 — защитник планеты в квадрате!'; }
+        else if (rights >= 3) { box.className = 'result-box r-mid'; box.textContent = '👍 Хорошо! ' + rights + ' из 5. Загляни ещё раз в «Грамматику» — там главные баллы.'; }
+        else { box.className = 'result-box r-bad'; box.textContent = '💪 Не сдавайтесь! ' + rights + ' из 5. Перечитайте «The Climate We Are Changing» и правила модальных глаголов!'; }
+    }
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Отлично! Всё понял(а) — супер! 🌟';
+        else if (n >= 3) m.textContent = 'Хорошо! Но чуть-чуть ещё потренируемся.';
+        else m.textContent = 'Ничего страшного! Спросите учителя — и всё получится.';
+    }
+</script>
+</body>
+</html>
