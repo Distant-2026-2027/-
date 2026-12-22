@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный урок, 9 класс: Living in a Wired World (Spotlight 9, Module 4, Unit 4d)</title>
+<style>
+    :root {
+        --primary: #0e7c86;
+        --accent: #29b6f6;
+        --gold: #ffd600;
+        --success: #2e7d32;
+        --danger: #c62828;
+        --bg: #eef7f8;
+        --card: #ffffff;
+        --light: #cfe8ea;
+        --text: #0c2e33;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 980px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(14,124,134,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.5em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 10px 16px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #aadfe3; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 20px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #f7fcfd; border: 2px dashed var(--light); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .warm-item { background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .warm-item:hover { border-color: var(--accent); }
+    .warm-item .tr { display: none; color: #0277bd; font-weight: 600; margin-top: 4px; }
+    .warm-item.open .tr { display: block; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(14,124,134,0.2); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; font-size: 0.95em; }
+    .t { display: none; margin-top: 4px; font-size: 0.83em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.2em; margin-top: 4px; }
+
+    .rule { background: #eaf6fd; border-left: 5px solid var(--accent); padding: 12px 15px; border-radius: 6px; margin-bottom: 12px; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 320px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 220px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .quiz-q { margin-bottom: 18px; }
+    .opt { display: block; padding: 10px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+    .opt:hover { border-color: var(--accent); }
+    .opt.sel { border-color: var(--primary); background: #eaf6f7; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .result-box { display: none; margin-top: 15px; padding: 15px; border-radius: 12px; text-align: center; font-size: 1.15em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .big-btn:hover { background: #0288d1; }
+
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #eaf6f7; box-shadow: 0 0 0 3px rgba(14,124,134,0.15); }
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: var(--gold); }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #eee; padding: 8px 10px; text-align: left; font-size: 0.95em; }
+    th { background: var(--primary); color: #fff; }
+
+    .dialog { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 16px; line-height: 1.75; }
+    .dialog .a { color: var(--primary); font-weight: 600; }
+    .dialog .b { color: #0277bd; font-weight: 600; }
+
+    .audio-btn { display: inline-block; background: var(--primary); color: #fff; border: none; padding: 9px 18px; border-radius: 10px; font-size: 1em; cursor: pointer; margin: 4px 6px 4px 0; }
+    .audio-btn:hover { background: #08535a; }
+
+    .text-read { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 18px; line-height: 1.85; }
+    .check { display: block; margin: 8px 0; font-size: 1em; }
+    ul { line-height: 1.7; }
+
+    .num-tag { display: inline-block; background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 8px 14px; margin: 4px; cursor: pointer; font-weight: 600; }
+    .num-tag:hover { border-color: var(--accent); }
+    .num-tag.on { border-color: var(--success); background: #e8f5e9; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🌐 Living in a Wired World: интернет и технологии в нашей жизни</h1>
+        <p class="subtitle">Интерактивный урок • 9 класс • УМК Spotlight 9, Module 4 «Technology!», Unit 4d «Vocabulary & Speaking: The Internet» (с. 64–65) (ФГОС, ФРП)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">🗺 Ход урока</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">⚡ Разминка</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">✏️ Словообразование и идиомы</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">📖 Чтение</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">💬 Развитие речи</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🎮 Игра‑тест</button>
+        <button class="tab-btn" onclick="openTab('t9', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока (на основе Unit 4d)</div>
+            <p><b>Предметные:</b> активизировать лексику интернета и технологий (surf the net, browse, search engine, broadband, server, wireless, access, download, attach a file, subscription, upgrade) и лексику модуля 4 (gadget, virtual, online, digital); отработать словообразование (существительное → наречие/мн. ч./герундий: probable → probably, use → users, shop → shopping, deliver → delivery, populate → population, institute → institutions) — как в Ex. 3a, с. 64; выучить идиомы о технологиях (be on the same wavelength, get one's wires crossed, be light years ahead of, not be rocket science) [web_621_1_0_1]; научиться читать текст с извлечением фактов и чисел, вести диалог-опрос и обсуждать роль интернета в жизни подростка.</p>
+            <p><b>Метапредметные:</b> развивать умение работать с числами и фактами в тексте, образовывать новые части речи, аргументировать мнение о роли технологий, сотрудничать в паре и группе.</p>
+            <p><b>Личностные:</b> формировать осознанное отношение к интернету как инструменту, а не среде обитания: понимание цифрового неравенства и ценности реального общения.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">Задачи урока</div>
+            <ul>
+                <li>Пройти викторину об интернете из учебника (Ex. 1).</li>
+                <li>Рассказать, как ты проводишь время онлайн: <i>I usually surf the net and watch videos after school.</i></li>
+                <li>Образовать слова от корня: <i>probable → probably, populate → population.</i></li>
+                <li>Использовать идиомы: <i>It's not rocket science! We're on the same wavelength.</i></li>
+                <li>Обсудить цифровой разрыв: <i>Only 17% of the world's population is connected to the Web.</i></li>
+                <li>Спроектировать школьный сайт: <i>Our website will have news, a timetable and a photo gallery.</i></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. ХОД УРОКА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">План урока (45 минут)</div>
+            <ol>
+                <li><b>Организационный момент</b> — приветствие, мотивация «голос из роутера» (3 мин).</li>
+                <li><b>Разминка</b> — викторина об интернете (Ex. 1), опрос «сколько часов онлайн?» (5 мин).</li>
+                <li><b>Лексика</b> — карточки, опрос «Online activities survey» (8 мин).</li>
+                <li><b>Словообразование и идиомы</b> — суффиксы, идиомы технологий (9 мин).</li>
+                <li><b>Чтение</b> — «Living in a Wired World» (Ex. 2–3) + числа (8 мин).</li>
+                <li><b>Развитие речи</b> — диалог-опрос, дискуссия «Wired World», проект «Школьный сайт» (7 мин).</li>
+                <li><b>Игра‑тест</b> — самопроверка с баллами (3 мин).</li>
+                <li><b>Итоги</b> — рефлексия, домашнее задание (2 мин).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 3. РАЗМИНКА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚡ Разминка 1. Викторина из учебника: What do you know about the Internet? (Ex. 1, с. 64)</div>
+            <div class="quiz-q"><b>1. Когда появился интернет?</b>
+                <div class="opt" onclick="pick(this,false)">In the 1990s</div>
+                <div class="opt" onclick="pick(this,true)">In the 1970s–80s — сначала им пользовались только учёные и военные аналитики</div>
+                <div class="opt" onclick="pick(this,false)">In 2010, with smartphones</div>
+            </div>
+            <div class="quiz-q"><b>2. Сколько лет понадобилось радио, чтобы набрать 50 миллионов пользователей?</b>
+                <div class="opt" onclick="pick(this,true)">38 лет</div>
+                <div class="opt" onclick="pick(this,false)">13 лет</div>
+                <div class="opt" onclick="pick(this,false)">5 лет</div>
+            </div>
+            <div class="quiz-q"><b>3. А интернету?</b>
+                <div class="opt" onclick="pick(this,false)">38 лет</div>
+                <div class="opt" onclick="pick(this,false)">13 лет</div>
+                <div class="opt" onclick="pick(this,true)">Всего 5 лет!</div>
+            </div>
+            <div class="quiz-q"><b>4. Сколько процентов населения мира подключено к сети?</b>
+                <div class="opt" onclick="pick(this,false)">17% — но это не весь мир, а все люди планеты (в Северной Америке — около 70%)</div>
+                <div class="opt" onclick="pick(this,false)">80%</div>
+                <div class="opt" onclick="pick(this,false)">100%</div>
+            </div>
+            <div class="quiz-q"><b>5. Сколько процентов всех сайтов — на английском языке?</b>
+                <div class="opt" onclick="pick(this,true)">Около 80%</div>
+                <div class="opt" onclick="pick(this,false)">17%</div>
+                <div class="opt" onclick="pick(this,false)">50%</div>
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Мотивация: учитель «озвучивает» роутер — «Доброе утро! Вы проснулись. У вас 47 уведомлений». Вопрос классу: с какого устройства ваш день начинается и заканчивается? Опрос-разминка: поднимите руку, кто был онлайн до завтрака. Кто выше 5 часов в день? Эти данные используем в Speaking! А теперь вопрос-крючок: текст учебника утверждает, что интернет «will take over the whole world» (возьмёт мир под контроль). Согласны? Записываем мнения — вернёмся в конце урока!</p>
+        </div>
+    </div>
+
+    <!-- 4. НОВЫЕ СЛОВА -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Слова урока: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">surf the net</div><div class="t">сидеть в сети, сёрфить</div><button class="spk" onclick="speak(event,'surf the net')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">browse</div><div class="t">просматривать (сайты)</div><button class="spk" onclick="speak(event,'browse')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">search engine</div><div class="t">поисковая система</div><button class="spk" onclick="speak(event,'search engine')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">broadband</div><div class="t">широкополосный интернет</div><button class="spk" onclick="speak(event,'broadband')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">wireless</div><div class="t">беспроводной</div><button class="spk" onclick="speak(event,'wireless')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">wirelessly</div><div class="t">без проводов (наречие)</div><button class="spk" onclick="speak(event,'wirelessly')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">access</div><div class="t">доступ</div><button class="spk" onclick="speak(event,'access')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">download</div><div class="t">скачивать</div><button class="spk" onclick="speak(event,'download')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">attach (a file)</div><div class="t">прикреплять (файл)</div><button class="spk" onclick="speak(event,'attach a file')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">receive</div><div class="t">получать</div><button class="spk" onclick="speak(event,'receive')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">subscription</div><div class="t">подписка</div><button class="spk" onclick="speak(event,'subscription')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">server</div><div class="t">сервер</div><button class="spk" onclick="speak(event,'server')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">modem</div><div class="t">модем</div><button class="spk" onclick="speak(event,'modem')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">upgrade</div><div class="t">улучшать, обновлять</div><button class="spk" onclick="speak(event,'upgrade')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">take over</div><div class="t">захватить, взять под контроль</div><button class="spk" onclick="speak(event,'take over')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">average</div><div class="t">средний, обычный</div><button class="spk" onclick="speak(event,'average')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">academic</div><div class="t">учёный; академический</div><button class="spk" onclick="speak(event,'academic')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">research</div><div class="t">исследование</div><button class="spk" onclick="speak(event,'research')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">institution</div><div class="t">учреждение, организация</div><button class="spk" onclick="speak(event,'institution')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">military</div><div class="t">военный</div><button class="spk" onclick="speak(event,'military')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">coordinate</div><div class="t">согласовывать</div><button class="spk" onclick="speak(event,'coordinate')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">worldwide</div><div class="t">по всему миру, глобальный</div><button class="spk" onclick="speak(event,'worldwide')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">popularity</div><div class="t">популярность</div><button class="spk" onclick="speak(event,'popularity')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">delivery</div><div class="t">доставка</div><button class="spk" onclick="speak(event,'delivery')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">digital divide</div><div class="t">цифровое неравенство</div><button class="spk" onclick="speak(event,'digital divide')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">look up</div><div class="t">искать (информацию)</div><button class="spk" onclick="speak(event,'look up information')">🔊</button></div>
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Опрос «Online activities survey»: отметь, что ты делаешь онлайн (поднимай карточку-зелёнку):</p>
+            <div class="card">
+                <div class="card-title">📶 Мой день онлайн: кликни, что ты делаешь!</div>
+                <span class="num-tag" onclick="this.classList.toggle('on')">watch videos</span>
+                <span class="num-tag" onclick="this.classList.toggle('on')">chat with friends</span>
+                <span class="num-tag" onclick="this.classList.toggle('on')">surf the net</span>
+                <span class="num-tag" onclick="this.classList.toggle('on')">do homework</span>
+                <span class="num-tag" onclick="this.classList.toggle('on')">play games</span>
+                <span class="num-tag" onclick="this.classList.toggle('on')">listen to music</span>
+                <span class="num-tag" onclick="this.classList.toggle('on')">shop online</span>
+                <span class="num-tag" onclick="this.classList.toggle('on')">make video calls</span>
+                <span class="num-tag" onclick="this.classList.toggle('on')">read the news</span>
+                <span class="num-tag" onclick="this.classList.toggle('on')">edit photos</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. СЛОВООБРАЗОВАНИЕ И ИДИОМЫ -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Словообразование — главный навык юнита 4d (Ex. 3a)</div>
+            <div class="rule"><b>Как текст «превращает» слова:</b><br>
+                🔵 <i>probable</i> (возможный) → <b>probably</b> (вероятно) — прилагательное + <b>-ly</b> = наречие<br>
+                🔵 <i>use</i> (использовать) → <b>users</b> (пользователи) — глагол + <b>-er/-s</b> = тот, кто делает, мн. ч.<br>
+                🔵 <i>shop</i> → <b>shopping</b> list — герундий как прилагательное<br>
+                🔵 <i>deliver</i> (доставлять) → <b>delivery</b> (доставка) — глагол + <b>-y</b> = существительное<br>
+                🔵 <i>populate</i> (населять) → <b>population</b> (население) — <b>-tion</b> = процесс/явление<br>
+                🔵 <i>institute</i> → <b>institutions</b> (учреждения) — <b>-ion/-s</b> = организация, мн. ч.</div>
+            <div class="rule"><b>Идиомы о технологиях (4d)</b> [web_621_1_0_1]:<br>
+                🔵 <i><b>be on the same wavelength</b></i> — «на одной волне», понимать друг друга<br>
+                🔵 <i><b>get one's wires crossed</b></i> — «перепутать провода», не понять друг друга<br>
+                🔵 <i><b>be light years ahead of</b></i> — быть на световые годы впереди<br>
+                🔵 <i><b>not be rocket science</b></i> — «это не ракетостроение», совсем несложно</div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Образуй слово или вставь идиому (пишите без апострофов: dont, ones)</div>
+                <div class="qrow"><label>1. ______, you send emails instead of letters. (probable)</label><input type="text" oninput="check(this,['probably'])" placeholder="?"></div>
+                <div class="qrow"><label>2. Radio needed 38 years to reach 50 million ______. (use)</label><input type="text" oninput="check(this,['users'])" placeholder="?"></div>
+                <div class="qrow"><label>3. The fridge emails a ______ list to the supermarket. (shop)</label><input type="text" oninput="check(this,['shopping'])" placeholder="?"></div>
+                <div class="qrow"><label>4. The fridge checks your schedule to coordinate a convenient ______ time. (deliver)</label><input type="text" oninput="check(this,['delivery'])" placeholder="?"></div>
+                <div class="qrow"><label>5. Only 17% of the world's ______ is connected. (populate)</label><input type="text" oninput="check(this,['population'])" placeholder="?"></div>
+                <div class="qrow"><label>6. Governments and IT ______ are working hard. (institute)</label><input type="text" oninput="check(this,['institutions'])" placeholder="?"></div>
+                <div class="qrow"><label>7. My best friend and I are on the same ______ — we like the same music.</label><input type="text" oninput="check(this,['wavelength'])" placeholder="?"></div>
+                <div class="qrow"><label>8. We got our ______ crossed: I waited at the cinema, she waited at the café.</label><input type="text" oninput="check(this,['wires'])" placeholder="?"></div>
+                <div class="qrow"><label>9. This new phone is light ______ ahead of its competitors.</label><input type="text" oninput="check(this,['years'])" placeholder="?"></div>
+                <div class="qrow"><label>10. Don't worry about the settings — it's not rocket ______!</label><input type="text" oninput="check(this,['science'])" placeholder="?"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. ЧТЕНИЕ -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">📖 Reading. Living in a Wired World (текст учебника, Ex. 3, с. 64)</div>
+            <p><button class="audio-btn" onclick="speakText(event,'Living in a Wired World. These days, most of us could not imagine life without the Internet. And you probably send emails instead of letters, do not you? In the very early years of the Internet, in the 1970s and 1980s, it was actually only used by academics and military analysts, but in the 1990s its popularity increased to unprecedented levels. To illustrate this, it took 38 years for radio to reach 50 million users, 13 years for TV and yet only 5 years for the Internet! Many of us already use the Internet to make telephone calls, rent movies, buy music and watch TV programmes. Very soon, the Internet will be 3D, not 2D, and everything from our cars to our kitchen appliances will be connected to our local networks. There is already an Internet fridge, for example, that emails a shopping list to your local supermarket and checks your schedule to coordinate a convenient delivery time! However, before we get too carried away thinking the Internet has taken over the whole world, remember this: in fact, only 17 percent of the world population is connected to the Web. This figure varies depending on where you live; in North America the number is around 70 percent. Also, about 80 percent of all websites are in English, which many people in the world do not speak. Still, governments and IT institutions are working hard to bridge this divide, so perhaps in the not-too-distant future, the Internet really will take over the whole world!')">🔊 Прослушать текст</button></p>
+            <p>Прочитай и заполни пропуски — образуй слова из скобок (как в Ex. 3a)!</p>
+            <div class="text-read">
+                <b>Living in a Wired World</b><br><br>
+                These days, most of us could not imagine life without the Internet. And you <b>1)</b> <input type="text" id="R1" oninput="check(this,['probably'])" placeholder="1?"> (probable) send emails instead of letters, don't you? In the very early years of the Internet, in the 1970s and 1980s, it was actually only used by <b>2)</b> <input type="text" id="R2" oninput="check(this,['academics'])" placeholder="2?"> (academic) and military analysts, but in the 1990s its <b>3)</b> <input type="text" id="R3" oninput="check(this,['popularity'])" placeholder="3?"> (popular) increased to unprecedented levels.<br><br>
+                To illustrate this, it took 38 years for radio to reach 50 million <b>4)</b> <input type="text" id="R4" oninput="check(this,['users'])" placeholder="4?"> (use), 13 years for TV and yet only 5 years for the Internet! Many of us already use the Internet to make telephone calls, rent movies, buy music and watch TV programmes. Very soon, the Internet will be 3D, not 2D, and everything from our cars to our kitchen appliances will be connected to our local networks. There is already an «Internet fridge», for example, that emails a <b>5)</b> <input type="text" id="R5" oninput="check(this,['shopping'])" placeholder="5?"> (shop) list to your local supermarket and checks your schedule to coordinate a convenient <b>6)</b> <input type="text" id="R6" oninput="check(this,['delivery'])" placeholder="6?"> (deliver) time!<br><br>
+                However, before we get too carried away thinking the Internet has taken over the whole world, remember this: in fact, only 17% of the world's <b>7)</b> <input type="text" id="R7" oninput="check(this,['population'])" placeholder="7?"> (populate) is connected to the Web. This figure varies depending on where you live; in North America the number is around 70%. Also, about 80% of all websites are in English, which many people in the world don't speak. Still, governments and IT <b>8)</b> <input type="text" id="R8" oninput="check(this,['institutions'])" placeholder="8?"> (institute) are working hard to bridge this divide, so perhaps in the not-too-distant future, the Internet really will take over the whole world!
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 Ключи: probably, academics, popularity, users, shopping, delivery, population, institutions. Это подлинные пропуски учебника — слова справа в скобках.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">🔢 Numbers Task: что означают числа? (Ex. 3b, с. 64) — кликни по числу и проверь себя</div>
+            <p>Кликни — подсветится, и ты вспомни значение. Ответ вслух скажи сам!</p>
+            <span class="num-tag" onclick="this.classList.toggle('on')">1970s</span>
+            <span class="num-tag" onclick="this.classList.toggle('on')">38</span>
+            <span class="num-tag" onclick="this.classList.toggle('on')">13</span>
+            <span class="num-tag" onclick="this.classList.toggle('on')">5</span>
+            <span class="num-tag" onclick="this.classList.toggle('on')">17%</span>
+            <span class="num-tag" onclick="this.classList.toggle('on')">80%</span>
+            <p style="color:#888; font-size:0.9em;">💡 Ключи: 1970s — когда интернетом пользовались только академики и военные аналитики; 38 — лет, за которые радио набрало 50 млн пользователей; 13 — то же для ТВ; 5 — то же для интернета; 17% — населения мира подключено к сети; 80% — сайтов на английском языке [web_621_1_0_7].</p>
+        </div>
+        <div class="card">
+            <div class="card-title">✅ True or False? По тексту «Living in a Wired World»</div>
+            <div class="check"><b>1.</b> In the early years, only academics and military analysts used the Internet. <i>(True)</i></div>
+            <div class="check"><b>2.</b> TV reached 50 million users faster than radio. <i>(True — 13 лет против 38)</i></div>
+            <div class="check"><b>3.</b> The «Internet fridge» orders pizza by itself. <i>(False — оно отсылает список покупок и согласовывает доставку!)</i></div>
+            <div class="check"><b>4.</b> 80% of all websites are in English. <i>(True)</i></div>
+            <div class="check"><b>5.</b> The author believes the Internet has already completely taken over the world. <i>(False — помни: only 17%!)</i></div>
+        </div>
+    </div>
+
+    <!-- 7. РАЗВИТИЕ РЕЧИ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">💬 Speaking 1. Диалог-опрос «How do you spend time online?»</div>
+            <p>Один — журналист школьного сайта, второй — респондент. Разыграйте сценку! Опора:</p>
+            <div class="dialog">
+                <span class="a">Journalist:</span> Excuse me, I'm writing an article for our school website. How do you usually spend your time online?<br>
+                <span class="b">Teenager:</span> Well, I surf the net every day. I watch videos, chat with friends and listen to music.<br>
+                <span class="a">Journalist:</span> How many hours a day are you online?<br>
+                <span class="b">Teenager:</span> About three hours on weekdays and more at weekends.<br>
+                <span class="a">Journalist:</span> Do you use the Internet for schoolwork too?<br>
+                <span class="b">Teenager:</span> Of course! I look up information and download materials. Homework is much faster now.<br>
+                <span class="a">Journalist:</span> Some people say teenagers spend too much time online. What do you think?<br>
+                <span class="b">Teenager:</span> I don't think it's a problem — as long as you control it. It's not rocket science: just set a timer!
+            </div>
+            <p style="color:#888; font-size:0.9em;">💡 В диалоге спрятаны три ключевых навыка юнита: look up (лексика 4d), surf the net и идиома not rocket science!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">💬 Speaking 2. Дискуссия: «The Internet has taken over our lives — agree or disagree?»</div>
+            <p>Опоры (используй идиомы 4d!):</p>
+            <ul>
+                <li><i>I agree because ... — we check our phones first thing in the morning.</i></li>
+                <li><i>I disagree — the average teenager still spends time with friends face to face.</i></li>
+                <li><i>Remember: only 17% of the world's population is connected. It hasn't taken over the whole world yet!</i></li>
+                <li><i>We got our wires crossed — I meant the virtual world, not the real one!</i></li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-title">💬 Speaking 3. Проект «Design our school website» (по материалам юнита 4d)</div>
+            <p>В парах спроектируйте сайт школы и представьте классу. План:</p>
+            <table>
+                <tr><th>Блок сайта</th><th>Что рассказываем</th><th>Пример</th></tr>
+                <tr><td>1. Homepage</td><td>что увидит гость</td><td><i>The homepage will show the latest news and our logo.</i></td></tr>
+                <tr><td>2. Sections</td><td>какие разделы</td><td><i>There will be a timetable, a photo gallery and a teachers' page.</i></td></tr>
+                <tr><td>3. Features</td><td>что умеет сайт</td><td><i>Students can download homework and look up the schedule.</i></td></tr>
+                <tr><td>4. Audience</td><td>для кого</td><td><i>It's for students, parents and future students of our school.</i></td></tr>
+            </table>
+            <p style="color:#888; font-size:0.9em;">💡 Класс голосует за сайт, на который зашёл бы сам. Победивший проект «запускаем» (рисуем макет на доске)! Фразы для обсуждения: <i>Let's include..., How about adding..., I think it's a good idea to... / I'm not sure about that.</i></p>
+        </div>
+    </div>
+
+    <!-- 8. ИГРА-ТЕСТ -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎮 Игра: проверь себя! (5 вопросов, 1 балл за каждый)</div>
+            <div class="quiz-q"><b>1. «Сидеть в сети» — это:</b>
+                <div class="opt" onclick="pick(this,true)">surf the net</div>
+                <div class="opt" onclick="pick(this,false)">browse the shelf</div>
+                <div class="opt" onclick="pick(this,false)">attach the net</div>
+            </div>
+            <div class="quiz-q"><b>2. Образуй от «populate»:</b>
+                <div class="opt" onclick="pick(this,true)">population</div>
+                <div class="opt" onclick="pick(this,false)">popularity</div>
+                <div class="opt" onclick="pick(this,false)">populated</div>
+            </div>
+            <div class="quiz-q"><b>3. «Мы на одной волне» — это:</b>
+                <div class="opt" onclick="pick(this,false)">get one's wires crossed</div>
+                <div class="opt" onclick="pick(this,true)">be on the same wavelength</div>
+                <div class="opt" onclick="pick(this,false)">be light years ahead</div>
+            </div>
+            <div class="quiz-q"><b>4. Интернет набрал 50 млн пользователей за ...</b>
+                <div class="opt" onclick="pick(this,false)">38 лет</div>
+                <div class="opt" onclick="pick(this,false)">13 лет</div>
+                <div class="opt" onclick="pick(this,true)">5 лет</div>
+            </div>
+            <div class="quiz-q"><b>5. «Умный» холодильник из текста ...</b>
+                <div class="opt" onclick="pick(this,false)">готовит обед сам</div>
+                <div class="opt" onclick="pick(this,true)">отсылает список покупок и согласовывает доставку</div>
+                <div class="opt" onclick="pick(this,false)">показывает фильмы на дверце</div>
+            </div>
+            <button class="big-btn" onclick="countQuiz()">Узнать результат!</button>
+            <div class="result-box" id="quizRes"></div>
+        </div>
+    </div>
+
+    <!-- 9. ИТОГИ -->
+    <div id="t9" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Рефлексия</div>
+            <p>Как ты понял(а) тему урока? Поставь звёздочки!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:#0277bd; font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я могу рассказать о своём онлайн-досуге: <i>yes / a little</i></li>
+                <li>Самым интересным на уроке было ________</li>
+                <li>Факт, который меня удивил: ________ (17%? 5 лет? «интернет-холодильник»?)</li>
+            </ul>
+            <p><b>Напутствие учителя:</b> Интернет — инструмент. Молоток не управляет плотником — плотник управляет молотком. Итог дня: ты принял решение, во что превращать часы онлайн. 🌐</p>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «Эссе-мнение» (120–150 слов):</b> «The Internet: has it taken over our lives?» — используй 2 идиомы 4d, 1 факт из текста (17% или 5 лет) и 3 слова нового словаря.</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Интервью»:</b> опроси 3 членов семьи: «How do you use the Internet?» — запиши ответы по-английски и сравни со своими: у поколений один и тот же список действий?</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «Макет школьного сайта»:</b> нарисуй/опиши главную страницу школьного сайта (60–80 слов): разделы, что умеет, для кого — и вставь 1 идиому 4d.</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-GB';
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+    }
+
+    function speakText(e, text) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-GB';
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        var ok = Array.isArray(ans) ? ans.indexOf(v) !== -1 : v === ans;
+        if (v === '') { el.classList.remove('good','bad'); }
+        else if (ok) { el.classList.remove('bad'); el.classList.add('good'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    function pick(el, isRight) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+
+    function countQuiz() {
+        var rights = document.querySelectorAll('.opt.right.sel').length;
+        var box = document.getElementById('quizRes');
+        box.style.display = 'block';
+        if (rights === 5) { box.className = 'result-box r-good'; box.textContent = '🌐 Блестяще! 5 из 5 — ты определённо light years ahead!'; }
+        else if (rights >= 3) { box.className = 'result-box r-mid'; box.textContent = '👍 Хорошо! ' + rights + ' из 5. Загляни ещё раз в «Чтение» — там все факты.'; }
+        else { box.className = 'result-box r-bad'; box.textContent = '💪 Не сдавайтесь! ' + rights + ' из 5. Перечитайте «Living in a Wired World» — это не rocket science!'; }
+    }
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Отлично! Всё понял(а) — супер! 🌟';
+        else if (n >= 3) m.textContent = 'Хорошо! Но чуть-чуть ещё потренируемся.';
+        else m.textContent = 'Ничего страшного! Спросите учителя — и всё получится.';
+    }
+</script>
+</body>
+</html>
