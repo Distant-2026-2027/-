@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Словарь урока: My Favourite Shops (Spotlight 5, Module 9 «Modern living»)</title>
+<style>
+    :root {
+        --primary: #c2185b;
+        --accent: #ff8f00;
+        --bg: #fdf3f6;
+        --card: #ffffff;
+        --light: #f8d3e0;
+        --text: #3a1024;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 900px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(194,24,91,0.16); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.4em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .section-title { font-weight: bold; color: var(--accent); font-size: 1.1em; margin: 22px 0 10px; }
+
+    table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+    th { background: var(--primary); color: #fff; padding: 9px 12px; text-align: left; font-size: 0.95em; }
+    td { border: 1px solid #f2dee6; padding: 9px 12px; font-size: 1em; vertical-align: top; }
+    tr:nth-child(even) td { background: #fdf7f9; }
+    .en { font-weight: bold; color: var(--primary); }
+    .ipa { color: #9c1348; }
+    .ru { color: #444; }
+    .spk { background: var(--light); color: var(--primary); border: none; border-radius: 8px; padding: 5px 10px; cursor: pointer; font-size: 1.05em; }
+    .spk:hover { background: #f3b5cd; }
+
+    .note { background: #fff3e0; border-left: 5px solid var(--accent); border-radius: 6px; padding: 12px 15px; margin-top: 15px; font-size: 0.95em; line-height: 1.7; }
+    .print-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 10px 20px; border-radius: 10px; font-size: 1em; font-weight: bold; cursor: pointer; margin-top: 15px; }
+    .print-btn:hover { background: #c76c00; }
+
+    @media print {
+        body { background: #fff; padding: 0; }
+        .container { box-shadow: none; border-radius: 0; padding: 10px; max-width: 100%; }
+        .spk, .print-btn { display: none; }
+        th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🛍️ Словарь урока: My Favourite Shops</h1>
+        <p class="subtitle">Английский язык • 5 класс • УМК Spotlight 5, Module 9 «Modern living» • нажми 🔊 — услышишь слово</p>
+    </header>
+
+    <div class="section-title">1. Магазины (Shops)</div>
+    <table>
+        <tr><th>Слово / фраза</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">bakery</td><td class="ipa">[ˈbeɪkəri]</td><td class="ru">булочная, пекарня</td><td><button class="spk" onclick="say('bakery')">🔊</button></td></tr>
+        <tr><td class="en">florist's</td><td class="ipa">[ˈflɒrɪsts]</td><td class="ru">цветочный магазин</td><td><button class="spk" onclick="say('florist')">🔊</button></td></tr>
+        <tr><td class="en">chemist's</td><td class="ipa">[ˈkemɪsts]</td><td class="ru">аптека</td><td><button class="spk" onclick="say('chemist')">🔊</button></td></tr>
+        <tr><td class="en">newsagent's</td><td class="ipa">[ˈnjuːzeɪdʒənts]</td><td class="ru">газетный киоск</td><td><button class="spk" onclick="say('newsagent')">🔊</button></td></tr>
+        <tr><td class="en">greengrocer's</td><td class="ipa">[ˈɡriːnɡrəʊsəz]</td><td class="ru">овощная лавка</td><td><button class="spk" onclick="say('greengrocer')">🔊</button></td></tr>
+        <tr><td class="en">toy shop</td><td class="ipa">[tɔɪ ʃɒp]</td><td class="ru">магазин игрушек</td><td><button class="spk" onclick="say('toy shop')">🔊</button></td></tr>
+        <tr><td class="en">bookshop</td><td class="ipa">[ˈbʊkʃɒp]</td><td class="ru">книжный магазин</td><td><button class="spk" onclick="say('bookshop')">🔊</button></td></tr>
+        <tr><td class="en">shoe shop</td><td class="ipa">[ˈʃuː ʃɒp]</td><td class="ru">магазин обуви</td><td><button class="spk" onclick="say('shoe shop')">🔊</button></td></tr>
+        <tr><td class="en">clothes shop</td><td class="ipa">[kləʊðz ʃɒp]</td><td class="ru">магазин одежды</td><td><button class="spk" onclick="say('clothes shop')">🔊</button></td></tr>
+        <tr><td class="en">jeweller's</td><td class="ipa">[ˈdʒuːələz]</td><td class="ru">ювелирная лавка</td><td><button class="spk" onclick="say('jeweller')">🔊</button></td></tr>
+        <tr><td class="en">music shop</td><td class="ipa">[ˈmjuːzɪk ʃɒp]</td><td class="ru">музыкальный магазин</td><td><button class="spk" onclick="say('music shop')">🔊</button></td></tr>
+        <tr><td class="en">mall / shopping centre</td><td class="ipa">[mɔːl] [ˈʃɒpɪŋ ˌsentə]</td><td class="ru">торговый центр</td><td><button class="spk" onclick="say('shopping centre')">🔊</button></td></tr>
+        <tr><td class="en">café</td><td class="ipa">[ˈkæfeɪ]</td><td class="ru">кафе, кофейня</td><td><button class="spk" onclick="say('cafe')">🔊</button></td></tr>
+        <tr><td class="en">fast food restaurant</td><td class="ipa">[fɑːst fuːd ˈrestrɒnt]</td><td class="ru">ресторан быстрого питания</td><td><button class="spk" onclick="say('fast food restaurant')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">2. Покупки и цены (Shopping)</div>
+    <table>
+        <tr><th>Слово / фраза</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">expensive</td><td class="ipa">[ɪkˈspensɪv]</td><td class="ru">дорогой</td><td><button class="spk" onclick="say('expensive')">🔊</button></td></tr>
+        <tr><td class="en">cheap</td><td class="ipa">[tʃiːp]</td><td class="ru">дешёвый</td><td><button class="spk" onclick="say('cheap')">🔊</button></td></tr>
+        <tr><td class="en">sale</td><td class="ipa">[seɪl]</td><td class="ru">распродажа</td><td><button class="spk" onclick="say('sale')">🔊</button></td></tr>
+        <tr><td class="en">on sale</td><td class="ipa">[ɒn seɪl]</td><td class="ru">по сниженной цене, по акции</td><td><button class="spk" onclick="say('on sale')">🔊</button></td></tr>
+        <tr><td class="en">a pair of shoes</td><td class="ipa">[ə peər əv ʃuːz]</td><td class="ru">пара обуви</td><td><button class="spk" onclick="say('a pair of shoes')">🔊</button></td></tr>
+        <tr><td class="en">some tulips</td><td class="ipa">[sʌm ˈtjuːlɪps]</td><td class="ru">несколько тюльпанов</td><td><button class="spk" onclick="say('some tulips')">🔊</button></td></tr>
+        <tr><td class="en">have a snack</td><td class="ipa">[hæv ə snæk]</td><td class="ru">перекусить</td><td><button class="spk" onclick="say('have a snack')">🔊</button></td></tr>
+        <tr><td class="en">pills</td><td class="ipa">[pɪlz]</td><td class="ru">таблетки</td><td><button class="spk" onclick="say('pills')">🔊</button></td></tr>
+        <tr><td class="en">great fun</td><td class="ipa">[ɡreɪt fʌn]</td><td class="ru">большое удовольствие, здорово</td><td><button class="spk" onclick="say('great fun')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">3. Грамматика: Past Simple (was/were + глаголы)</div>
+    <table>
+        <tr><th>Форма</th><th>Транскрипция</th><th>Функция / пример</th><th></th></tr>
+        <tr><td class="en">was</td><td class="ipa">[wɒz]</td><td class="ru">был/была (I/he/she/it): I was at the mall yesterday.</td><td><button class="spk" onclick="say('I was at the mall yesterday')">🔊</button></td></tr>
+        <tr><td class="en">were</td><td class="ipa">[wɜː]</td><td class="ru">были (you/we/they): Where were you last Saturday?</td><td><button class="spk" onclick="say('Where were you last Saturday')">🔊</button></td></tr>
+        <tr><td class="en">wasn't / weren't</td><td class="ipa">[ˈwɒznt] [wɜːnt]</td><td class="ru">не был / не были: I wasn't at home.</td><td><button class="spk" onclick="say('I was not at home')">🔊</button></td></tr>
+        <tr><td class="en">yesterday / last week / two days ago</td><td class="ipa">[ˈjestədeɪ] [lɑːst wiːk] [ˈtuː deɪz əˈɡəʊ]</td><td class="ru">вчера / на прошлой неделе / два дня назад — указатели Past Simple</td><td><button class="spk" onclick="say('yesterday, last week, two days ago')">🔊</button></td></tr>
+        <tr><td class="en">buy → bought</td><td class="ipa">[bɔːt]</td><td class="ru">купил (нерегулярный!)</td><td><button class="spk" onclick="say('buy bought')">🔊</button></td></tr>
+        <tr><td class="en">go → went</td><td class="ipa">[went]</td><td class="ru">ходил (нерегулярный!)</td><td><button class="spk" onclick="say('go went')">🔊</button></td></tr>
+        <tr><td class="en">see → saw</td><td class="ipa">[sɔː]</td><td class="ru">видел (нерегулярный!)</td><td><button class="spk" onclick="say('see saw')">🔊</button></td></tr>
+        <tr><td class="en">have → had</td><td class="ipa">[hæd]</td><td class="ru">имел; have a snack → had a snack</td><td><button class="spk" onclick="say('have had')">🔊</button></td></tr>
+        <tr><td class="en">visit → visited</td><td class="ipa">[ˈvɪzɪtɪd]</td><td class="ru">посетил (правильный: + -ed)</td><td><button class="spk" onclick="say('visited')">🔊</button></td></tr>
+        <tr><td class="en">walk → walked</td><td class="ipa">[wɔːkt]</td><td class="ru">ходил пешком (правильный: -ed после глухих читается [t])</td><td><button class="spk" onclick="say('walked')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">4. Диалог в магазине (In the shop)</div>
+    <table>
+        <tr><th>Фраза</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">Excuse me, how much are these shoes?</td><td class="ipa">[ɪkˈskjuːz miː]</td><td class="ru">Извините, сколько стоят эти туфли?</td><td><button class="spk" onclick="say('Excuse me, how much are these shoes')">🔊</button></td></tr>
+        <tr><td class="en">They're twenty pounds.</td><td class="ipa">[ðeə ˈtwenti ˈpaʊndz]</td><td class="ru">Они стоят двадцать фунтов.</td><td><button class="spk" onclick="say('They are twenty pounds')">🔊</button></td></tr>
+        <tr><td class="en">That's expensive!</td><td class="ipa">[ðæts ɪkˈspensɪv]</td><td class="ru">Это дорого!</td><td><button class="spk" onclick="say('that is expensive')">🔊</button></td></tr>
+        <tr><td class="en">Are they on sale?</td><td class="ipa">[ɑː ðeɪ ɒn seɪl]</td><td class="ru">Они по акции?</td><td><button class="spk" onclick="say('are they on sale')">🔊</button></td></tr>
+        <tr><td class="en">I'll buy them. Thank you!</td><td class="ipa">[aɪl baɪ ðəm]</td><td class="ru">Я их куплю. Спасибо!</td><td><button class="spk" onclick="say('I will buy them, thank you')">🔊</button></td></tr>
+        <tr><td class="en">Have a nice day!</td><td class="ipa">[hæv ə naɪs deɪ]</td><td class="ru">Хорошего дня!</td><td><button class="spk" onclick="say('have a nice day')">🔊</button></td></tr>
+    </table>
+
+    <div class="note">
+        💡 <b>Подсказки по произношению и грамматике:</b><br>
+        🔸 <i>Clothes</i> [kləʊðz] — «клоуз» с межзубным [ð], но не «клозес» и не «клотс»!<br>
+        🔸 <i>Jeweller's</i> [ˈdʒuːələz] — «джу́элез»: j = [dʒ], двойная ll читается как одна l.<br>
+        🔸 <i>Chemist's</i> [ˈkemɪsts] — «кемистс»: ch = [k]! Не «чест»!<br>
+        🔸 <i>Greengrocer's</i> [ˈɡriːnɡrəʊsəz] — «грин-гро́усэз»: c перед o = [s].<br>
+        🔸 <i>Café</i> [ˈkæfeɪ] — ударение на первый слог, конечный -é долгий.<br><br>
+        🔸 <b>Was vs were:</b> I/he/she/it → was; you/we/they → were. Даже к одному «ты» — всегда were: <i>Where were you?</i><br>
+        🔸 <b>Buy → bought</b>: не «buyed»! Сравните: buy → bought (нерегулярный), но visit → visited (правильный).<br>
+        🔸 <b>Чтение -ed:</b> после глухих согласных (t, k, p) — [t]: walked [wɔːkt]; после звонких — [d]; после t/d — [ɪd]: visited [ˈvɪzɪtɪd].<br>
+        🔸 <b>Артикль the при втором упоминании:</b> I bought a book. The book was interesting. Второй раз — всегда the!<br>
+        🔸 <b>Sale ≠ cheap:</b> sale — это событие (распродажа), cheap — признак (дешёвый). The shoes were cheap because they were on sale!
+    </div>
+
+    <button class="print-btn" onclick="window.print()">🖨 Распечатать словарь</button>
+</div>
+
+<script>
+    function say(w) {
+        var u = new SpeechSynthesisUtterance(w);
+        u.lang = 'en-GB';
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+    }
+</script>
+</body>
+</html>
