@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Онлайн-экскурсия, 11 класс: Across the World — USA & UK (Spotlight 11, Module 3 CC3 + Module 4)</title>
+<style>
+    :root {
+        --primary: #0d47a1;
+        --accent: #ef6c00;
+        --gold: #fdd835;
+        --success: #2e7d32;
+        --danger: #c62828;
+        --bg: #f2f6fd;
+        --card: #ffffff;
+        --light: #c5dcf8;
+        --text: #0f1e33;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 980px; margin: 0 auto; background: var(--card); padding: 25px; border-radius: 16px; box-shadow: 0 6px 16px rgba(13,71,161,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 15px; margin-bottom: 20px; }
+    h1 { color: var(--primary); font-size: 1.45em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 10px 16px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #9fc5f0; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 20px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #f7fafd; border: 2px dashed var(--light); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(13,71,161,0.18); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; font-size: 0.95em; }
+    .t { display: none; margin-top: 4px; font-size: 0.83em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.2em; margin-top: 4px; }
+
+    .rule { background: #fdf3ea; border-left: 5px solid var(--accent); padding: 12px 15px; border-radius: 6px; margin-bottom: 12px; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; background: #fff; padding: 10px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 320px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 220px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .quiz-q { margin-bottom: 18px; }
+    .opt { display: block; padding: 10px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+    .opt:hover { border-color: var(--accent); }
+    .opt.sel { border-color: var(--primary); background: #e8f1fc; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .result-box { display: none; margin-top: 15px; padding: 15px; border-radius: 12px; text-align: center; font-size: 1.15em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .big-btn:hover { background: #b35300; }
+
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #e8f1fc; box-shadow: 0 0 0 3px rgba(13,71,161,0.15); }
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: var(--gold); }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #eee; padding: 8px 10px; text-align: left; font-size: 0.95em; }
+    th { background: var(--primary); color: #fff; }
+
+    .dialog { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 16px; line-height: 1.75; }
+
+    .audio-btn { display: inline-block; background: var(--primary); color: #fff; border: none; padding: 9px 18px; border-radius: 10px; font-size: 1em; cursor: pointer; margin: 4px 6px 4px 0; }
+    .audio-btn:hover { background: #082f6c; }
+
+    .text-read { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 18px; line-height: 1.85; }
+    ul { line-height: 1.7; }
+    .hint { color: #888; font-size: 0.9em; }
+    .rhyme { background: #fff8e1; border: 2px dashed var(--gold); border-radius: 10px; padding: 10px 16px; font-style: italic; font-size: 1.05em; text-align: center; }
+
+    /* ЭКСКУРСИЯ */
+    .route { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .stop-btn { padding: 9px 16px; background: #fff; border: 2px solid var(--light); border-radius: 20px; cursor: pointer; font-weight: 600; color: var(--primary); font-size: 0.92em; }
+    .stop-btn:hover { border-color: var(--accent); }
+    .stop-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .stop { display: none; }
+    .stop.active { display: block; }
+    .stop-card { background: #fff; border: 2px solid var(--light); border-left: 6px solid var(--primary); border-radius: 12px; padding: 16px 18px; line-height: 1.8; margin-bottom: 12px; }
+    .stop-card .ttl { font-weight: bold; color: var(--primary); font-size: 1.1em; margin-bottom: 6px; }
+    .fact { background: #e8f1fc; border-radius: 8px; padding: 7px 12px; margin-top: 8px; font-size: 0.95em; }
+    .stop input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 210px; font-size: 1em; }
+    .stamp { display: inline-block; background: var(--light); color: var(--primary); border: 2px dashed var(--primary); border-radius: 10px; padding: 8px 14px; margin: 4px; cursor: pointer; font-weight: 600; opacity: 0.55; }
+    .stamp.on { background: var(--primary); color: #fff; opacity: 1; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🌍 Across the World: путешествие по зарубежным странам</h1>
+        <p class="subtitle">Онлайн-экскурсия (20 минут) • 11 класс • УМК Spotlight 11: Module 3 «Responsibility», Culture Corner 3 (с. 57) + Module 4 «Against all odds», Across the Curriculum: History «London's Burning!» (ФГОС, ФРП)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели и план</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">⚡ Разминка</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">🌍 Экскурсия</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">✏️ Грамматика</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">💬 Развитие речи</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">🎮 Тест</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ И ПЛАН -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока (на основе CC3 + Module 4)</div>
+            <p><b>Предметные:</b> активизировать лексику Culture Corner 3 (harbour, gateway, would-be, opportunity, legal, liberty, homeland, depict, loose-fitting robe, shackles, torch, tablet, ray, represent, life-size replica, inscription, symbolize) и лексику «London's Burning» (spark, ember, engulf, extinguish, put out, rage, die down, bone dry, overcrowded, commemorate, pay dearly); отработать словообразование (Europe → European, require → requirements, immigrate → immigrants, see → sight, fame → famous) из Ex. 3, с. 57; отработать Passive Voice и каузатив (have something done) из 4c на исторических фактах; читать текст с извлечением фактов, дат и чисел; вести фрагмент экскурсии по зарубежной достопримечательности.</p>
+            <p><b>Метапредметные:</b> восстанавливать хронологию событий, сопоставлять факты двух стран, работать в паре как экскурсовод и турист.</p>
+            <p><b>Личностные:</b> уважение к культурному наследию зарубежных стран и своей страны, осознание ценности свободы и взаимопомощи (иммигранты, катастрофа и спасение города).</p>
+        </div>
+        <div class="card">
+            <div class="card-title">План урока (20 минут) и маршрут</div>
+            <ol>
+                <li><b>Приветствие</b> — «попутный ветер, отдаём швартовы» (2 мин).</li>
+                <li><b>Разминка</b> — блиц «Landmarks of the world» (3 мин).</li>
+                <li><b>Лексика</b> — карточки, маршрутный талон (3 мин).</li>
+                <li><b>Экскурсия</b> — 4 остановки: Эллис-Айленд, статуя Свободы, Пудинг-лейн, Памятник (6 мин).</li>
+                <li><b>Грамматика</b> — Passive + Causative: «язык истории и достопримечательностей» (3 мин).</li>
+                <li><b>Речь</b> — диалог «Guide & Tourist» (2 мин).</li>
+                <li><b>Тест и итоги</b> — самопроверка, рефлексия, ДЗ (1 мин).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 2. РАЗМИНКА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚡ Блиц «Landmarks of the world» — какие символы вы знаете?</div>
+            <div class="quiz-q"><b>1. Какой монумент — подарок из другой страны?</b>
+                <div class="opt" onclick="pick(this,false)">The Monument (London)</div>
+                <div class="opt" onclick="pick(this,true)">The Statue of Liberty</div>
+                <div class="opt" onclick="pick(this,false)">Big Ben</div>
+            </div>
+            <div class="quiz-q"><b>2. Рифма учебника: «In sixteen hundred and sixty-six, old London burnt like ...»</b>
+                <div class="opt" onclick="pick(this,false)">like morning dew</div>
+                <div class="opt" onclick="pick(this,false)">like autumn leaves</div>
+                <div class="opt" onclick="pick(this,true)">like rotten sticks</div>
+            </div>
+            <div class="quiz-q"><b>3. Through which «gateway» did 12 million immigrants pass?</b>
+                <div class="opt" onclick="pick(this,false)">Tower Bridge</div>
+                <div class="opt" onclick="pick(this,true)">Ellis Island</div>
+                <div class="opt" onclick="pick(this,false)">Windsor Castle</div>
+            </div>
+            <div class="quiz-q"><b>4. In which lane did the Great Fire of London start?</b>
+                <div class="opt" onclick="pick(this,false)">Baker Street</div>
+                <div class="opt" onclick="pick(this,false)">Abbey Road</div>
+                <div class="opt" onclick="pick(this,true)">Pudding Lane</div>
+            </div>
+            <p class="hint">💡 Мотивация: «Сегодня наш класс — группа туристов, а я — гид-переводчик». Билет куплен, чемоданы собраны: две страны, два острова, одна катастрофа и одна статуя, которая изменила представление о свободе. Маршрут — внизу!</p>
+        </div>
+    </div>
+
+    <!-- 3. СЛОВА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Слова урока: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">harbour</div><div class="t">гавань</div><button class="spk" onclick="speak(event,'New York Harbour')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">gateway</div><div class="t">ворота, путь в страну</div><button class="spk" onclick="speak(event,'a gateway to a new life')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">would-be</div><div class="t">будущий, потенциальный</div><button class="spk" onclick="speak(event,'would-be immigrants')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">opportunity</div><div class="t">возможность</div><button class="spk" onclick="speak(event,'in search of opportunity')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">liberty / freedom</div><div class="t">свобода</div><button class="spk" onclick="speak(event,'liberty and freedom')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">homeland</div><div class="t">родина</div><button class="spk" onclick="speak(event,'their new homeland')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">depict</div><div class="t">изображать</div><button class="spk" onclick="speak(event,'it depicts a woman')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">loose-fitting robe</div><div class="t">свободное одеяние</div><button class="spk" onclick="speak(event,'a loose-fitting robe')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">shackles</div><div class="t">кандалы</div><button class="spk" onclick="speak(event,'broken shackles at her feet')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">torch</div><div class="t">факел</div><button class="spk" onclick="speak(event,'a flaming torch')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">tablet</div><div class="t">табличка с надписью</div><button class="spk" onclick="speak(event,'a stone tablet')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">ray</div><div class="t">луч</div><button class="spk" onclick="speak(event,'seven sun-like rays')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">crown</div><div class="t">корона</div><button class="spk" onclick="speak(event,'her crown')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">life-size replica</div><div class="t">копия в натуральную величину</div><button class="spk" onclick="speak(event,'a life-size replica')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">inscription</div><div class="t">надпись</div><button class="spk" onclick="speak(event,'a famous inscription')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">symbolize</div><div class="t">символизировать</div><button class="spk" onclick="speak(event,'symbolise freedom from oppression')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">immigrant</div><div class="t">иммигрант</div><button class="spk" onclick="speak(event,'twelve million immigrants')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">requirement</div><div class="t">требование</div><button class="spk" onclick="speak(event,'strict requirements')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">spark</div><div class="t">искра</div><button class="spk" onclick="speak(event,'a spark')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">ember</div><div class="t">тлеющий уголёк</div><button class="spk" onclick="speak(event,'embers')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">engulf</div><div class="t">охватить, поглотить</div><button class="spk" onclick="speak(event,'flames engulfed the house')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">extinguish / put out</div><div class="t">потушить</div><button class="spk" onclick="speak(event,'to put out the fire')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">rage (out of control)</div><div class="t">бушевать (неконтролируемо)</div><button class="spk" onclick="speak(event,'the fire raged out of control')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">die down</div><div class="t">утихнуть</div><button class="spk" onclick="speak(event,'the winds died down')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">bone dry</div><div class="t">абсолютно сухой</div><button class="spk" onclick="speak(event,'the city was bone dry')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">overcrowded</div><div class="t">переполненный</div><button class="spk" onclick="speak(event,'overcrowded streets')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">commemorate</div><div class="t">увековечить память</div><button class="spk" onclick="speak(event,'to commemorate the fire')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">pay dearly</div><div class="t">дорого заплатить</div><button class="spk" onclick="speak(event,'he paid dearly for this decision')">🔊</button></div>
+            </div>
+            <p class="hint">💡 Маршрутный талон: кликни по каждой остановке, когда «побываешь» на ней. Собери все 4 — и ты Certified Traveller!</p>
+            <div class="card">
+                <div class="card-title">🎟️ Мой маршрутный талон</div>
+                <span class="stamp" onclick="this.classList.toggle('on')">🗽 Stop 1: Ellis Island</span>
+                <span class="stamp" onclick="this.classList.toggle('on')">🔥 Stop 2: Liberty Island</span>
+                <span class="stamp" onclick="this.classList.toggle('on')">🍞 Stop 3: Pudding Lane</span>
+                <span class="stamp" onclick="this.classList.toggle('on')">🗼 Stop 4: The Monument</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. ЭКСКУРСИЯ -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">🌍 Онлайн-экскурсия: выбирай остановку на маршруте!</div>
+            <div class="route">
+                <button class="stop-btn active" onclick="openStop('s1', this)">🗽 1. Ellis Island</button>
+                <button class="stop-btn" onclick="openStop('s2', this)">🔥 2. Liberty Island</button>
+                <button class="stop-btn" onclick="openStop('s3', this)">🍞 3. Pudding Lane</button>
+                <button class="stop-btn" onclick="openStop('s4', this)">🗼 4. The Monument</button>
+            </div>
+
+            <div id="s1" class="stop active">
+                <p><button class="audio-btn" onclick="speakText(event,'Welcome aboard! As we get off the boat here at Ellis Island, imagine how the first immigrants felt as they arrived between 1892 and 1954. Over twelve million people came through this very station, seeking freedom and a fresh start. Each person had to go through strict medical and legal checks before entering America.')">🔊 Аудиогид: остановка 1</button></p>
+                <div class="stop-card">
+                    <div class="ttl">🗽 Остановка 1. Ellis Island — gateway to a new life (Culture Corner 3)</div>
+                    Between <b>1892 and 1954</b>, more than <b>12 million</b> people — mainly passengers sailing third-class from <b>Russia, Italy, Ireland</b> and other European countries — passed through the immigration station on Ellis Island <b>in search of</b> democracy, freedom and opportunity. These <b>would-be</b> Americans had to go through strict <b>medical and legal checks</b> before entering the USA. For many, Ellis Island was the <b>gateway</b> to a new life; for others — the door back home: those who failed the checks were sent back across the ocean.
+                </div>
+                <div class="fact"><b>Задание:</b> Ellis Island worked as an immigration station from 1892 to ______. <input type="text" oninput="check(this,['1954'])" placeholder="?"></div>
+            </div>
+
+            <div id="s2" class="stop">
+                <p><button class="audio-btn" onclick="speakText(event,'Now look across the water at Liberty Island. The Statue of Liberty was the very first sight of the new homeland for those travellers. Given to America as a gift from the French in 1884, it stands 93 metres tall. In her right hand she holds a torch, representing liberty, and in her left — a tablet reading July 4th, 1776, the date of the Declaration of American Independence. Her crown has seven sun-like rays, representing the seven continents and seas of the world. The broken shackles at her feet symbolise freedom from oppression. Take a look inside Lady Liberty and visit the museum with a life-size replica of the statue\'s face and foot!')">🔊 Аудиогид: остановка 2</button></p>
+                <div class="stop-card">
+                    <div class="ttl">🔥 Остановка 2. Liberty Island — «Lady Liberty»</div>
+                    Given to America as a <b>gift from the French</b> in <b>1884</b>, the Statue of Liberty stands <b>93 m</b> tall and <b>depicts</b> a woman in a <b>loose-fitting robe</b> escaping oppression, symbolised by the <b>shackles</b> which lie at her feet. In her right hand she holds a <b>torch</b>, representing liberty; in her left — a <b>tablet</b> reading <b>'July 4th, 1776'</b>, the date of the declaration of American Independence. Her <b>crown</b> has <b>seven sun-like rays</b>, representing the seven continents and seas of the world. The statue's nickname is <b>«Lady Liberty»</b> — Americans even speak about it as about a person: «she», «her crown»! Inside you can visit the museum and see a <b>life-size replica</b> of the statue's face and foot.
+                </div>
+                <div class="fact"><b>Словообразование (Ex. 3, с. 57):</b> заполни пропуски из скобок!<br>
+                    1) passengers from other <input type="text" oninput="check(this,['european'])" placeholder="?"> (EUROPE) countries<br>
+                    2) strict medical and legal <input type="text" oninput="check(this,['requirements'])" placeholder="?"> (REQUIRE)<br>
+                    3) more than 12 million <input type="text" oninput="check(this,['immigrants'])" placeholder="?"> (IMMIGRATE)<br>
+                    4) the first <input type="text" oninput="check(this,['sight'])" placeholder="?"> (SEE) of their new homeland<br>
+                    5) the famous <input type="text" oninput="check(this,['inscription'])" placeholder="?"> (FAME → famous inscription... впиши famous)</div>
+            </div>
+
+            <div id="s3" class="stop">
+                <div class="rhyme">«In sixteen hundred and sixty-six,<br>Old London burnt like rotten sticks.»</div>
+                <div class="stop-card" style="margin-top:10px;">
+                    <div class="ttl">🍞 Остановка 3. Pudding Lane, 1666 — «London's Burning!» (Module 4, History)</div>
+                    In 1666, London was a city <b>just waiting to burn</b>. Narrow streets were <b>overcrowded</b> with buildings; open fires and candles burned inside homes. A long, hot summer had just come to an end, and the wood-built city was <b>bone dry</b>. On the evening of Saturday, <b>1st September</b>, <b>Thomas Farynor</b>, baker to King Charles II, went to bed without properly putting out the fire in one of his ovens. Sometime after 1:00 am on Sunday, a <b>spark</b> from the fire's <b>embers</b> <b>ignited</b> some straw on the bakery floor — and flames quickly <b>engulfed</b> the house in <b>Pudding Lane</b>. At 4:00 am, London's mayor, <b>Sir Thomas Bloodworth</b>, was advised to have all the neighbouring houses <b>demolished</b>, but he <b>refused</b> to give the order — and <b>paid dearly</b> for this decision. By early morning, <b>300 houses</b> were on fire, and winds from the east were spreading the flames with frightening speed. Over the next <b>three days and nights</b>, the fire <b>raged out of control</b>. It took until the evening of Wednesday, <b>5th September</b>, when the strong winds finally <b>died down</b>, to bring the fire under control. When it was totally <b>extinguished</b> on Thursday, <b>6th September</b>, <b>five-sixths</b> of the heart of the city had been destroyed: over <b>13,000 houses</b>, <b>87 churches</b> and 4 bridges, along with St Paul's Cathedral. <b>Astonishingly</b>, fewer than <b>ten people</b> died in the blaze!
+                </div>
+                <div class="fact"><b>Заполни пропуски (Ex. 2, с. 78 — апострофы не нужны):</b><br>
+                    1) A long, hot summer had just come to an end → впиши: had just <input type="text" oninput="check(this,['come'])" placeholder="?"><br>
+                    2) The flames were <input type="text" oninput="check(this,['too'])" placeholder="?"> fierce.<br>
+                    3) He paid <input type="text" oninput="check(this,['dearly'])" placeholder="?"> for this decision.<br>
+                    4) <input type="text" oninput="check(this,['over'])" placeholder="?"> the next three days and nights, the fire raged out of control.<br>
+                    5) The <input type="text" oninput="check(this,['strong'])" placeholder="?"> winds finally died down.<br>
+                    6) <input type="text" oninput="check(this,['along'])" placeholder="?"> with many important buildings, such as St Paul's Cathedral.</div>
+            </div>
+
+            <div id="s4" class="stop">
+                <div class="stop-card">
+                    <div class="ttl">🗼 Остановка 4. The Monument — столб с секретом</div>
+                    If you visit London today, you can see a tall <b>column</b> called <b>The Monument</b>, built to <b>commemorate</b> the Great Fire. Designed by <b>Sir Christopher Wren</b>, it reaches <b>220 feet</b> high — the exact distance from its location to Thomas Farynor's bakery. So if it fell in the right direction, it would point to the <b>exact place</b> where the fire began! Inside the column there is a spiral staircase — and visitors who climb it get a certificate.
+                </div>
+                <div class="fact"><b>Хронология (Ex. 4, с. 78) — восстанови порядок! Впиши даты словами:</b><br>
+                    1) Farynor forgot to put out the oven: Saturday, <input type="text" oninput="check(this,['1st september'])" placeholder="?"><br>
+                    2) A spark set some straw alight: Sunday, <input type="text" oninput="check(this,['2nd september'])" placeholder="?"><br>
+                    3) The fire was brought under control: Wednesday, <input type="text" oninput="check(this,['5th september'])" placeholder="?"><br>
+                    4) The fire was totally extinguished: Thursday, <input type="text" oninput="check(this,['6th september'])" placeholder="?"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. ГРАММАТИКА -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Грамматика 4c: язык истории и достопримечательностей — Passive + Causative</div>
+            <div class="rule"><b>1. Passive Voice (страдательный залог).</b> Все факты экскурсии говорят «над нами совершили действие»:<br>
+                🔵 <i>The statue was given to America as a gift.</i> — Статуя была подарена.<br>
+                🔵 <i>The Monument was designed by Sir Christopher Wren.</i> — Памятник был создан Реном.<br>
+                🔵 <i>The fire was brought under control. / 13,000 houses were destroyed.</i><br>
+                ⚙️ Формула: be (was/were) + V3. Если важен «кто» — добавляем by: <i>...by Wren</i>.</div>
+            <div class="rule"><b>2. Causative (have something done) — «поручить сделать».</b> Мэр 1666 года получил совет именно в этой форме:<br>
+                🔵 <i>He was advised to have all the neighbouring houses demolished.</i> — Ему советовали <b>нанять кого-то, чтобы</b> снесли дома (не сам сносил!).<br>
+                🔵 Формула: have/get + объект + V3: <i>The city had the Monument built. You can have your photo taken on Liberty Island.</i><br>
+                ⚠️ Ловушка: <i>have demolished</i> ≠ <i>have demolished</i> ( Passive) — порядок слов решает всё: have <b>the houses</b> demolished, но the houses <b>were demolished</b>.</div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Впиши ответ</div>
+                <div class="qrow"><label>1. The statue ______ (give) to the USA by the French. (1 слово)</label><input type="text" oninput="check(this,['was given'])" placeholder="?"></div>
+                <div class="qrow"><label>2. The Monument ______ (design) by Sir Christopher Wren. (2 слова)</label><input type="text" oninput="check(this,['was designed'])" placeholder="?"></div>
+                <div class="qrow"><label>3. The fire ______ (bring) under control by 6th September. (2 слова)</label><input type="text" oninput="check(this,['was brought'])" placeholder="?"></div>
+                <div class="qrow"><label>4. 13,000 houses ______ (destroy) in the blaze. (2 слова)</label><input type="text" oninput="check(this,['were destroyed'])" placeholder="?"></div>
+                <div class="qrow"><label>5. The mayor was advised to have the houses ______ (demolish). (1 слово)</label><input type="text" oninput="check(this,['demolished'])" placeholder="?"></div>
+                <div class="qrow"><label>6. Every tourist can have their photo ______ (take) with Lady Liberty. (1 слово)</label><input type="text" oninput="check(this,['taken'])" placeholder="?"></div>
+                <div class="qrow"><label>7. The city ______ the Monument built in the 1670s. (have in Past — 1 слово)</label><input type="text" oninput="check(this,['had'])" placeholder="?"></div>
+                <div class="qrow"><label>8. My camera ______ (steal) on Ellis Island yesterday! (возмутились — 2 слова)</label><input type="text" oninput="check(this,['was stolen'])" placeholder="?"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. РАЗВИТИЕ РЕЧИ -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">💬 Speaking 1. Диалог «Guide & Tourist» (по образцу Ex. 4, с. 57)</div>
+            <p>Один — экскурсовод, другой — турист. Сценарий для пары:</p>
+            <div class="dialog">
+                <b>Guide:</b> Welcome to New York Harbour! On our left you can see Liberty Island.<br>
+                <b>Tourist:</b> Wow! How tall is the statue?<br>
+                <b>Guide:</b> It stands 93 metres tall. And it was a gift from the French!<br>
+                <b>Tourist:</b> What does she hold in her hands?<br>
+                <b>Guide:</b> A torch in her right hand and a tablet reading 'July 4th, 1776' in her left. The seven rays of her crown represent the seven continents and seas.<br>
+                <b>Tourist:</b> And what are those chains at her feet?<br>
+                <b>Guide:</b> Broken shackles — they symbolise freedom from oppression!
+            </div>
+            <p class="hint">💡 Затем пара меняется ролями и «ведёт» экскурсию по Лондону-1666: Guide объясняет, Tourist спрашивает: Why didn't the mayor give the order? How did the fire finally stop?</p>
+        </div>
+        <div class="card">
+            <div class="card-title">💬 Speaking 2. «Time traveller's interview» — по духу Ex. 5, с. 78</div>
+            <ul>
+                <li><i>You lived in London in 1666. What did you see? How did you feel?</i></li>
+                <li><i>Why do you think so few people died despite the huge destruction?</i></li>
+                <li><i>Could the fire have been stopped earlier? Why/why not?</i></li>
+                <li><i>What advice would you give to the mayor?</i></li>
+            </ul>
+            <p class="hint">💡 Дискуссионные вопросы — из Wordwall-разработки по тексту «London's Burning» [web_638_0_0_5].</p>
+        </div>
+    </div>
+
+    <!-- 7. ТЕСТ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎮 Тест «Certified Traveller» (5 вопросов, 1 балл за каждый)</div>
+            <div class="quiz-q"><b>1. Каковы требования были к иммигрантам на Эллис-Айленде?</b>
+                <div class="opt" onclick="pick(this,false)">никаких</div>
+                <div class="opt" onclick="pick(this,true)">strict medical and legal checks</div>
+                <div class="opt" onclick="pick(this,false)">a dance exam</div>
+            </div>
+            <div class="quiz-q"><b>2. Табличка в левой руке статуи читает:</b>
+                <div class="opt" onclick="pick(this,false)">'1892–1954'</div>
+                <div class="opt" onclick="pick(this,true)">'July 4th, 1776'</div>
+                <div class="opt" onclick="pick(this,false)">'Lady Liberty'</div>
+            </div>
+            <div class="quiz-q"><b>3. Seven rays of the crown represent:</b>
+                <div class="opt" onclick="pick(this,false)">seven US states</div>
+                <div class="opt" onclick="pick(this,false)">seven US presidents</div>
+                <div class="opt" onclick="pick(this,true)">the seven continents and seas</div>
+            </div>
+            <div class="quiz-q"><b>4. The Monument is ______ feet high.</b>
+                <div class="opt" onclick="pick(this,false)">93</div>
+                <div class="opt" onclick="pick(this,true)">220</div>
+                <div class="opt" onclick="pick(this,false)">1,250</div>
+            </div>
+            <div class="quiz-q"><b>5. He was advised to have all the neighbouring houses ...</b>
+                <div class="opt" onclick="pick(this,false)">demolish</div>
+                <div class="opt" onclick="pick(this,true)">demolished</div>
+                <div class="opt" onclick="pick(this,false)">demolishing</div>
+            </div>
+            <button class="big-btn" onclick="countQuiz()">Узнать результат!</button>
+            <div class="result-box" id="quizRes"></div>
+        </div>
+    </div>
+
+    <!-- 8. ИТОГИ -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Рефлексия</div>
+            <p>Как прошла поездка? Поставь звёздочки!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:#082f6c; font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я могу провести фрагмент экскурсии по зарубежной достопримечательности: <i>yes / a little</i></li>
+                <li>Самым интересным на уроке было ________</li>
+                <li>Страна, куда я хотел(а) бы поехать: ________ и какой монумент показать первым</li>
+            </ul>
+            <p><b>Напутствие учителя:</b> Путешествовать — значит читать историю глазами. 12 млн человек искали свободу через одну гавань; город отстроился из пепла за десятилетия. Freedom and opportunity are never free. 🌍</p>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «Монумент моей страны» (Ex. 5, с. 57, ICT-портфолио):</b> найди информацию о знаменитом монументе России (например, памятник Минину и Пожарскому) и напиши: что это, где находится, что символизирует, что может увидеть турист — 80–100 слов, минимум 3 Passive-конструкции.</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Дневник лондонца 1666 года» (Ex. 5, с. 78):</b> представь, что ты жил в Лондоне в 1666-м. Напиши дневниковую запись (80–100 слов) о том, что ты видел: spark, flames, the east wind, the mayor's decision.</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «Туристический буклет»:</b> составь одностраничный маршрут «One day in New York / One day in London» — 2 достопримечательности для каждого города, 4 факта с датами и числами из урока.</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function openStop(id, btn) {
+        document.querySelectorAll('.stop').forEach(function(s){ s.classList.remove('active'); });
+        document.querySelectorAll('.stop-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-GB';
+        u.rate = 0.9;
+        speechSynthesis.speak(u);
+    }
+
+    function speakText(e, text) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-GB';
+        u.rate = 0.9;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        var ok = Array.isArray(ans) ? ans.indexOf(v) !== -1 : v === ans;
+        if (v === '') { el.classList.remove('good','bad'); }
+        else if (ok) { el.classList.remove('bad'); el.classList.add('good'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    function pick(el, isRight) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+
+    function countQuiz() {
+        var rights = document.querySelectorAll('.opt.right.sel').length;
+        var box = document.getElementById('quizRes');
+        box.style.display = 'block';
+        if (rights === 5) { box.className = 'result-box r-good'; box.textContent = '🌍 5 из 5 — Certified Traveller! Пассажир первого класса!'; }
+        else if (rights >= 3) { box.className = 'result-box r-mid'; box.textContent = '👍 ' + rights + ' из 5. Прогуляйтесь по маршруту ещё раз — и идеально!'; }
+        else { box.className = 'result-box r-bad'; box.textContent = '💪 ' + rights + ' из 5. Вернитесь на остановки — экскурсия ждёт повторного визита!'; }
+    }
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Отлично! Путешествие удалось — супер! 🌟';
+        else if (n >= 3) m.textContent = 'Хорошо! Но кое-что ещё потренируем.';
+        else m.textContent = 'Ничего страшного! Спросите учителя — и всё получится.';
+    }
+</script>
+</body>
+</html>
