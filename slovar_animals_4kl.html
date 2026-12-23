@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Словарь урока: Funny Animals (Spotlight 4, Module 4 «At the Zoo!», юнит 7b)</title>
+<style>
+    :root {
+        --primary: #e65100;
+        --accent: #2e7d32;
+        --gold: #fdd835;
+        --bg: #fff8ec;
+        --card: #ffffff;
+        --light: #ffe0b2;
+        --text: #3a2410;
+    }
+    body { font-family: 'Comic Sans MS', 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; font-size: 1.05em; }
+    .container { max-width: 900px; margin: 0 auto; background: var(--card); padding: 22px; border-radius: 18px; box-shadow: 0 6px 16px rgba(230,81,0,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 14px; margin-bottom: 18px; }
+    h1 { color: var(--primary); font-size: 1.35em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .section-title { font-weight: bold; color: var(--accent); font-size: 1.1em; margin: 20px 0 10px; }
+
+    table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+    th { background: var(--primary); color: #fff; padding: 9px 12px; text-align: left; font-size: 0.95em; }
+    td { border: 1px solid #f5e3cd; padding: 9px 12px; font-size: 1em; vertical-align: top; }
+    tr:nth-child(even) td { background: #fffaf3; }
+    .en { font-weight: bold; color: var(--primary); }
+    .ipa { color: #9a3d00; }
+    .ru { color: #444; }
+    .spk { background: var(--light); color: var(--primary); border: none; border-radius: 8px; padding: 5px 10px; cursor: pointer; font-size: 1.05em; }
+    .spk:hover { background: #ffcc80; }
+
+    .note { background: #fff3e0; border-left: 5px solid var(--primary); border-radius: 6px; padding: 12px 15px; margin-top: 15px; font-size: 0.95em; line-height: 1.8; }
+    .print-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 10px 20px; border-radius: 12px; font-size: 1em; font-weight: bold; cursor: pointer; margin-top: 15px; }
+    .print-btn:hover { background: #1b5e20; }
+
+    @media print {
+        body { background: #fff; padding: 0; }
+        .container { box-shadow: none; border-radius: 0; padding: 10px; max-width: 100%; }
+        .spk, .print-btn { display: none; }
+        th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🦁 Словарь урока: Funny Animals!</h1>
+        <p class="subtitle">Английский язык • 4 класс • УМК Spotlight 4, Module 4 «At the Zoo!», юнит 7b • нажми 🔊 — услышишь слово</p>
+    </header>
+
+    <div class="section-title">1. Дикие животные (Wild animals)</div>
+    <table>
+        <tr><th>Слово</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">giraffe</td><td class="ipa">[dʒəˈrɑːf]</td><td class="ru">жираф</td><td><button class="spk" onclick="say('giraffe')">🔊</button></td></tr>
+        <tr><td class="en">monkey</td><td class="ipa">[ˈmʌŋki]</td><td class="ru">обезьяна</td><td><button class="spk" onclick="say('monkey')">🔊</button></td></tr>
+        <tr><td class="en">dolphin</td><td class="ipa">[ˈdɒlfɪn]</td><td class="ru">дельфин</td><td><button class="spk" onclick="say('dolphin')">🔊</button></td></tr>
+        <tr><td class="en">seal</td><td class="ipa">[siːl]</td><td class="ru">тюлень</td><td><button class="spk" onclick="say('seal')">🔊</button></td></tr>
+        <tr><td class="en">lizard</td><td class="ipa">[ˈlɪzəd]</td><td class="ru">ящерица</td><td><button class="spk" onclick="say('lizard')">🔊</button></td></tr>
+        <tr><td class="en">whale</td><td class="ipa">[weɪl]</td><td class="ru">кит</td><td><button class="spk" onclick="say('whale')">🔊</button></td></tr>
+        <tr><td class="en">hippo</td><td class="ipa">[ˈhɪpəʊ]</td><td class="ru">гиппопотам</td><td><button class="spk" onclick="say('hippo')">🔊</button></td></tr>
+        <tr><td class="en">crocodile</td><td class="ipa">[ˈkrɒkədaɪl]</td><td class="ru">крокодил</td><td><button class="spk" onclick="say('crocodile')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">2. Домашние животные (Domestic animals)</div>
+    <table>
+        <tr><th>Слово</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">cow</td><td class="ipa">[kaʊ]</td><td class="ru">корова</td><td><button class="spk" onclick="say('cow')">🔊</button></td></tr>
+        <tr><td class="en">sheep</td><td class="ipa">[ʃiːp]</td><td class="ru">овца</td><td><button class="spk" onclick="say('sheep')">🔊</button></td></tr>
+        <tr><td class="en">hen</td><td class="ipa">[hen]</td><td class="ru">курица</td><td><button class="spk" onclick="say('hen')">🔊</button></td></tr>
+        <tr><td class="en">horse</td><td class="ipa">[hɔːs]</td><td class="ru">лошадь</td><td><button class="spk" onclick="say('horse')">🔊</button></td></tr>
+        <tr><td class="en">rabbit</td><td class="ipa">[ˈræbɪt]</td><td class="ru">кролик</td><td><button class="spk" onclick="say('rabbit')">🔊</button></td></tr>
+        <tr><td class="en">hamster</td><td class="ipa">[ˈhæmstə]</td><td class="ru">хомяк</td><td><button class="spk" onclick="say('hamster')">🔊</button></td></tr>
+        <tr><td class="en">wild / domestic</td><td class="ipa">[waɪld] [dəˈmestɪk]</td><td class="ru">дикий / домашний</td><td><button class="spk" onclick="say('wild, domestic')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">3. Кто что ест (юнит 8b)</div>
+    <table>
+        <tr><th>Слово</th><th>Транскрипция</th><th>Перевод</th><th></th></tr>
+        <tr><td class="en">herbivore</td><td class="ipa">[ˈhɜːbɪvɔː]</td><td class="ru">травоядный (ест растения)</td><td><button class="spk" onclick="say('herbivore')">🔊</button></td></tr>
+        <tr><td class="en">carnivore</td><td class="ipa">[ˈkɑːnɪvɔː]</td><td class="ru">хищник (ест мясо)</td><td><button class="spk" onclick="say('carnivore')">🔊</button></td></tr>
+        <tr><td class="en">omnivore</td><td class="ipa">[ˈɒmnɪvɔː]</td><td class="ru">всеядный (ест и то, и другое)</td><td><button class="spk" onclick="say('omnivore')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">4. Грамматика юнита 7b: сейчас и всегда</div>
+    <table>
+        <tr><th>Форма</th><th>Транскрипция</th><th>Функция / пример</th><th></th></tr>
+        <tr><td class="en">live</td><td class="ipa">[lɪv]</td><td class="ru">живут (всегда): Crocodiles live in Africa.</td><td><button class="spk" onclick="say('crocodiles live in Africa')">🔊</button></td></tr>
+        <tr><td class="en">is eating</td><td class="ipa">[ɪz ˈiːtɪŋ]</td><td class="ru">ест прямо сейчас: Look! The giraffe is eating.</td><td><button class="spk" onclick="say('look, the giraffe is eating')">🔊</button></td></tr>
+        <tr><td class="en">is laughing</td><td class="ipa">[ɪz ˈlɑːfɪŋ]</td><td class="ru">смеётся (сейчас): The monkey is laughing at me!</td><td><button class="spk" onclick="say('the monkey is laughing at me')">🔊</button></td></tr>
+        <tr><td class="en">is clapping</td><td class="ipa">[ɪz ˈklæpɪŋ]</td><td class="ru">хлопает (сейчас): The seal is clapping one, two, three!</td><td><button class="spk" onclick="say('the seal is clapping one two three')">🔊</button></td></tr>
+        <tr><td class="en">Look!</td><td class="ipa">[lʊk]</td><td class="ru">Смотри! — слово-подсказка Present Continuous</td><td><button class="spk" onclick="say('look')">🔊</button></td></tr>
+        <tr><td class="en">now / at the moment</td><td class="ipa">[naʊ] [ət ðə ˈməʊmənt]</td><td class="ru">сейчас / в данный момент — подсказки Present Continuous</td><td><button class="spk" onclick="say('now, at the moment')">🔊</button></td></tr>
+        <tr><td class="en">every day / usually</td><td class="ipa">[ˈevri deɪ] [ˈjuːʒuəli]</td><td class="ru">каждый день / обычно — подсказки Present Simple</td><td><button class="spk" onclick="say('every day, usually')">🔊</button></td></tr>
+    </table>
+
+    <div class="section-title">5. Чтение «oo»: два звука (юнит 7b)</div>
+    <table>
+        <tr><th>Слово</th><th>Транскрипция</th><th>Звук</th><th></th></tr>
+        <tr><td class="en">zoo</td><td class="ipa">[zuː]</td><td class="ru">долгий «у-у» — гудок поезда 🔵</td><td><button class="spk" onclick="say('zoo')">🔊</button></td></tr>
+        <tr><td class="en">school</td><td class="ipa">[skuːl]</td><td class="ru">долгий «у-у» 🔵</td><td><button class="spk" onclick="say('school')">🔊</button></td></tr>
+        <tr><td class="en">too</td><td class="ipa">[tuː]</td><td class="ru">тоже; слишком — долгий «у-у» 🔵</td><td><button class="spk" onclick="say('too')">🔊</button></td></tr>
+        <tr><td class="en">cool</td><td class="ipa">[kuːl]</td><td class="ru">крутой; прохладный — долгий «у-у» 🔵</td><td><button class="spk" onclick="say('cool')">🔊</button></td></tr>
+        <tr><td class="en">food</td><td class="ipa">[fuːd]</td><td class="ru">еда — долгий «у-у» 🔵</td><td><button class="spk" onclick="say('food')">🔊</button></td></tr>
+        <tr><td class="en">look</td><td class="ipa">[lʊk]</td><td class="ru">смотреть — короткий «у» 🔴</td><td><button class="spk" onclick="say('look')">🔊</button></td></tr>
+        <tr><td class="en">book</td><td class="ipa">[bʊk]</td><td class="ru">книга — короткий «у» 🔴</td><td><button class="spk" onclick="say('book')">🔊</button></td></tr>
+        <tr><td class="en">good</td><td class="ipa">[ɡʊd]</td><td class="ru">хороший — короткий «у» 🔴</td><td><button class="spk" onclick="say('good')">🔊</button></td></tr>
+    </table>
+
+    <div class="note">
+        💡 <b>Подсказки по произношению и грамматике:</b><br>
+        🔸 <i>Giraffe</i> [dʒəˈrɑːf] — «джира́ф» с ударением на второй слог: g = [dʒ], ff в конце звучит как [f].<br>
+        🔸 <i>Whale</i> [weɪл] — «уэйл»: w = [w], а не «в»! Сравните: whale (кит) — вэйл, но very — «вэри».<br>
+        🔸 <i>Monkey</i> [ˈmʌŋki] — «ма́нки»: ey в конце читается как [i].<br>
+        🔸 <i>Sheep</i> [ʃiːp] — «ши-и-п» с долгим «и». А <i>ship</i> (корабль) — короткое! Не перепутай: sheep — овца, ship — корабль.<br>
+        <br>
+        🔸 <b>Look vs zoo:</b> look — короткое «у» (как в русской букве «у» без растяжки), zoo — тяни, как гудок поезда «у-у-у»!<br>
+        🔸 <b>Present Simple — всегда:</b> Crocodiles live in Africa. Не забудь -s: A giraffe eat<b>s</b> leaves.<br>
+        🔸 <b>Present Continuous — сейчас:</b> am/is/are + глагол-ing. Слово-подсказка Look! или now: <i>Look! The hippo is running!</i><br>
+        🔸 <b>Тест-ловушка:</b> если в предложении есть Look! — это всегда -ing, даже если кажется, что «всегда».<br>
+        🔸 <b>Fun fact:</b> крокодилы спят с открытой пастью и живут около 70 лет — расскажи дома по-английски: <i>Crocodiles sleep with their mouths open!</i>
+    </div>
+
+    <button class="print-btn" onclick="window.print()">🖨 Распечатать словарь</button>
+</div>
+
+<script>
+    function say(w) {
+        var u = new SpeechSynthesisUtterance(w);
+        u.lang = 'en-GB';
+        u.rate = 0.8;
+        speechSynthesis.speak(u);
+    }
+</script>
+</body>
+</html>
