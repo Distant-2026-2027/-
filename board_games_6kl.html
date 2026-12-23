@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный урок-игра, 6 класс: Board Games (Spotlight 6, Module 6, юнит 6c)</title>
+<style>
+    :root {
+        --primary: #6a1b9a;
+        --accent: #00897b;
+        --gold: #fdd835;
+        --success: #2e7d32;
+        --danger: #c62828;
+        --bg: #f7f3fc;
+        --card: #ffffff;
+        --light: #d9c7ef;
+        --text: #2a1740;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 980px; margin: 0 auto; background: var(--card); padding: 22px; border-radius: 18px; box-shadow: 0 6px 16px rgba(106,27,154,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 14px; margin-bottom: 18px; }
+    h1 { color: var(--primary); font-size: 1.45em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 10px 16px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #c5a9e3; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 18px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #faf7fd; border: 2px dashed var(--light); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 12px 8px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(106,27,154,0.18); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; }
+    .t { display: none; margin-top: 4px; font-size: 0.85em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.2em; margin-top: 4px; }
+
+    .rule { background: #f1f8f6; border-left: 5px solid var(--accent); padding: 12px 15px; border-radius: 6px; margin-bottom: 12px; line-height: 1.8; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; background: #fff; padding: 9px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 300px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 190px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .hint { color: #888; font-size: 0.9em; }
+    ul { line-height: 1.7; }
+
+    /* ===== ИГРОВОЕ ПОЛЕ ===== */
+    .setup-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+    .team-btn { padding: 8px 16px; border: 2px solid var(--light); border-radius: 10px; background: #fff; cursor: pointer; font-weight: 600; color: var(--primary); }
+    .team-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .board { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; background: #f3e9fb; padding: 10px; border-radius: 12px; border: 3px solid var(--primary); }
+    .cell { position: relative; aspect-ratio: 1; border-radius: 8px; background: #fff; border: 2px solid var(--light); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 0.72em; font-weight: 700; color: var(--primary); }
+    .cell .num { font-size: 1em; }
+    .cell .ico { font-size: 1.15em; }
+    .cell.ladder { background: #e0f2f1; border-color: var(--accent); }
+    .cell.snake { background: #fdeaea; border-color: var(--danger); }
+    .cell.task { background: #fff8e1; border-color: #f0b429; }
+    .cell.finish { background: var(--primary); color: #fff; }
+    .cell .pawn { position: absolute; top: 2px; right: 3px; font-size: 1.1em; }
+    .dice-zone { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 12px; }
+    .dice { font-size: 2.6em; background: #fff; border: 3px solid var(--primary); border-radius: 14px; width: 74px; height: 74px; display: flex; align-items: center; justify-content: center; }
+    .roll-btn { background: var(--accent); color: #fff; border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; }
+    .roll-btn:hover { background: #00695c; }
+    .roll-btn:disabled { background: #b2dfdb; cursor: not-allowed; }
+    .teams-panel { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .team-chip { padding: 7px 14px; border-radius: 20px; border: 2px solid; font-weight: 700; background: #fff; }
+    .team-chip.now { box-shadow: 0 0 0 3px rgba(106,27,154,0.25); }
+    .tc0 { border-color: #6a1b9a; color: #6a1b9a; }
+    .tc1 { border-color: #00897b; color: #00897b; }
+    .tc2 { border-color: #ef6c00; color: #ef6c00; }
+    .tc3 { border-color: #1e88e5; color: #1e88e5; }
+    .log { margin-top: 12px; background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 10px 14px; font-size: 0.95em; max-height: 170px; overflow-y: auto; line-height: 1.7; }
+
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(42,23,64,0.55); z-index: 50; align-items: center; justify-content: center; padding: 15px; }
+    .modal-bg.show { display: flex; }
+    .modal { background: #fff; border-radius: 16px; max-width: 520px; width: 100%; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+    .modal h3 { color: var(--primary); margin-top: 0; }
+    .m-opt { display: block; width: 100%; text-align: left; padding: 10px 14px; background: #faf7fd; border: 2px solid var(--light); border-radius: 10px; margin: 7px 0; cursor: pointer; font-size: 1em; }
+    .m-opt:hover { border-color: var(--accent); }
+    .m-opt.right { border-color: var(--success); background: #e8f5e9; }
+    .m-opt.wrong { border-color: var(--danger); background: #fdeaea; }
+    .m-fb { min-height: 26px; font-weight: bold; margin-top: 6px; }
+    .m-btn { background: var(--primary); color: #fff; border: none; padding: 10px 22px; border-radius: 10px; font-weight: bold; cursor: pointer; margin-top: 8px; display: none; }
+
+    .win-bg { display: none; position: fixed; inset: 0; background: rgba(42,23,64,0.75); z-index: 60; align-items: center; justify-content: center; padding: 15px; }
+    .win-bg.show { display: flex; }
+    .win-box { background: #fff; border-radius: 18px; max-width: 460px; width: 100%; padding: 26px; text-align: center; }
+    .win-box h2 { color: var(--primary); }
+
+    .facts-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .fact-card { background: #fff; border: 2px solid var(--light); border-top: 6px solid var(--accent); border-radius: 12px; padding: 13px 15px; line-height: 1.75; }
+    .fact-card .ttl { font-weight: bold; color: var(--primary); margin-bottom: 5px; }
+
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: var(--gold); }
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 13px; margin-bottom: 9px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #f6f0fb; box-shadow: 0 0 0 3px rgba(106,27,154,0.15); }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🎲 Board Games: играем в настольные игры!</h1>
+        <p class="subtitle">Интерактивный урок-игра • 6 класс • УМК Spotlight 6, Module 6 «Leisure activities», юнит 6c (с. 60) + 6b «Game on!» + Culture Corner 6d (с. 61) (ФГОС ООО, ФРП — тема «Досуг и развлечения современного подростка»)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели и правила</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">🎲 Игровое поле</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">✏️ Грамматика</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">🎉 Интересные факты</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ И ПРАВИЛА -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока</div>
+            <p><b>Предметные:</b> активизировать лексику модуля 6: настольные игры (chess, darts, billiards, marbles, dominoes, backgammon, scrabble, jigsaw puzzle) и слова игры (board, dice, counter, move, land on, ladder, snake, win); читать и понимать инструкции к игре «Snakes and Ladders»; описывать день Робинзона Крузо в Present Simple; различать Present Simple и Present Continuous; узнать интересные факты о Monopoly, Scrabble и Cluedo.</p>
+            <p><b>Метапредметные:</b> читать и следовать инструкциям, работать в команде, считать очки и планировать ход.</p>
+            <p><b>Личностные:</b> уважительное отношение к увлечениям других, умение проигрывать и поздравлять победителя — как в настоящей настольной игре!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">🎲 Правила нашей игры (по учебнику — Snakes and Ladders)</div>
+            <ul>
+                <li>Игра для <b>2–6 команд</b>. Нужны доска, <b>кубик (dice)</b> и <b>фишки (counters)</b> — всё есть на вкладке «Игровое поле»!</li>
+                <li>Вы начинаете на квадрате № <b>ONE</b> и двигаете фишку на столько квадратов, сколько показал кубик.</li>
+                <li>Встал на низ <b>лесенки 🪜</b> — поднимаешься наверх. Попал на <b>голову змейки 🐍</b> — скатываешься к хвосту!</li>
+                <li>Квадраты с <b>❓</b> — вопрос команде. Правильный ответ — <b>+1 ключ 🔑</b> в копилку!</li>
+                <li><b>Whoever gets to the last square first wins!</b> — кто первым доберётся до квадрата 30, тот победил!</li>
+            </ul>
+            <p class="hint">💡 Из учебника: «Snakes and Ladders» — не современная игра. Она произошла из старинной индийской игры о добре и зле: лестницы — это добрые поступки, змейки — плохие!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">План урока</div>
+            <ol>
+                <li><b>Приветствие</b> — «сегодня играем, а не зубрим!» (3 мин).</li>
+                <li><b>Лексика</b> — карточки игр, произношение [a:], [ŋ], [æ] (7 мин).</li>
+                <li><b>Правила игры</b> — читаем инструкции, как в учебнике (5 мин).</li>
+                <li><b>Игра!</b> — доска «Змейки и лесенки» с вопросами (15 мин).</li>
+                <li><b>Факты</b> — Monopoly, Scrabble, Cluedo (5 мин).</li>
+                <li><b>Грамматика</b> — Present Simple vs Continuous (7 мин).</li>
+                <li><b>Итоги</b> — рефлексия, ДЗ (3 мин).</li>
+            </ol>
+            <p class="hint">⏱ Если у вас 20-минутный формат: карточки — как разминка (3 мин), игра — 12 мин, факты — 3 мин, итоги — 2 мин.</p>
+        </div>
+    </div>
+
+    <!-- 2. СЛОВА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Слова урока: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">♟ chess</div><div class="t">шахматы</div><button class="spk" onclick="speak(event,'chess')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🎯 darts</div><div class="t">дартс</div><button class="spk" onclick="speak(event,'darts')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🎱 billiards</div><div class="t">бильярд</div><button class="spk" onclick="speak(event,'billiards')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🔮 marbles</div><div class="t">шарики (игра)</div><button class="spk" onclick="speak(event,'marbles')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🁢 dominoes</div><div class="t">домино</div><button class="spk" onclick="speak(event,'dominoes')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🔲 backgammon</div><div class="t">нарды</div><button class="spk" onclick="speak(event,'backgammon')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🔤 scrabble</div><div class="t">скрэббл (игра в слова)</div><button class="spk" onclick="speak(event,'scrabble')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🧩 jigsaw puzzle</div><div class="t">пазл</div><button class="spk" onclick="speak(event,'jigsaw puzzle')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🎲 dice</div><div class="t">кубик (для игры)</div><button class="spk" onclick="speak(event,'a dice')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🔴 counter</div><div class="t">фишка</div><button class="spk" onclick="speak(event,'a counter')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🪜 ladder</div><div class="t">лестница</div><button class="spk" onclick="speak(event,'a ladder')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🐍 snake</div><div class="t">змея</div><button class="spk" onclick="speak(event,'a snake')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">move</div><div class="t">делать ход</div><button class="spk" onclick="speak(event,'move your counter')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">land on</div><div class="t">попасть на (квадрат)</div><button class="spk" onclick="speak(event,'when you land on a square')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">win / lose</div><div class="t">выигрывать / проигрывать</div><button class="spk" onclick="speak(event,'to win and to lose')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">👤 player</div><div class="t">игрок</div><button class="spk" onclick="speak(event,'a player')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🎯 aim</div><div class="t">цель (игры)</div><button class="spk" onclick="speak(event,'the aim of the game')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🏠 property</div><div class="t">собственность, недвижимость</div><button class="spk" onclick="speak(event,'property')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">💰 sales</div><div class="t">продажи</div><button class="spk" onclick="speak(event,'sales of over 200 million sets')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">➕ bonus points</div><div class="t">бонусные очки</div><button class="spk" onclick="speak(event,'bonus points')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">keen on</div><div class="t">увлекаться (чем-то)</div><button class="spk" onclick="speak(event,'I am keen on board games')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">mad about</div><div class="t">без ума от</div><button class="spk" onclick="speak(event,'I am mad about chess')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">fond of</div><div class="t">любить (что-то)</div><button class="spk" onclick="speak(event,'I am fond of puzzles')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">good at</div><div class="t">хорошо разбираться в</div><button class="spk" onclick="speak(event,'I am good at scrabble')">🔊</button></div>
+            </div>
+            <p class="hint">💡 Отработаем звуки, как на уроке 6b: <b>[a:]</b> — m<b>ar</b>bles, d<b>ar</b>ts, p<b>ar</b>tner; <b>[ŋ]</b> — fishi<b>ng</b>, cycli<b>ng</b>, meeti<b>ng</b>; <b>[æ]</b> — scr<b>a</b>bble, backg<b>a</b>mmon. Проговорите хором!</p>
+        </div>
+    </div>
+
+    <!-- 3. ИГРОВОЕ ПОЛЕ -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎲 Snakes and Ladders: Robinson Crusoe Game — играйте командами!</div>
+            <p>Выберите число команд, бросайте кубик по очереди и отвечайте на вопросы на квадратах ❓. Первый, кто доберётся до 🏁, — победитель!</p>
+            <div class="setup-row">
+                <span><b>Команды:</b></span>
+                <button class="team-btn active" onclick="setTeams(2,this)">2</button>
+                <button class="team-btn" onclick="setTeams(3,this)">3</button>
+                <button class="team-btn" onclick="setTeams(4,this)">4</button>
+                <button class="team-btn" onclick="resetGame()">↻ Новая игра</button>
+            </div>
+            <div class="board" id="board"></div>
+            <div class="dice-zone">
+                <div class="dice" id="dice">🎲</div>
+                <button class="roll-btn" id="rollBtn" onclick="roll()">Бросить кубик!</button>
+                <span id="whoseTurn" style="font-weight:bold;"></span>
+            </div>
+            <div class="teams-panel" id="teamsPanel"></div>
+            <div class="log" id="log"><b>Журнал игры:</b> жмите «Бросить кубик!» — и в путь по острову Робинзона! 🚣</div>
+            <p class="hint">💡 Совет классу: играйте командами по 4 человека, как в учебнике. Перед ходом говорите: «It's our turn! We roll the dice!»</p>
+        </div>
+    </div>
+
+    <!-- 4. ГРАММАТИКА -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Грамматика 6b: Present Simple vs Present Continuous — язык настольных игр</div>
+            <div class="rule"><b>Present Simple — всегда, обычно, каждый день.</b> Робинзон живёт по распорядку — все его действия регулярные:<br>
+                🔵 <i>He <b>wakes</b> up early.</i> — Он просыпается рано (каждый день!).<br>
+                🔵 <i>He <b>doesn't have</b> a shower.</i> — У него нет душа (никогда).<br>
+                🔵 Слова-подсказки: often, sometimes, every day, usually.</div>
+            <div class="rule"><b>Present Continuous — прямо сейчас.</b> Когда мы играем и комментируем ход:<br>
+                🔵 <i>We <b>are playing</b> Scrabble now.</i> — Мы играем в Скрэббл сейчас.<br>
+                🔵 <i>Look! She <b>is rolling</b> the dice!</i> — Смотри, она бросает кубик!<br>
+                ⚠️ Ловушка из учебника: Present Continuous бывает и про будущее (<i>We are playing Monopoly tomorrow</i> — договорились!) и с always при раздражении (<i>He is always losing my dice!</i> — ну сколько можно!).</div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Впиши ответ</div>
+                <div class="qrow"><label>1. Robinson ______ (wake) up early every day.</label><input type="text" oninput="check(this,['wakes'])" placeholder="?"></div>
+                <div class="qrow"><label>2. Look! The teams ______ (play) a board game now.</label><input type="text" oninput="check(this,['are playing'])" placeholder="?"></div>
+                <div class="qrow"><label>3. Robinson ______ (not / have) a shower — he washes in the river.</label><input type="text" oninput="check(this,["doesn't have","does not have"])" placeholder="?"></div>
+                <div class="qrow"><label>4. He often ______ (go) for long walks on the island.</label><input type="text" oninput="check(this,['goes'])" placeholder="?"></div>
+                <div class="qrow"><label>5. He ______ (eat) fruit and coconuts.</label><input type="text" oninput="check(this,['eats'])" placeholder="?"></div>
+                <div class="qrow"><label>6. We ______ (play) Monopoly tomorrow evening. (договорились!)</label><input type="text" oninput="check(this,['are playing'])" placeholder="?"></div>
+                <div class="qrow"><label>7. He ______ (miss) his family very much.</label><input type="text" oninput="check(this,['misses'])" placeholder="?"></div>
+                <div class="qrow"><label>8. Be quiet! Robinson ______ (cook) on the fire at the moment!</label><input type="text" oninput="check(this,['is cooking'])" placeholder="?"></div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-title">🚣 День Робинзона — все квадраты учебника (проверь себя!)</div>
+            <p>1 …and he <b>is cold</b> at night. • 2 He <b>wakes up</b> early… • 4 …and he <b>washes</b> in the river. • 8 He <b>doesn't have</b> a shower. • 11 He often <b>goes</b> for long walks… • 15 He <b>doesn't have</b> warm clothes… • 17 …and he <b>eats</b> fruit and coconuts. • 20 …and he <b>thinks</b> about home. • 25 …and he <b>explores</b> the island. • 28 He <b>grows</b> rice and corn… • 31 Sometimes he <b>sits</b> under the trees… • 33 He often <b>feels</b> lonely. • 34 …and he <b>doesn't feel</b> happy. • 35 He <b>plays</b> with his parrot… • 42 …and he <b>cooks</b> on fire. • 45 …and he <b>hears</b> the birds singing. • 47 He <b>misses</b> his family. • 48 …and he <b>teaches</b> him words…</p>
+            <p class="hint">💡 Все глаголы — в Present Simple: день Робинзона — это распорядок, действия повторяются (words-подсказки: often, sometimes).</p>
+        </div>
+    </div>
+
+    <!-- 5. ФАКТЫ -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎉 Interesting facts: три легендарные игры (Culture Corner 6d, с. 61)</div>
+            <div class="facts-row">
+                <div class="fact-card"><div class="ttl">🕵️ Cluedo — Англия, 1943</div>Энтони Пратт изобрёл игру, а его жена нарисовала поле. В 1949-м фирма Waddington Games выпустила её — и успех пришёл мгновенно! <b>Aim:</b> вычислить, кто убил доктора Блэка, чем (murder weapon) и где (scene of the crime). Игроки двигаются по особняку и задают друг другу вопросы. <b>Первый, кто раскрыл преступление, победил!</b></div>
+                <div class="fact-card"><div class="ttl">🔤 Scrabble — Нью-Йорк, 1933</div>Альфред Баттс заметил, как популярны кроссворды, — и придумал игру со словами. Игроки берут <b>7 плиток с буквами</b> наугад (at random) и составляют слова. <b>Bonus points</b> дают особые квадраты поля и редкие буквы вроде Q и Z. Побеждает игрок с наибольшим числом очков!</div>
+                <div class="fact-card"><div class="ttl">💼 Monopoly — США, 1934</div>Чарльз Дарроу изобрёл Монополию и <b>сам сделал первые 5000 наборов</b>! Цель — заработать как можно больше денег: игроки покупают, продают и сдают в аренду недвижимость (buy, sell and rent property). Один за другим игроки остаются без денег (run out of money) — и последний оставшийся побеждает. Сегодня это <b>самая продаваемая настольная игра в мире: 200 млн наборов в 80 странах</b>!</div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-title">🔢 Что означают эти числа? (упр. 2b, с. 61) — впиши число</div>
+            <div class="qrow"><label>1. Anthony Pratt invents Cluedo in ______ .</label><input type="text" oninput="check(this,['1943'])" placeholder="?"></div>
+            <div class="qrow"><label>2. Waddington Games releases Cluedo in ______ .</label><input type="text" oninput="check(this,['1949'])" placeholder="?"></div>
+            <div class="qrow"><label>3. Alfred Butts comes up with the idea of Scrabble in ______ .</label><input type="text" oninput="check(this,['1933'])" placeholder="?"></div>
+            <div class="qrow"><label>4. Charles Darrow invents Monopoly in ______ .</label><input type="text" oninput="check(this,['1934'])" placeholder="?"></div>
+            <div class="qrow"><label>5. Darrow makes the first ______ sets of the game himself.</label><input type="text" oninput="check(this,['5000','5,000'])" placeholder="?"></div>
+            <div class="qrow"><label>6. Monopoly sales: over ______ million sets.</label><input type="text" oninput="check(this,['200'])" placeholder="?"></div>
+            <div class="qrow"><label>7. You can buy Monopoly in ______ different countries.</label><input type="text" oninput="check(this,['80'])" placeholder="?"></div>
+            <p class="hint">💡 Это же задание — упр. 2b на с. 61 учебника: составьте полные предложения устно!</p>
+        </div>
+    </div>
+
+    <!-- 6. ИТОГИ -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Рефлексия</div>
+            <p>Как прошла игра? Поставь звёздочки!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:#4a148c; font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я могу объяснить правила настольной игры по-английски: <i>yes / a little</i></li>
+                <li>Самым интересным на уроке было ________</li>
+                <li>My favourite board game is ______ because ______</li>
+            </ul>
+            <p><b>Напутствие учителя:</b> Настольные игры — это досуг, который сближает: в них важно уметь и выигрывать, и проигрывать. Сказать по-английски «Well done!» победителю — тоже навык! 🎲</p>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «Factfile» (по образцу упр. 3, с. 61):</b> сделай карточку своей любимой игры: Name — Aim — How to play it — Number of players (5–6 предложений).</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Правила моей игры»:</b> придумай свою настольную игру и запиши 5 правил по образцу Snakes and Ladders: <i>You start on square ONE. When you land on … you go …</i></div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «Письмо другу» (60–70 слов):</b> напиши pen friend о своей любимой настольной игре: какая, с кем играешь, почему нравится — и пригласи его поиграть.</div>
+        </div>
+    </div>
+</div>
+
+<!-- МОДАЛКА ВОПРОСА -->
+<div class="modal-bg" id="qModal">
+    <div class="modal">
+        <h3 id="qTeam"></h3>
+        <p id="qText" style="font-size:1.05em; line-height:1.6;"></p>
+        <div id="qOpts"></div>
+        <div class="m-fb" id="qFb"></div>
+        <button class="m-btn" id="qBtn" onclick="closeModal()">Продолжить игру ▶</button>
+    </div>
+</div>
+
+<!-- ПОБЕДА -->
+<div class="win-bg" id="winModal">
+    <div class="win-box">
+        <h2 id="winTitle">🏆 Победа!</h2>
+        <p id="winStats"></p>
+        <button class="m-btn" style="display:inline-block;" onclick="document.getElementById('winModal').classList.remove('show')">🎉 Ура!</button>
+    </div>
+</div>
+
+<script>
+    /* ---------- вкладки ---------- */
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-GB';
+        u.rate = 0.9;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase().replace(/'/g, "'");
+        var ok = Array.isArray(ans) ? ans.indexOf(v) !== -1 : v === ans;
+        if (v === '') { el.classList.remove('good','bad'); }
+        else if (ok) { el.classList.remove('bad'); el.classList.add('good'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    /* ======== НАСТОЛЬНАЯ ИГРА ======== */
+    var N = 30;
+    var LADDERS = {3:11, 8:19, 14:24, 21:28};
+    var SNAKES  = {12:5, 18:7, 26:16, 29:10};
+    var TASKS   = [4,6,9,13,16,20,23,27];
+    var TEAM_COLORS = ['🟣','🟢','🟠','🔵'];
+    var TEAM_NAMES = ['Team Purple','Team Green','Team Orange','Team Blue'];
+
+    var teams = [], cur = 0, nTeams = 2, gameOver = false, qQueue = [];
+
+    var QUESTIONS = [
+        {q:"Robinson … and he is cold at night. Выбери верное начало:", o:["He sleeps in a tent","He wakes up early","He goes fishing"], a:0, e:"Квадрат 1 учебника: …and he is cold at night."},
+        {q:"He ______ up early…", o:["wake","wakes","waking"], a:1, e:"Present Simple, 3-е лицо: wakes."},
+        {q:"He ______ have a shower.", o:["don't","doesn't","isn't"], a:1, e:"He doesn't have a shower — квадрат 8."},
+        {q:"He often ______ for long walks.", o:["go","goes","is going"], a:1, e:"often → Present Simple: goes."},
+        {q:"…and he ______ fruit and coconuts.", o:["eat","eats","is eating"], a:1, e:"Квадрат 17: eats fruit and coconuts."},
+        {q:"He ______ rice and corn.", o:["grows","grow","growing"], a:0, e:"Квадрат 28: grows rice and corn."},
+        {q:"He ______ his family. (скучает)", o:["miss","misses","missing"], a:1, e:"Квадрат 47: misses his family."},
+        {q:"Which game is about solving a crime?", o:["Monopoly","Cluedo","Jigsaw puzzle"], a:1, e:"Cluedo — расследование преступления!"},
+        {q:"Which game is about buying and selling property?", o:["Monopoly","Scrabble","Darts"], a:0, e:"Monopoly — покупай и продавай недвижимость!"},
+        {q:"Which game uses letters to make words?", o:["Cluedo","Chess","Scrabble"], a:2, e:"Scrabble — 7 плиток с буквами!"},
+        {q:"Monopoly sales: over ______ million sets!", o:["20","200","2000"], a:1, e:"Более 200 миллионов наборов!"},
+        {q:"You can buy Monopoly in ______ different countries.", o:["8","18","80"], a:2, e:"80 стран!"},
+        {q:"Snakes and Ladders comes from an old ______ game.", o:["Egyptian","Indian","Russian"], a:1, e:"Из старинной индийской игры!"},
+        {q:"To play Snakes and Ladders you need a board, a dice and…", o:["counters","money","cards"], a:0, e:"Фишки — counters!"}
+    ];
+
+    function shuffle(a) { for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+    function buildBoard() {
+        var b = document.getElementById('board');
+        b.innerHTML = '';
+        for (var i = 0; i < N; i++) {
+            var row = Math.floor(i/10), col = i%10, num;
+            if (row === 0) num = col + 1;
+            else if (row === 1) num = 20 - col;
+            else num = col + 21;
+            var d = document.createElement('div');
+            d.className = 'cell'; d.id = 'cell' + num;
+            var ico = '';
+            if (num === 1) ico = '🚣';
+            if (num === 30) { ico = '🏁'; d.classList.add('finish'); }
+            if (LADDERS[num]) { ico = '🪜' + LADDERS[num]; d.classList.add('ladder'); }
+            if (SNAKES[num]) { ico = '🐍' + SNAKES[num]; d.classList.add('snake'); }
+            if (TASKS.indexOf(num) !== -1 && num !== 30) { ico = ico || '❓'; d.classList.add('task'); }
+            d.innerHTML = '<span class="ico">' + ico + '</span><span class="num">' + num + '</span><span class="pawnzone"></span>';
+            b.appendChild(d);
+        }
+    }
+
+    function setTeams(n, btn) {
+        nTeams = n;
+        document.querySelectorAll('.team-btn').forEach(function(b){ b.classList.remove('active'); });
+        btn.classList.add('active');
+        resetGame();
+    }
+
+    function resetGame() {
+        teams = [];
+        for (var i = 0; i < nTeams; i++) teams.push({pos: 1, keys: 0, rolls: 0});
+        cur = 0; gameOver = false;
+        qQueue = shuffle(QUESTIONS.slice());
+        buildBoard(); renderTeams(); renderTokens(); updateTurn();
+        document.getElementById('log').innerHTML = '<b>Журнал игры:</b> новая партия! ' + nTeams + ' команды на старте 🚣';
+        document.getElementById('rollBtn').disabled = false;
+    }
+
+    function renderTeams() {
+        var p = document.getElementById('teamsPanel');
+        p.innerHTML = '';
+        teams.forEach(function(t, i){
+            var s = document.createElement('span');
+            s.className = 'team-chip tc' + i + (i === cur && !gameOver ? ' now' : '');
+            s.textContent = TEAM_COLORS[i] + ' ' + TEAM_NAMES[i] + ': кв. ' + t.pos + ' • 🔑' + t.keys;
+            p.appendChild(s);
+        });
+    }
+
+    function renderTokens() {
+        document.querySelectorAll('.pawnzone').forEach(function(z){ z.innerHTML = ''; });
+        teams.forEach(function(t, i){
+            var z = document.getElementById('cell' + t.pos).querySelector('.pawnzone');
+            z.innerHTML = TEAM_COLORS[i];
+        });
+    }
+
+    function updateTurn() {
+        var el = document.getElementById('whoseTurn');
+        el.textContent = 'Ход: ' + TEAM_COLORS[cur] + ' ' + TEAM_NAMES[cur];
+    }
+
+    function logAdd(html) {
+        var l = document.getElementById('log');
+        l.innerHTML = html + '<br>' + l.innerHTML;
+    }
+
+    function roll() {
+        if (gameOver) return;
+        var t = teams[cur], d = 1 + Math.floor(Math.random()*6);
+        document.getElementById('dice').textContent = ['⚀','⚁','⚂','⚃','⚄','⚅'][d-1];
+        t.rolls++;
+        var old = t.pos;
+        t.pos = Math.min(t.pos + d, N);
+        logAdd(TEAM_COLORS[cur] + ' <b>' + TEAM_NAMES[cur] + '</b>: бросок ' + d + ' → квадрат ' + t.pos + '.');
+        var msg = '';
+        if (LADDERS[t.pos]) { msg = '🪜 Лесенка! Вверх на квадрат ' + LADDERS[t.pos] + '!'; t.pos = LADDERS[t.pos]; }
+        else if (SNAKES[t.pos]) { msg = '🐍 Змейка! Вниз на квадрат ' + SNAKES[t.pos] + '!'; t.pos = SNAKES[t.pos]; }
+        if (msg) logAdd(msg);
+        renderTeams(); renderTokens();
+        if (t.pos === 30) { endGame(); return; }
+        if (TASKS.indexOf(t.pos) !== -1 && qQueue.length > 0) {
+            askQuestion();
+        } else {
+            if (msg) logAdd('Бонус за лесенку/змейку — без вопроса!');
+            nextTeam();
+        }
+    }
+
+    function askQuestion() {
+        var q = qQueue.shift();
+        q._team = cur;
+        document.getElementById('qTeam').textContent = TEAM_COLORS[q._team] + ' Вопрос для ' + TEAM_NAMES[q._team] + '!';
+        document.getElementById('qText').textContent = q.q;
+        document.getElementById('qFb').textContent = '';
+        document.getElementById('qBtn').style.display = 'none';
+        var box = document.getElementById('qOpts');
+        box.innerHTML = '';
+        q.o.forEach(function(opt, idx){
+            var b = document.createElement('button');
+            b.className = 'm-opt'; b.textContent = opt;
+            b.onclick = function(){ answerQuestion(idx, q, b); };
+            box.appendChild(b);
+        });
+        document.getElementById('qModal').classList.add('show');
+    }
+
+    function answerQuestion(idx, q, btn) {
+        var ok = idx === q.a;
+        document.querySelectorAll('#qOpts .m-opt').forEach(function(b){ b.disabled = true; });
+        btn.classList.add(ok ? 'right' : 'wrong');
+        if (!ok) document.querySelectorAll('#qOpts .m-opt')[q.a].classList.add('right');
+        var fb = document.getElementById('qFb');
+        var t = teams[q._team];
+        if (ok) { t.keys++; fb.textContent = '✔ Верно! +1 ключ 🔑 — ' + q.e; fb.style.color = 'var(--success)'; }
+        else { fb.textContent = '✘ Не угадали! ' + q.e; fb.style.color = 'var(--danger)'; }
+        document.getElementById('qBtn').style.display = 'inline-block';
+        renderTeams();
+    }
+
+    function closeModal() {
+        document.getElementById('qModal').classList.remove('show');
+        nextTeam();
+    }
+
+    function nextTeam() {
+        if (gameOver) return;
+        cur = (cur + 1) % nTeams;
+        renderTeams(); updateTurn();
+    }
+
+    function endGame() {
+        gameOver = true;
+        document.getElementById('rollBtn').disabled = true;
+        var t = teams[cur];
+        var best = teams.slice().sort(function(a,b){ return b.keys - a.keys || a.rolls - b.rolls; })[0];
+        document.getElementById('winTitle').textContent = '🏆 ' + TEAM_NAMES[cur] + ' wins!';
+        document.getElementById('winStats').innerHTML = 'Квадрат 30 достигнут за ' + t.rolls + ' бросков!<br>Больше всего ключей 🔑: <b>' +
+            TEAM_COLORS[teams.indexOf(best)] + ' ' + TEAM_NAMES[teams.indexOf(best)] + '</b> — ' + best.keys + '<br><br>Well done, everyone!';
+        logAdd('🏁 <b>' + TEAM_NAMES[cur] + ' побеждает!</b> Whoever gets to the last square first wins!');
+        document.getElementById('winModal').classList.add('show');
+        renderTeams();
+    }
+
+    /* ---------- рефлексия ---------- */
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Отлично! Настоящие чемпионы настольных игр! 🌟';
+        else if (n >= 3) m.textContent = 'Хорошо! Ещё партия — и будет пять!';
+        else m.textContent = 'Ничего страшного! Следующая игра — ваша.';
+    }
+
+    buildBoard(); resetGame();
+</script>
+</body>
+</html>
