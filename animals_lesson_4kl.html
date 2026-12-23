@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный урок, 4 класс: Funny Animals (Spotlight 4, Module 4 «At the Zoo!», юнит 7b)</title>
+<style>
+    :root {
+        --primary: #e65100;
+        --accent: #2e7d32;
+        --gold: #fdd835;
+        --success: #2e7d32;
+        --danger: #c62828;
+        --bg: #fff8ec;
+        --card: #ffffff;
+        --light: #ffe0b2;
+        --text: #3a2410;
+    }
+    body { font-family: 'Comic Sans MS', 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; font-size: 1.02em; }
+    .container { max-width: 940px; margin: 0 auto; background: var(--card); padding: 22px; border-radius: 18px; box-shadow: 0 6px 16px rgba(230,81,0,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 14px; margin-bottom: 18px; }
+    h1 { color: var(--primary); font-size: 1.4em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 9px 14px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #ffcc80; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 18px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #fffaf3; border: 2px dashed var(--light); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 12px 8px; text-align: center; cursor: pointer; transition: 0.2s; font-size: 1.05em; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(230,81,0,0.18); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; }
+    .t { display: none; margin-top: 4px; font-size: 0.85em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.2em; margin-top: 4px; }
+
+    .rule { background: #fff3e0; border-left: 5px solid var(--primary); padding: 11px 14px; border-radius: 6px; margin-bottom: 11px; line-height: 1.7; }
+    .ex { background: #fff; border-radius: 8px; padding: 7px 12px; margin-top: 7px; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; background: #fff; padding: 9px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 280px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 180px; font-size: 1.05em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .quiz-q { margin-bottom: 16px; }
+    .opt { display: block; padding: 9px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+    .opt:hover { border-color: var(--accent); }
+    .opt.sel { border-color: var(--primary); background: #fff3e0; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .result-box { display: none; margin-top: 14px; padding: 14px; border-radius: 12px; text-align: center; font-size: 1.1em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 11px 24px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 10px; }
+    .big-btn:hover { background: #1b5e20; }
+
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 13px; margin-bottom: 9px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #fff3e0; box-shadow: 0 0 0 3px rgba(230,81,0,0.15); }
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: var(--gold); }
+
+    .dialog { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 13px 15px; line-height: 1.8; }
+    .poem { background: #fff8e1; border: 2px dashed var(--gold); border-radius: 10px; padding: 12px 16px; font-style: italic; line-height: 1.9; }
+    ul { line-height: 1.7; }
+    .hint { color: #888; font-size: 0.9em; }
+
+    .sort-area { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+    .an-chip { display: inline-block; background: #fff; border: 2px solid var(--light); border-radius: 20px; padding: 8px 16px; margin: 4px; cursor: pointer; font-weight: 600; font-size: 1.05em; transition: 0.2s; }
+    .an-chip:hover { border-color: var(--accent); }
+    .an-chip.wild { background: #e3f2fd; border-color: #1e88e5; color: #0d47a1; }
+    .an-chip.dom { background: #e8f5e9; border-color: var(--success); color: #1b5e20; }
+    .oo-word { display: inline-block; background: #fff; border: 2px solid var(--light); border-radius: 10px; padding: 8px 14px; margin: 4px; cursor: pointer; font-size: 1.1em; font-weight: 600; }
+    .oo-word.u { background: #e3f2fd; border-color: #1e88e5; }
+    .oo-word.uu { background: #fce4ec; border-color: #d81b60; }
+    .fact-card { background: #fff; border: 2px solid var(--light); border-left: 6px solid var(--accent); border-radius: 12px; padding: 12px 16px; margin-bottom: 10px; line-height: 1.8; }
+    .audio-btn { display: inline-block; background: var(--primary); color: #fff; border: none; padding: 8px 16px; border-radius: 10px; font-size: 0.95em; cursor: pointer; margin: 4px 6px 4px 0; }
+    .audio-btn:hover { background: #9a3d00; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🦁 Funny Animals: дикие и домашние — забавные факты!</h1>
+        <p class="subtitle">Интерактивный урок (20 минут) • 4 класс • УМК Spotlight 4, Module 4 «At the Zoo!», юнит 7b «Funny Animals!» (с. 60–61) (ФГОС НОО, ФРП)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели и ход</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">⚡ Разминка</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">🐾 Дикие/домашние</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">✏️ Грамматика</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">🔤 Чтение oo</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">🎮 Тест</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ И ХОД -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока (на основе Module 4)</div>
+            <p><b>Предметные:</b> активизировать лексику юнитов 7a–7b (giraffe, monkey, dolphin, seal, lizard, whale, hippo, crocodile) и лексику модуля о домашних животных (cow, sheep, hen, horse, rabbit, hamster); научиться различать <b>диких</b> (wild) и <b>домашних</b> (domestic) животных и классы питания — herbivore, carnivore, omnivore; отработать контраст Present Simple (что бывает всегда) и Present Continuous (что происходит сейчас): <i>Crocodiles live in Africa. — Look! The crocodile is sleeping!</i>; познакомиться с интересными фактами о животных и правилами чтения «oo».</p>
+            <p><b>Метапредметные:</b> сортировать животных по признакам, извлекать факты и числа из текста, работать в паре.</p>
+            <p><b>Личностные:</b> воспитание любви к животным, ответственного отношения к питомцам (must/mustn't).</p>
+        </div>
+        <div class="card">
+            <div class="card-title">План урока (20 минут)</div>
+            <ol>
+                <li><b>Приветствие</b> — «нас ждёт зоопарк» (2 мин).</li>
+                <li><b>Разминка</b> — стихотворение «When I'm at the zoo» (3 мин).</li>
+                <li><b>Лексика</b> — карточки животных (3 мин).</li>
+                <li><b>Сортировка</b> — «Wild or domestic?» + классы питания (3 мин).</li>
+                <li><b>Интересные факты</b> — сенсация про крокодила (3 мин).</li>
+                <li><b>Грамматика и чтение</b> — Present Simple/Continuous + «oo» (4 мин).</li>
+                <li><b>Тест и итоги</b> — самопроверка, рефлексия, ДЗ (2 мин).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 2. РАЗМИНКА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚡ Стихотворение «When I'm at the zoo» — разминка юнита 7a</div>
+            <p><button class="audio-btn" onclick="speakPoem(event)">🔊 Послушать стихотворение</button></p>
+            <div class="poem">
+                When I'm at the zoo,<br>
+                What do I see?<br>
+                Lots of funny animals<br>
+                Looking at me!<br><br>
+                I see a <b>tall giraffe</b>, eating from a tree.<br>
+                I see a <b>silly monkey</b>, laughing at me.<br>
+                I see a <b>clever dolphin</b>, swimming in the sea.<br>
+                I see a <b>little seal</b>, clapping one, two, three!<br>
+                I see a <b>lazy lizard</b>, sitting in the sun.<br>
+                I see a <b>big whale</b>, having lots of fun.<br>
+                I see a <b>baby hippo</b>, learning how to run.<br>
+                And one crocodile, crying on its own!
+            </div>
+            <p class="hint">💡 Слушаем и показываем: giraffe — тянемся вверх, monkey — смеёмся, seal — хлопаем в ладоши, crocodile — «плачем» ладошками у глаз. Все животные из стихотворения появятся в карточках!</p>
+        </div>
+    </div>
+
+    <!-- 3. СЛОВА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Слова урока: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🦒 giraffe</div><div class="t">жираф</div><button class="spk" onclick="speak(event,'giraffe')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🐵 monkey</div><div class="t">обезьяна</div><button class="spk" onclick="speak(event,'monkey')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🐬 dolphin</div><div class="t">дельфин</div><button class="spk" onclick="speak(event,'dolphin')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🦭 seal</div><div class="t">тюлень</div><button class="spk" onclick="speak(event,'seal')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🦎 lizard</div><div class="t">ящерица</div><button class="spk" onclick="speak(event,'lizard')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🐋 whale</div><div class="t">кит</div><button class="spk" onclick="speak(event,'whale')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🦛 hippo</div><div class="t">гиппопотам</div><button class="spk" onclick="speak(event,'hippo')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🐊 crocodile</div><div class="t">крокодил</div><button class="spk" onclick="speak(event,'crocodile')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🐄 cow</div><div class="t">корова</div><button class="spk" onclick="speak(event,'cow')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🐑 sheep</div><div class="t">овца</div><button class="spk" onclick="speak(event,'sheep')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🐔 hen</div><div class="t">курица</div><button class="spk" onclick="speak(event,'hen')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🐴 horse</div><div class="t">лошадь</div><button class="spk" onclick="speak(event,'horse')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🐹 hamster</div><div class="t">хомяк</div><button class="spk" onclick="speak(event,'hamster')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🐰 rabbit</div><div class="t">кролик</div><button class="spk" onclick="speak(event,'rabbit')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🌿 herbivore</div><div class="t">травоядный</div><button class="spk" onclick="speak(event,'herbivore')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🍖 carnivore</div><div class="t">хищник, плотоядный</div><button class="spk" onclick="speak(event,'carnivore')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🍯 omnivore</div><div class="t">всеядный</div><button class="spk" onclick="speak(event,'omnivore')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">wild / domestic</div><div class="t">дикий / домашний</div><button class="spk" onclick="speak(event,'wild animals and domestic animals')">🔊</button></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. ДИКИЕ/ДОМАШНИЕ -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">🐾 Игра «Wild or domestic?» — нажми на животное: если оно дикое, синяя карточка, если домашнее — зелёная</div>
+            <p>Проверяй себя: дикие живут в природе (в лесу, море, саванне), домашние — рядом с человеком на ферме или дома.</p>
+            <div class="sort-area">
+                <span class="an-chip" onclick="sortChip(this,'cow')">cow 🐄</span>
+                <span class="an-chip" onclick="sortChip(this,'crocodile')">crocodile 🐊</span>
+                <span class="an-chip" onclick="sortChip(this,'hamster')">hamster 🐹</span>
+                <span class="an-chip" onclick="sortChip(this,'whale')">whale 🐋</span>
+                <span class="an-chip" onclick="sortChip(this,'hen')">hen 🐔</span>
+                <span class="an-chip" onclick="sortChip(this,'giraffe')">giraffe 🦒</span>
+                <span class="an-chip" onclick="sortChip(this,'horse')">horse 🐴</span>
+                <span class="an-chip" onclick="sortChip(this,'dolphin')">dolphin 🐬</span>
+                <span class="an-chip" onclick="sortChip(this,'rabbit')">rabbit 🐰</span>
+                <span class="an-chip" onclick="sortChip(this,'seal')">seal 🦭</span>
+                <span class="an-chip" onclick="sortChip(this,'sheep')">sheep 🐑</span>
+                <span class="an-chip" onclick="sortChip(this,'lizard')">lizard 🦎</span>
+            </div>
+            <div class="rule"><b>А чем животные питаются? Три класса (юнит 8b):</b><br>
+                🌿 <b>Herbivore</b> — ест только растения: корова, овца, жираф.<br>
+                🍖 <b>Carnivore</b> — ест мясо: крокодил, тюлень.<br>
+                🍯 <b>Omnivore</b> — ест и то, и другое: обезьяна, хомяк, курица.<br>
+                <span class="an-chip" onclick="sortChip(this,'cow')">cow → herbivore 🌿</span>
+                <span class="an-chip" onclick="sortChip(this,'crocodile')">crocodile → carnivore 🍖</span>
+                <span class="an-chip" onclick="sortChip(this,'monkey')">monkey → omnivore 🍯</span>
+                <span class="an-chip" onclick="sortChip(this,'giraffe')">giraffe → herbivore 🌿</span>
+                <span class="an-chip" onclick="sortChip(this,'seal')">seal → carnivore 🍖</span>
+                <span class="an-chip" onclick="sortChip(this,'hamster')">hamster → omnivore 🍯</span></div>
+            <p class="hint">💡 Бонус — правила зоопарка (must / mustn't): <i>You mustn't feed the animals. You must put your rubbish in the bin.</i> — это задания юнита 8b!</p>
+        </div>
+    </div>
+
+    <!-- 5. ГРАММАТИКА + ФАКТЫ -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Грамматика юнита 7b: Present Simple и Present Continuous</div>
+            <div class="rule"><b>Present Simple — всегда, вообще.</b> Факты о животных живут в этом времени:<br>
+                🔵 <i>Crocodiles <b>live</b> in Africa.</i> — Крокодилы живут в Африке (всегда так!).<br>
+                🔵 <i>A giraffe <b>eats</b> leaves.</i> — Жирафы едят листья (это их «профессия»).</div>
+            <div class="rule"><b>Present Continuous — прямо сейчас.</b> Смотрим в зоопарке на одно животное:<br>
+                🔵 <i>Look! The monkey <b>is laughing</b>.</i> — Смотри! Обезьяна смеётся (прямо сейчас).<br>
+                🔵 <i>The seal <b>is clapping</b> one, two, three.</i> — Тюлень хлопает ластами.<br>
+                ⚙️ Формула сейчас: am / is / are + глагол <b>-ing</b>. Слово-подсказка: <b>Look!</b> / <b>now</b>.</div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Впиши ответ</div>
+                <div class="qrow"><label>1. Crocodiles ______ (live) in Africa.</label><input type="text" oninput="check(this,['live'])" placeholder="?"></div>
+                <div class="qrow"><label>2. Look! The giraffe ______ (eat) leaves from the tree now.</label><input type="text" oninput="check(this,['is eating'])" placeholder="?"></div>
+                <div class="qrow"><label>3. Whales ______ (swim) very fast.</label><input type="text" oninput="check(this,['swim'])" placeholder="?"></div>
+                <div class="qrow"><label>4. The dolphin ______ (play) with a ball at the moment.</label><input type="text" oninput="check(this,['is playing'])" placeholder="?"></div>
+                <div class="qrow"><label>5. Monkeys ______ (like) bananas.</label><input type="text" oninput="check(this,['like'])" placeholder="?"></div>
+                <div class="qrow"><label>6. Look! The hippo ______ (learn) how to run!</label><input type="text" oninput="check(this,['is learning'])" placeholder="?"></div>
+                <div class="qrow"><label>7. Seals ______ (clap) their flippers. (вообще)</label><input type="text" oninput="check(this,['clap'])" placeholder="?"></div>
+                <div class="qrow"><label>8. What ______ the crocodile doing? — It's crying!</label><input type="text" oninput="check(this,['is'])" placeholder="?"></div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-title">🎉 Интересные факты — «сенсация дня» (факты о крокодиле из 8a «Wild about Animals!»)</div>
+            <div class="fact-card">🐊 Крокодилы <b>sleep with their mouths open</b> — спят с открытой пастью! И <b>hear better</b> than hippos — слышат лучше гиппопотамов.</div>
+            <div class="fact-card">⏳ Крокодилы живут около <b>70 лет</b> — дольше собаки в 10 раз!</div>
+            <div class="fact-card">📏 Большой крокодил может быть <b>5–6 метров</b> в длину — как легковая машина!</div>
+            <div class="fact-card">🏊 Крокодилы плавают <b>faster than seals</b> — быстрее тюленей! И могут быть под водой <b>2–3 часа</b>.</div>
+            <div class="card">
+                <div class="card-title">Проверь факты! Впиши число</div>
+                <div class="qrow"><label>1. Crocodiles live for about ______ years.</label><input type="text" oninput="check(this,['70','seventy'])" placeholder="?"></div>
+                <div class="qrow"><label>2. Big crocodiles can be ______–6 metres long. (по-английски цифрой)</label><input type="text" oninput="check(this,['5'])" placeholder="?"></div>
+                <div class="qrow"><label>3. Crocodiles can stay under water for 2–______ hours.</label><input type="text" oninput="check(this,['3','three'])" placeholder="?"></div>
+            </div>
+            <p class="hint">💡 Верно: они live in Africa, hear better than hippos и swim faster than seals — Present Simple рассказывает факты, а Present Continuous — то, что мы видим сейчас!</p>
+        </div>
+    </div>
+
+    <!-- 6. ЧТЕНИЕ OO -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">🔤 Правило чтения «oo» (юнит 7b): два звука — «у-у» и «у»</div>
+            <p>Нажимай на слова и слушай. Синие — долгий «у-у», розовые — короткий «у».</p>
+            <div class="sort-area">
+                <span class="oo-word" onclick="oo(this,'zoo')">zoo 🦁</span>
+                <span class="oo-word" onclick="oo(this,'school')">school 🏫</span>
+                <span class="oo-word" onclick="oo(this,'too')">too ➕</span>
+                <span class="oo-word" onclick="oo(this,'look')">look 👀</span>
+                <span class="oo-word" onclick="oo(this,'book')">book 📖</span>
+                <span class="oo-word" onclick="oo(this,'good')">good 👍</span>
+                <span class="oo-word" onclick="oo(this,'cool')">cool 😎</span>
+                <span class="oo-word" onclick="oo(this,'food')">food 🍎</span>
+            </div>
+            <div class="rule">
+                🔵 <b>[uː] — тянем гудок поезда:</b> zoo, school, too, cool, food.<br>
+                🔴 <b>[ʊ] — короткий «у»:</b> look, book, good.<br>
+                ⚠️ Ловушка: <i>look</i> — короткое «у», а не «лу-у-к»! <i>school</i> — долгое «у-у»: «ску-у-л».
+            </div>
+            <p class="hint">💡 Проговорите хором парами: look — zoo, book — school, good — food. Разница слышна сразу!</p>
+        </div>
+    </div>
+
+    <!-- 7. ТЕСТ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎮 Проверь себя! (5 вопросов, 1 балл за каждый)</div>
+            <div class="quiz-q"><b>1. Кто из них — домашнее животное?</b>
+                <div class="opt" onclick="pick(this,false)">crocodile</div>
+                <div class="opt" onclick="pick(this,true)">cow</div>
+                <div class="opt" onclick="pick(this,false)">whale</div>
+            </div>
+            <div class="quiz-q"><b>2. Look! The monkey ______ at me.</b>
+                <div class="opt" onclick="pick(this,false)">laugh</div>
+                <div class="opt" onclick="pick(this,true)">is laughing</div>
+                <div class="opt" onclick="pick(this,false)">laughs now</div>
+            </div>
+            <div class="quiz-q"><b>3. Крокодилы живут около:</b>
+                <div class="opt" onclick="pick(this,false)">7 лет</div>
+                <div class="opt" onclick="pick(this,true)">70 лет</div>
+                <div class="opt" onclick="pick(this,false)">700 лет</div>
+            </div>
+            <div class="quiz-q"><b>4. Herbivore — это тот, кто ест:</b>
+                <div class="opt" onclick="pick(this,false)">только мясо</div>
+                <div class="opt" onclick="pick(this,true)">только растения</div>
+                <div class="opt" onclick="pick(this,false)">и мясо, и растения</div>
+            </div>
+            <div class="quiz-q"><b>5. Долгий «у-у» в слове:</b>
+                <div class="opt" onclick="pick(this,false)">book</div>
+                <div class="opt" onclick="pick(this,false)">look</div>
+                <div class="opt" onclick="pick(this,true)">school</div>
+            </div>
+            <button class="big-btn" onclick="countQuiz()">Узнать результат!</button>
+            <div class="result-box" id="quizRes"></div>
+        </div>
+    </div>
+
+    <!-- 8. ИТОГИ -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Рефлексия</div>
+            <p>Как прошёл урок в зоопарке? Поставь звёздочки!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:#9a3d00; font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я могу назвать 5 диких и 5 домашних животных: <i>yes / a little</i></li>
+                <li>Самым интересным на уроке было ________</li>
+                <li>My favourite animal is ________ because ________</li>
+            </ul>
+            <p><b>Напутствие учителя:</b> Животные — не игрушки: диких охраняем, домашних любим и заботимся. You must love animals! 🐾</p>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «Моё любимое животное» (3–4 предложения):</b> нарисуй и опиши: <i>This is a ... It is a wild / domestic animal. It eats ... It can ...</i></div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Сенсация дня»:</b> найди один интересный факт о любом животном (книга, интернет, бабушка — годится!) и запиши по-английски в Present Simple: <i>Crocodiles live for 70 years. → My animal ...</i></div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «Два столбика»:</b> запиши 8 животных из урока в два столбика — wild и domestic — и подпись, чем каждое питается (herbivore / carnivore / omnivore).</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-GB';
+        u.rate = 0.8;
+        speechSynthesis.speak(u);
+    }
+
+    function speakPoem(e) {
+        e.stopPropagation();
+        var t = "When I'm at the zoo, what do I see? Lots of funny animals looking at me! I see a tall giraffe, eating from a tree. I see a silly monkey, laughing at me. I see a clever dolphin, swimming in the sea. I see a little seal, clapping one, two, three. I see a lazy lizard, sitting in the sun. I see a big whale, having lots of fun. I see a baby hippo, learning how to run. And one crocodile, crying on its own!";
+        var u = new SpeechSynthesisUtterance(t);
+        u.lang = 'en-GB';
+        u.rate = 0.8;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        var ok = Array.isArray(ans) ? ans.indexOf(v) !== -1 : v === ans;
+        if (v === '') { el.classList.remove('good','bad'); }
+        else if (ok) { el.classList.remove('bad'); el.classList.add('good'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    var wild = ['crocodile','whale','giraffe','dolphin','seal','lizard'];
+    var dom  = ['cow','hamster','hen','horse','rabbit','sheep'];
+    var herb = ['cow','giraffe'];
+    var carn = ['crocodile','seal'];
+    var omni = ['monkey','hamster'];
+    function sortChip(el, name) {
+        el.classList.remove('wild','dom');
+        if (wild.indexOf(name) !== -1) { el.classList.add('wild'); }
+        else if (herb.indexOf(name) !== -1 || carn.indexOf(name) !== -1 || omni.indexOf(name) !== -1) {
+            if (herb.indexOf(name) !== -1) { el.textContent = name + ' → 🌿 herbivore'; el.classList.add('dom'); }
+            else if (carn.indexOf(name) !== -1) { el.textContent = name + ' → 🍖 carnivore'; el.classList.add('dom'); }
+            else { el.textContent = name + ' → 🍯 omnivore'; el.classList.add('dom'); }
+        } else { el.classList.add('dom'); }
+    }
+
+    function oo(el, word) {
+        el.classList.remove('u','uu');
+        var longOnes = ['zoo','school','too','cool','food'];
+        if (longOnes.indexOf(word) !== -1) { el.classList.add('u'); }
+        else { el.classList.add('uu'); }
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-GB';
+        u.rate = 0.8;
+        speechSynthesis.speak(u);
+    }
+
+    function pick(el, isRight) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+
+    function countQuiz() {
+        var rights = document.querySelectorAll('.opt.right.sel').length;
+        var box = document.getElementById('quizRes');
+        box.style.display = 'block';
+        if (rights === 5) { box.className = 'result-box r-good'; box.textContent = '🦁 5 из 5 — настоящий зоолог! Хлопаем в ладоши, как тюлень!'; }
+        else if (rights >= 3) { box.className = 'result-box r-mid'; box.textContent = '👍 Хорошо! ' + rights + ' из 5. Загляни ещё раз в «Грамматику» — там главные баллы.'; }
+        else { box.className = 'result-box r-bad'; box.textContent = '💪 Ещё заход! ' + rights + ' из 5. Прочитай интересные факты и правило oo!'; }
+    }
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Отлично! Всё понял(а) — супер! 🌟';
+        else if (n >= 3) m.textContent = 'Хорошо! Но чуть-чуть ещё потренируемся.';
+        else m.textContent = 'Ничего страшного! Спросите учителя — и всё получится.';
+    }
+</script>
+</body>
+</html>
