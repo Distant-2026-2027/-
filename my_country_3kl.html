@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный урок, 3 класс: My Country — UK & Russia (Spotlight 3, Spotlight on the UK и Spotlight on Russia)</title>
+<style>
+    :root {
+        --primary: #1565c0;
+        --accent: #c62828;
+        --gold: #fdd835;
+        --success: #2e7d32;
+        --danger: #c62828;
+        --bg: #f3f7ff;
+        --card: #ffffff;
+        --light: #bbdefb;
+        --text: #14243f;
+    }
+    body { font-family: 'Comic Sans MS', 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; font-size: 1.03em; }
+    .container { max-width: 940px; margin: 0 auto; background: var(--card); padding: 22px; border-radius: 18px; box-shadow: 0 6px 16px rgba(21,101,192,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--accent); padding-bottom: 14px; margin-bottom: 18px; }
+    h1 { color: var(--primary); font-size: 1.4em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 9px 14px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #90caf9; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 18px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #f6faff; border: 2px dashed var(--light); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 12px 8px; text-align: center; cursor: pointer; transition: 0.2s; font-size: 1.05em; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(21,101,192,0.18); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; }
+    .t { display: none; margin-top: 4px; font-size: 0.85em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.2em; margin-top: 4px; }
+
+    .rule { background: #fff8e1; border-left: 5px solid var(--accent); padding: 11px 14px; border-radius: 6px; margin-bottom: 11px; line-height: 1.8; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; background: #fff; padding: 9px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 280px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 190px; font-size: 1.05em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .quiz-q { margin-bottom: 16px; }
+    .opt { display: block; padding: 9px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+    .opt:hover { border-color: var(--accent); }
+    .opt.sel { border-color: var(--primary); background: #e3f2fd; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .result-box { display: none; margin-top: 14px; padding: 14px; border-radius: 12px; text-align: center; font-size: 1.1em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 11px 24px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 10px; }
+    .big-btn:hover { background: #8e1a1a; }
+
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 13px; margin-bottom: 9px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #e3f2fd; box-shadow: 0 0 0 3px rgba(21,101,192,0.15); }
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: var(--gold); }
+
+    .dialog { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 13px 15px; line-height: 1.8; }
+    .poem { background: #fff8e1; border: 2px dashed var(--gold); border-radius: 10px; padding: 12px 16px; font-style: italic; line-height: 1.9; }
+    ul { line-height: 1.7; }
+    .hint { color: #888; font-size: 0.9em; }
+
+    /* ПУТЕШЕСТВИЕ */
+    .route { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .stop-btn { padding: 9px 15px; background: #fff; border: 2px solid var(--light); border-radius: 20px; cursor: pointer; font-weight: 600; color: var(--primary); font-size: 0.92em; }
+    .stop-btn:hover { border-color: var(--accent); }
+    .stop-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .stop { display: none; }
+    .stop.active { display: block; }
+    .stop-card { background: #fff; border: 2px solid var(--light); border-left: 6px solid var(--primary); border-radius: 12px; padding: 15px 17px; line-height: 1.85; margin-bottom: 12px; font-size: 1.02em; }
+    .stop-card .ttl { font-weight: bold; color: var(--primary); font-size: 1.1em; margin-bottom: 6px; }
+    .stop-card.ru-side { border-left-color: var(--accent); }
+    .stop-card.ru-side .ttl { color: var(--accent); }
+    .fact { background: #e3f2fd; border-radius: 8px; padding: 7px 12px; margin-top: 8px; font-size: 0.95em; }
+    .stop input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 190px; font-size: 1.05em; }
+    .stamp { display: inline-block; background: var(--light); color: var(--primary); border: 2px dashed var(--primary); border-radius: 10px; padding: 8px 13px; margin: 4px; cursor: pointer; font-weight: 600; opacity: 0.55; }
+    .stamp.on { background: var(--primary); color: #fff; opacity: 1; }
+    .stamp.rst { border-color: var(--accent); color: var(--accent); }
+    .stamp.rst.on { background: var(--accent); color: #fff; }
+
+    /* ИГРЫ */
+    .an-chip { display: inline-block; background: #fff; border: 2px solid var(--light); border-radius: 20px; padding: 8px 16px; margin: 4px; cursor: pointer; font-weight: 600; font-size: 1.05em; transition: 0.2s; }
+    .an-chip:hover { border-color: var(--accent); }
+    .an-chip.uk { background: #e3f2fd; border-color: var(--primary); color: var(--primary); }
+    .an-chip.rus { background: #fdeaea; border-color: var(--accent); color: var(--accent); }
+    .tf-btn { display: inline-block; padding: 9px 18px; border-radius: 10px; border: 2px solid var(--light); background: #fff; cursor: pointer; font-weight: 600; margin: 3px; }
+    .tf-btn:hover { border-color: var(--accent); }
+    .tf-row { background: #fff; border: 1px solid #eee; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+    .ok { color: var(--success); font-weight: bold; }
+    .no { color: var(--danger); font-weight: bold; }
+    .audio-btn { display: inline-block; background: var(--primary); color: #fff; border: none; padding: 8px 16px; border-radius: 10px; font-size: 0.95em; cursor: pointer; margin: 4px 6px 4px 0; }
+    .audio-btn:hover { background: #0b3d7a; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🇬🇧➡️🇷🇺 My Country: путешествие по двум столицам!</h1>
+        <p class="subtitle">Интерактивный урок (20 минут) • 3 класс • УМК Spotlight 3: разделы «Spotlight on the UK» и «Spotlight on Russia» (ФГОС НОО, ФРП — тема «Родная страна и страны изучаемого языка»)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели и ход</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">⚡ Разминка</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">🇬🇧 UK</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">🇷🇺 Russia</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">✏️ Грамматика</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">🎮 Игры</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока</div>
+            <p><b>Предметные:</b> назвать столицу Великобритании и России, 4–5 достопримечательностей Лондона (Big Ben, Buckingham Palace, the Tower of London, Tower Bridge, the London Eye) и Москвы (Red Square, the Kremlin); рассказать о своей стране по образцу раздела «Spotlight on Russia»; отработать структуры <b>This is…</b>, <b>The capital of … is…</b> и <b>there is / there are</b>; познакомиться с интересными фактами о двух странах.</p>
+            <p><b>Метапредметные:</b> сравнивать две культуры, извлекать факты и числа из коротких текстов, работать в паре.</p>
+            <p><b>Личностные:</b> формирование российской гражданской идентичности и чувства гордости за свою страну через сравнение с культурой другой страны — так задуманы парные разделы в учебнике!</p>
+        </div>
+        <div class="card">
+            <div class="card-title">План урока (20 минут)</div>
+            <ol>
+                <li><b>Приветствие</b> — «наш самолёт набирает высоту» (2 мин).</li>
+                <li><b>Разминка</b> — песенка-приветствие и флаги (3 мин).</li>
+                <li><b>Лексика</b> — карточки, маршрутный талон (3 мин).</li>
+                <li><b>Путешествие 1</b> — Лондон: 3 остановки (4 мин).</li>
+                <li><b>Путешествие 2</b> — Москва и Россия: 3 остановки (4 мин).</li>
+                <li><b>Грамматика и игры</b> — there is / there are, «Верю — не верю» (3 мин).</li>
+                <li><b>Тест и итоги</b> — самопроверка, рефлексия, ДЗ (1 мин).</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 2. РАЗМИНКА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚡ Речевая зарядка — hello, travellers!</div>
+            <p><button class="audio-btn" onclick="speakChant(event)">🔊 Послушать chant</button></p>
+            <div class="poem">
+                <b>Hi! Hi! How are you?</b> — I'm fine, thank you!<br>
+                <b>Where are you going?</b> — To the UK, it's true!<br>
+                <b>What is the capital?</b> — London, me and you!<br>
+                <b>What is your country?</b> — Russia, big and new! 🇬🇧✈️🇷🇺
+            </div>
+            <div class="rule"><b>Посмотри на флаги и скажи по-английски цвета:</b><br>
+                🔵 <b>The UK flag</b> — the Union Jack: <span class="an-chip" onclick="sayW(this,'red')">red</span> <span class="an-chip" onclick="sayW(this,'white')">white</span> <span class="an-chip" onclick="sayW(this,'blue')">blue</span><br>
+                🔴 <b>The Russian flag</b>: <span class="an-chip" onclick="sayW(this,'white')">white</span> <span class="an-chip" onclick="sayW(this,'blue')">blue</span> <span class="an-chip" onclick="sayW(this,'red')">red</span><br>
+                💡 Секрет: у двух флагов ОДИНАКОВЫЕ цвета — по три полосы! Только порядок разный. <i>The flags are different!</i></div>
+        </div>
+    </div>
+
+    <!-- 3. СЛОВА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Слова урока: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🗺 country</div><div class="t">страна</div><button class="spk" onclick="speak(event,'country')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🏙 capital</div><div class="t">столица</div><button class="spk" onclick="speak(event,'capital')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">(city)</div><div class="t">город</div><button class="spk" onclick="speak(event,'city')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🏯 palace</div><div class="t">дворец</div><button class="spk" onclick="speak(event,'palace')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🗼 tower</div><div class="t">башня</div><button class="spk" onclick="speak(event,'tower')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🌉 bridge</div><div class="t">мост</div><button class="spk" onclick="speak(event,'bridge')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">⏰ clock</div><div class="t">часы</div><button class="spk" onclick="speak(event,'clock')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🎡 big wheel</div><div class="t">колесо обозрения</div><button class="spk" onclick="speak(event,'big wheel')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🏰 castle</div><div class="t">замок, крепость</div><button class="spk" onclick="speak(event,'castle')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🏛 cathedral</div><div class="t">собор</div><button class="spk" onclick="speak(event,'cathedral')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🚩 square</div><div class="t">площадь</div><button class="spk" onclick="speak(event,'square')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">⭐ landmark</div><div class="t">достопримечательность</div><button class="spk" onclick="speak(event,'landmark')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">👑 Queen</div><div class="t">королева</div><button class="spk" onclick="speak(event,'queen')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🎪 circus</div><div class="t">цирк</div><button class="spk" onclick="speak(event,'circus')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🚋 tram</div><div class="t">трамвай</div><button class="spk" onclick="speak(event,'tram')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🌳 park</div><div class="t">парк</div><button class="spk" onclick="speak(event,'park')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🖼 museum</div><div class="t">музей</div><button class="spk" onclick="speak(event,'museum')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🚇 metro</div><div class="t">метро</div><button class="spk" onclick="speak(event,'metro')">🔊</button></div>
+            </div>
+            <p class="hint">💡 Маршрутный талон: кликай по штампам, когда «побываешь» на остановке. Собери все 6 — и ты Master Traveller!</p>
+            <div class="card">
+                <div class="card-title">🎟️ Мой маршрутный талон</div>
+                <span class="stamp" onclick="this.classList.toggle('on')">⏰ Big Ben</span>
+                <span class="stamp" onclick="this.classList.toggle('on')">👑 Buckingham Palace</span>
+                <span class="stamp" onclick="this.classList.toggle('on')">🎡 London Eye</span>
+                <span class="stamp rst" onclick="this.classList.toggle('on')">🚩 Red Square</span>
+                <span class="stamp rst" onclick="this.classList.toggle('on')">🏰 The Kremlin</span>
+                <span class="stamp rst" onclick="this.classList.toggle('on')">💧 Lake Baikal</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. UK -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">🇬🇧 Путешествие 1: Лондон — выбирай остановку!</div>
+            <div class="route">
+                <button class="stop-btn active" onclick="openStop('u1', this)">⏰ Big Ben</button>
+                <button class="stop-btn" onclick="openStop('u2', this)">👑 Buckingham Palace</button>
+                <button class="stop-btn" onclick="openStop('u3', this)">🎡 London Eye</button>
+            </div>
+
+            <div id="u1" class="stop active">
+                <div class="stop-card">
+                    <div class="ttl">⏰ Остановка 1. Big Ben — знаменитые часы</div>
+                    <b>This is Big Ben.</b> It is in London, the capital of the UK. It is a very <b>big clock</b>! It stands near the River Thames. <b>Interesting fact:</b> «Big Ben» — это имя не башни и не часов, а большого колокола внутри! Башню зовут по-другому, но все в мире говорят «Big Ben» 🙂
+                </div>
+                <div class="fact"><b>Задание:</b> Big Ben is a big ______ . <input type="text" oninput="check(this,['clock'])" placeholder="?"></div>
+            </div>
+
+            <div id="u2" class="stop">
+                <div class="stop-card">
+                    <div class="ttl">👑 Остановка 2. Buckingham Palace — дом королевы</div>
+                    <b>This is Buckingham Palace.</b> It is the Queen's home. <b>Interesting fact:</b> во дворце <b>600 комнат</b>! Когда королева дома, над крышей поднимают её флаг. Каждый день утром здесь меняют караул — солдаты в красных мундирах и высоких шапках маршируют под музыку.
+                </div>
+                <div class="fact"><b>Задание:</b> There are ______ rooms in Buckingham Palace. <input type="text" oninput="check(this,['600','six hundred'])" placeholder="?"></div>
+            </div>
+
+            <div id="u3" class="stop">
+                <div class="stop-card">
+                    <div class="ttl">🎡 Остановка 3. The London Eye — колесо над Темзой</div>
+                    <b>This is the London Eye.</b> It is a very big wheel! It has got <b>32 capsules</b> (кабинки) — в каждой может сидеть до 25 человек. Один круг — <b>30 минут</b>. Сверху видно весь Лондон! А по улицам ездят красные двухэтажные автобусы — <b>double-deckers</b>.
+                </div>
+                <div class="fact"><b>Задание:</b> The London Eye has got ______ capsules. <input type="text" oninput="check(this,['32','thirty-two'])" placeholder="?"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. RUSSIA -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">🇷🇺 Путешествие 2: наша Родина — выбирай остановку!</div>
+            <div class="route">
+                <button class="stop-btn active" onclick="openStop('r1', this)">🚩 Red Square</button>
+                <button class="stop-btn" onclick="openStop('r2', this)">🏰 The Kremlin</button>
+                <button class="stop-btn" onclick="openStop('r3', this)">💧 Lake Baikal</button>
+            </div>
+
+            <div id="r1" class="stop active">
+                <div class="stop-card ru-side">
+                    <div class="ttl">🚩 Остановка 1. Red Square — сердце Москвы</div>
+                    <b>This is Red Square.</b> It is in Moscow, the capital of Russia. There is a famous <b>cathedral</b> on the square — St Basil's Cathedral with its colourful domes! <b>Interesting fact:</b> «Red» в старину означало «красивый» — Красная площадь значит «Красивая площадь»!
+                </div>
+                <div class="fact"><b>Задание:</b> Red Square is in ______ . <input type="text" oninput="check(this,['moscow'])" placeholder="?"></div>
+            </div>
+
+            <div id="r2" class="stop">
+                <div class="stop-card ru-side">
+                    <div class="ttl">🏰 Остановка 2. The Moscow Kremlin — сердце России</div>
+                    <b>This is the Kremlin.</b> It is a very old castle with red walls and towers. <b>Interesting fact:</b> Кремль — самый большой действующий кремль в Европе! А ещё в России есть Сахалинский кремль в Южно-Сахалинске и кремли в Казани, Туле и Великом Новгороде. Слово «кремль» означает «крепость».
+                </div>
+                <div class="fact"><b>Задание:</b> «Kremlin» means ______ . <input type="text" oninput="check(this,['fortress','крепость'])" placeholder="?"></div>
+            </div>
+
+            <div id="r3" class="stop">
+                <div class="stop-card ru-side">
+                    <div class="ttl">💧 Остановка 3. Lake Baikal — жемчужина Сибири</div>
+                    <b>This is Lake Baikal.</b> It is in Siberia. <b>Interesting fact:</b> это <b>самое глубокое озеро в мире</b> (deepest lake in the world)! Вода в нём очень чистая. А ещё Россия — <b>the biggest country in the world</b> — самая большая страна планеты, и в ней <b>11 часовых поясов</b>: когда в Москве полдень, на Дальнем Востоке уже вечер!
+                </div>
+                <div class="fact"><b>Задание:</b> Russia is the ______ country in the world. <input type="text" oninput="check(this,['biggest'])" placeholder="?"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. ГРАММАТИКА -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Грамматика: There is / There are — «есть, находится»</div>
+            <div class="rule"><b>There is</b> — один предмет: <i>There is a big clock in London. There is Red Square in Moscow.</i><br>
+                <b>There are</b> — много предметов: <i>There are 600 rooms in the palace. There are many parks in Moscow.</i><br>
+                ⚠️ Ловушка: после there <b>are</b> слово получает -s: <i>There are two bridges</i>. А после there <b>is</b> — нет: <i>There is a bridge</i>.<br>
+                ❓ Вопрос: <i>Is there a tower in London? — Yes, there is!</i></div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Впиши is или are</div>
+                <div class="qrow"><label>1. There ______ a big clock in London.</label><input type="text" oninput="check(this,['is'])" placeholder="?"></div>
+                <div class="qrow"><label>2. There ______ 600 rooms in Buckingham Palace.</label><input type="text" oninput="check(this,['are'])" placeholder="?"></div>
+                <div class="qrow"><label>3. There ______ Red Square in Moscow.</label><input type="text" oninput="check(this,['is'])" placeholder="?"></div>
+                <div class="qrow"><label>4. There ______ many parks in Russia.</label><input type="text" oninput="check(this,['are'])" placeholder="?"></div>
+                <div class="qrow"><label>5. There ______ 32 capsules in the London Eye.</label><input type="text" oninput="check(this,['are'])" placeholder="?"></div>
+                <div class="qrow"><label>6. There ______ the deepest lake in the world — Lake Baikal.</label><input type="text" oninput="check(this,['is'])" placeholder="?"></div>
+                <div class="qrow"><label>7. ______ there a Kremlin in Kazan? — Yes, there is!</label><input type="text" oninput="check(this,['is'])" placeholder="?"></div>
+                <div class="qrow"><label>8. There ______ two flags with the same colours: the UK and Russia.</label><input type="text" oninput="check(this,['are'])" placeholder="?"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. ИГРЫ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎮 Игра 1. «Верю — не верю» (True or False?) — нажми True или False</div>
+            <div class="tf-row">1. Big Ben is a big clock. <span class="tf-btn" onclick="tf(this,true)">✅ True</span><span class="tf-btn" onclick="tf(this,false)">❌ False</span> <span class="verdict"></span></div>
+            <div class="tf-row">2. Buckingham Palace is the Queen's home. <span class="tf-btn" onclick="tf(this,true)">✅ True</span><span class="tf-btn" onclick="tf(this,false)">❌ False</span> <span class="verdict"></span></div>
+            <div class="tf-row">3. Big Ben is in Moscow. <span class="tf-btn" onclick="tf(this,false)">✅ True</span><span class="tf-btn" onclick="tf(this,true)">❌ False</span> <span class="verdict"></span></div>
+            <div class="tf-row">4. The London Eye is a big wheel. <span class="tf-btn" onclick="tf(this,true)">✅ True</span><span class="tf-btn" onclick="tf(this,false)">❌ False</span> <span class="verdict"></span></div>
+            <div class="tf-row">5. Lake Baikal is the deepest lake in the world. <span class="tf-btn" onclick="tf(this,true)">✅ True</span><span class="tf-btn" onclick="tf(this,false)">❌ False</span> <span class="verdict"></span></div>
+            <div class="tf-row">6. The UK flag and the Russian flag have different colours. <span class="tf-btn" onclick="tf(this,false)">✅ True</span><span class="tf-btn" onclick="tf(this,true)">❌ False</span> <span class="verdict"></span></div>
+        </div>
+        <div class="card">
+            <div class="card-title">🎮 Игра 2. «UK or Russia?» — нажми: синий = Великобритания, красный = Россия</div>
+            <div>
+                <span class="an-chip" onclick="country(this,'uk')">Big Ben ⏰</span>
+                <span class="an-chip" onclick="country(this,'rus')">The Kremlin 🏰</span>
+                <span class="an-chip" onclick="country(this,'uk')">The Queen 👑</span>
+                <span class="an-chip" onclick="country(this,'rus')">Red Square 🚩</span>
+                <span class="an-chip" onclick="country(this,'uk')">London Eye 🎡</span>
+                <span class="an-chip" onclick="country(this,'rus')">Lake Baikal 💧</span>
+                <span class="an-chip" onclick="country(this,'uk')">Double-decker bus 🚌</span>
+                <span class="an-chip" onclick="country(this,'rus')">Matryoshka 🪆</span>
+                <span class="an-chip" onclick="country(this,'uk')">Union Jack 🇬🇧</span>
+                <span class="an-chip" onclick="country(this,'rus')">Balalaika 🪕</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. ИТОГИ -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Рефлексия</div>
+            <p>Какое путешествие понравилось больше? Поставь звёздочки!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:#0b3d7a; font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я могу рассказать о 3 достопримечательностях: <i>yes / a little</i></li>
+                <li>Самым интересным на уроке было ________</li>
+                <li><i>I would like to visit ______ because ______</i> (куда хочешь поехать?)</li>
+            </ul>
+            <p><b>Напутствие учителя:</b> Хорошо знать свою страну — значит уметь показать её друзьям из другой страны. Расскажи о России по-английски — и мир станет ближе! 🌍</p>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «Моя столица» (по образцу Spotlight on Russia):</b> напиши 3–4 предложения: <i>The capital of Russia is Moscow. There is Red Square. There are many parks…</i> — и нарисуй рисунок (как для проекта в учебнике!).</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Interesting fact»:</b> найди один интересный факт о любом городе России (у бабушки, в книге, в интернете) и запиши по-английски с there is / there are: <i>There is a famous fountain in my city.</i></div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «Два флага»:</b> нарисуй флаги России и Великобритании, подпиши цвета по-английски (red, white, blue) и напиши одно предложение, чем они различаются.</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function openStop(id, btn) {
+        document.querySelectorAll('.stop').forEach(function(s){ s.classList.remove('active'); });
+        document.querySelectorAll('.stop-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-GB';
+        u.rate = 0.8;
+        speechSynthesis.speak(u);
+    }
+
+    function speakChant(e) {
+        e.stopPropagation();
+        var t = "Hi! Hi! How are you? I am fine, thank you! Where are you going? To the UK, it is true! What is the capital? London, me and you! What is your country? Russia, big and new!";
+        var u = new SpeechSynthesisUtterance(t);
+        u.lang = 'en-GB';
+        u.rate = 0.8;
+        speechSynthesis.speak(u);
+    }
+
+    function sayW(el, word) {
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-GB';
+        u.rate = 0.8;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase();
+        var ok = Array.isArray(ans) ? ans.indexOf(v) !== -1 : v === ans;
+        if (v === '') { el.classList.remove('good','bad'); }
+        else if (ok) { el.classList.remove('bad'); el.classList.add('good'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    function tf(el, isTrue) {
+        var row = el.parentElement;
+        var verdict = row.querySelector('.verdict');
+        if (isTrue) { verdict.textContent = '✔ верно!'; verdict.className = 'verdict ok'; }
+        else { verdict.textContent = '✘ попробуй ещё!'; verdict.className = 'verdict no'; }
+    }
+
+    function country(el, c) {
+        el.classList.remove('uk','rus');
+        el.classList.add(c === 'uk' ? 'uk' : 'rus');
+    }
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Отлично! Путешествие удалось — супер! 🌟';
+        else if (n >= 3) m.textContent = 'Хорошо! Но чуть-чуть ещё потренируемся.';
+        else m.textContent = 'Ничего страшного! Спросите учителя — и всё получится.';
+    }
+</script>
+</body>
+</html>
