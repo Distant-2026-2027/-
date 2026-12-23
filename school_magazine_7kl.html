@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный урок, 7 класс: School Magazine (Spotlight 7, Spotlight on Russia «School Magazine»)</title>
+<style>
+    :root {
+        --primary: #1a237e;
+        --accent: #c62828;
+        --gold: #fdd835;
+        --success: #2e7d32;
+        --danger: #c62828;
+        --bg: #faf8f2;
+        --card: #ffffff;
+        --light: #c5cae9;
+        --text: #23283f;
+    }
+    body { font-family: 'Segoe UI', Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; }
+    .container { max-width: 980px; margin: 0 auto; background: var(--card); padding: 22px; border-radius: 18px; box-shadow: 0 6px 16px rgba(26,35,126,0.18); }
+    header { text-align: center; border-bottom: 4px double var(--primary); padding-bottom: 14px; margin-bottom: 18px; }
+    h1 { color: var(--primary); font-size: 1.45em; margin: 0 0 6px; }
+    .subtitle { color: #888; margin: 0; font-size: 0.95em; }
+    .masthead { font-family: Georgia, serif; letter-spacing: 2px; color: var(--accent); font-size: 0.85em; text-transform: uppercase; margin-top: 6px; }
+
+    .tabs-nav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn { padding: 10px 16px; border: none; background: var(--light); color: var(--primary); cursor: pointer; font-weight: 600; border-radius: 12px; white-space: nowrap; font-size: 0.95em; }
+    .tab-btn:hover { background: #9fa8da; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+
+    .tab-content { display: none; padding: 18px; margin-top: 10px; border: 2px solid var(--light); border-radius: 12px; animation: fadeIn 0.3s; }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: none;} }
+
+    .card { background: #fbfaf5; border: 2px dashed var(--light); border-radius: 12px; padding: 15px; margin-bottom: 15px; }
+    .card-title { font-weight: bold; color: var(--primary); margin-bottom: 8px; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 10px; }
+    .vocab-card { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 12px 8px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .vocab-card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(26,35,126,0.18); }
+    .vocab-card.flip { background: var(--primary); color: #fff; }
+    .w { font-weight: bold; }
+    .t { display: none; margin-top: 4px; font-size: 0.85em; }
+    .vocab-card.flip .t { display: block; }
+    .spk { background: none; border: none; cursor: pointer; font-size: 1.2em; margin-top: 4px; }
+
+    .rule { background: #f0f2fb; border-left: 5px solid var(--primary); padding: 12px 15px; border-radius: 6px; margin-bottom: 12px; line-height: 1.8; }
+    .ex { background: #fff; border-radius: 8px; padding: 7px 12px; margin-top: 7px; }
+
+    .qrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; background: #fff; padding: 10px 12px; border-radius: 10px; border: 1px solid #eee; }
+    .qrow label { flex: 1 1 320px; }
+    .qrow input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 200px; font-size: 1em; }
+    input.good { border-color: var(--success) !important; background: #e8f5e9; }
+    input.bad { border-color: var(--danger) !important; background: #fdeaea; }
+
+    .quiz-q { margin-bottom: 18px; }
+    .opt { display: block; padding: 10px 14px; background: #fff; border: 2px solid var(--light); border-radius: 10px; margin: 6px 0; cursor: pointer; }
+    .opt:hover { border-color: var(--accent); }
+    .opt.sel { border-color: var(--primary); background: #e8eaf6; }
+    .opt.right { border-color: var(--success); background: #e8f5e9; }
+    .opt.wrong { border-color: var(--danger); background: #fdeaea; }
+
+    .result-box { display: none; margin-top: 15px; padding: 15px; border-radius: 12px; text-align: center; font-size: 1.15em; font-weight: bold; }
+    .r-good { background: #e8f5e9; color: var(--success); border: 2px solid var(--success); }
+    .r-mid { background: #fff6e0; color: #c98a00; border: 2px solid #f0b429; }
+    .r-bad { background: #fdeaea; color: var(--danger); border: 2px solid var(--danger); }
+
+    .big-btn { display: inline-block; background: var(--accent); color: #fff; border: none; padding: 12px 26px; border-radius: 12px; font-size: 1.05em; font-weight: bold; cursor: pointer; margin-top: 12px; }
+    .big-btn:hover { background: #8e1a1a; }
+
+    .hw { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: 0.2s; }
+    .hw:hover { border-color: var(--primary); }
+    .hw.chosen { border-color: var(--primary); background: #e8eaf6; box-shadow: 0 0 0 3px rgba(26,35,126,0.15); }
+    .stars span { font-size: 1.8em; cursor: pointer; color: #ddd; }
+    .stars span.on { color: var(--gold); }
+
+    .dialog { background: #fff; border: 2px solid var(--light); border-radius: 12px; padding: 14px 16px; line-height: 1.75; }
+    .poem { background: #fffde7; border: 2px dashed var(--gold); border-radius: 10px; padding: 12px 16px; font-style: italic; font-family: Georgia, serif; line-height: 1.9; }
+    ul { line-height: 1.7; }
+    .hint { color: #888; font-size: 0.9em; }
+
+    /* РЕДАКЦИЯ ЖУРНАЛА */
+    .pages-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .page-btn { padding: 9px 16px; background: #fff; border: 2px solid var(--light); border-radius: 20px; cursor: pointer; font-weight: 600; color: var(--primary); font-size: 0.92em; }
+    .page-btn:hover { border-color: var(--accent); }
+    .page-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .page { display: none; }
+    .page.active { display: block; }
+    .article { background: #fff; border: 2px solid var(--light); border-top: 6px solid var(--primary); border-radius: 12px; padding: 16px 18px; line-height: 1.85; margin-bottom: 12px; }
+    .article h4 { font-family: Georgia, serif; font-size: 1.25em; margin: 0 0 4px; color: var(--primary); }
+    .article .deck { color: var(--accent); font-size: 0.9em; margin-bottom: 10px; font-style: italic; }
+    .fact { background: #e8eaf6; border-radius: 8px; padding: 8px 12px; margin-top: 8px; font-size: 0.95em; }
+    .page input[type="text"] { padding: 8px 10px; border: 2px solid #ddd; border-radius: 8px; width: 200px; font-size: 1em; }
+    .stamp { display: inline-block; background: var(--light); color: var(--primary); border: 2px dashed var(--primary); border-radius: 10px; padding: 8px 14px; margin: 4px; cursor: pointer; font-weight: 600; opacity: 0.55; }
+    .stamp.on { background: var(--primary); color: #fff; opacity: 1; }
+    .audio-btn { display: inline-block; background: var(--primary); color: #fff; border: none; padding: 9px 18px; border-radius: 10px; font-size: 1em; cursor: pointer; margin: 4px 6px 4px 0; }
+    .audio-btn:hover { background: #0e1445; }
+
+    /* ЧИПЫ РАЗМИНКИ */
+    .an-chip { display: inline-block; background: #fff; border: 2px solid var(--light); border-radius: 20px; padding: 8px 16px; margin: 4px; cursor: pointer; font-weight: 600; transition: 0.2s; }
+    .an-chip:hover { border-color: var(--accent); }
+    .an-chip.found { background: #e8eaf6; border-color: var(--primary); color: var(--primary); }
+    .an-chip.mine { background: #fff8e1; border-color: #f0b429; }
+
+    /* ДЕБАТЫ */
+    .side-btn { display: inline-block; padding: 10px 20px; border-radius: 10px; border: 2px solid var(--light); background: #fff; cursor: pointer; font-weight: 600; margin: 3px; }
+    .side-btn:hover { border-color: var(--accent); }
+    .side-btn.for { background: #e8f5e9; border-color: var(--success); }
+    .side-btn.against { background: #fdeaea; border-color: var(--danger); }
+    .debate-q { background: #fff; border: 1px solid #eee; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>📰 School Magazine: выпускаем школьный журнал!</h1>
+        <p class="masthead">The School Press Centre • Issue 5 • Spotlight on Russia</p>
+        <p class="subtitle">Интерактивный урок (40 минут, вариант на 20) • 7 класс • УМК Spotlight 7: Spotlight on Russia «School Magazine» (с. 6) — выпускной проект после Module 5 «What the future holds» (ФГОС ООО, ФРП — «Школьная жизнь», «СМИ и коммуникации»)</p>
+    </header>
+
+    <div class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab('t1', this)">🎯 Цели и план</button>
+        <button class="tab-btn" onclick="openTab('t2', this)">⚡ Разминка</button>
+        <button class="tab-btn" onclick="openTab('t3', this)">📚 Слова</button>
+        <button class="tab-btn" onclick="openTab('t4', this)">📖 Журнал</button>
+        <button class="tab-btn" onclick="openTab('t5', this)">✏️ Грамматика</button>
+        <button class="tab-btn" onclick="openTab('t6', this)">💬 Развитие речи</button>
+        <button class="tab-btn" onclick="openTab('t7', this)">🎮 Тест</button>
+        <button class="tab-btn" onclick="openTab('t8', this)">🏁 Итоги</button>
+    </div>
+
+    <!-- 1. ЦЕЛИ И ПЛАН -->
+    <div id="t1" class="tab-content active">
+        <div class="card">
+            <div class="card-title">Цели урока</div>
+            <p><b>Предметные:</b> вести разговор о школьных журналах и школьной жизни; читать страницы журнала с извлечением фактов (баскетбольная команда, вечеринка, конкурс стихов, спасение тигров, поездка в лес); повторить и активизировать грамматику модуля 5 — Future Simple и условные предложения первого типа; образовать прилагательные с суффиксами -ous, -y, -al, -ful; выразить и аргументировать мнение «за/против» школьной формы.</p>
+            <p><b>Метапредметные:</b> работать как редакция: распределять роли (редактор, репортёр, корреспондент), собирать факты, писать заголовки и статьи.</p>
+            <p><b>Личностные:</b> осознание возможностей самореализации средствами иностранного языка, воспитание информационной культуры и уважения к разным точкам зрения — школьный журнал как площадка для голоса каждого ученика.</p>
+        </div>
+        <div class="card">
+            <div class="card-title">План урока (40 минут) — план-фабрика журнала</div>
+            <ol>
+                <li><b>Приветствие</b> — «открываем редакцию» (2 мин).</li>
+                <li><b>Разминка</b> — блиц «Что печатать в журнале?» (5 мин).</li>
+                <li><b>Лексика</b> — карточки редакции, штампы выпуска (5 мин).</li>
+                <li><b>Чтение</b> — 5 страниц журнала Игоря (10 мин).</li>
+                <li><b>Грамматика</b> — Future + условные + словообразование (8 мин).</li>
+                <li><b>Речь</b> — дебаты «Uniform: for or against?» и интервью редактора (7 мин).</li>
+                <li><b>Тест и итоги</b> — самопроверка, рефлексия, ДЗ (3 мин).</li>
+            </ol>
+            <p class="hint">⏱ Сжатый вариант на 20 минут: разминка — 2 мин, лексика — 3 мин, журнал — 2 страницы (Спорт + Тигры) — 6 мин, грамматика — 4 упр. — 3 мин, дебаты — 3 мин, итоги — 2 мин.</p>
+        </div>
+    </div>
+
+    <!-- 2. РАЗМИНКА -->
+    <div id="t2" class="tab-content">
+        <div class="card">
+            <div class="card-title">⚡ Блиц редакции: «What news can you read in a school magazine?»</div>
+            <p>Нажимай на карточки — открывай, что печатают в школьных журналах. Сколько тем уже знаешь?</p>
+            <div id="chipsBox">
+                <span class="an-chip" onclick="reveal(this,'coach')">🏆</span>
+                <span class="an-chip" onclick="reveal(this,'party')">🎉</span>
+                <span class="an-chip" onclick="reveal(this,'poem')">✍️</span>
+                <span class="an-chip" onclick="reveal(this,'poster')">🐯</span>
+                <span class="an-chip" onclick="reveal(this,'trip')">🌲</span>
+                <span class="an-chip" onclick="reveal(this,'quiz')">🧩</span>
+            </div>
+            <div class="fact" id="revealBox">Нажми на карточку — откроется тема статьи!</div>
+            <p class="hint">💡 В журнале можно прочитать о спортивных событиях и результатах соревнований, культурных мероприятиях — фестивалях, концертах, экскурсиях, походах на природу, экологических акциях и любых новостях школьной жизни [web_650_1_0_0].</p>
+            <div class="rule"><b>Скажи по-английски о своей школе:</b><br>
+                🔵 <i>We have got / haven't got a school magazine.</i><br>
+                🔵 <i>In our magazine, we can read about … </i> (используй открытые темы!)<br>
+                🔵 <i>I would add a page about … because …</i> — я бы добавил страницу о…, потому что…</div>
+        </div>
+    </div>
+
+    <!-- 3. СЛОВА -->
+    <div id="t3" class="tab-content">
+        <div class="card">
+            <div class="card-title">📚 Слова урока: нажми на карточку — увидишь перевод, нажми 🔊 — услышишь слово</div>
+            <div class="vocab-grid">
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">📰 magazine</div><div class="t">журнал</div><button class="spk" onclick="speak(event,'a school magazine')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">📄 issue</div><div class="t">выпуск (журнала)</div><button class="spk" onclick="speak(event,'issue')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">✍️ article</div><div class="t">статья</div><button class="spk" onclick="speak(event,'an article')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">📢 headline</div><div class="t">заголовок</div><button class="spk" onclick="speak(event,'a headline')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">👨‍💼 editor</div><div class="t">редактор</div><button class="spk" onclick="speak(event,'an editor')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🎙 reporter</div><div class="t">репортёр</div><button class="spk" onclick="speak(event,'a reporter')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🖨 publish</div><div class="t">публиковать</div><button class="spk" onclick="speak(event,'to publish an article')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🏆 competition</div><div class="t">соревнование, конкурс</div><button class="spk" onclick="speak(event,'a local competition')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🏀 team</div><div class="t">команда</div><button class="spk" onclick="speak(event,'a school basketball team')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">📈 improve</div><div class="t">улучшаться, расти</div><button class="spk" onclick="speak(event,'the team is improving')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🏃 training session</div><div class="t">тренировка</div><button class="spk" onclick="speak(event,'a training session')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🎭 fancy dress party</div><div class="t">костюмированная вечеринка</div><button class="spk" onclick="speak(event,'a fancy dress party')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🎊 celebrate</div><div class="t">праздновать</div><button class="spk" onclick="speak(event,'to celebrate the beginning of the school holidays')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🔁 regularly</div><div class="t">регулярно</div><button class="spk" onclick="speak(event,'regularly')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🪶 poetry competition</div><div class="t">поэтический конкурс</div><button class="spk" onclick="speak(event,'a poetry competition')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🥇 winning poem</div><div class="t">победившее стихотворение</div><button class="spk" onclick="speak(event,'one of the winning poems')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🌍 campaign</div><div class="t">акция, кампания</div><button class="spk" onclick="speak(event,'an international campaign')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🐯 extinction</div><div class="t">вымирание</div><button class="spk" onclick="speak(event,'to save tigers from extinction')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🖼 poster</div><div class="t">плакат, постер</div><button class="spk" onclick="speak(event,'a poster')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🏛 United Nations</div><div class="t">Организация Объединённых Наций</div><button class="spk" onclick="speak(event,'the United Nations')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🌲 trip</div><div class="t">поездка, поход</div><button class="spk" onclick="speak(event,'a school trip to a forest')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🐾 creature</div><div class="t">живое существо</div><button class="spk" onclick="speak(event,'creatures')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🌿 plant life</div><div class="t">растительный мир</div><button class="spk" onclick="speak(event,'plant life')">🔊</button></div>
+                <div class="vocab-card" onclick="this.classList.toggle('flip')"><div class="w">🔍 explore</div><div class="t">исследовать</div><button class="spk" onclick="speak(event,'exploring the forest')">🔊</button></div>
+            </div>
+            <p class="hint">💡 Штампы выпуска: кликай по каждому разделу журнала, когда «прочитаешь» его. Собери все 5 — выпуск готов к печати!</p>
+            <div class="card">
+                <div class="card-title">🖨 Мой выпуск — штампы редакции</div>
+                <span class="stamp" onclick="this.classList.toggle('on')">🏀 Sports News</span>
+                <span class="stamp" onclick="this.classList.toggle('on')">🎉 School Life</span>
+                <span class="stamp" onclick="this.classList.toggle('on')">✍️ Poems</span>
+                <span class="stamp" onclick="this.classList.toggle('on')">🐯 Green Corner</span>
+                <span class="stamp" onclick="this.classList.toggle('on')">🌲 Trips</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. ЖУРНАЛ -->
+    <div id="t4" class="tab-content">
+        <div class="card">
+            <div class="card-title">📖 Школьный журнал Игоря (Санкт-Петербург) — переворачивай страницы!</div>
+            <div class="rule"><b>Вступление редакции:</b> <i>We wanted to know more about school life in Russia, so we looked at some school magazines. Here are some pictures from our favourite one, given to us by our friend, Igor, from a school in St Petersburg. Spotlight on Russia gets some ideas from school magazines!</i></div>
+            <div class="pages-nav">
+                <button class="page-btn active" onclick="openPage('p1', this)">🏀 Sports News</button>
+                <button class="page-btn" onclick="openPage('p2', this)">🎉 School Life</button>
+                <button class="page-btn" onclick="openPage('p3', this)">✍️ Poems</button>
+                <button class="page-btn" onclick="openPage('p4', this)">🐯 Green Corner</button>
+                <button class="page-btn" onclick="openPage('p5', this)">🌲 Trips</button>
+            </div>
+
+            <div id="p1" class="page active">
+                <p><button class="audio-btn" onclick="speakText(event,'The school basketball team is improving and recently came third in a local competition. This picture was taken at one of the training sessions. This looks like it was fun!')">🔊 Озвучить статью</button></p>
+                <div class="article">
+                    <h4>🏀 Basketball: on the way up!</h4>
+                    <div class="deck">Sports News • by our reporter</div>
+                    The school basketball team is <b>improving</b> and recently <b>came third</b> in a <b>local competition</b>. This picture was taken at one of the <b>training sessions</b>. This looks like it was fun!
+                    <div class="fact"><b>Задание репортёра:</b> The team came ______ in a local competition. <input type="text" oninput="check(this,['third','3rd'])" placeholder="?"></div>
+                </div>
+            </div>
+
+            <div id="p2" class="page">
+                <p><button class="audio-btn" onclick="speakText(event,'The children had a fancy dress party to celebrate the beginning of the school holidays. Everyone wore costumes and enjoyed the party very much!')">🔊 Озвучить статью</button></p>
+                <div class="article">
+                    <h4>🎉 Fancy dress fun!</h4>
+                    <div class="deck">School Life • by our reporter</div>
+                    The children had a <b>fancy dress party</b> to <b>celebrate</b> the <b>beginning of the school holidays</b>. Costs? No — costumes! Princesses, pirates, robots… Everyone dressed up and had a great time.
+                    <div class="fact"><b>Задание репортёра:</b> The party celebrated the beginning of the school ______ . <input type="text" oninput="check(this,['holidays'])" placeholder="?"></div>
+                </div>
+            </div>
+
+            <div id="p3" class="page">
+                <div class="article">
+                    <h4>✍️ Poets of our school</h4>
+                    <div class="deck">Culture • by our reporter</div>
+                    The school <b>regularly holds</b> writing and <b>poetry competitions</b>. This competition was for poems written <b>in English</b>. Below is one of the <b>winning poems</b>.
+                    <div class="poem">
+                        The green leaves have fallen again,<br>
+                        And come to rest below these feet.<br>
+                        Their colour is darker and their colour darkens,<br>
+                        To brown shades and yellow gold<br>
+                        That are found upon this road.<br><br>
+                        The cold snow is touched by warmth.<br>
+                        The earth's love makes fire<br>
+                        To fill the woods with memories<br>
+                        Of brighter days, warmer than before,<br>
+                        The green leaves are born again.
+                    </div>
+                    <p style="text-align:right; margin-top:4px;"><b>M. T., age 16</b></p>
+                    <div class="fact"><b>Задание литредактора:</b> The competition was for poems written in ______ . <input type="text" oninput="check(this,['english'])" placeholder="?"></div>
+                </div>
+            </div>
+
+            <div id="p4" class="page">
+                <p><button class="audio-btn" onclick="speakText(event,'The school took part in an international campaign to save tigers from extinction. The children made posters and sent them to the United Nations. Other schools around the world sent posters as well.')">🔊 Озвучить статью</button></p>
+                <div class="article">
+                    <h4>🐯 Saving the tiger</h4>
+                    <div class="deck">Green Corner • by our reporter</div>
+                    The school <b>took part in</b> an <b>international campaign</b> to <b>save tigers from extinction</b>. The children made <b>posters</b> and sent them to the <b>United Nations</b>. Other schools <b>around the world</b> sent posters as well. Solidarity across the continents — in the pages of one school magazine!
+                    <div class="fact"><b>Задание эколога:</b> The children sent their posters to the United ______ . <input type="text" oninput="check(this,['nations'])" placeholder="?"></div>
+                </div>
+            </div>
+
+            <div id="p5" class="page">
+                <p><button class="audio-btn" onclick="speakText(event,'This is a school trip to a forest. Year 7 got to spend a day exploring and learning all about the creatures and plant life of the forest. Our friend Igor went on this trip. He enjoyed it and learnt a lot about nature.')">🔊 Озвучить статью</button></p>
+                <div class="article">
+                    <h4>🌲 A day in the forest</h4>
+                    <div class="deck">Trips • by our reporter</div>
+                    This is a <b>school trip to a forest</b>. Year 7 got to spend a day <b>exploring</b> and learning all about the <b>creatures</b> and <b>plant life</b> of the forest. Our friend <b>Igor</b> went on this trip. He enjoyed it and <b>learnt a lot about nature</b>.
+                    <div class="fact"><b>Задание корреспондента:</b> Year 7 spent a day learning about creatures and ______ life. <input type="text" oninput="check(this,['plant'])" placeholder="?"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. ГРАММАТИКА -->
+    <div id="t5" class="tab-content">
+        <div class="card">
+            <div class="card-title">✏️ Грамматика модуля 5 в редакции: Future Simple + условные предложения</div>
+            <div class="rule"><b>Future Simple — прогнозы редакции:</b> <i>Our magazine <b>will be</b> popular.</i> <i>I think the team <b>will win</b> next time.</i><br>
+                ⚠️ <b>Zero conditional</b> (всегда правда): <i>If we publish interesting articles, readers <b>enjoy</b> them.</i> — обе части Present!<br>
+                ⚠️ <b>First conditional</b> (реальное будущее): <i>If we organise a poetry competition, everyone <b>will take part</b>.</i> — if + Present, результат <b>will</b>! После if never ставим will: не <i>if we will publish</i>!</div>
+            <div class="rule"><b>Словообразование (Module 5): прилагательные с -ous, -y, -al, -ful:</b><br>
+                🔵 <i>fame → famous</i> (знаменитый) • <i>fun → funny</i> (весёлый) • <i>nature → natural</i> (природный) • <i>help → helpful</i> (полезный)<br>
+                🔵 В журнале пригодятся: <i>a famous poet, a funny article, natural beauty, helpful advice</i>.</div>
+            <div class="card">
+                <div class="card-title">Потренируйся! Впиши ответ</div>
+                <div class="qrow"><label>1. If we print the magazine on time, the readers ______ (be) happy.</label><input type="text" oninput="check(this,['will be'])" placeholder="?"></div>
+                <div class="qrow"><label>2. If you write an article about the team, I ______ (publish) it.</label><input type="text" oninput="check(this,['will publish'])" placeholder="?"></div>
+                <div class="qrow"><label>3. If the editor reads your poem, he ______ (not / be) angry.</label><input type="text" oninput="check(this,["won't be","will not be"])" placeholder="?"></div>
+                <div class="qrow"><label>4. If students read the magazine, they ______ (learn) the news.</label><input type="text" oninput="check(this,['will learn'])" placeholder="?"></div>
+                <div class="qrow"><label>5. If you make posters, the class ______ (take part) in the campaign.</label><input type="text" oninput="check(this,['will take','will take part'])" placeholder="?"></div>
+                <div class="qrow"><label>6. Pushkin was a ______ (FAME) poet.</label><input type="text" oninput="check(this,['famous'])" placeholder="?"></div>
+                <div class="qrow"><label>7. The party was really ______ (FUN).</label><input type="text" oninput="check(this,['funny','fun'])" placeholder="?"></div>
+                <div class="qrow"><label>8. The forest trip teaches ______ (NATURE) history.</label><input type="text" oninput="check(this,['natural'])" placeholder="?"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. РАЗВИТИЕ РЕЧИ -->
+    <div id="t6" class="tab-content">
+        <div class="card">
+            <div class="card-title">💬 Speaking 1. Интервью в редакции: Reporter & Editor</div>
+            <p>Один — репортёр, другой — редактор журнала. Сценарий для пары:</p>
+            <div class="dialog">
+                <b>Reporter:</b> Excuse me, are you the editor of the school magazine?<br>
+                <b>Editor:</b> Yes, I am! Welcome to our press centre.<br>
+                <b>Reporter:</b> What news can we read in your magazine?<br>
+                <b>Editor:</b> Sport events, competitions, parties, poems — and even posters for the United Nations!<br>
+                <b>Reporter:</b> Wow! What else would you like to add?<br>
+                <b>Editor:</b> A page with puzzles and quizzes — and interviews with teachers!<br>
+                <b>Reporter:</b> And what do students think about school uniforms?<br>
+                <b>Editor:</b> Some are for, some are against — read our debate next week!
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-title">💬 Speaking 2. Дебаты «School uniform: for or against?» — выбери сторону!</div>
+            <p>В учебнике — вопрос <i>Are you for or against wearing a school uniform?</i> Выбери сторону и поддержи её аргументом:</p>
+            <div class="debate-q">
+                <span class="side-btn" onclick="side(this,1)">👍 FOR</span>
+                <span class="side-btn" onclick="side(this,2)">👎 AGAINST</span>
+                <span class="verdict" style="margin-left:8px;"></span>
+                <div style="margin-top:8px;"><b>Опоры FOR:</b> <i>I am for wearing a school uniform because I don't have to decide what to wear every morning. / It helps me feel part of my school.</i><br>
+                <b>Опоры AGAINST:</b> <i>I am against wearing a school uniform because I like choosing my own clothes. / Our uniform is rather boring — I would prefer brighter colours.</i></div>
+            </div>
+            <p class="hint">💡 Примеры аргументов — из рабочих решений учебника [web_650_1_0_0]. Затем поменяйтесь сторонами — умение спорить за любую позицию ценится в редакции!</p>
+        </div>
+    </div>
+
+    <!-- 7. ТЕСТ -->
+    <div id="t7" class="tab-content">
+        <div class="card">
+            <div class="card-title">🎮 Тест «Press pass» (5 вопросов, 1 балл за каждый)</div>
+            <div class="quiz-q"><b>1. Откуда в редакции журнал Игоря?</b>
+                <div class="opt" onclick="pick(this,false)">from Moscow</div>
+                <div class="opt" onclick="pick(this,true)">from St Petersburg</div>
+                <div class="opt" onclick="pick(this,false)">from London</div>
+            </div>
+            <div class="quiz-q"><b>2. Баскетбольная команда заняла:</b>
+                <div class="opt" onclick="pick(this,false)">first place</div>
+                <div class="opt" onclick="pick(this,true)">third place</div>
+                <div class="opt" onclick="pick(this,false)">no place at all</div>
+            </div>
+            <div class="quiz-q"><b>3. Праздник в школе отмечал:</b>
+                <div class="opt" onclick="pick(this,false)">the end of the school year</div>
+                <div class="opt" onclick="pick(this,false)">the teacher's birthday</div>
+                <div class="opt" onclick="pick(this,true)">the beginning of the school holidays</div>
+            </div>
+            <div class="quiz-q"><b>4. Постеры о тиграх дети отправили:</b>
+                <div class="opt" onclick="pick(this,false)">to the zoo</div>
+                <div class="opt" onclick="pick(this,true)">to the United Nations</div>
+                <div class="opt" onclick="pick(this,false)">to the President</div>
+            </div>
+            <div class="quiz-q"><b>5. Победившее стихотворение написал(а) М. Т. в возрасте:</b>
+                <div class="opt" onclick="pick(this,false)">13 лет</div>
+                <div class="opt" onclick="pick(this,true)">16 лет</div>
+                <div class="opt" onclick="pick(this,false)">60 лет</div>
+            </div>
+            <button class="big-btn" onclick="countQuiz()">Узнать результат!</button>
+            <div class="result-box" id="quizRes"></div>
+        </div>
+    </div>
+
+    <!-- 8. ИТОГИ -->
+    <div id="t8" class="tab-content">
+        <div class="card">
+            <div class="card-title">🏁 Рефлексия</div>
+            <p>Как прошёл выпуск журнала? Поставь звёздочки!</p>
+            <div class="stars" id="stars">
+                <span onclick="setStars(1)">⭐</span><span onclick="setStars(2)">⭐</span><span onclick="setStars(3)">⭐</span><span onclick="setStars(4)">⭐</span><span onclick="setStars(5)">⭐</span>
+            </div>
+            <p id="starMsg" style="color:#0e1445; font-weight:bold;"></p>
+            <p><b>Продолжи фразу вслух:</b></p>
+            <ul>
+                <li>Теперь я могу рассказать о школьном журнале: <i>yes / a little</i></li>
+                <li>Самым интересным на уроке было ________</li>
+                <li><i>If we organise a … competition, everyone will …</i> (твой прогноз!)</li>
+            </ul>
+            <p><b>Напутствие редактора:</b> Школьный журнал — это голос твоей школы. Один постер, отправленный в ООН, начался с идеи учеников. Твоя статья может стать следующей! 📰</p>
+        </div>
+        <div class="card">
+            <div class="card-title">🏠 Домашнее задание — выбери одно! (Activity из учебника)</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 1 «Poet's page» (Activity 1):</b> напиши стихотворение по-английски (4–8 строк) или переведи своё русское — и прочитай классу. Лучшие попадут в «наш» журнал!</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 2 «Article» (Activity 2, 60–80 слов):</b> короткая статья в школьный журнал о школьной форме в разных школах и странах: Britain — blazers and ties, Japan — sailor style, Russia — each school has its own. Вырази своё мнение: for or against?</div>
+            <div class="hw" onclick="this.classList.toggle('chosen')"><b>Вариант 3 «My magazine»:</b> нарисуй обложку и 3 заголовка своего школьного журнала. Один заголовок — прогноз с Future Simple: <i>Our team will win!</i></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(id, btn) {
+        document.querySelectorAll('.tab-content').forEach(function(t){ t.classList.remove('active'); });
+        document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function openPage(id, btn) {
+        document.querySelectorAll('.page').forEach(function(s){ s.classList.remove('active'); });
+        document.querySelectorAll('.page-btn').forEach(function(b){ b.classList.remove('active'); });
+        document.getElementById(id).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function speak(e, word) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(word);
+        u.lang = 'en-GB';
+        u.rate = 0.9;
+        speechSynthesis.speak(u);
+    }
+
+    function speakText(e, text) {
+        e.stopPropagation();
+        var u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-GB';
+        u.rate = 0.9;
+        speechSynthesis.speak(u);
+    }
+
+    function check(el, ans) {
+        var v = (el.value || '').trim().toLowerCase().replace(/'/g, "'");
+        var ok = Array.isArray(ans) ? ans.indexOf(v) !== -1 : v === ans;
+        if (v === '') { el.classList.remove('good','bad'); }
+        else if (ok) { el.classList.remove('bad'); el.classList.add('good'); }
+        else { el.classList.remove('good'); el.classList.add('bad'); }
+    }
+
+    var CHIPS = {
+        coach:  '🏆 Sports events: результаты соревнований и тренировки команд',
+        party:  '🎉 Cultural events: праздники, концерты, фестивали, костюмированные вечеринки',
+        poem:   '✍️ Writing competitions: стихи и рассказы учеников — победители на страницах журнала',
+        poster: '🐯 Environmental activities: экологические акции — например, спасение тигров',
+        trip:   '🌲 Nature trips: поездки, экскурсии, походы на природу',
+        quiz:   '🧩 Puzzles & quizzes: головоломки, викторины, советы по учёбе'
+    };
+    function reveal(el, key) {
+        el.classList.add('found');
+        document.getElementById('revealBox').textContent = CHIPS[key];
+    }
+
+    function side(btn, n) {
+        var v = btn.parentElement.querySelector('.verdict');
+        if (n === 1) { v.textContent = '✔ Отличная позиция! Готовь аргумент FOR.'; v.style.color = 'var(--success)'; }
+        else { v.textContent = '✔ Принято! Готовь аргумент AGAINST.'; v.style.color = 'var(--danger)'; }
+    }
+
+    function pick(el, isRight) {
+        var q = el.parentElement;
+        q.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('sel','right','wrong'); });
+        el.classList.add('sel');
+        if (isRight) el.classList.add('right'); else el.classList.add('wrong');
+    }
+
+    function countQuiz() {
+        var rights = document.querySelectorAll('.opt.right.sel').length;
+        var box = document.getElementById('quizRes');
+        box.style.display = 'block';
+        if (rights === 5) { box.className = 'result-box r-good'; box.textContent = '📰 5 из 5 — Press pass выдан! Ты настоящий журналист!'; }
+        else if (rights >= 3) { box.className = 'result-box r-mid'; box.textContent = '👍 ' + rights + ' из 5. Перечитай страницы журнала — и идеальный выпуск!'; }
+        else { box.className = 'result-box r-bad'; box.textContent = '💪 ' + rights + ' из 5. Вернитесь в архив редакции — там все ответы!'; }
+    }
+
+    function setStars(n) {
+        document.querySelectorAll('#stars span').forEach(function(s, i){
+            if (i < n) s.classList.add('on'); else s.classList.remove('on');
+        });
+        var m = document.getElementById('starMsg');
+        if (n === 5) m.textContent = 'Отлично! Выпуск напечатан — супер! 🌟';
+        else if (n >= 3) m.textContent = 'Хорошо! Но до тиража ещё чуть-чуть потренируемся.';
+        else m.textContent = 'Ничего страшного! Спросите редактора (учителя) — и всё получится.';
+    }
+</script>
+</body>
+</html>
