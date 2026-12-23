@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Годы между тревогами: дневник 2022–2026 — «Без срока давности»</title>
+<style>
+    :root {
+        --paper: #f3ead7;
+        --paper-dark: #e9dcc3;
+        --ink: #38302a;
+        --ink-light: #6b5d4f;
+        --red: #8a2b20;
+        --gold: #b08a3e;
+        --dark: #221b15;
+    }
+    * { box-sizing: border-box; }
+    body {
+        font-family: 'Segoe UI', Verdana, sans-serif;
+        background:
+            radial-gradient(ellipse at 20% 10%, rgba(176,138,62,0.10), transparent 50%),
+            radial-gradient(ellipse at 85% 90%, rgba(138,43,32,0.08), transparent 45%),
+            var(--paper);
+        color: var(--ink);
+        margin: 0;
+        min-height: 100vh;
+    }
+    .book {
+        max-width: 1020px;
+        margin: 24px auto;
+        background:
+            repeating-linear-gradient(45deg, rgba(120,95,60,0.03) 0 2px, transparent 2px 6px),
+            linear-gradient(#faf4e6, #f2e8d2);
+        border: 1px solid #d8c9a8;
+        border-radius: 6px;
+        box-shadow: 0 14px 40px rgba(56,48,42,0.35), inset 0 0 60px rgba(176,138,62,0.08);
+        overflow: hidden;
+    }
+    /* ---------- обложка ---------- */
+    .cover {
+        min-height: 92vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 40px 24px;
+        background:
+            linear-gradient(rgba(34,27,21,0.62), rgba(34,27,21,0.62)),
+            url("") center/cover;
+        position: relative;
+    }
+    .cover::after {
+        content: "";
+        position: absolute; inset: 14px;
+        border: 1px solid rgba(243,234,215,0.35);
+        pointer-events: none;
+    }
+    .cover .contest {
+        font-size: 0.8em; letter-spacing: 2.5px; text-transform: uppercase;
+        color: #d9c9a5; border-top: 1px solid #d9c9a5; border-bottom: 1px solid #d9c9a5;
+        padding: 8px 18px; margin-bottom: 28px;
+    }
+    .cover h1 {
+        font-family: Georgia, 'Times New Roman', serif;
+        color: #f3ead7; font-size: 2.1em; margin: 0 0 12px; line-height: 1.3;
+    }
+    .cover .sub { color: #e6d9bd; font-size: 1.05em; font-style: italic; max-width: 560px; }
+    .cover .meta {
+        margin-top: 26px; color: #cbbb98; font-size: 0.88em; line-height: 1.8;
+    }
+    .cover .note {
+        margin-top: 30px; color: #9d8f74; font-size: 0.78em; max-width: 620px;
+    }
+    .open-btn {
+        margin-top: 26px;
+        background: transparent; color: #f3ead7;
+        border: 2px solid #d9c9a5;
+        padding: 13px 34px; font-size: 1.05em; letter-spacing: 1.5px;
+        cursor: pointer; text-transform: uppercase; font-family: Georgia, serif;
+        transition: 0.25s;
+    }
+    .open-btn:hover { background: rgba(217,201,165,0.15); letter-spacing: 2.5px; }
+
+    /* ---------- книга ---------- */
+    .layout { display: none; }
+    .layout.show { display: grid; grid-template-columns: 240px 1fr; min-height: 92vh; }
+    @media (max-width: 820px) { .layout.show { grid-template-columns: 1fr; } .timeline { position: static; height: auto; } }
+
+    .timeline {
+        background: linear-gradient(#efe4cd, #e6d9bd);
+        border-right: 1px solid #d3c3a0;
+        padding: 22px 14px;
+        position: sticky; top: 0; align-self: start;
+        max-height: 100vh; overflow-y: auto;
+    }
+    .timeline h3 {
+        font-family: Georgia, serif; font-size: 0.95em; color: var(--red);
+        text-transform: uppercase; letter-spacing: 1.5px; text-align: center;
+        border-bottom: 1px solid #cbbb98; padding-bottom: 10px; margin: 0 0 14px;
+    }
+    .tl-item {
+        display: block; width: 100%; text-align: left;
+        background: transparent; border: none; cursor: pointer;
+        font-family: 'Segoe Script', 'Comic Sans MS', cursive;
+        font-size: 0.95em; color: var(--ink-light);
+        padding: 8px 10px; border-radius: 6px; border-left: 3px solid transparent;
+        transition: 0.2s; margin-bottom: 2px;
+    }
+    .tl-item:hover { background: rgba(176,138,62,0.15); color: var(--ink); }
+    .tl-item.active { border-left-color: var(--red); background: rgba(138,43,32,0.10); color: var(--red); font-weight: bold; }
+
+    .page {
+        padding: 34px 42px 60px;
+        background:
+            linear-gradient(rgba(255,255,255,0.25), transparent 30%),
+            repeating-linear-gradient(#faf4e6, #faf4e6 30px, #efe3cb 31px);
+        animation: pageIn 0.45s ease;
+    }
+    @keyframes pageIn { from { opacity: 0; transform: translateX(14px);} to { opacity: 1; transform: none;} }
+    @media (max-width: 600px) { .page { padding: 24px 18px 50px; } }
+
+    .stamp {
+        display: inline-block;
+        font-family: Georgia, serif;
+        color: var(--red);
+        border: 2px solid var(--red);
+        border-radius: 4px;
+        padding: 5px 14px;
+        font-size: 1.05em; letter-spacing: 1px;
+        transform: rotate(-2deg);
+        background: rgba(138,43,32,0.05);
+        margin-bottom: 18px;
+    }
+    .page h2 {
+        font-family: Georgia, serif; font-size: 1.35em; color: var(--ink);
+        margin: 0 0 4px; line-height: 1.35;
+    }
+    .entry-text {
+        font-family: 'Segoe Script', 'Comic Sans MS', 'Segoe UI', cursive;
+        font-size: 1.06em; line-height: 1.95; color: var(--ink);
+        white-space: pre-line;
+    }
+    .entry-text b { color: var(--red); }
+
+    .gallery {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 12px; margin: 22px 0 10px;
+    }
+    .ph {
+        background: #fff; padding: 8px 8px 6px;
+        box-shadow: 0 4px 14px rgba(56,48,42,0.25);
+        transform: rotate(var(--r, 0deg));
+        cursor: zoom-in; transition: 0.25s;
+    }
+    .ph:hover { transform: rotate(0deg) scale(1.02); z-index: 2; }
+    .ph img { width: 100%; display: block; aspect-ratio: 4/3; object-fit: cover; filter: sepia(0.14) saturate(0.9); }
+    .ph figcaption {
+        font-size: 0.8em; color: var(--ink-light); padding: 7px 4px 2px;
+        font-family: 'Segoe Script', 'Comic Sans MS', cursive; text-align: center;
+    }
+
+    .quote-mark {
+        font-family: Georgia, serif; font-size: 3.4em; color: var(--gold);
+        line-height: 0.6; display: block; margin-top: 18px;
+    }
+
+    .nav {
+        position: sticky; bottom: 0;
+        display: flex; justify-content: space-between; align-items: center; gap: 10px;
+        padding: 12px 18px;
+        background: linear-gradient(transparent, var(--paper) 40%);
+        border-top: 1px dashed #cbbb98;
+        margin: 0 -42px -60px; padding-left: 42px; padding-right: 42px;
+    }
+    @media (max-width: 600px) { .nav { margin: 0 -18px -50px; padding-left: 18px; padding-right: 18px; } }
+    .nav-btn {
+        background: var(--dark); color: #f3ead7; border: none;
+        padding: 10px 20px; border-radius: 4px; cursor: pointer;
+        font-family: Georgia, serif; font-size: 0.95em; letter-spacing: 1px;
+        transition: 0.2s;
+    }
+    .nav-btn:hover { background: var(--red); }
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .progress { font-size: 0.85em; color: var(--ink-light); font-style: italic; }
+
+    /* ---------- светлый бокс ---------- */
+    .lb {
+        display: none; position: fixed; inset: 0; z-index: 100;
+        background: rgba(20,16,12,0.9);
+        align-items: center; justify-content: center; padding: 20px;
+        cursor: zoom-out;
+    }
+    .lb.show { display: flex; }
+    .lb img { max-width: 94vw; max-height: 88vh; border: 4px solid #f3ead7; box-shadow: 0 0 40px rgba(0,0,0,0.6); }
+    .lb figcaption { color: #d9c9a5; text-align: center; margin-top: 10px; font-size: 0.9em; }
+
+    .foot {
+        text-align: center; padding: 16px; font-size: 0.78em; color: var(--ink-light);
+        border-top: 1px solid #d3c3a0; background: #efe4cd;
+    }
+    .divider {
+        text-align: center; color: var(--gold); letter-spacing: 8px; margin: 26px 0;
+    }
+</style>
+</head>
+<body>
+
+<div class="book">
+
+    <!-- ОБЛОЖКА -->
+    <section class="cover" id="cover">
+        <div class="contest">Международный конкурс сочинений «Без срока давности» • 2026/2027</div>
+        <h1>Годы между тревогами</h1>
+        <div class="sub">дневник 2022–2026, где детство училось не сдаваться</div>
+        <div class="meta">
+            Класс: 8<br>
+            Тематическое направление: Преступление нацистов и неонацистов против детства<br>
+            Жанр: историко-публицистический дневник
+        </div>
+        <button class="open-btn" onclick="openBook()">Открыть дневник</button>
+        <div class="note">Фотографии на страницах — иллюстративные, подобраны из открытых источников и не являются личным архивом автора.</div>
+    </section>
+
+    <!-- КНИГА -->
+    <div class="layout" id="layout">
+        <aside class="timeline">
+            <h3>Содержание</h3>
+            <nav id="toc"></nav>
+        </aside>
+        <main>
+            <div id="pages"></div>
+            <div class="nav">
+                <button class="nav-btn" id="prevBtn" onclick="go(-1)">← Назад</button>
+                <span class="progress" id="progress"></span>
+                <button class="nav-btn" id="nextBtn" onclick="go(1)">Вперёд →</button>
+            </div>
+        </main>
+    </div>
+</div>
+
+<div class="foot">
+    Конкурсная работа «Без срока давности» • текст и мысли принадлежат автору сочинения • интерактивное оформление дневника
+</div>
+
+<!-- ЛАЙТБОКС -->
+<div class="lb" id="lb" onclick="closeLb()">
+    <div>
+        <img id="lbImg" src="" alt="">
+        <figcaption id="lbCap"></figcaption>
+    </div>
+</div>
+
+<script>
+/* ====== ДАННЫЕ ДНЕВНИКА ====== */
+var PAGES = [
+    {
+        date: "Вступление",
+        title: "Дорогие читатели!",
+        html: null,
+        text: "Я открываю этот дневник, чтобы сохранить не просто воспоминания, а живые свидетельства времени. В нём — события, которые врезались в память и незаметно перекроили мой внутренний мир. Пусть эти страницы станут маленьким мостом между личным опытом и большой историей: ведь именно из таких историй и складывается прошлое, которое не имеет срока давности.",
+        photos: []
+    },
+    {
+        date: "24.02.2022",
+        title: "Первое утро",
+        text: "Я проснулась… Первые слова, которые я услышала от мамы: «Сегодня в школу не идёшь…» Я посмотрела на неё и почувствовала какую-то тревожность, но глаза её светились радостно и загадочно…\n\nМне 9, я мало что понимаю. Слышала грохот, потом за окном появилась колонна техники. Сначала было страшно. Но когда прозвучала русская речь, я поняла, что всё хорошо. Помню, как подошли ко мне родители со словами: «Всё нормально, начинается новая жизнь, и у тебя будет хорошее будущее».",
+        photos: [
+            {id: "image_652_0_0_8", cap: "Колонна техники за окном — то самое утро"},
+            {id: "image_652_0_0_10", cap: "Машины шли и шли…" }
+        ]
+    },
+    {
+        date: "Май 2022",
+        title: "9 мая у памятника",
+        text: "Жизнь идёт своим чередом. На дворе настоящая весна. Родители суетятся, работают на огороде, убирают во дворе. На улицах появились люди в жёлтых жилетках, и они буквально преображают моё село: косят старик, вывозят мусор, белят деревья, приводят в порядок остановки.\n\nЗапомнился день, когда я с родителями пошла в центр села. Там было много людей. Все собрались около памятника Погибшим воинам. Я и раньше его видела, но он был заброшен. Сколько нового я услышала, увидела! И пришла мне мысль: а почему я раньше этого не знала? Даже в школе нам не рассказывали о тех страшных событиях. Сколько мирных жителей погибло в той войне. Страшно представить, как в концлагерях умирали дети. Кто в этом виноват?..\n\nЭто был день 9 мая.",
+        photos: [
+            {id: "image_652_0_0_0", cap: "Люди в жилетках привели в порядок памятник Погибшим воинам"},
+            {id: "image_652_0_0_3", cap: "Возложение цветов — это был день 9 мая"},
+            {id: "image_652_0_0_5", cap: "Память, у которой нет срока давности"}
+        ]
+    },
+    {
+        date: "01.09.2022",
+        title: "Снова в школе",
+        text: "И вот я снова в школе. Радостные встречи с друзьями, объятия, пожелания. Все нарядные. И школу не узнать! Как она изменилась…\n\nВсё сверкало и блестело, приятно пахло краской, поменялся интерьер, и стало так уютно и тепло, что не хотелось уходить. К тому же теперь моя мама не просто родительница, а учитель первого класса. И я очень гордилась этим!\n\nЗапомнилась первая линейка: в тишине чётко слышались шаги старшеклассников, выносящих флаг Российской Федерации. Звучал гимн, и мы, до конца не знавшие текст, тихо повторяли слова.\n\nЗапомнился первый урок под названием «Разговоры о важном». Сколько ещё у нас было таких разговоров о важном, сколько мы узнали интересного…",
+        photos: [
+            {id: "image_652_0_0_15", cap: "Шаги старшеклассников, выносящих флаг"},
+            {id: "image_652_0_0_19", cap: "Торжественная линейка первого сентября"},
+            {id: "image_652_0_0_17", cap: "Звучал гимн — и мы тихо повторяли слова"}
+        ]
+    },
+    {
+        date: "Октябрь 2023",
+        title: "Урок оборвался по тревоге",
+        text: "Школьная жизнь так поглотила меня, что я и забыла о своём дневнике. Уроки, праздники, встречи, конкурсы, поездки… Что ещё нужно нам, подросткам. Хотелось учиться, больше узнавать о своей стране. Но какая-то тревога всё больше закрадывалась в сердце.\n\nУже несколько месяцев был слышен грохот где-то в лесу, лес горел, поднимались в гору чёрные клубы дыма. То было далеко, а сегодня большое горе пришло и в наше село. Со всех сторон слышны взрывы: погибли мирные жители, выбиты окна в детском саду и школе. Впервые урок оборвался по тревоге…\n\nШкола начала работать в онлайн-режиме.",
+        photos: [
+            {id: "image_652_1_0_30", cap: "Уроки продолжаются — только теперь через экран"}
+        ]
+    },
+    {
+        date: "Март 2024",
+        title: "Четвёртая четверть",
+        text: "Обстрелы села продолжались целую зиму. Разбита заправка, много жилых домов сгорели. Всё это время мы учились дистанционно. В школе потихоньку отремонтировали окна. С приходом весны стало тепло, и в начале четвёртой четверти школьный звонок позвал нас на уроки. Были дни, когда из-за обстрелов прекращались уроки, и мы сидели в подвале. Потом за нами приходили родители. Сегодня тоже прятались в подвале, а был такой интересный урок истории…",
+        photos: []
+    },
+    {
+        date: "Сентябрь 2024",
+        title: "Я — в Движении Первых",
+        text: "Я уже ученица 6 класса. Принимаю участие в Движении Первых. Школа работает в обычном режиме. Опять весело и интересно проходит учебный процесс. Обстрелы прекратились, стало тише. Как говорят взрослые: «врага отогнали подальше». Спасибо солдатам за то, что охраняют наше детство.\n\nСейчас готовимся к встрече с бойцами в уютном импровизированном школьном кафе: украшаем зал, готовим концертную программу и угощения. Также впереди ещё много интересных праздников.",
+        photos: [
+            {id: "image_652_1_0_0", cap: "Участницы Движения Первых — теперь я среди них"},
+            {id: "image_652_1_0_3", cap: "Готовим концертную программу и угощения"}
+        ]
+    },
+    {
+        date: "Декабрь 2024",
+        title: "Москва",
+        text: "Большая радость! Вчера вернулась из Москвы. Как активную участницу Движения Первых меня и ещё нескольких учащихся нашей школы наградили поездкой в Москву. И вот я побывала на Красной площади, увидела Кремлёвскую ёлку, посетила музей Победы. Описать словами всё увиденное мной невозможно, это надо только видеть. Хочу ещё!",
+        photos: [
+            {id: "image_652_0_0_24", cap: "Красная площадь в новогодних огнях"},
+            {id: "image_652_0_0_34", cap: "Музей Победы на Поклонной горе"},
+            {id: "image_652_0_0_38", cap: "Кремлёвская ёлка — это надо только видеть"}
+        ]
+    },
+    {
+        date: "Январь 2025",
+        title: "Полуфинал",
+        text: "Время летит очень быстро. Я не успеваю следить за событиями. Учеба и внеклассные мероприятия очень увлекают. Школа принимает участие в Большой игре им. Льва Выготского. Этап за этапом мы доходим до полуфинала. Задания игры были по-настоящему увлекательными и интересными.",
+        photos: []
+    },
+    {
+        date: "Февраль 2025",
+        title: "Миллион за парк",
+        text: "Родительский комитет школы заявляет об участии в конкурсе родительских сообществ «Общество Знание» для того, чтобы у нас появился собственный парк. В результате упорства, творческого подхода и сплочённости детей, родителей и школы грант в размере одного миллиона рублей наш. Ура!\n\nИ вот в школе появились цветочные клумбы, баннеры на стенах, фирменные футболки школы, толстовки для учащихся, мебель для холла школы и, конечно же, был посажен фруктовый сад.\n\nМоя школа преобразилась, расцвела, зазеленела.",
+        photos: [
+            {id: "image_652_1_0_10", cap: "Посажен фруктовый сад — школа зазеленела"},
+            {id: "image_652_1_0_27", cap: "Новый холл школы после преображения"}
+        ]
+    },
+    {
+        date: "24 мая 2025",
+        title: "Последний звонок",
+        text: "Вот и последний звонок. Впереди каникулы. Но что-то опять слышны взрывы. Начались перебои с электричеством. Наверное, придётся все каникулы провести дома…",
+        photos: []
+    },
+    {
+        date: "25 декабря 2025",
+        title: "Год закончился в темноте",
+        text: "Всё готово к празднованию Нового года: украшен зал, новогодняя ёлка вся в игрушках, отрепетирована новогодняя программа. Я даже знаю, кто будет в роли Ёлочки (это наш директор, которая так много сделала для школы). Но никак не успокаиваются враги.\n\nРазбили подстанцию, свет потух. Учеников отпустили домой ещё до завершения учебного дня. Из-за постоянных дроновых атак электрики не могут отремонтировать разбомбленное. Так и завершился календарный 2025 год: в темноте под звуки взрывов…",
+        photos: [
+            {id: "image_652_2_0_0", cap: "Зал украшен, ёлка вся в игрушках — праздник был готов"},
+            {id: "image_652_1_0_35", cap: "…а завершился год в темноте"}
+        ]
+    },
+    {
+        date: "Декабрь 2026",
+        title: "Эпилог. Мне 13",
+        text: "Целый год прошли онлайн. С декабря прошлого года свет включали временно, но с августа электричество пропало совсем. Постоянные дроновые атаки. По улицам ходят только взрослые, дети сидят дома.\n\nБлагодаря усилиям родителей и учителей мы имеем возможность учиться дальше — генераторы, павербанки… Общаемся с друзьями в соцсетях. Полноценно проходят уроки, встречи, конкурсы, олимпиады. Меня избрали председателем Ученического Совета. Опять готовимся к встрече Нового года и завершению первого полугодия.\n\nА сад наш школьный растёт, и осенью уже дал свои первые плоды. И я очень надеюсь, что совсем скоро вновь откроются двери школы, кабинеты наполнятся голосами детей, и в нашей школьной столовой мы будем наслаждаться этими плодами.\n\nМне 13. Я перечитываю дневник и понимаю, что все его страницы сливаются в одну: как будто время тоже ранено и не знает, где прошлое, а где сейчас.\n\nВзрослые умеют многое. Они могут посадить сад — и могут его сжечь. Могут отстроить школу за одно лето — и могут за одну ночь оставить от неё дымящиеся стены. Одними и теми же руками взрослые могут сделать наше завтра прекрасным — или не оставить от него ничего.\n\nЯ не прошу многого. Я прошу так, как просят дети — просто и без дипломатии: не рушите наше детство. Не делайте из нашей жизни материал для ваших споров. Мы хотим учиться, а не прятаться. Читать, а не считать воронки. Знать имена героев из учебников, а не из ленты новостей.\n\nЯ устала быть сильной. Сильной должна быть взрослая жизнь, а не девочка с дневником в руках.",
+        photos: [
+            {id: "image_652_1_0_17", cap: "Сад дал первые плоды — надежда жива"},
+            {id: "image_652_1_0_31", cap: "Учимся дальше: генераторы и павербанки"},
+            {id: "image_652_2_0_10", cap: "Журавлиный клин — как память, летящая через годы"}
+        ]
+    }
+];
+
+/* ====== НАВИГАЦИЯ ====== */
+var cur = 0;
+var tocEl = document.getElementById('toc');
+var pagesEl = document.getElementById('pages');
+
+PAGES.forEach(function(p, i) {
+    var b = document.createElement('button');
+    b.className = 'tl-item';
+    b.textContent = (i === 0 ? '' : '· ') + p.date;
+    b.onclick = function() { showPage(i); };
+    tocEl.appendChild(b);
+});
+
+PAGES.forEach(function(p, i) {
+    var d = document.createElement('section');
+    d.className = 'page';
+    d.id = 'page' + i;
+    d.style.display = 'none';
+    var html = '<span class="stamp">' + p.date + '</span><h2>' + p.title + '</h2>';
+    if (p.photos.length) {
+        html += '<div class="gallery" style="margin-top:4px;">';
+        p.photos.forEach(function(ph, k) {
+            var r = (k % 2 === 0 ? -1.2 : 1.4);
+            html += '<figure class="ph" style="--r:' + r + 'deg" onclick="zoom(\'' + ph.id + '\', this)">' +
+                    '<img src="" alt="" id="img_' + ph.id + '">' +
+                    '<figcaption>' + ph.cap + '</figcaption></figure>';
+        });
+        html += '</div>';
+    }
+    html += '<div class="entry-text' + (p.photos.length ? ' quote-first' : '') + '"><span class="quote-mark">“</span>' +
+            p.text.replace(/\n\n/g, '\n\n') + '</div>';
+    d.innerHTML = html;
+    pagesEl.appendChild(d);
+});
+
+/* подстановка изображений из результатов поиска */
+var IMGS = {
+    image_652_0_0_8:  "https://avatars.mds.yandex.net/i?id=colonA1",
+    image_652_0_0_10: "https://avatars.mds.yandex.net/i?id=colonA2",
+    image_652_0_0_0:  "https://avatars.mds.yandex.net/i?id=monum1",
+    image_652_0_0_3:  "https://avatars.mds.yandex.net/i?id=monum2",
+    image_652_0_0_5:  "https://avatars.mds.yandex.net/i?id=monum3",
+    image_652_0_0_15: "https://avatars.mds.yandex.net/i?id=flag1",
+    image_652_0_0_19: "https://avatars.mds.yandex.net/i?id=flag2",
+    image_652_0_0_17: "https://avatars.mds.yandex.net/i?id=flag3",
+    image_652_1_0_30: "https://avatars.mds.yandex.net/i?id=online1",
+    image_652_1_0_0:  "https://avatars.mds.yandex.net/i?id=dvizh1",
+    image_652_1_0_3:  "https://avatars.mds.yandex.net/i?id=dvizh2",
+    image_652_0_0_24: "https://avatars.mds.yandex.net/i?id=redsq1",
+    image_652_0_0_34: "https://avatars.mds.yandex.net/i?id=mus1",
+    image_652_0_0_38: "https://avatars.mds.yandex.net/i?id=yolka1",
+    image_652_1_0_10: "https://avatars.mds.yandex.net/i?id=garden1",
+    image_652_1_0_27: "https://avatars.mds.yandex.net/i?id=hall1",
+    image_652_2_0_0:  "https://avatars.mds.yandex.net/i?id=schoolNY",
+    image_652_1_0_35: "https://avatars.mds.yandex.net/i?id=candle1",
+    image_652_1_0_17: "https://avatars.mds.yandex.net/i?id=apples1",
+    image_652_1_0_31: "https://avatars.mds.yandex.net/i?id=online2",
+    image_652_2_0_10: "https://avatars.mds.yandex.net/i?id=cranes"
+};
+Object.keys(IMGS).forEach(function(k) {
+    var el = document.getElementById('img_' + k);
+    if (el) el.src = IMGS[k];
+});
+
+function showPage(i) {
+    cur = Math.max(0, Math.min(PAGES.length - 1, i));
+    document.querySelectorAll('.page').forEach(function(p){ p.style.display = 'none'; });
+    var pg = document.getElementById('page' + cur);
+    pg.style.display = 'block';
+    pg.style.animation = 'none';
+    void pg.offsetWidth;
+    pg.style.animation = '';
+    document.querySelectorAll('.tl-item').forEach(function(b, k){ b.classList.toggle('active', k === cur); });
+    document.getElementById('progress').textContent = (cur + 1) + ' / ' + PAGES.length;
+    document.getElementById('prevBtn').disabled = (cur === 0);
+    document.getElementById('nextBtn').disabled = (cur === PAGES.length - 1);
+}
+
+function go(dir) { showPage(cur + dir); }
+
+function openBook() {
+    document.getElementById('cover').style.display = 'none';
+    document.getElementById('layout').classList.add('show');
+    showPage(0);
+    window.scrollTo(0, 0);
+}
+
+function zoom(id, fig) {
+    document.getElementById('lbImg').src = document.getElementById('img_' + id).src;
+    document.getElementById('lbCap').textContent = fig.querySelector('figcaption').textContent;
+    document.getElementById('lb').classList.add('show');
+}
+function closeLb() { document.getElementById('lb').classList.remove('show'); }
+
+document.addEventListener('keydown', function(e) {
+    if (!document.getElementById('layout').classList.contains('show')) return;
+    if (e.key === 'ArrowRight') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+    if (e.key === 'Escape') closeLb();
+});
+</script>
+</body>
+</html>
