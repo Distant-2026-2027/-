@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Пушкин и XIX век — проект Талова Дмитрия, 10 класс</title>
+<style>
+  :root{
+    --paper:#f7f2e7; --paper2:#efe7d6; --ink:#2b2620; --gold:#a8842c; --dark:#22303a;
+    --green:#3e5c4b; --red:#8c3b2e;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:Georgia, 'Times New Roman', serif;
+    background:#cfc3a9;
+    background-image:radial-gradient(circle at 20% 10%, rgba(255,255,255,.35), transparent 55%),
+                     radial-gradient(circle at 80% 90%, rgba(60,50,30,.18), transparent 60%);
+    color:var(--ink); min-height:100vh; padding:26px 10px;
+  }
+  .book{
+    max-width:1020px; margin:0 auto; background:var(--paper);
+    box-shadow:0 18px 45px rgba(40,30,10,.4);
+    border-radius:14px; overflow:hidden; border:1px solid #b7a87f;
+  }
+  header{
+    background:linear-gradient(150deg,#243642 0%,#3b5566 55%,#6d7f76 100%);
+    color:#f4ecd8; padding:46px 40px 34px; position:relative;
+  }
+  header::after{
+    content:""; position:absolute; left:0; right:0; bottom:0; height:8px;
+    background:repeating-linear-gradient(90deg,var(--gold) 0 24px,#3e5c4b 24px 48px);
+  }
+  .cover-stamp{
+    position:absolute; top:22px; right:26px; border:2px solid rgba(244,236,216,.7);
+    color:#f4ecd8; padding:8px 14px; font-size:12px; letter-spacing:.14em;
+    text-transform:uppercase; transform:rotate(4deg); border-radius:4px;
+  }
+  header h1{font-size:clamp(26px,4.6vw,42px); font-weight:700; letter-spacing:.02em;}
+  header .sub{margin-top:12px; font-size:17px; color:#e8ddc0; font-style:italic;}
+  header .meta{
+    margin-top:20px; display:flex; flex-wrap:wrap; gap:10px; font-size:14px;
+  }
+  .meta span{
+    background:rgba(255,255,255,.12); padding:6px 14px; border-radius:20px;
+    border:1px solid rgba(244,236,216,.35);
+  }
+  main{padding:34px 42px 20px;}
+  section{display:none; animation:fade .45s ease;}
+  section.active{display:block;}
+  @keyframes fade{from{opacity:0; transform:translateY(12px);} to{opacity:1; transform:none;}}
+  h2{
+    font-size:clamp(20px,3vw,28px); color:var(--dark); margin-bottom:6px;
+    padding-bottom:10px; border-bottom:3px double var(--gold);
+  }
+  .kicker{
+    font-size:12px; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--gold); margin-bottom:8px; font-weight:700;
+  }
+  p{line-height:1.75; margin:14px 0; font-size:16.5px;}
+  .lead{font-size:18px; font-style:italic; color:#4a4136;}
+  .quote{
+    border-left:4px solid var(--gold); background:var(--paper2);
+    padding:14px 20px; margin:18px 0; font-style:italic; font-size:17px; border-radius:0 10px 10px 0;
+  }
+  .quote .src{display:block; margin-top:8px; font-size:13px; color:var(--green); font-style:normal;}
+  .verse{
+    white-space:pre-line; font-size:17.5px; line-height:1.7; font-style:italic;
+    background:var(--paper2); border:1px dashed var(--gold); border-radius:10px;
+    padding:18px 22px; margin:16px 0;
+  }
+  .verse small{display:block; margin-top:10px; font-size:13px; color:var(--green); font-style:normal;}
+  table{width:100%; border-collapse:collapse; margin:16px 0; font-size:15px;}
+  th{background:var(--dark); color:#f4ecd8; padding:10px 12px; text-align:left; font-weight:600;}
+  td{padding:10px 12px; border-bottom:1px solid #d8cba8; vertical-align:top;}
+  tr:nth-child(even) td{background:rgba(168,132,44,.07);}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin:18px 0;}
+  .card{
+    background:#fffdf6; border:1px solid #d8cba8; border-left:4px solid var(--green);
+    border-radius:10px; padding:16px 18px;
+  }
+  .card h3{font-size:16px; color:var(--dark); margin-bottom:8px;}
+  .card p{font-size:14.5px; margin:6px 0; line-height:1.6;}
+  .card .en{color:var(--gold); font-style:italic;}
+  .en-note{
+    background:linear-gradient(120deg,#eef3ee,#e5efe6); border:1px solid #b9cfc0;
+    border-radius:10px; padding:16px 20px; margin:18px 0;
+  }
+  .en-note .tag{
+    display:inline-block; background:var(--green); color:#fff; font-size:11.5px;
+    letter-spacing:.14em; text-transform:uppercase; padding:4px 12px; border-radius:14px; margin-bottom:10px;
+  }
+  .word-row{
+    display:flex; justify-content:space-between; gap:10px; border-bottom:1px dotted #a4b8aa;
+    padding:5px 0; font-size:15.5px;
+  }
+  .word-row b{color:var(--green);}
+  .timeline{margin:18px 0; border-left:3px solid var(--gold); padding-left:22px;}
+  .tl-item{position:relative; margin-bottom:16px;}
+  .tl-item::before{
+    content:""; position:absolute; left:-29px; top:6px; width:12px; height:12px;
+    border-radius:50%; background:var(--gold); border:3px solid var(--paper);
+  }
+  .tl-item b{color:var(--dark); font-size:16.5px;}
+  .tl-item p{margin:4px 0 0; font-size:15px; line-height:1.55;}
+  .quiz-q{
+    background:#fffdf6; border:1px solid #d8cba8; border-radius:12px;
+    padding:16px 20px; margin:14px 0;
+  }
+  .quiz-q h4{font-size:16px; margin-bottom:10px; color:var(--dark);}
+  .opt{
+    display:block; width:100%; text-align:left; font-family:inherit; font-size:15px;
+    background:var(--paper2); border:1.5px solid #cbbb90; border-radius:8px;
+    padding:9px 14px; margin:6px 0; cursor:pointer; transition:.2s;
+  }
+  .opt:hover{background:#efe3c2;}
+  .opt.right{background:#dcead8; border-color:var(--green); font-weight:700;}
+  .opt.wrong{background:#f0d5cf; border-color:var(--red);}
+  .quiz-msg{font-size:14px; margin-top:8px; color:var(--green); min-height:18px; font-style:italic;}
+  nav.controls{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:0 42px 26px; gap:12px;
+  }
+  nav.controls button{
+    font-family:inherit; font-size:15px; padding:11px 26px; border-radius:26px; cursor:pointer;
+    border:2px solid var(--dark); background:var(--paper); color:var(--dark); transition:.2s;
+  }
+  nav.controls button:hover{background:var(--dark); color:#f4ecd8;}
+  nav.controls button:disabled{opacity:.35; cursor:default; background:var(--paper); color:var(--dark);}
+  .page-ind{font-size:14px; color:#6b6152; letter-spacing:.1em;}
+  footer{
+    background:var(--dark); color:#cdbf9d; text-align:center; font-size:13px;
+    padding:16px 30px; letter-spacing:.04em;
+  }
+  .author-block{
+    background:linear-gradient(120deg,#243642,#3b5566); color:#f4ecd8;
+    border-radius:12px; padding:22px 26px; margin-top:18px;
+  }
+  .author-block h3{color:var(--gold); font-size:17px; margin-bottom:8px;}
+  .author-block p{color:#e9dfc6; font-size:15.5px;}
+  @media(max-width:640px){
+    main{padding:24px 18px;} nav.controls{padding:0 18px 20px;}
+    header{padding:34px 22px 28px;}
+  }
+</style>
+</head>
+<body>
+<div class="book">
+  <header>
+    <div class="cover-stamp">XIX век</div>
+    <h1>А. С. Пушкин — солнце русской поэзии</h1>
+    <div class="sub">Проект по литературе XIX века с интеграцией английского языка · «Sun of Russian Poetry»</div>
+    <div class="meta">
+      <span>Талов Дмитрий, 10 класс</span>
+      <span>ГБОУ ХО «Подо-Калиновская школа»</span>
+      <span>Литература + English</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1 ТИТУЛЬНЫЙ / ВВЕДЕНИЕ -->
+    <section class="active" id="s1">
+      <div class="kicker">Введение · Introduction</div>
+      <h2>Зачем мне Пушкин в двадцать первом веке?</h2>
+      <p class="lead">«Что за прелесть эти сказки!» — писал Пушкин о народных преданиях. Я хочу, чтобы в финале проекта читатель сказал то же самое о его стихах.</p>
+      <p>Меня зовут <b>Дмитрий Талов</b>, я учусь в 10 классе ГБОУ ХО «Подо-Калиновская школа». Этот проект — итог моей работы по литературе XIX века, и он необычный: я соединил два предмета, литературу и английский язык, потому что убеждён — настоящее наследие не знает границ. Пушкина переводили на английский десятки раз, а его строки, я это проверил на себе, отлично помогают учить язык: в поэзии ритм, рифма и смысл держатся друг за друга.</p>
+      <p><b>Цель проекта</b> — показать, почему Пушкин остаётся главным поэтом XIX века, и убедиться, что его тексты «работают» и на русском, и на английском.</p>
+      <p><b>Задачи:</b></p>
+      <div class="cards">
+        <div class="card"><h3>1. Прочитать и понять</h3><p>Пройти путь от «Евгения Онегина» до лирики 1830-х годов и объяснить, чем поэзия Пушкина отличается от его предшественников.</p></div>
+        <div class="card"><h3>2. Исследовать</h3><p>Разобрать онегинскую строфу как изобретение Пушкина и понять, почему её называют «золотым сечением» русской поэзии.</p></div>
+        <div class="card"><h3>3. Перевести</h3><p>Сделать собственные учебные переводы стихотворений на английский язык и сравнить их с профессиональными.</p></div>
+        <div class="card"><h3>4. Проверить</h3><p>Составить билингвальную викторину — она в конце проекта. Пройдите её сами!</p></div>
+      </div>
+      <div class="quote">«Пушкин — это наше всё» <span class="src">Аполлон Григорьев, критик XIX века</span></div>
+    </section>
+
+    <!-- 2 ЭПОХА -->
+    <section id="s2">
+      <div class="kicker">Глава 1 · The Epoch</div>
+      <h2>Александр Сергеевич Пушкин: жизнь как биография эпохи</h2>
+      <p>Пушкин прожил всего 37 лет, но успел прожить целую эпоху: от дворцовых переворотов конца XVIII века до «железной дороги» и первой русской газетной рекламы. Ключевые даты я собрал в хронологию.</p>
+      <div class="timeline">
+        <div class="tl-item"><b>1799, Москва</b><p>Родился Александр Пушкин. Прапрадед по матери — Абрам Ганнибал, «арап Петра Великого», африканец на службе у Петра I. Пушкин гордился этой родословной.</p></div>
+        <div class="tl-item"><b>1811–1817, Царскосельский лицей</b><p>Шесть лет, определившие всё: друзья (Дельвиг, Пущин, Кюхельбекер), первая слава — стихотворение «Воспоминания в Царском Селе» слушал Державин.</p></div>
+        <div class="tl-item"><b>1820–1826, ссылки</b><p>Южная ссылка (Кишинёв, Одесса) и Михайловское. Именно в ссылке рождаются главные «волжские» и «южные» поэмы, а в Михайловском — центральные главы «Онегина».</p></div>
+        <div class="tl-item"><b>1830, Болдинская осень</b><p>Три месяца холерного карантина, за которые написаны «Повести Белкина», «Маленькие трагедии», последние главы «Онегина» и около тридцати стихотворений. Ни один писатель мира не имел такой плодотворной осени.</p></div>
+        <div class="tl-item"><b>1831–1836, зрелость</b><p>Женитьба на Наталье Гончаровой, «Медный всадник», «Пиковая дама», «Капитанская дочка», журнал «Современник».</p></div>
+        <div class="tl-item"><b>1837, Петербург</b><p>Дуэль с Дантесом, смертельное ранение, смерть 29 января (10 февраля по новому стилю). «Солнце русской поэзии закатилось» — записал в дневнике историк Погодин.</p></div>
+      </div>
+      <div class="en-note"><span class="tag">English focus</span>
+        <div class="word-row"><span>contemporary / kənˈtemprəri /</span><b>современник</b></div>
+        <div class="word-row"><span>exile / ˈeksaɪl /</span><b>ссылка</b></div>
+        <div class="word-row"><span>duel / ˈdjuːəl /</span><b>дуэль</b></div>
+        <div class="word-row"><span>heritage / ˈherɪtɪdʒ /</span><b>наследие</b></div>
+      </div>
+    </section>
+
+    <!-- 3 ОНЕГИН -->
+    <section id="s3">
+      <div class="kicker">Глава 2 · Eugene Onegin</div>
+      <h2>«Евгений Онегин» — энциклопедия русской жизни</h2>
+      <p class="lead">Роман в стихах писался более семи лет (1823–1830) и был опубликован целиком уже после ссылок — и сразу стал зеркалом целого поколения.</p>
+      <p>Белинский назвал «Онегина» «энциклопедией русской жизни»: в романе есть всё — балы и бильярд, мода и меланхолия, крепостные и светские львы, зимняя дорога и южное море. Но главное открытие романа — не быт, а <b>герои, в которых живёт эпоха</b>.</p>
+      <table>
+        <tr><th>Герой</th><th>Черта характера</th><th>Английский термин</th></tr>
+        <tr><td><b>Евгений Онегин</b></td><td>Скука, пресыщенность, эгоизм умного человека, «русский хандр»</td><td> ennui, spleen, indifference</td></tr>
+        <tr><td><b>Татьяна Ларина</b></td><td>Нравственная цельность, верность себе, смелость чувства</td><td> integrity, sincerity</td></tr>
+        <tr><td><b>Владимир Ленский</b></td><td>Романтический идеализм, «сердечная незрелость»</td><td> romantic idealism</td></tr>
+      </table>
+      <p><b>Онегинская строфа</b> — 14 строк особой рифмовки (AbAb CCdd EffE gg), которую Пушкин создал специально для романа. Она гибка, как живая речь, и строга, как классика, — идеальная форма для книги о человеке, который не может выбрать между свободой и правилами.</p>
+      <div class="verse">Мой дядя самых честных правил,
+Когда не в шутку занемог,
+Он уважать себя заставил
+И лучше выдумать не мог.
+Его пример другим наука;
+Но, боже мой, какая скука
+С больным сидеть и день и ночь…
+<small>А. С. Пушкин, «Евгений Онегин», глава 1</small></div>
+      <div class="en-note"><span class="tag">English focus · строфа на английском</span>
+        <p style="margin:0 0 10px;">Классический английский перевод первой строфы сделал Владимир Набоков (1964). Вот её начало в учебном переложении:</p>
+        <div class="verse" style="margin:0;">My uncle, honourable and kind,
+His fatal illness could not weather;
+He taught respect for self and mind —
+I really can't imagine better.</div>
+      </div>
+    </section>
+
+    <!-- 4 ЛИРИКА -->
+    <section id="s4">
+      <div class="kicker">Глава 3 · Lyrics</div>
+      <h2>Лирика Пушкина: четыре стихотворения, которые стоит знать наизусть</h2>
+      <div class="card" style="border-left-color:var(--gold);">
+        <h3>«К Чаадаеву» (1818)</h3>
+        <p>Послание другу, в котором личная дружба соединяется с надеждой на свободу. Знаменитый финал: «Но в нас горит ещё желанье… Мой друг, отчизне посвятим / Души прекрасные порывы!» Свобода здесь — не лозунг, а юношеское чувство.</p>
+        <p class="en">Key words: hope — надежда; devotion — преданность; impulse — порыв.</p>
+      </div>
+      <div class="card" style="border-left-color:var(--red);">
+        <h3>«Пророк» (1826)</h3>
+        <p>Мрачная, библейская по духу вещь: поэта «переплавляют» в глашатая правды. Финал — «Глаголом жги сердца людей» — стал формулой назначения поэзии. Слова «жечь» (to burn) здесь означает не разрушение, а озарение.</p>
+        <p class="en">Key words: prophet — пророк; wilderness — пустыня; to fulfill — исполнить.</p>
+      </div>
+      <div class="card" style="border-left-color:var(--green);">
+        <h3>«Я помню чудное мгновенье…» (1825)</h3>
+        <p>Посвящено Анне Керн. Три состояния души: изгнание — явление любви — возрождение. Гениальный ход: любовь у Пушкина — не приключение, а источник творчества. «И сердце бьётся в упоенье, / И для него воскресли вновь / И божество, и вдохновенье…»</p>
+        <p class="en">Key words: miracle — чудо; a fleeting vision — мимолётное видение; inspiration — вдохновенье.</p>
+      </div>
+      <div class="card" style="border-left-color:#4b4b6e;">
+        <h3>«Я вас любил» (1829)</h3>
+        <p>Всего восемь строк — и высшая степень благородства: любовь без претензий и упрёков. «Как дай вам Бог любимой быть другим». Многие исследователи считают это стихотворение вершиной мировой любовной лирики — в том числе потому, что оно переводимо на любой язык.</p>
+        <p class="en">Key words: sincere — искренний; may God grant you — дай вам Бог.</p>
+      </div>
+      <p>Что объединяет эти четыре текста? <b>Ясность.</b> Пушкин в совершенстве владел тем, что сам называл «чувства добрые»: его стихи не требуют расшифровки, а просто становятся частью тебя после первого чтения.</p>
+    </section>
+
+    <!-- 5 ПЕРЕВОДЫ -->
+    <section id="s5">
+      <div class="kicker">Глава 4 · Translation Workshop</div>
+      <h2>Переводческая мастерская: мой английский Пушкин</h2>
+      <p class="lead">«Поэзия — это то, что теряется в переводе»? Я решил проверить эту поговорку на практике.</p>
+      <p>Переводить стихи — самая честная проверка понимания. Пока не объяснишь каждой строке её смысл на другом языке, не поймёшь её и на родном. Ниже — два моих учебных перевода.</p>
+      <h3 style="color:var(--dark); margin-top:22px;">Опыт 1. «Я вас любил» → "I loved you"</h3>
+      <div class="verse">I loved you once: perhaps this love's last ember
+Has not quite died, nor burnt itself away.
+But let it be — I will not make you tremble,
+Nor trouble you with anything I say.
+I loved you silently, hopelessly, tormented
+By shyness — and by jealousy so true;
+I loved you so devotedly, so gently —
+As God grant you to be loved by someone new.</div>
+      <p>Это переложение по мотивам классических английских переводов (в том числе перевода И. и В. Гольд и более ранних вариантов). Обратите внимание: «любил так нежно» в английском звучит как <i>"so gently"</i> — мягкость важнее силы, это и есть суть пушкинской интонации.</p>
+      <h3 style="color:var(--dark); margin-top:22px;">Опыт 2. «Зимнее утро» (фрагмент) → "A Winter Morning"</h3>
+      <div class="verse">Frost and sunshine! What a morning, friend!
+You still lie sweetly wrapped in sleep — it's true:
+Now, beauty, it is time — wake up, arise!
+North star of beauty, come and shine anew!</div>
+      <p>Труднее всего было передать слово «прелестный» в обращении «красавица». Русское слово совмещает красоту и ласку; в английском пришлось искать компромисс между <i>"beauty"</i> и <i>"darling"</i>.</p>
+      <h3 style="color:var(--dark); margin-top:22px;">Сравнение переводов одной строфы</h3>
+      <table>
+        <tr><th>Русский текст</th><th>Мой перевод (учебный)</th><th>Комментарий</th></tr>
+        <tr><td>Я вас любил: любовь ещё, быть может, / В душе моей угасла не совсем</td><td>I loved you once: perhaps this love's last ember / Has not quite died</td><td>Образ «угасающего огонька» — ember; усиление за счёт <i>last</i>.</td></tr>
+        <tr><td>Но пусть она вас больше не тревожит</td><td>But let it be — I will not make you tremble</td><td>Ключевой жест отказавшегося от себя поэта: <i>let it be</i>.</td></tr>
+        <tr><td>Как дай вам Бог любимой быть другим</td><td>As God grant you to be loved by someone new</td><td>Благословение сопернику — единственный непереводимый нюанс: в английском <i>God grant</i> звучит архаично и торжественно.</td></tr>
+      </table>
+      <p><b>Вывод мастерской:</b> в переводе теряется не «что-то», а часто — «шёпот». Смысл Пушкин держит надёжно: он переживает любой язык. Теряется именно интонация доверия, с которой поэт говорит с читателем по-русски.</p>
+    </section>
+
+    <!-- 6 ПУШКИН И МИР -->
+    <section id="s6">
+      <div class="kicker">Глава 5 · Pushkin Worldwide</div>
+      <h2>Пушкин и англоязычный мир</h2>
+      <p>Оказалось, что судьба Пушкина на английском языке — это целая история.</p>
+      <div class="cards">
+        <div class="card"><h3>Виктор Гюго → Чайковский → Бродвей</h3><p>«Медный всадник» и «Пиковая дама» легли в основу опер Чайковского, а та — в репертуар всех мировых сцен, включая Metropolitan Opera в Нью-Йорке.</p></div>
+        <div class="card"><h3>Набоков — переводчик Пушкина</h3><p>Русско-американский писатель В. Набоков в 1964 году выпустил четырёхтомный перевод «Евгения Онегина» на английский с комментариями. Труд стал легендой переводческого искусства.</p></div>
+        <div class="card"><h3>Pushkin House в Лондоне</h3><p>В Лондоне с 1954 года работает культурный центр Pushkin House — имя Пушкина стало символом русской культуры в Британии.</p></div>
+        <div class="card"><h3>Pushkin Prizes</h3><p>В Великобритании существуют премии имени Пушкина, в том числе Pushkin House Book Prize — за лучшую книгу о России, и творческий конкурс для школьников Pushkin Prizes.</p></div>
+      </div>
+      <div class="quote">«Pushkin is Russian literature's everything — a life-giving source for all who came after» <span class="src">из современной англоязычной критики о Пушкине</span></div>
+      <p>Открывая для себя англоязычную традицию чтения Пушкина, я заметил парадокс: в России его читают «как воздух», а на Западе — как «сенсацию». Обе точки зрения правдивы, и настоящий любитель Пушкина должен уметь смотреть на поэта с двух сторон сразу.</p>
+    </section>
+
+    <!-- 7 ВИКТОРИНА -->
+    <section id="s7">
+      <div class="kicker">Практикум · Bilingual Quiz</div>
+      <h2>Билингвальная викторина: проверь себя</h2>
+      <p class="lead">Шесть вопросов — три на русском, три на английском. Нажимайте на вариант, чтобы увидеть, верен ли он.</p>
+      <div id="quiz"></div>
+      <p id="score" style="font-weight:bold; color:var(--green); margin-top:14px;"></p>
+    </section>
+
+    <!-- 8 ВЫВОДЫ -->
+    <section id="s8">
+      <div class="kicker">Итоги · Conclusions</div>
+      <h2>Выводы</h2>
+      <p>Работая над проектом, я понял три вещи.</p>
+      <p><b>1. Пушкин — не «школьный автор», а собеседник.</b> Его герои спорят, сомневаются и ошибаются так, как спорим и ошибаемся мы. «Онегина» в 10 классе читаешь иначе, чем в 9-м: к юношескому «хандри» добавляется понимание цены поступков.</p>
+      <p><b>2. Поэзия учит языку лучше учебника.</b> Чтобы перевести «мгновенье», «порыв» и «вдохновенье», пришлось выучить не слова, а состояния души — и английский словарь в моей голове теперь живой, а не список.</p>
+      <p><b>3. Настоящая культура не боится перевода.</b> Пушкин на английском звучит по-другому, но не «хуже». Разные языки — как разные окна в один дом.</p>
+      <div class="quote">«Я знаю, что Пушкин — это чудо, — и я больше не говорю об этом, я живу этим» <span class="src">Иосиф Бродский, нобелевский лауреат</span></div>
+      <div class="author-block">
+        <h3>Об авторе</h3>
+        <p><b>Талов Дмитрий</b>, ученик 10 класса ГБОУ ХО «Подо-Калиновская школа». Люблю историю, языки и читать вслух — так, чтобы слышали соседи. Этот проект собран из планов и заметок, которые я вёл весь учебный год.</p>
+      </div>
+      <h3 style="color:var(--dark); margin-top:24px;">Источники</h3>
+      <p style="font-size:14.5px; color:#5a5040;">1. Пушкин А. С. Собрание сочинений в 10 т. — М.: Художественная литература.<br>
+      2. Белинский В. Г. Статьи о Пушкине.<br>
+      3. Nabokov V. Eugene Onegin: A Novel in Verse. — Princeton University Press, 1964.<br>
+      4. Pushkin House (London) — официальный сайт центра русской культуры.<br>
+      5. Учебник «Литература. 10 класс» (под ред. Коровиной).</p>
+    </section>
+  </main>
+
+  <nav class="controls">
+    <button id="prevBtn">← Назад</button>
+    <span class="page-ind" id="pageInd">1 / 8</span>
+    <button id="nextBtn">Вперёд →</button>
+  </nav>
+  <footer>Проект по литературе XIX века · Талов Дмитрий, 10 класс · ГБОУ ХО «Подо-Калиновская школа» · Литература + English</footer>
+</div>
+
+<script>
+(function(){
+  var secs = document.querySelectorAll('section');
+  var i = 0, total = secs.length;
+  function show(n){
+    i = Math.max(0, Math.min(total-1, n));
+    secs.forEach(function(s,k){ s.classList.toggle('active', k===i); });
+    document.getElementById('pageInd').textContent = (i+1)+' / '+total;
+    document.getElementById('prevBtn').disabled = (i===0);
+    document.getElementById('nextBtn').disabled = (i===total-1);
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  document.getElementById('prevBtn').onclick = function(){ show(i-1); };
+  document.getElementById('nextBtn').onclick = function(){ show(i+1); };
+  document.addEventListener('keydown', function(e){
+    if(e.key==='ArrowRight') show(i+1);
+    if(e.key==='ArrowLeft') show(i-1);
+  });
+  show(0);
+
+  // викторина
+  var questions = [
+    {q:'В каком учебном заведении учился Пушкин в 1811–1817 годах?',
+     opts:['Московский университет','Царскосельский лицей','Кадетский корпус'], a:1,
+     ex:'Лицей под Петербургом — шесть лет дружбы и первая слава.'},
+    {q:'How many lines does the Onegin stanza contain?',
+     opts:['12','14','16'], a:1,
+     ex:'Fourteen lines with a special rhyme pattern: AbAb CCdd EffE gg.'},
+    {q:'Кому посвящено стихотворение «Я помню чудное мгновенье…»?',
+     opts:['Анне Керн','Наталье Гончаровой','Елизавете Воронцовой'], a:0,
+     ex:'Анна Керн — стихотворение написано в Михайловском в 1825 году.'},
+    {q:'Who made the famous four-volume English translation of "Eugene Onegin" in 1964?',
+     opts:['Joseph Brodsky','Vladimir Nabokov','Anna Akhmatova'], a:1,
+     ex:'V. Nabokov — with his famous detailed commentary.'},
+    {q:'Сколько лет писал Пушкин роман «Евгений Онегин»?',
+     opts:['более трёх лет','более семи лет','всю жизнь'], a:1,
+     ex:'1823–1830: семь с лишним лет, «богатство — роман в стихах».'},
+    {q:'What does the word "exile" mean in the context of Pushkin\'s biography?',
+     opts:['слава','ссылка','дуэль'], a:1,
+     ex:'Exile — ссылка: южная ссылка 1820–1824 и Михайловское 1824–1826.'}
+  ];
+  var quizEl = document.getElementById('quiz');
+  var correct = 0, answered = 0;
+  questions.forEach(function(item, qi){
+    var div = document.createElement('div'); div.className='quiz-q';
+    var h = document.createElement('h4'); h.textContent = (qi+1)+'. '+item.q; div.appendChild(h);
+    var msg = document.createElement('div'); msg.className='quiz-msg';
+    item.opts.forEach(function(opt, oi){
+      var btn = document.createElement('button'); btn.className='opt'; btn.textContent=opt;
+      btn.onclick = function(){
+        if(div.dataset.done) return;
+        div.dataset.done='1'; answered++;
+        if(oi===item.a){ btn.classList.add('right'); correct++; msg.textContent='✓ Верно! '+item.ex; }
+        else { btn.classList.add('wrong'); msg.textContent='✕ Неверно. '+item.ex; }
+        if(answered===questions.length){
+          document.getElementById('score').textContent =
+            'Результат: '+correct+' из '+questions.length+(correct===questions.length?' — блестяще!':' — перечитайте главы проекта и попробуйте снова!');
+        }
+      };
+      div.appendChild(btn);
+    });
+    div.appendChild(msg); quizEl.appendChild(div);
+  });
+})();
+</script>
+</body>
+</html>
