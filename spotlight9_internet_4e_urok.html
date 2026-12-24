@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 9 • Module 4e • Mass Media: The Internet</title>
+<style>
+:root{
+  --bg:#0e1a2b; --card:#16283f; --card2:#1d3557; --accent:#3b82f6; --accent2:#38bdf8;
+  --gold:#fbbf24; --text:#e8eef7; --muted:#9db2c9; --ok:#22c55e; --bad:#ef4444; --paper:#f4f6fa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Verdana,Arial,sans-serif;background:linear-gradient(160deg,#0e1a2b 0%,#132441 55%,#1a2f52 100%);color:var(--text);min-height:100vh}
+#app{max-width:960px;margin:0 auto;padding:24px 16px 90px}
+.screen{display:none;animation:fade .45s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h1{font-size:2.1em;line-height:1.2;text-align:center;color:#fff;margin:18px 0 6px}
+h2{font-size:1.5em;color:var(--gold);margin:0 0 14px;padding-bottom:8px;border-bottom:3px solid var(--accent)}
+h3{color:var(--accent2);margin:16px 0 8px;font-size:1.1em}
+p{line-height:1.55;margin:8px 0}
+.sub{text-align:center;color:var(--muted);font-size:1.05em}
+.chip{display:inline-block;background:var(--card2);border:1px solid var(--accent);border-radius:20px;padding:4px 14px;margin:4px;font-size:.85em;color:var(--accent2)}
+.card{background:var(--card);border:1px solid #2b4a6f;border-radius:14px;padding:18px 20px;margin:14px 0;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.card.blue{background:var(--card2)}
+.card.warn{border-left:4px solid var(--gold)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.btn{background:var(--accent);color:#fff;border:none;border-radius:10px;padding:10px 20px;font-size:1em;cursor:pointer;transition:.2s;font-weight:600}
+.btn:hover{background:var(--accent2);transform:translateY(-2px)}
+.btn.gold{background:var(--gold);color:#1a1a1a}
+.btn.small{padding:6px 14px;font-size:.9em}
+button.opt{display:block;width:100%;text-align:left;background:var(--card2);color:var(--text);border:1px solid #33507a;border-radius:10px;padding:10px 14px;margin:7px 0;cursor:pointer;font-size:.98em;transition:.2s}
+button.opt:hover{border-color:var(--accent2)}
+button.opt.right{background:rgba(34,197,94,.2);border-color:var(--ok)}
+button.opt.wrong{background:rgba(239,68,68,.2);border-color:var(--bad)}
+input.gap{background:#fff;color:#111;border:2px solid #33507a;border-radius:8px;padding:5px 10px;width:150px;font-size:.95em}
+input.gap.ok{border-color:var(--ok);background:#eafff0}
+input.gap.bad{border-color:var(--bad);background:#ffefef}
+.note{font-size:.92em;color:var(--muted)}
+.good{color:var(--ok);font-weight:600}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th{background:var(--accent);color:#fff;padding:9px 10px;text-align:left;font-size:.92em}
+td{padding:8px 10px;border-bottom:1px solid #2b4a6f;vertical-align:top;font-size:.93em;line-height:1.45}
+tr:nth-child(even) td{background:rgba(59,130,246,.07)}
+.essay{background:var(--paper);color:#1a2333;border-radius:12px;padding:18px 22px;border-left:5px solid var(--gold)}
+.essay p{margin:10px 0}
+.w{font-weight:700;color:#1d4ed8;text-decoration:underline dotted #1d4ed8}
+.flash{perspective:900px;height:190px;margin:10px 0;cursor:pointer}
+.flash-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash.flip .flash-in{transform:rotateY(180deg)}
+.f-side{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.f-front{background:linear-gradient(135deg,var(--card2),#0f2b4a);border:2px solid var(--accent);font-size:1.35em;font-weight:700;color:#fff}
+.f-back{background:linear-gradient(135deg,#fffbe9,#fff4c9);border:2px solid var(--gold);color:#333;transform:rotateY(180deg);font-size:.98em;line-height:1.4}
+.fb{color:var(--muted);font-size:.8em;margin-top:4px}
+#nav{position:fixed;bottom:0;left:0;right:0;background:rgba(10,20,35,.95);border-top:1px solid #2b4a6f;padding:10px;display:flex;justify-content:center;gap:12px;align-items:center;z-index:10}
+#counter{color:var(--muted);font-size:.9em;min-width:70px;text-align:center}
+.score-pill{display:inline-block;background:var(--card2);border:1px solid var(--ok);border-radius:20px;padding:4px 14px;margin:6px 0}
+ul.clean{list-style:none}
+ul.clean li{padding:5px 0 5px 26px;position:relative;line-height:1.45}
+ul.clean li:before{content:"▸";position:absolute;left:6px;color:var(--gold)}
+.toc a{display:block;color:var(--accent2);text-decoration:none;padding:8px 12px;border-radius:8px;margin:3px 0;background:var(--card)}
+.toc a:hover{background:var(--card2)}
+.icon-big{font-size:3.2em;text-align:center;margin:10px 0}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- 1. ТИТУЛ -->
+<section class="screen active" id="s0">
+  <div class="icon-big">🌐</div>
+  <h1>Mass Media: The Internet</h1>
+  <p class="sub">Интерактивный урок английского языка • 9 класс</p>
+  <p class="sub">УМК Spotlight 9 • Module 4 «Technology» • Lesson 4e «Opinion essays»</p>
+  <div style="text-align:center;margin:18px 0">
+    <span class="chip">⏱ 20 минут</span><span class="chip">ФГОС</span><span class="chip">ФРП</span><span class="chip">1 автономный HTML-файл</span>
+  </div>
+  <div class="card warn">
+    <p><b>Как работать:</b> листайте урок кнопками внизу или стрелками ← →. В упражнениях выбирайте ответы кликом, в пропусках — печатайте слово и нажимайте «Проверить». В конце — мини-викторина с оценкой.</p>
+  </div>
+  <div style="text-align:center;margin-top:20px"><button class="btn gold" onclick="go(1)">Начать урок ▶</button></div>
+</section>
+
+<!-- 2. ЦЕЛИ -->
+<section class="screen" id="s1">
+  <h2>🎯 Цели урока</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Предметные результаты</h3>
+      <ul class="clean">
+        <li>активизировать лексику по теме «Интернет и технологии»</li>
+        <li>читать текст с полным пониманием и выборочной информацией</li>
+        <li>освоить структуру opinion essay (письмо-рассуждение)</li>
+        <li>употреблять linking words при построении аргументации</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>УУД</h3>
+      <ul class="clean">
+        <li><b>Познавательные:</b> поиск и анализ информации, аргументация</li>
+        <li><b>Коммуникативные:</b> формулировать и обосновывать своё мнение</li>
+        <li><b>Регулятивные:</b> самоконтроль и самооценка результатов</li>
+        <li><b>Личностные:</b> осознанное отношение к использованию интернета (цифровая гигиена)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card blue"><p>⏱ <b>Тайминг урока (20 мин):</b> организационный момент и разминка — 3 мин • лексика — 4 мин • чтение — 5 мин • структура эссе и практика — 5 мин • рефлексия, ДЗ — 3 мин.</p></div>
+</section>
+
+<!-- 3. WARM-UP -->
+<section class="screen" id="s2">
+  <h2>🔥 Warm-up: Speak up!</h2>
+  <div class="card">
+    <p>Answer the questions. Be ready to justify your opinion:</p>
+    <ul class="clean">
+      <li>How much time do you spend online every day?</li>
+      <li>What do you use the Internet for most of all?</li>
+      <li>Can you live a week without the Internet? What would you miss most?</li>
+      <li>Does the Internet bring people together or set them apart?</li>
+    </ul>
+  </div>
+  <div class="card blue">
+    <p><b>Useful phrases:</b></p>
+    <p><span class="w">In my opinion…</span> / <span class="w">I spend about… hours online</span> / <span class="w">The main reason is that…</span> / <span class="w">On the other hand…</span></p>
+  </div>
+  <p class="note">⏱ 3 минуты • фронтальная беседа</p>
+</section>
+
+<!-- 4. ЛЕКСИКА -->
+<section class="screen" id="s3">
+  <h2>🔤 Vocabulary: Internet & Technology</h2>
+  <p class="note">Кликните по слову — услышите его в отработке ударения вслух с классом.</p>
+  <div id="phon"></div>
+  <div class="card warn">
+    <p><b>Pay attention!</b> Разница между похожими словами:</p>
+    <ul class="clean">
+      <li><b>surf the Net</b> — «бродить» по интернету (не surfing the Internet за собой «тащит» предмет)</li>
+      <li><b>download / upload</b> — download = «к себе», upload = «от себя»</li>
+      <li><b>hooked on</b> = addicted — «подсел», разговорное</li>
+    </ul>
+  </div>
+  <p class="note">⏱ 4 минуты</p>
+</section>
+
+<!-- 5. ЧТЕНИЕ -->
+<section class="screen" id="s4">
+  <h2>📖 Reading: Teens and Gadgets</h2>
+  <div class="essay">
+    <p>If you are a <span class="w">typical</span> teenager today, you use your mp3 player on the way to school, you text your friends all day and then <span class="w">surf the Net</span>, send e-mails, <span class="w">instant messages</span> or play on your games console in the evenings.</p>
+    <p><span class="w">In my opinion</span>, teenagers are completely <span class="w">hooked on</span> technology and I believe this has a <span class="w">positive effect</span> on their lives.</p>
+    <p><span class="w">On the other hand</span>, they say that teens become <span class="w">distracted</span> and waste their time instead of <span class="w">concentrating</span> on the more important things such as school work. As a result, teens become <span class="w">anti-social</span> as they prefer to communicate digitally instead of face-to-face.</p>
+  </div>
+  <div class="card">
+    <h3>Read and answer:</h3>
+    <ul class="clean">
+      <li>What gadgets does a typical teenager use? Name at least three.</li>
+      <li>What is the writer's opinion — positive or negative?</li>
+      <li>Which words show the opposing viewpoint?</li>
+    </ul>
+  </div>
+  <p class="note">⏱ 5 минут • изучающее чтение с. 66 Spotlight 9</p>
+</section>
+
+<!-- 6. GAP-FILL -->
+<section class="screen" id="s5">
+  <h2>✍️ Fill in the gaps</h2>
+  <p class="note">Впишите слова из текста. Затем нажмите «Проверить».</p>
+  <div class="card" id="gf-card"></div>
+  <button class="btn" onclick="checkGF()">Проверить</button>
+  <span id="gf-res" style="margin-left:12px"></span>
+</section>
+
+<!-- 7. OPINION ESSAY -->
+<section class="screen" id="s6">
+  <h2>🧩 Opinion Essay: Structure</h2>
+  <table>
+    <tr><th>Part</th><th>We write about</th><th>Linking words</th></tr>
+    <tr><td><b>Para 1</b><br>Introduction</td><td>We introduce the topic and clearly state our opinion.</td><td>In my opinion / in my view; I think</td></tr>
+    <tr><td><b>Para 2–3</b><br>Main body</td><td>We present our viewpoints supported by reasons and examples.</td><td>To start with; first of all; for example / instance; such as; secondly; in addition; what is more</td></tr>
+    <tr><td><b>Para 4</b><br>Opposing</td><td>We present the opposing viewpoint.</td><td>On the other hand; alternatively; as a result; consequently</td></tr>
+    <tr><td><b>Para 5</b><br>Conclusion</td><td>We restate our opinion in different words.</td><td>In conclusion; all in all; it seems to me that</td></tr>
+  </table>
+  <div class="card warn"><p><b>Study Skills:</b> в opinion essay нельзя вводить новую тему в заключении — вывод только переформулирует ваше мнение другими словами.</p></div>
+</section>
+
+<!-- 8. ПОРЯДОК ЧАСТЕЙ -->
+<section class="screen" id="s7">
+  <h2>🧠 Order the parts!</h2>
+  <p class="note">Расставьте предложения эссе в правильном порядке: кликайте по предложениям сверху вниз.</p>
+  <div class="card" id="order-card"></div>
+  <span id="order-res"></span>
+</section>
+
+<!-- 9. ВИКТОРИНА -->
+<section class="screen" id="s8">
+  <h2>🏆 Quick Quiz</h2>
+  <p class="note">6 вопросов. «5» — 6 правильных, «4» — 5, «3» — 4.</p>
+  <div id="quiz"></div>
+  <div style="text-align:center;margin-top:10px"><button class="btn gold" onclick="finishQuiz()">Завершить викторину</button></div>
+  <div id="quiz-result"></div>
+</section>
+
+<!-- 10. РЕФЛЕКСИЯ + ДЗ -->
+<section class="screen" id="s9">
+  <h2>💭 Рефлексия и домашнее задание</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Рефлексия «3-2-1»</h3>
+      <ul class="clean">
+        <li><b>3</b> — новых слова или фразы, которые вы запомнили</li>
+        <li><b>2</b> — связки, которые будете использовать в эссе</li>
+        <li><b>1</b> — вопрос, который у вас остался</li>
+      </ul>
+    </div>
+    <div class="card blue">
+      <h3>Homework (дифференцированно)</h3>
+      <p><b>Базовый уровень:</b> WB с. 28, упр. 1–4 + выучить слова урока.</p>
+      <p><b>Повышенный уровень:</b> написать opinion essay (100–140 слов) по плану с урока: «The Internet is the greatest invention of the 20th century». Do you agree?</p>
+      <p class="note">Критерии: 5 абзацев, минимум 4 linking words, своё мнение + аргументы + контраргумент.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11. ТК УЧИТЕЛЯ -->
+<section class="screen" id="s10">
+  <h2>📋 Технологическая карта (20 минут)</h2>
+  <table>
+    <tr><th>Этап</th><th>Время</th><th>Содержание</th><th>УУД / ФРП</th></tr>
+    <tr><td>Орг. момент, Warm-up</td><td>3 мин</td><td>Беседа об использовании интернета, целеполагание</td><td>Коммуникативные, личностные</td></tr>
+    <tr><td>Лексическая работа</td><td>4 мин</td><td>Фонетическая отработка, флешкарты, сравнение слов</td><td>Познавательные</td></tr>
+    <tr><td>Чтение</td><td>5 мин</td><td>Текст «Teens and gadgets», gap-fill, ответы на вопросы</td><td>Изучающее чтение, поиск информации</td></tr>
+    <tr><td>Структура opinion essay + практика</td><td>5 мин</td><td>Таблица частей и связок, упражнение «собери эссе»</td><td>Регулятивные, анализ</td></tr>
+    <tr><td>Контроль, рефлексия, ДЗ</td><td>3 мин</td><td>Викторина, самооценка «3-2-1», дифференцированное ДЗ</td><td>Самоконтроль, самооценка</td></tr>
+  </table>
+  <div class="card"><p><b>Соответствие ФРП:</b> чтение с пониманием запрашиваемой информации; письменное высказывание с элементами рассуждения (opinion essay); диалог-рассуждение с выражением и обоснованием мнения.</p></div>
+  <div style="text-align:center;margin:16px 0"><button class="btn" onclick="go(0)">⟲ К началу урока</button></div>
+</section>
+
+</div>
+
+<div id="nav">
+  <button class="btn small" onclick="go(cur-1)">← Назад</button>
+  <span id="counter"></span>
+  <button class="btn small" onclick="go(cur+1)">Вперёд →</button>
+</div>
+
+<script>
+var cur=0, total=11;
+function go(n){
+  if(n<0||n>=total)return;
+  document.getElementById('s'+cur).classList.remove('active');
+  cur=n;
+  document.getElementById('s'+cur).classList.add('active');
+  document.getElementById('counter').textContent=(cur+1)+' / '+total;
+  window.scrollTo(0,0);
+}
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight')go(cur+1);
+  if(e.key==='ArrowLeft')go(cur-1);
+});
+
+/* ---- Лексика: фонетика ---- */
+var words=[
+ ["broadband connection","широкополосное подключение","[ˈbrɔːdbænd kəˈnekʃn]","You need a broadband connection for fast Internet."],
+ ["email account","аккаунт электронной почты","[ˈiːmeɪl əˈkaʊnt]","Set up an email account to send messages."],
+ ["modem","модем","[ˈməʊdem]","His computer doesn't have a modem."],
+ ["instant message","мгновенное сообщение","[ˈɪnstənt ˈmesɪdʒ]","I send instant messages to my friends."],
+ ["download","скачивать","[ˈdaʊnləʊd]","Download music legally, please."],
+ ["surf the Net","бродить по интернету","[sɜːf ðə net]","Teens surf the Net in the evenings."],
+ ["games console","игровая приставка","[ˈgeɪmz kənsəʊl]","He plays on his games console daily."],
+ ["hooked on","подсевший на что-то","[hʊkt ɒn]","Teens are hooked on technology."],
+ ["distracted","рассеянный, отвлечённый","[dɪˈstræktɪd]","Gadgets make teens distracted."],
+ ["waste time","терять время","[weɪst taɪm]","Don't waste time online!"],
+ ["anti-social","замкнутый, необщительный","[ˈæntiˈsəʊʃl]","Digital chatting makes him anti-social."],
+ ["face-to-face","лично, лицом к лицу","[ˌfeɪstəˈfeɪs]","Communicate face-to-face, not only online."]
+];
+var ph=document.getElementById('phon');
+var g1='',g2='';
+for(var i=0;i<words.length;i++){
+  var w=words[i];
+  g1+='<span class="chip" onclick="this.style.background=\'#fbbf24\';this.style.color=\'#1a1a1a\'">'+w[0]+' <small>'+w[2]+'</small></span>';
+  g2+='<div class="card blue"><b>'+w[0]+'</b> — '+w[1]+'<br><span class="note">'+w[3]+'</span></div>';
+}
+ph.innerHTML='<div class="card">'+g1+'</div>'+g2;
+
+/* ---- Gap-fill ---- */
+var gf=[
+ {q:'If you are a <b>typical</b> teenager today, you use your mp3 player on the way to school.',a:'typical',h:'обычный (7 букв)'},
+ {q:'You text your friends all day and then <b>?????</b> the Net.',a:'surf',h:'"бродить" по интернету (4 буквы)'},
+ {q:'Teens become <b>?????????</b> and waste their time instead of concentrating on school work.',a:'distracted',h:'рассеянные (10 букв)'},
+ {q:'Teenagers are completely <b>?????</b> on technology.',a:'hooked',h:'«подсели» на (6 букв)'},
+ {q:'As a result, teens become <b>??????-??????</b> as they prefer digital chatting.',a:'anti-social',h:'необщительные'},
+ {q:'I believe this has a <b>positive effect</b> on their lives.',a:'positive',h:'позитивный эффект (8 букв)'}
+];
+var gfc=document.getElementById('gf-card');
+var h='';
+for(var i=0;i<gf.length;i++){
+  h+='<p>'+(i+1)+'. '+gf[i].q+' <input class="gap" id="g'+i+'" placeholder="'+gf[i].h+'"> <span id="m'+i+'"></span></p>';
+}
+gfc.innerHTML=h;
+function checkGF(){
+  var s=0;
+  for(var i=0;i<gf.length;i++){
+    var el=document.getElementById('g'+i),m=document.getElementById('m'+i);
+    if(el.value.trim().toLowerCase()===gf[i].a){el.className='gap ok';m.innerHTML='<span class="good">✓</span>';s++;}
+    else{el.className='gap bad';m.innerHTML='<span style="color:#ef4444">✗ '+gf[i].a+'</span>';}
+  }
+  document.getElementById('gf-res').innerHTML='<b class="good">Результат: '+s+' из 6</b>';
+}
+
+/* ---- Порядок частей эссе ---- */
+var order=[
+ {n:1,t:'In my opinion, teens should spend less time on video games and more time on real hobbies.'},
+ {n:2,t:'To start with, games develop quick thinking. For example, strategy games improve problem-solving skills.'},
+ {n:3,t:'Secondly, online games help teens make friends from all over the world.'},
+ {n:4,t:'On the other hand, some people say that teens become distracted and waste their time. As a result, they fall behind at school.'},
+ {n:5,t:'In conclusion, all in all, games are fine in moderation — the key is balance.'}
+];
+var occ=document.getElementById('order-card');
+var picked=[];
+function renderOrder(){
+  var h='<p><b>Предложения:</b> (кликните в правильном порядке — Introduction → Main body → Opposing → Conclusion)</p><ul class="clean" style="margin:8px 0">';
+  for(var i=0;i<order.length;i++){
+    var done=picked.indexOf(order[i].n)>=0;
+    h+='<li id="ord'+i+'" style="'+(done?'opacity:.3;pointer-events:none':'')+';cursor:pointer;background:var(--card2);border-radius:8px;padding:8px 12px;margin:6px 0" onclick="pick('+i+')">'+order[i].t+'</li>';
+  }
+  h+='</ul><div id="picked-list"></div>';
+  occ.innerHTML=h;
+}
+function pick(i){
+  picked.push(order[i].n);
+  var correct=true;
+  for(var k=0;k<picked.length;k++){if(picked[k]!==k+1)correct=false;}
+  renderOrder();
+  var pl=document.getElementById('picked-list');
+  var names=['Introduction','Main body (arg 1)','Main body (arg 2)','Opposing viewpoint','Conclusion'];
+  var h='Порядок: ';
+  for(var k=0;k<picked.length;k++){h+='<span class="chip">'+names[picked[k]-1]+'</span>';}
+  if(picked.length===5){
+    h+= correct?'<br><b class="good">✓ Отлично! Структура эссе собрана верно!</b>':'<br><span style="color:#ef4444">Порядок неверный. Проверьте таблицу на предыдущем слайде и нажмите «Сбросить».</span> <button class="btn small" onclick="resetOrder()">Сбросить</button>';
+  }
+  pl.innerHTML=h;
+}
+function resetOrder(){picked=[];renderOrder();}
+renderOrder();
+
+/* ---- Викторина ---- */
+var quiz=[
+ {q:'Which paragraph of an opinion essay states the opinion?',o:['Para 1 — Introduction','Para 3 — Main body','Para 4 — Opposing'],a:0},
+ {q:'Which linking word introduces the opposing viewpoint?',o:['To start with','On the other hand','For example'],a:1},
+ {q:'«Teens are hooked on technology» means:',o:['they like it a little','they are addicted to it','they hate it'],a:1},
+ {q:'What does «surf the Net» mean?',o:['search and use the Internet','repair the computer','swim in the sea'],a:0},
+ {q:'In the conclusion we…',o:['introduce a new topic','restate our opinion in different words','give new arguments'],a:1},
+ {q:'The typical teenager in the text does NOT…',o:['text friends all day','play on a games console','read printed newspapers all day'],a:2}
+];
+var qz=document.getElementById('quiz');
+var qScore=0, qDone=[];
+function renderQuiz(){
+  var h='';
+  for(var i=0;i<quiz.length;i++){
+    h+='<div class="card"><p><b>'+(i+1)+'.</b> '+quiz[i].q+'</p><div id="qo'+i+'">';
+    for(var k=0;k<quiz[i].o.length;k++){
+      h+='<button class="opt" onclick="answer('+i+','+k+',this)">'+quiz[i].o[k]+'</button>';
+    }
+    h+='</div></div>';
+  }
+  qz.innerHTML=h;
+}
+function answer(i,k,btn){
+  if(qDone.indexOf(i)>=0)return;
+  qDone.push(i);
+  var right=quiz[i].a;
+  var btns=document.getElementById('qo'+i).children;
+  for(var b=0;b<btns.length;b++){
+    if(b===right)btns[b].classList.add('right');
+    else if(b===k)btns[b].classList.add('wrong');
+    btns[b].style.pointerEvents='none';
+  }
+  if(k===right)qScore++;
+}
+function finishQuiz(){
+  var grade=qScore>=6?5:(qScore>=5?4:(qScore>=4?3:2));
+  var face=grade===5?'🎉 Отлично!':(grade===4?'👍 Хорошо!':'💪 Потренируйтесь ещё!');
+  document.getElementById('quiz-result').innerHTML='<div class="card warn" style="text-align:center"><div class="icon-big">'+face+'</div><p><b>Верных ответов: '+qScore+' из 6. Оценка: '+grade+'</b></p></div>';
+}
+renderQuiz();
+go(0);
+</script>
+</body>
+</html>
