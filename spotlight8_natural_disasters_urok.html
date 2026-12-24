@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 8 — Natural Disasters — интерактивный урок</title>
+<style>
+:root{--blue:#1a5276;--accent:#e67e22;--bg:#f4f7f9;--card:#ffffff;--ok:#27ae60;--bad:#c0392b;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:#2c3e50;}
+#deck{max-width:960px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;}
+.slide{display:none;padding:28px 34px;flex:1;animation:fade .35s ease;}
+.slide.active{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{color:var(--blue);font-size:30px;margin-bottom:6px;}
+h2{color:var(--blue);font-size:22px;border-bottom:3px solid var(--accent);display:inline-block;padding-bottom:3px;margin-bottom:14px;}
+h3{color:#2874a6;font-size:17px;margin:14px 0 8px;}
+.card{background:var(--card);border-radius:12px;padding:18px 20px;box-shadow:0 2px 8px rgba(0,0,0,.08);margin:10px 0;}
+.badge{display:inline-block;background:var(--accent);color:#fff;border-radius:20px;padding:3px 14px;font-size:13px;margin:2px 4px 2px 0;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+table{width:100%;border-collapse:collapse;margin:10px 0;background:#fff;}
+th,td{border:1px solid #aab7c4;padding:7px 10px;font-size:14px;text-align:left;}
+th{background:var(--blue);color:#fff;}
+button{background:var(--blue);color:#fff;border:none;border-radius:8px;padding:9px 18px;font-size:15px;cursor:pointer;margin:4px 6px 4px 0;}
+button:hover{background:#21618c;}
+.ans{padding:6px 12px;border-radius:8px;border:2px solid #aab7c4;background:#fff;cursor:pointer;display:inline-block;margin:3px;font-size:14px;}
+.ans:hover{border-color:var(--blue);}
+.ans.right{background:#d5f5e3;border-color:var(--ok);}
+.ans.wrong{background:#fadbd8;border-color:var(--bad);}
+input[type=text]{padding:7px;border:2px solid #aab7c4;border-radius:8px;font-size:14px;width:180px;}
+input.ok{border-color:var(--ok);background:#d5f5e3;}
+input.bad{border-color:var(--bad);background:#fadbd8;}
+.flash{perspective:900px;height:150px;cursor:pointer;}
+.flash-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;}
+.flash.flipped .flash-in{transform:rotateY(180deg);}
+.f-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:15px;box-shadow:0 2px 6px rgba(0,0,0,.12);}
+.f-front{background:linear-gradient(135deg,#1a5276,#2874a6);color:#fff;font-size:19px;font-weight:600;}
+.f-back{background:#fff;transform:rotateY(180deg);border:2px solid var(--blue);}
+.nav{display:flex;justify-content:center;align-items:center;gap:10px;padding:14px;background:#fff;border-top:3px solid var(--accent);}
+.dot{width:11px;height:11px;border-radius:50%;background:#b3c6d7;cursor:pointer;}
+.dot.on{background:var(--accent);}
+.counter{font-size:13px;color:#5d6d7e;}
+.feedback{font-weight:600;margin-top:6px;}
+.fb-ok{color:var(--ok);} .fb-bad{color:var(--bad);}
+.small{font-size:13px;color:#5d6d7e;}
+.pict{font-size:34px;cursor:pointer;display:inline-block;margin:6px;}
+.tsu{background:#fdf2e9;border-left:5px solid var(--accent);padding:14px 16px;border-radius:0 10px 10px 0;}
+.quote{background:#eaf2f8;border-left:4px solid var(--blue);padding:10px 14px;border-radius:0 8px 8px 0;margin:8px 0;font-style:italic;}
+.score{font-size:20px;font-weight:700;color:var(--blue);}
+</style>
+</head>
+<body>
+<div id="deck">
+
+<!-- 1 TITLE -->
+<section class="slide active">
+<div style="text-align:center;padding-top:40px;">
+<div style="font-size:64px;">🌍⛈️</div>
+<h1 style="margin-top:10px;">Природа. Стихийные бедствия</h1>
+<p style="font-size:19px;color:#5d6d7e;">Natural Disasters</p>
+<div style="margin:18px 0;">
+<span class="badge">8 класс</span><span class="badge">Spotlight 8, Module 5, Lesson 5a (с. 74–75)</span><span class="badge">45 минут</span>
+</div>
+<div class="card" style="max-width:640px;margin:0 auto;text-align:left;">
+<h3>Как работать с уроком</h3>
+<p style="font-size:15px;line-height:1.55;">Листайте кнопками внизу или стрелками ← →. Карточки переворачиваются кликом, в заданиях выбирайте или вписывайте ответы — проверка мгновенная. На последнем экране — технологическая карта для учителя.</p>
+</div>
+<p class="small">Разработано в соответствии с ФГОС ООО и Федеральной рабочей программой</p>
+</div>
+</section>
+
+<!-- 2 AIMS -->
+<section class="slide">
+<h2>Цели и результаты урока</h2>
+<div class="grid2">
+<div class="card"><h3>📚 Предметные (ФРП)</h3>
+<ul style="padding-left:18px;font-size:15px;line-height:1.7;">
+<li>владеть лексикой по теме «Стихийные бедствия» (12–16 единиц)</li>
+<li>употреблять Present и Past Passive Voice в речи</li>
+<li>понимать аудиотекст и текст с извлечением нужной информации</li>
+<li>вести диалог-расспрос об увиденном/пережитом</li></ul></div>
+<div class="card"><h3>🧭 Метапредметные УУД</h3>
+<ul style="padding-left:18px;font-size:15px;line-height:1.7;">
+<li>работать с информацией в разных форматах</li>
+<li>планировать речевое высказывание, осуществлять самопроверку</li>
+<li>работать в паре, распределять роли</li></ul>
+<h3>💛 Личностные</h3>
+<p style="font-size:15px;">Экологическое сознание, культура взаимопомощи в чрезвычайных ситуациях.</p></div>
+</div>
+</section>
+
+<!-- 3 WARM-UP -->
+<section class="slide">
+<h2>Warm-up · Речевая разминка (5 мин)</h2>
+<div class="card">
+<h3>Вопросы для обсуждения</h3>
+<ol style="padding-left:20px;font-size:16px;line-height:1.9;">
+<li>What is the weather like today? What was it like yesterday?</li>
+<li>Do you watch weather forecasts? Where?</li>
+<li>What weather do you like best? Why?</li>
+<li>Can weather be dangerous? In what way?</li></ol>
+</div>
+<div class="card">
+<h3>Угадайте тему урока</h3>
+<p style="font-size:15px;">Кликните на каждую пиктограмму — она назовёт себя по-английски:</p>
+<div style="text-align:center;">
+<span class="pict" onclick="this.querySelector('span').style.display='inline'">🌊<span style="display:none;font-size:18px;vertical-align:middle;margin-left:6px;">flood — наводнение</span></span>
+<span class="pict" onclick="this.querySelector('span').style.display='inline'">🌋<span style="display:none;font-size:18px;vertical-align:middle;margin-left:6px;">volcanic eruption — извержение вулкана</span></span>
+<span class="pict" onclick="this.querySelector('span').style.display='inline'">🌪️<span style="display:none;font-size:18px;vertical-align:middle;margin-left:6px;">tornado — торнадо</span></span>
+<span class="pict" onclick="this.querySelector('span').style.display='inline'">🔥<span style="display:none;font-size:18px;vertical-align:middle;margin-left:6px;">forest fire — лесной пожар</span></span>
+<span class="pict" onclick="this.querySelector('span').style.display='inline'">🌏<span style="display:none;font-size:18px;vertical-align:middle;margin-left:6px;">earthquake — землетрясение</span></span>
+</div>
+<p style="text-align:center;" class="small">So, today we are talking about… natural disasters!</p>
+</div>
+</section>
+
+<!-- 4 PHONETICS -->
+<section class="slide">
+<h2>Фонетическая зарядка · New words (4 мин)</h2>
+<div class="card"><p style="font-size:15px;">Слушайте учителя и повторяйте. Кликните слово — оно подсветится.</p>
+<table><tr><th>Слово</th><th>Транскрипция</th><th>Перевод</th></tr>
+<tr><td class="w" onclick="hl(this)">earthquake <b>[ˈɜːθkweɪk]</b></td><td>[ˈɜːθkweɪk]</td><td>землетрясение</td></tr>
+<tr><td class="w" onclick="hl(this)">flood <b>[flʌd]</b></td><td>[flʌd]</td><td>наводнение</td></tr>
+<tr><td class="w" onclick="hl(this)">drought <b>[draʊt]</b></td><td>[draʊt]</td><td>засуха</td></tr>
+<tr><td class="w" onclick="hl(this)">hurricane <b>[ˈhʌrɪkən]</b></td><td>[ˈhʌrɪkən]</td><td>ураган</td></tr>
+<tr><td class="w" onclick="hl(this)">tornado <b>[tɔːˈneɪdəʊ]</b></td><td>[tɔːˈneɪdəʊ]</td><td>торнадо</td></tr>
+<tr><td class="w" onclick="hl(this)">tsunami <b>[tsuːˈnɑːmi]</b></td><td>[tsuːˈnɑːmi]</td><td>цунами</td></tr>
+<tr><td class="w" onclick="hl(this)">volcanic eruption</td><td>[vɒlˈkænɪk ɪˈrʌpʃn]</td><td>извержение вулкана</td></tr>
+<tr><td class="w" onclick="hl(this)">forest fire</td><td>[ˈfɒrɪst ˈfaɪə]</td><td>лесной пожар</td></tr>
+<tr><td class="w" onclick="hl(this)">disaster</td><td>[dɪˈzɑːstə]</td><td>катастрофа, бедствие</td></tr>
+<tr><td class="w" onclick="hl(this)">victim</td><td>[ˈvɪktɪm]</td><td>жертва</td></tr>
+<tr><td class="w" onclick="hl(this)">rescue worker</td><td>[ˈreskjuː]</td><td>спасатель</td></tr>
+<tr><td class="w" onclick="hl(this)">to collapse</td><td>[kəˈlæps]</td><td>обрушиться</td></tr>
+<tr><td class="w" onclick="hl(this)">to destroy</td><td>[dɪˈstrɔɪ]</td><td>разрушать</td></tr>
+<tr><td class="w" onclick="hl(this)">to survive</td><td>[səˈvaɪv]</td><td>выжить</td></tr>
+<tr><td class="w" onclick="hl(this)">to warn</td><td>[wɔːn]</td><td>предупреждать</td></tr>
+<tr><td class="w" onclick="hl(this)">injury</td><td>[ˈɪndʒəri]</td><td>травма, ранение</td></tr>
+</table></div>
+</section>
+
+<!-- 5 FLASHCARDS -->
+<section class="slide">
+<h2>Флешкарты · слово ↔ перевод</h2>
+<p class="small">Кликните карточку, чтобы перевернуть. Сначала скажите перевод вслух!</p>
+<div class="grid3" id="flashBox"></div>
+</section>
+
+<!-- 6 MATCHING -->
+<section class="slide">
+<h2>Matching · слово + определение</h2>
+<p class="small">Кликните слово, затем его определение. Счёт: <span class="score" id="mScore">0</span>/8</p>
+<div class="card">
+<div class="grid2">
+<div id="mWords"></div><div id="mDefs"></div>
+</div>
+<p class="feedback" id="mFb"></p>
+</div>
+</section>
+
+<!-- 7 GAPFILL -->
+<section class="slide">
+<h2>Gap-fill · вставьте слово</h2>
+<div class="card" id="gapBox"></div>
+<p style="text-align:center;"><button onclick="checkGap()">Проверить ✅</button><button onclick="revealGap()">Показать ответы</button></p>
+</section>
+
+<!-- 8 READING -->
+<section class="slide">
+<h2>Reading & Listening · Tsunami Disaster</h2>
+<div class="tsu">
+<h3>Tsunami Disaster in the Indian Ocean</h3>
+<p style="font-size:15px;line-height:1.6;">On 26 December, 2004, at 07:59 local time, a huge earthquake shook the bottom of the Indian Ocean. It measured 8.9 on the Richter scale and caused a giant wave — a tsunami — up to 30 metres high. The wave hit the coasts of Indonesia, Thailand, Sri Lanka, India and many other countries. Thousands of buildings <b>were destroyed</b>, whole villages <b>were washed away</b>, and more than 230,000 people lost their lives. Rescue teams from all over the world <b>were sent</b> to the region to help the victims. Experts say that if people <b>had been warned</b> earlier, many lives could have been saved. Today special systems <b>are being built</b> in the Indian Ocean to warn people about such waves.</p>
+</div>
+<div class="card">
+<h3>Задание «Кто это говорит?» · Listening</h3>
+<p class="small">Соотнесите реплики с говорящими: tourist / local fisherman / rescue worker / scientist</p>
+<div class="quote">1. “We felt the ground shaking. Then we saw the sea moving away from the beach — it was really strange.”</div>
+<div class="quote">2. “I was on holiday here. The wave took everything: our hotel, our belongings, our plans.”</div>
+<div class="quote">3. “We have been working day and night, looking for survivors under the ruins.”</div>
+<div class="quote">4. “The earthquake happened deep under the ocean floor, so no instrument could stop it — only early warning systems can help now.”</div>
+<p style="font-size:14px;">Ответы: 1 — fisherman, 2 — tourist, 3 — rescue worker, 4 — scientist.</p>
+</div>
+</section>
+
+<!-- 9 TRUE/FALSE -->
+<section class="slide">
+<h2>True / False · проверим понимание</h2>
+<div class="card" id="tfBox"></div>
+</section>
+
+<!-- 10 PASSIVE -->
+<section class="slide">
+<h2>Grammar · Passive Voice</h2>
+<div class="card">
+<h3>Вспомним: когда важен факт, а не исполнитель</h3>
+<table><tr><th></th><th>Active</th><th>Passive</th></tr>
+<tr><td><b>Present</b></td><td>They build warning systems.</td><td>Warning systems <b>are built</b> (by them).</td></tr>
+<tr><td><b>Past</b></td><td>The wave destroyed the village.</td><td>The village <b>was destroyed</b> (by the wave).</td></tr>
+<tr><td><b>Future</b></td><td>Rescuers will help the victims.</td><td>The victims <b>will be helped</b>.</td></tr>
+<tr><td><b>Present Cont.</b></td><td>They are building new systems.</td><td>New systems <b>are being built</b>.</td></tr></table>
+<p class="small">Примеры взяты из текста урока: «thousands of buildings were destroyed», «rescue teams were sent», «special systems are being built».</p>
+</div>
+<div class="card">
+<h3>Выберите правильную форму</h3>
+<div id="passiveBox"></div>
+<h3>Трансформация: Active → Passive</h3>
+<div id="passiveBox2"></div>
+</div>
+</section>
+
+<!-- 11 ROLE PLAY -->
+<section class="slide">
+<h2>Speaking · Ролевая игра (8 мин)</h2>
+<div class="card">
+<h3>Ситуация</h3>
+<p style="font-size:15px;">Журналист берёт интервью у очевидца стихийного бедствия. Работайте в парах, поменяйтесь ролями после первого диалога.</p>
+<h3>Образец диалога</h3>
+<div class="quote"><b>Journalist:</b> Where were you when the disaster happened?<br>
+<b>Witness:</b> I was at the beach with my family.<br>
+<b>Journalist:</b> What did you see and hear?<br>
+<b>Witness:</b> The ground was shaking, and then a huge wave appeared. People were running and shouting.<br>
+<b>Journalist:</b> What happened to the buildings around you?<br>
+<b>Witness:</b> Many of them were destroyed, but luckily our hotel survived.</div>
+<h3>Опоры для интервью</h3>
+<ul style="padding-left:20px;font-size:15px;line-height:1.8;">
+<li>Where were you at that moment?</li>
+<li>What did you see / hear / feel?</li>
+<li>What was destroyed? What was saved?</li>
+<li>How did people help each other?</li>
+<li>Were you and your family warned in time?</li></ul>
+<div class="grid2">
+<div><h3>Для сильных 🔥</h3><p class="small">Запишите 3–4 вопроса в Passive: “Were you warned…?”, “What was damaged…?”</p></div>
+<div><h3>Для поддержки 🤝</h3><p class="small">Используйте образец, меняя только ответы и вид бедствия.</p></div>
+</div>
+</div>
+</section>
+
+<!-- 12 QUIZ -->
+<section class="slide">
+<h2>Викторина · итоговая проверка</h2>
+<p class="small">8 вопросов. Ваш результат: <span class="score" id="qScore">0</span>/8 · Оценка: <span class="score" id="qMark">—</span></p>
+<div id="quizBox"></div>
+</section>
+
+<!-- 13 REFLECTION -->
+<section class="slide">
+<h2>Рефлексия и домашнее задание</h2>
+<div class="card">
+<h3>Рефлексия · синквейн на английском</h3>
+<p style="font-size:15px;">Напишите синквейн по образцу:</p>
+<div class="quote">1. Disaster (существительное)<br>2. Dangerous, sudden (2 прилагательных)<br>3. destroys, frightens, teaches (3 глагола)<br>4. Nature can change our life in a minute (фраза)<br>5. Survival (вывод одним словом)</div>
+<p class="small">Обсудите в паре: какое чувство вызвало стихотворение-цунами и текст урока?</p>
+</div>
+<div class="card">
+<h3>Домашнее задание (дифференцированное)</h3>
+<ul style="padding-left:20px;font-size:15px;line-height:1.8;">
+<li><b>Базовый уровень:</b> WB Module 5a, упражнения 1–3; выучить 12 слов.</li>
+<li><b>Повышенный уровень:</b> написать короткое сообщение (60–80 слов) “A Natural Disaster I Will Never Forget”, используя Passive Voice (минимум 2 предложения).</li>
+<li><b>Творческое (по желанию):</b> подготовить памятку “How to Survive a Flood” на английском — 5 правил.</li></ul>
+</div>
+</section>
+
+<!-- 14 TEACHER MAP -->
+<section class="slide">
+<h2>Технологическая карта · для учителя</h2>
+<table>
+<tr><th>Этап</th><th>Время</th><th>Деятельность</th><th>Формируемые УУД</th></tr>
+<tr><td>1. Орг. момент, мотивация</td><td>2 мин</td><td>Приветствие, тема через пиктограммы</td><td>Регулятивные</td></tr>
+<tr><td>2. Warm-up</td><td>5 мин</td><td>Речевая разминка, проблемный вопрос</td><td>Познавательные, коммуникативные</td></tr>
+<tr><td>3. Фонетическая зарядка</td><td>4 мин</td><td>Отработка 16 новых слов</td><td>Познавательные</td></tr>
+<tr><td>4. Флешкарты + matching</td><td>8 мин</td><td>Лексическая тренировка, самопроверка</td><td>Регулятивные (самоконтроль)</td></tr>
+<tr><td>5. Чтение/аудирование</td><td>8 мин</td><td>Текст «Tsunami Disaster», говорящие</td><td>Познавательные, коммуникативные</td></tr>
+<tr><td>6. True/False</td><td>4 мин</td><td>Понимание текста</td><td>Регулятивные</td></tr>
+<tr><td>7. Passive Voice</td><td>6 мин</td><td>Актуализация грамматики по ФРП</td><td>Познавательные</td></tr>
+<tr><td>8. Ролевая игра</td><td>8 мин</td><td>Диалог-расспрос в парах</td><td>Коммуникативные</td></tr>
+<tr><td>9. Викторина, рефлексия, ДЗ</td><td>5 мин</td><td>Итог, самооценка, синквейн</td><td>Регулятивные, личностные</td></tr>
+</table>
+<p class="small">Соответствие ФРП: лексика раздела «Natural Disasters» (Spotlight 8, Module 5a), грамматика — Passive Voice (все времена), виды речевой деятельности: чтение, аудирование, говорение (монолог/диалог), письмо.</p>
+<div class="card" style="text-align:center;">
+<p style="font-size:17px;">🌍 Be prepared, be safe — and keep learning English! 🌊</p>
+<button onclick="go(0)">Вернуться к началу</button>
+</div>
+</section>
+
+<!-- NAV -->
+<div class="nav">
+<button onclick="step(-1)">← Назад</button>
+<div id="dots"></div>
+<button onclick="step(1)">Вперёд →</button>
+<span class="counter" id="counter"></span>
+</div>
+</div>
+
+<script>
+var cur=0, slides=document.querySelectorAll('.slide'), dots=document.getElementById('dots');
+slides.forEach(function(s,i){var d=document.createElement('div');d.className='dot'+(i===0?' on':'');d.onclick=function(){go(i)};dots.appendChild(d);});
+function go(n){slides[cur].classList.remove('active');cur=n;slides[cur].classList.add('active');
+document.querySelectorAll('.dot').forEach(function(d,i){d.classList.toggle('on',i===cur)});
+document.getElementById('counter').textContent=(cur+1)+' / '+slides.length;}
+function step(d){var n=Math.min(Math.max(cur+d,0),slides.length-1);go(n);}
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);});
+go(0);
+
+function hl(el){el.style.background='#d6eaf8';}
+
+/* FLASHCARDS */
+var words=[["flood","наводнение","The river flooded the village."],["earthquake","землетрясение","The earthquake shook the city."],["hurricane","ураган","The hurricane destroyed houses."],["tornado","торнадо","A tornado hit the town."],["tsunami","цунами","A giant tsunami wave was coming."],["drought","засуха","The drought killed the crops."],["volcanic eruption","извержение вулкана","Ash covered the sky."],["forest fire","лесной пожар","The forest fire spread quickly."],["victim","жертва","Rescuers helped the victims."],["rescue worker","спасатель","Rescue workers worked all night."],["to collapse","обрушиться","The bridge collapsed."],["to survive","выжить","They survived the storm."]];
+var fb=document.getElementById('flashBox');
+words.forEach(function(w){var d=document.createElement('div');d.className='flash';
+d.innerHTML='<div class="flash-in"><div class="f-face f-front">'+w[0]+'</div><div class="f-face f-back"><b>'+w[1]+'</b><br><span class="small">'+w[2]+'</span></div></div>';
+d.onclick=function(){d.classList.toggle('flipped')};fb.appendChild(d);});
+
+/* MATCHING */
+var mw=[["flood","too much water on the land"],["earthquake","the ground is shaking"],["drought","no rain for a long time"],["hurricane","a very strong wind storm"],["tornado","a spinning column of wind"],["tsunami","a giant ocean wave"],["rescue worker","a person who saves people"],["victim","a person who suffered from a disaster"]];
+var mSel=null,mDone=0;
+function buildMatching(box,arr,other){arr.forEach(function(p,i){var s=document.createElement('span');s.className='ans';s.textContent=p;s.dataset.i=i;
+s.onclick=function(){if(s.dataset.done)return;
+ if(mSel){if(mSel.dataset.i===s.dataset.i){s.classList.add('right');mSel.classList.add('right');mDone++;document.getElementById('mScore').textContent=mDone;document.getElementById('mFb').textContent='✔ Верно!';mSel.dataset.done=s.dataset.done=1;if(mDone===8)document.getElementById('mFb').textContent='🎉 Отлично! Все 8 пар собраны!';}
+ else{s.classList.add('wrong');mSel.classList.add('wrong');document.getElementById('mFb').textContent='✘ Не та пара. Попробуйте снова.';setTimeout(function(){s.classList.remove('wrong');mSel.classList.remove('wrong');},700);}
+ mSel=null;}else{mSel=s;document.getElementById('mFb').textContent='Теперь выберите пару для: «'+s.textContent+'»';}};box.appendChild(s);});}
+buildMatching(document.getElementById('mWords'),mw.map(x=>x[0]));
+buildMatching(document.getElementById('mDefs'),mw.map(x=>x[1]));
+
+/* GAPFILL */
+var gaps=[["The river rose and ___ed the whole village. (наводнение)","flood"],["The ___ measured 8.9 on the Richter scale. (землетрясение)","earthquake"],["A giant ___ wave hit the coasts of five countries. (цунами)","tsunami"],["Rescue ___s were sent to the region. (спасатели)","worker"],["Thousands of buildings were ___ed. (разрушены)","destroy"],["Many people ___ved the storm thanks to rescuers. (выжили)","survi"]];
+var gb=document.getElementById('gapBox');
+gaps.forEach(function(g){var d=document.createElement('div');d.style.margin='10px 0';
+d.innerHTML='<span style="font-size:15px;">'+g[0]+'</span><br><input type="text">';gb.appendChild(d);d.querySelector('input').dataset.a=g[1];});
+function checkGap(){document.querySelectorAll('#gapBox input').forEach(function(inp){
+if(inp.value.trim().toLowerCase()===inp.dataset.a){inp.className='ok';}else{inp.className='bad';}});}
+function revealGap(){document.querySelectorAll('#gapBox input').forEach(function(inp){inp.value=inp.dataset.a;inp.className='ok';});}
+
+/* TRUE/FALSE */
+var tf=[[1,"The earthquake happened on 26 December, 2004."],[1,"It measured 8.9 on the Richter scale."],[0,"The tsunami wave was only 3 metres high."],[1,"More than 230,000 people lost their lives."],[0,"Rescue teams refused to help the victims."],[1,"Special warning systems are being built in the Indian Ocean."]];
+var tb=document.getElementById('tfBox');
+tf.forEach(function(t,i){var d=document.createElement('div');d.style.margin='10px 0';
+d.innerHTML='<span style="font-size:15px;">'+(i+1)+'. '+t[1]+'</span><br><span class="ans" onclick="tfa(this,1,'+t[0]+')">True</span><span class="ans" onclick="tfa(this,0,'+t[0]+')">False</span><span class="feedback" id="tff'+i+'"></span>';tb.appendChild(d);});
+function tfa(el,v,right){var fb=el.parentElement.querySelector('.feedback');
+if(v===right){el.className='ans right';fb.textContent='✔ Верно!';fb.className='feedback fb-ok';}
+else{el.className='ans wrong';fb.textContent='✘ Неверно — перечитайте текст.';fb.className='feedback fb-bad';}}
+
+/* PASSIVE choose */
+var pv=[["The village ___ by the tsunami wave in 2004. (destroy)","was destroyed|is destroyed|will destroy",0],["Rescue teams ___ to the region immediately. (send)","are sent|was sent|were sent",2],["New warning systems ___ now. (build)","are built|are being built|were built",1],["Thousands of people ___ every year by natural disasters. (kill)","are killed|was killed|is killed",0],["The victims ___ tomorrow by international organisations. (help)","will be helped|was helped|are helped",0],["The bridge ___ during the earthquake last week. (collapse)","is collapsed|collapsed|was collapsed",2]];
+var pb=document.getElementById('passiveBox');
+pv.forEach(function(q,i){var d=document.createElement('div');d.style.margin='10px 0';
+d.innerHTML='<span style="font-size:15px;">'+(i+1)+'. '+q[0]+'</span><br>';
+q[1].split('|').forEach(function(o,j){var s=document.createElement('span');s.className='ans';s.textContent=o;
+s.onclick=function(){if(j===q[2]){s.className='ans right';d.querySelector('.fb').textContent='✔';d.querySelector('.fb').className='feedback fb-ok';}
+else{s.className='ans wrong';d.querySelector('.fb').textContent='✘';d.querySelector('.fb').className='feedback fb-bad';}};
+d.appendChild(s);});
+var f=document.createElement('span');f.className='fb';d.appendChild(f);pb.appendChild(d);});
+
+/* PASSIVE transform */
+var pt=[["The wave destroyed the village. → The village ___ (was/were + destroy(ed))","was destroyed"],["They sent rescue teams. → Rescue teams ___","were sent"],["People are building new systems. → New systems ___","are being built"]];
+var pb2=document.getElementById('passiveBox2');
+pt.forEach(function(t){var d=document.createElement('div');d.style.margin='10px 0';
+d.innerHTML='<span style="font-size:15px;">'+t[0]+'</span><br><input type="text" style="width:260px;">';d.querySelector('input').dataset.a=t[1];pb2.appendChild(d);
+var b=document.createElement('button');b.textContent='Проверить';b.onclick=function(){var inp=d.querySelector('input');
+inp.className=(inp.value.trim().toLowerCase()===inp.dataset.a)?'ok':'bad';};d.appendChild(b);});
+
+/* QUIZ */
+var quiz=[["Which word means «наводнение»?","flood","frost","flight",0],
+["«Землетрясение» по-английски — это…","drought","earthquake","tornado",1],
+["The village ___ by the wave.","was destroyed","were destroyed","destroyed",0],
+["Rescue teams ___ to the region.","was sent","were sent","is sent",1],
+["New systems ___ now.","are being built","are build","is being built",0],
+["Which disaster is a giant ocean wave?","drought","tsunami","forest fire",1],
+["A person who suffered from a disaster is a…","victim","rescue worker","scientist",0],
+["«Выжить» по-английски —","to destroy","to collapse","to survive",2]];
+var qs=document.getElementById('quizBox'),qTotal=0;
+quiz.forEach(function(q,i){var d=document.createElement('div');d.className='card';
+d.innerHTML='<h3 style="margin-top:0;">'+(i+1)+'. '+q[0]+'</h3>';
+[1,2,3].forEach(function(j){var s=document.createElement('span');s.className='ans';s.textContent=q[j];
+s.onclick=function(){if(d.dataset.done)return;
+ if(j-1===q[4]){s.className='ans right';qTotal++;document.getElementById('qScore').textContent=qTotal;
+  if(qTotal===8)document.getElementById('qMark').textContent='5 🎉';else if(qTotal>=6)document.getElementById('qMark').textContent='4';else if(qTotal>=4)document.getElementById('qMark').textContent='3';else document.getElementById('qMark').textContent='2';}
+ else{s.className='ans wrong';}d.dataset.done=1;};d.appendChild(s);});
+qs.appendChild(d);});
+</script>
+</body>
+</html>
