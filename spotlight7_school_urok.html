@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 7 — School Days: Now and in the Future</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,'Times New Roman',serif}
+body{background:#faf6ec;color:#243b2f;min-height:100vh}
+.header{background:linear-gradient(135deg,#1e5f4e,#14503f 60%,#0e3d30);color:#fff;padding:18px 26px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 3px 10px rgba(0,0,0,.25);position:sticky;top:0;z-index:10}
+.header h1{font-size:1.25rem;letter-spacing:.5px}
+.header .badge{background:#e8634a;color:#fff;padding:5px 12px;border-radius:14px;font-size:.72rem;font-weight:bold;font-family:Arial,sans-serif;white-space:nowrap}
+.screen{display:none;max-width:880px;margin:0 auto;padding:26px 26px 120px;animation:fade .4s}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h2{color:#1e5f4e;font-size:1.7rem;margin-bottom:6px;border-bottom:3px solid #e8634a;padding-bottom:8px}
+h3{color:#14503f;margin:18px 0 8px;font-size:1.15rem}
+p,li{line-height:1.65;font-size:1.02rem}
+.card{background:#fff;border:1px solid #ddd2bd;border-radius:12px;padding:18px 22px;margin:14px 0;box-shadow:0 2px 6px rgba(60,40,10,.08)}
+.note{background:#eef6f1;border-left:5px solid #1e5f4e;padding:12px 16px;border-radius:8px;margin:12px 0;font-size:.98rem}
+.warn{background:#fdeee9;border-left:5px solid #e8634a;padding:12px 16px;border-radius:8px;margin:12px 0}
+.goal li{margin:7px 0}
+.timer{display:inline-block;background:#14503f;color:#fff;border-radius:8px;padding:3px 10px;font-size:.8rem;font-family:Arial,sans-serif;margin-left:8px}
+.phon{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:10px;margin-top:12px}
+.phon div{background:#fff;border:1.5px solid #c9bfa4;border-radius:10px;padding:10px 12px;cursor:pointer;transition:.2s;font-size:.95rem}
+.phon div:hover{border-color:#1e5f4e}
+.phon div.on{background:#14503f;color:#fff;border-color:#14503f}
+.phon b{font-size:1.05rem}
+.phon .tr{color:#8a7c5c;font-size:.85rem}
+.phon div.on .tr{color:#cfe6db}
+.flash{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:14px}
+.fcard{perspective:900px;height:150px;cursor:pointer}
+.fcard .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fcard.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center}
+.front{background:#14503f;color:#fff;font-size:1.3rem;font-weight:bold}
+.front small{font-weight:normal;font-size:.8rem;color:#cfe6db;margin-top:6px;font-family:Arial,sans-serif}
+.back{background:#fff;border:2px solid #1e5f4e;transform:rotateY(180deg);font-size:1rem}
+.back .ex{font-size:.82rem;color:#6b6152;font-style:italic;margin-top:6px}
+.matchwrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.mitem{background:#fff;border:2px solid #c9bfa4;border-radius:10px;padding:11px 14px;cursor:pointer;transition:.2s;font-size:.98rem}
+.mitem.sel{border-color:#e8634a;background:#fdeee9}
+.mitem.done{border-color:#2e7d32;background:#e6f4ea;cursor:default}
+.mitem.wrong{animation:shake .4s;border-color:#c0392b;background:#fdecea}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.score{font-family:Arial,sans-serif;font-weight:bold;color:#1e5f4e;margin-top:12px}
+table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;border-radius:10px;overflow:hidden}
+th{background:#14503f;color:#fff;padding:10px 12px;text-align:left;font-size:.95rem;font-family:Arial,sans-serif}
+td{padding:10px 12px;border-bottom:1px solid #e6ddc8;font-size:.97rem;vertical-align:top}
+tr:nth-child(even) td{background:#f6f1e3}
+.btn{display:inline-block;background:#e8634a;color:#fff;border:none;padding:10px 22px;border-radius:10px;cursor:pointer;font-size:1rem;font-family:Arial,sans-serif;font-weight:bold;margin:6px 8px 6px 0;transition:.2s}
+.btn:hover{background:#c94f38}
+.btn.alt{background:#1e5f4e}
+.btn.alt:hover{background:#14503f}
+.btn:disabled{opacity:.45;cursor:default}
+.gq{background:#fff;border:1.5px solid #ddd2bd;border-radius:10px;padding:13px 16px;margin:10px 0}
+.gq .opts button{display:inline-block;margin:6px 8px 0 0;padding:7px 16px;border-radius:8px;border:1.5px solid #1e5f4e;background:#fff;cursor:pointer;font-size:.95rem;font-family:Arial,sans-serif}
+.gq .opts button.ok{background:#2e7d32;color:#fff;border-color:#2e7d32}
+.gq .opts button.bad{background:#c0392b;color:#fff;border-color:#c0392b}
+.fb{display:none;margin-top:8px;padding:8px 12px;border-radius:8px;font-size:.92rem}
+.fb.ok{display:block;background:#e6f4ea;color:#1b5e20}
+.fb.bad{display:block;background:#fdecea;color:#8c2b1e}
+.tfrow{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1.5px solid #ddd2bd;border-radius:10px;padding:11px 14px;margin:8px 0;gap:10px}
+.tfrow .s{flex:1;font-size:.98rem}
+.tfrow button{padding:7px 18px;border-radius:8px;border:1.5px solid #1e5f4e;background:#fff;cursor:pointer;font-family:Arial,sans-serif;margin-left:5px}
+.tfrow button.ok{background:#2e7d32;color:#fff;border-color:#2e7d32}
+.tfrow button.bad{background:#c0392b;color:#fff;border-color:#c0392b}
+.tf .exp{font-size:.88rem;color:#6b6152;margin-top:6px;font-style:italic;display:none}
+.tf .exp.show{display:block}
+.quizq{background:#fff;border:1.5px solid #ddd2bd;border-radius:12px;padding:15px 18px;margin:12px 0}
+.quizq h4{font-size:1rem;margin-bottom:8px;color:#14503f}
+.quizq .opt{display:block;width:100%;text-align:left;background:#faf6ec;border:1.5px solid #c9bfa4;border-radius:8px;padding:9px 14px;margin:6px 0;cursor:pointer;font-size:.97rem;font-family:Georgia,serif}
+.quizq .opt.ok{background:#2e7d32;color:#fff;border-color:#2e7d32}
+.quizq .opt.bad{background:#c0392b;color:#fff;border-color:#c0392b}
+.quizq .opt:disabled{cursor:default}
+.resbar{font-family:Arial,sans-serif;font-weight:bold;font-size:1.1rem;color:#1e5f4e;margin-top:10px;min-height:1.4em}
+.sortopts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.sortopts button{padding:7px 16px;border-radius:8px;border:1.5px solid #1e5f4e;background:#fff;cursor:pointer;font-family:Arial,sans-serif;font-size:.92rem}
+.sortopts button.ok{background:#2e7d32;color:#fff;border-color:#2e7d32}
+.sortopts button.bad{background:#c0392b;color:#fff;border-color:#c0392b}
+.dlg{background:#fff;border-left:5px solid #1e5f4e;padding:12px 16px;border-radius:8px;margin:8px 0}
+.dlg b{color:#14503f}
+.reord{background:#fff;border:2px dashed #1e5f4e;border-radius:10px;min-height:52px;padding:8px;margin:10px 0;font-size:.95rem}
+.rline{display:inline-block;background:#faf6ec;border:1.5px solid #c9bfa4;border-radius:8px;padding:7px 12px;margin:4px;cursor:pointer;font-size:.9rem;transition:.15s}
+.rline:hover{border-color:#e8634a}
+.rline.used{opacity:.25;pointer-events:none}
+.refl input{width:100%;padding:9px 12px;border:1.5px solid #c9bfa4;border-radius:8px;font-size:.97rem;font-family:Georgia,serif;margin:5px 0 12px}
+.hw{background:#eef6f1;border-left:5px solid #1e5f4e;padding:12px 16px;border-radius:8px;margin:10px 0}
+.footer{position:fixed;bottom:0;left:0;right:0;background:#14503f;padding:10px 18px;display:flex;align-items:center;justify-content:center;gap:14px;z-index:20;box-shadow:0 -3px 10px rgba(0,0,0,.2)}
+.footer button{background:#e8634a;color:#fff;border:none;padding:9px 22px;border-radius:9px;cursor:pointer;font-family:Arial,sans-serif;font-weight:bold;font-size:.95rem}
+.footer button:disabled{opacity:.35}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dot{width:11px;height:11px;border-radius:50%;background:#3d7a67;cursor:pointer;transition:.2s}
+.dot.act{background:#e8634a;transform:scale(1.25)}
+.navinfo{color:#cfe6db;font-family:Arial,sans-serif;font-size:.82rem}
+.lang{font-size:.9rem;color:#5c5340;font-style:italic}
+@media(max-width:640px){.screen{padding:18px 14px 110px}.matchwrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="header"><h1>📗 Spotlight 7 · School Days: Now &amp; in the Future</h1><span class="badge">7 класс · 45 мин · ФГОС / ФРП</span></div>
+
+<!-- 1 TITLE -->
+<section class="screen active">
+<h2>School Days: Now and in the Future</h2>
+<p class="lang">Интерактивный урок-обобщение по английскому языку · 7 класс</p>
+<div class="card">
+<p><b>УМК:</b> Spotlight 7 (Ю.Е. Ваулина, Д. Дули, О.Е. Подоляко, В. Эванс)</p>
+<p><b>Раздел:</b> обобщение по теме «Школа и школьная жизнь» с опорой на Module 5 «What the future holds» (Future Simple, be going to, Zero / First Conditional, фразовый глагол look, English in Use 5 — Giving instructions)</p>
+<p><b>Тип урока:</b> урок обобщения и систематизации знаний</p>
+<p><b>Время:</b> 45 минут</p>
+</div>
+<div class="note">🖱 <b>Как работать:</b> листайте экраны кнопками внизу или стрелками ← → на клавиатуре. Карточки, кнопки и варианты ответов нажимаются мышью или пальцем. Интернет не нужен — всё работает офлайн.</div>
+</section>
+
+<!-- 2 GOALS -->
+<section class="screen">
+<h2>Цели урока</h2>
+<div class="card">
+<h3>Предметные результаты (ФРП)</h3>
+<ul class="goal">
+<li>активизировать лексику по темам «Школа», «Школьная форма», «Школьные предметы», «Библиотека»;</li>
+<li>повторить и систематизировать формы будущего времени: Future Simple, be going to, Present Continuous;</li>
+<li>закрепить условные предложения Zero и First Conditional;</li>
+<li>употреблять модальные глаголы must / mustn't / have to в правилах школы;</li>
+<li>вести диалог-инструкцию «Как отправить письмо» (English in Use 5).</li>
+</ul>
+<h3>Метапредметные и личностные УУД</h3>
+<ul class="goal">
+<li>умение ставить учебную задачу и оценивать результат (рефлексия «3–2–1»);</li>
+<li>навыки письменной коммуникации: электронное письмо зарубежному сверстнику;</li>
+<li>уважительное отношение к правилам школы и школьному сообществу.</li>
+</ul>
+</div>
+<div class="card"><h3>Ход урока</h3>
+<table><tr><th>Этап</th><th>Время</th></tr>
+<tr><td>Warm-up и фонетическая зарядка</td><td>7 мин</td></tr>
+<tr><td>Лексика: флешкарты, Matching</td><td>10 мин</td></tr>
+<tr><td>Чтение «School in 2050»</td><td>8 мин</td></tr>
+<tr><td>Грамматика: будущее время, условные, правила школы</td><td>10 мин</td></tr>
+<tr><td>English in Use: письмо другу по переписке</td><td>6 мин</td></tr>
+<tr><td>Викторина, рефлексия, ДЗ</td><td>4 мин</td></tr></table>
+</div>
+</section>
+
+<!-- 3 WARMUP -->
+<section class="screen">
+<h2>Warm-up <span class="timer">3 мин</span></h2>
+<div class="card"><h3>Answer the questions:</h3>
+<p>1. What is your favourite subject at school? Why?</p>
+<p>2. What time does your school day start and finish?</p>
+<p>3. Do you have to wear a uniform at your school?</p>
+<p>4. How often do you go to the school library?</p>
+</div>
+<div class="note"><b>Useful language:</b> <i>My favourite subject is… because… / We start at 8:30 and finish at 14:00. / We have to wear… / I go to the library once a week.</i></div>
+<div class="warn"><b>Угадайте тему!</b> Прочитайте подсказки: <i>uniform · timetable · rules · library · email to a pen-friend</i> — о чём наш урок?</div>
+</section>
+
+<!-- 4 PHONETICS -->
+<section class="screen">
+<h2>Фонетическая зарядка <span class="timer">3 мин</span></h2>
+<p>Повторяем слова хором и по одному. <b>Нажмите на слово</b>, чтобы выделить его.</p>
+<div class="phon">
+<div><b>uniform</b> <span class="tr">/ˈjuːnɪfɔːm/</span><br>школьная форма</div>
+<div><b>timetable</b> <span class="tr">/ˈtaɪmteɪbəl/</span><br>расписание</div>
+<div><b>subject</b> <span class="tr">/ˈsʌbdʒɪkt/</span><br>предмет</div>
+<div><b>library</b> <span class="tr">/ˈlaɪbrəri/</span><br>библиотека</div>
+<div><b>librarian</b> <span class="tr">/laɪˈbreəriən/</span><br>библиотекарь</div>
+<div><b>rule</b> <span class="tr">/ruːl/</span><br>правило</div>
+<div><b>break</b> <span class="tr">/breɪk/</span><br>перемена</div>
+<div><b>term</b> <span class="tr">/tɜːm/</span><br>четверть</div>
+<div><b>mark</b> <span class="tr">/mɑːk/</span><br>отметка</div>
+<div><b>pen-friend</b> <span class="tr">/ˈpenfrend/</span><br>друг по переписке</div>
+<div><b>canteen</b> <span class="tr">/kænˈtiːn/</span><br>столовая</div>
+<div><b>behaviour</b> <span class="tr">/bɪˈheɪvjə/</span><br>поведение</div>
+<div><b>research</b> <span class="tr">/rɪˈsɜːtʃ/</span><br>исследование</div>
+<div><b>attach</b> <span class="tr">/əˈtætʃ/</span><br>прикреплять (файл)</div>
+</div>
+<p class="lang" style="margin-top:12px">Слова ударения: uniFORM, subJECT, behavIOUR — следим за слогом!</p>
+</section>
+
+<!-- 5 FLASHCARDS -->
+<section class="screen">
+<h2>Флешкарты <span class="timer">4 мин</span></h2>
+<p>Нажмите на карточку — она перевернётся. Сначала попробуйте вспомнить перевод сами!</p>
+<div class="flash" id="flash"></div>
+</section>
+
+<!-- 6 MATCHING -->
+<section class="screen">
+<h2>Matching: Guess the word! <span class="timer">4 мин</span></h2>
+<p>Соедините слово с его определением: нажмите слово слева, затем определение справа.</p>
+<div class="matchwrap" id="match"></div>
+<div class="score" id="mscore">Очки: 0 / 8</div>
+</section>
+
+<!-- 7 READING -->
+<section class="screen">
+<h2>Reading: School in 2050 <span class="timer">8 мин</span></h2>
+<div class="card">
+<p><b>School in 2050</b></p>
+<p>What will schools look like in 2050? Mark, a student from London, thinks that schools <b>will be very different</b>. «I believe we <b>won't need</b> paper textbooks. All our books <b>will be stored</b> in small tablets, and we <b>will take</b> virtual trips to museums and even to the Moon!»</p>
+<p>However, Jennifer doesn't think that <b>robotic teachers</b> will replace real people. «Teachers give advice, share emotions and are real friends. Robots may explain Maths, but they can't support you when you have a bad day.»</p>
+<p>Brad dreams about <b>online lessons</b> two days a week. «If we study from home, we won't spend an hour on the school bus. But we <b>are going to miss</b> our friends, so I'm sure we will still come to school for breaks, the canteen and sports games.»</p>
+<p>And what about the uniform? Jake is sure that schools <b>won't have</b> uniforms in 2050 — «students will choose what to wear». His sister disagrees: «A uniform is a great tradition. When everyone wears the same clothes, nobody feels different.»</p>
+</div>
+<div class="card"><h3>Answer the questions:</h3>
+<p>1. Where will textbooks be stored in Mark's opinion?</p>
+<p>2. Why doesn't Jennifer believe in robotic teachers?</p>
+<p>3. What will Brad miss if he studies from home?</p>
+<p>4. What do Jake and his sister think about uniforms?</p>
+<p class="lang" style="margin-top:8px">💡 Вопросы открывают обсуждение вслух — модельный ответ: <i>In Mark's opinion, textbooks will be stored in small tablets.</i></p>
+</div>
+</section>
+
+<!-- 8 GRAMMAR -->
+<section class="screen">
+<h2>Грамматика: будущее и условия <span class="timer">5 мин</span></h2>
+<table>
+<tr><th>Форма</th><th>Употребление</th><th>Пример</th></tr>
+<tr><td><b>Future Simple</b> (will / won't)</td><td>предсказания, спонтанные решения, обещания; после I think, I believe, I'm sure</td><td><i>I'm sure we will use tablets instead of books.</i></td></tr>
+<tr><td><b>be going to</b></td><td>планы и намерения; предсказание с основанием</td><td><i>We are going to miss our friends.</i></td></tr>
+<tr><td><b>Present Continuous</b></td><td>договорённость на будущее</td><td><i>I'm meeting my pen-friend online at 6 pm.</i></td></tr>
+<tr><td><b>Zero Conditional</b></td><td>общая истина: if + Present Simple, Present Simple</td><td><i>If we don't water plants, they die.</i></td></tr>
+<tr><td><b>First Conditional</b></td><td>реальное будущее: if + Present Simple, will + V</td><td><i>If I finish my homework, I will go to the library.</i></td></tr>
+</table>
+<div class="warn"><b>Внимание!</b> После <b>if</b> и <b>when</b> мы <u>не</u> используем will: <i>If the weather is fine, we will play football.</i> (НЕ <s>if the weather will be fine</s>)</div>
+<div class="card"><h3>Выберите правильную форму:</h3><div id="gq"></div></div>
+<div class="card"><h3>Трансформация (First Conditional):</h3>
+<div class="gq"><p>1. Finish your project and you will get a good mark. → <i>If you ______ , you will get a good mark.</i> <span class="lang">(finish your project)</span></p></div>
+<div class="gq"><p>2. Don't run in the corridors, or the teacher will be angry. → <i>If you ______ in the corridors, the teacher will be angry.</i> <span class="lang">(run)</span></p></div>
+<div class="gq"><p>3. Come to the library and we will do research together. → <i>If you ______ , we will do research together.</i> <span class="lang">(come to the library)</span></p></div>
+</div>
+</section>
+
+<!-- 9 RULES -->
+<section class="screen">
+<h2>Правила школы: must, mustn't, have to <span class="timer">4 мин</span></h2>
+<table>
+<tr><th>Модальный глагол</th><th>Значение</th></tr>
+<tr><td><b>must</b></td><td>должен (сильная необходимость, от себя)</td></tr>
+<tr><td><b>mustn't</b></td><td>запрещено</td></tr>
+<tr><td><b>have to</b></td><td>вынужден (правила школы, внешняя необходимость)</td></tr>
+<tr><td><b>should</b></td><td>следует (совет)</td></tr>
+</table>
+<p><b>Выберите подходящий глагол</b> для каждого правила нашей школы:</p>
+<div id="rules"></div>
+</section>
+
+<!-- 10 ENGLISH IN USE -->
+<section class="screen">
+<h2>English in Use: письмо зарубежному другу <span class="timer">6 мин</span></h2>
+<div class="note"><b>Ситуация:</b> ваша одноклассница Cathy хочет отправить письмо pen-friend из Австралии, но не знает, как. Марк даёт инструкции (по учебнику, English in Use 5, с. 52).</div>
+<div class="dlg"><p><b>Cathy:</b> Mark, do you have a minute? Can you help me send an email?</p>
+<p><b>Mark:</b> Sure. This is how you can send an email. First of all, turn on your computer.</p>
+<p><b>Cathy:</b> All right. <i>Got it! What's next?</i></p>
+<p><b>Mark:</b> Now connect to the Internet. Then access your email account. Click on «Create a message» and type it in. Make sure you click on «Send» when you finish writing.</p>
+<p><b>Cathy:</b> Anything else, Mark?</p>
+<p><b>Mark:</b> Oh, yes. Include the email address of the person you are sending it to!</p>
+<p><b>Cathy:</b> Thanks, Mark. <i>That was easier than I thought!</i></p>
+</div>
+<div class="card"><h3>Соберите инструкцию по порядку</h3>
+<p>Нажимайте шаги в правильном порядке:</p>
+<div class="reord" id="rslot"></div>
+<div id="rlines"></div>
+<button class="btn alt" onclick="reordReset()">⟳ Сбросить</button>
+<div class="resbar" id="rres"></div>
+</div>
+<div class="warn"><b>Фразы для запроса инструкции:</b> <i>Can you help me…? / Got it! What's next? / Sorry, can you say that again?</i><br><b>Фразы для инструкции:</b> <i>This is how you can… / First…, Now…, Then… / Make sure you…</i></div>
+</section>
+
+<!-- 11 TRUE/FALSE -->
+<section class="screen">
+<h2>True / False <span class="timer">3 мин</span></h2>
+<div class="tf" id="tf"></div>
+<div class="score" id="tfscore"></div>
+</section>
+
+<!-- 12 QUIZ -->
+<section class="screen">
+<h2>Викторина <span class="timer">4 мин</span></h2>
+<p>8 вопросов по всему уроку. Отвечайте — оценка появится в конце!</p>
+<div id="quiz"></div>
+<div class="resbar" id="qres"></div>
+</section>
+
+<!-- 13 REFLECTION & HW -->
+<section class="screen">
+<h2>Рефлексия и домашнее задание</h2>
+<div class="card"><h3>Рефлексия «3–2–1»</h3>
+<p>Запишите (можно на английском):</p>
+<div class="refl">
+<p>3 слова, которые я запомнил(а):</p><input type="text" placeholder="uniform, subject, rule…">
+<p>2 предложения с will или going to о нашей школе:</p><input type="text" placeholder="Our school will have…">
+<p>1 вопрос, который у меня остался:</p><input type="text">
+</div>
+</div>
+<div class="card"><h3>Домашнее задание</h3>
+<div class="hw"><b>Базовый уровень:</b> Workbook — повторить лексику Module 5; написать 5 предложений о правилах вашей школы с must / mustn't / have to.</div>
+<div class="hw"><b>Творческий уровень:</b> написать письмо (60–80 слов) зарубежному pen-friend о вашей школе: subjects, uniform, rules, library. Используйте фразы из English in Use 5.</div>
+<div class="hw"><b>Повышенный уровень:</b> эссе «My School in 2050» (100–120 слов) с Future Simple и First Conditional, не менее 2 абзаца и 3 linking words.</div>
+</div>
+</section>
+
+<!-- 14 TECH MAP -->
+<section class="screen">
+<h2>Технологическая карта для учителя</h2>
+<table>
+<tr><th>№</th><th>Этап</th><th>Время</th><th>Деятельность</th><th>Формируемые УУД</th></tr>
+<tr><td>1</td><td>Организационный момент</td><td>2 мин</td><td>Приветствие, объявление темы и целей</td><td>Регулятивные: постановка задачи</td></tr>
+<tr><td>2</td><td>Warm-up</td><td>3 мин</td><td>Беседа о школьной жизни, угадывание темы</td><td>Коммуникативные: речевая активность</td></tr>
+<tr><td>3</td><td>Фонетическая зарядка</td><td>3 мин</td><td>Отработка произношения 14 слов</td><td>Познавательные: работа со слуховым образом слова</td></tr>
+<tr><td>4</td><td>Флешкарты</td><td>4 мин</td><td>Самопроверка лексики</td><td>Регулятивные: самоконтроль</td></tr>
+<tr><td>5</td><td>Matching</td><td>4 мин</td><td>Соотнесение слова и определения</td><td>Познавательные: анализ, сравнение</td></tr>
+<tr><td>6</td><td>Чтение «School in 2050»</td><td>8 мин</td><td>Изучающее чтение, ответы на вопросы</td><td>Познавательные: поиск информации</td></tr>
+<tr><td>7</td><td>Грамматика</td><td>5 мин</td><td>Future forms, условные предложения</td><td>Познавательные: систематизация</td></tr>
+<tr><td>8</td><td>Правила школы</td><td>4 мин</td><td>must / mustn't / have to</td><td>Личностные: правила сообщества</td></tr>
+<tr><td>9</td><td>English in Use</td><td>6 мин</td><td>Диалог-инструкция, сборка письма</td><td>Коммуникативные: диалог</td></tr>
+<tr><td>10</td><td>Викторина, рефлексия, ДЗ</td><td>6 мин</td><td>Итоговый контроль, «3–2–1»</td><td>Регулятивные: самооценка</td></tr>
+</table>
+<p class="lang">Тема соответствует учебной программе ФГОС ООО: «Школа, школьная жизнь, школьная форма, изучаемые предметы, правила поведения в школе, посещение школьной библиотеки, переписка с зарубежными сверстниками».</p>
+</section>
+
+<div class="footer">
+<button id="prev" onclick="go(-1)">← Назад</button>
+<div class="dots" id="dots"></div>
+<span class="navinfo" id="navinfo"></span>
+<button id="next" onclick="go(1)">Вперёд →</button>
+</div>
+
+<script>
+var screens=document.querySelectorAll(".screen"),cur=0;
+function show(n){screens[cur].classList.remove("active");cur=n;screens[cur].classList.add("active");upd();}
+function go(d){var n=cur+d;if(n<0)n=0;if(n>=screens.length)n=screens.length-1;show(n);}
+function upd(){var d=document.querySelectorAll(".dot");for(var i=0;i<d.length;i++)d[i].className=(i===cur?"dot act":"dot");
+document.getElementById("prev").disabled=(cur===0);document.getElementById("next").disabled=(cur===screens.length-1);
+document.getElementById("navinfo").textContent=(cur+1)+" / "+screens.length;}
+(function(){var w=document.getElementById("dots");for(var i=0;i<screens.length;i++){var s=document.createElement("span");s.className="dot";s.setAttribute("onclick","show("+i+")");w.appendChild(s);}})();
+document.addEventListener("keydown",function(e){if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1);});
+// phonetics
+(function(){var p=document.querySelectorAll(".phon div");for(var i=0;i<p.length;i++){p[i].onclick=function(){this.classList.toggle("on");};}})();
+// flashcards
+var words=[["uniform","школьная форма","Our school has a smart uniform."],["timetable","расписание","Look at the timetable: Maths is first."],["subject","предмет","History is my favourite subject."],["library","библиотека","We do research in the library."],["librarian","библиотекарь","The librarian helps us find books."],["rule","правило","School rules keep us safe."],["break","перемена","We chat during the break."],["term","четверть","The first term ends in October."],["mark","отметка","She got the highest mark."],["pen-friend","друг по переписке","I write emails to my pen-friend."],["canteen","столовая","The canteen is on the ground floor."],["behaviour","поведение","Good behaviour is important at school."]];
+(function(){var f=document.getElementById("flash");for(var i=0;i<words.length;i++){(function(w){var d=document.createElement("div");d.className="fcard";d.innerHTML="<div class=inner><div class=face front>"+w[0]+"<small>нажмите</small></div><div class=face back><b>"+w[1]+"</b><div class=ex>"+w[2]+"</div></div></div>";d.onclick=function(){this.classList.toggle("flip");};f.appendChild(d);})(words[i]);}})();
+// matching
+var mpairs=[["uniform","a set of special clothes that all pupils at a school wear"],["timetable","a plan that shows which lessons you have and when"],["librarian","a person who helps you find books in the library"],["break","a short rest between lessons"],["mark","a grade that a teacher gives you for your work"],["rule","an instruction that says what you must or must not do"],["pen-friend","a person you write letters or emails to, in another country"],["term","one of the periods the school year is divided into"]];
+(function(){var w=document.getElementById("match"),left=[],right=[];
+for(var i=0;i<mpairs.length;i++){left.push({t:mpairs[i][0],i:i});right.push({t:mpairs[i][1],i:i});}
+right.sort(function(a,b){return a.t.length-b.t.length;});
+var sel=null,sc=0;
+function mk(items,side){for(var j=0;j<items.length;j++){(function(it){var d=document.createElement("div");d.className="mitem";d.textContent=it.t;
+d.onclick=function(){if(this.classList.contains("done"))return;
+if(side==="l"){if(sel)sel.classList.remove("sel");sel=this;this.classList.add("sel");}
+else{if(!sel)return;
+if(sel.textContent===mpairs[it.i][0]&&it.i===mpairs.findIndex(function(p){return p[1]===it.t;})){
+sel.classList.remove("sel");sel.classList.add("done");this.classList.add("done");sel=null;sc++;
+document.getElementById("mscore").textContent="Очки: "+sc+" / 8";
+if(sc===8)document.getElementById("mscore").textContent="🎉 Отлично! Все 8 пар найдены!";}
+else{this.classList.add("wrong");setTimeout(function(){var es=document.querySelectorAll(".mitem.wrong");for(var k=0;k<es.length;k++)es[k].classList.remove("wrong");},400);}
+}};w.appendChild(d);})(items[j]);}}
+mk(left,"l");mk(right,"r");})();
+// grammar choice
+var gqs=[["I ___ my pen-friend next Saturday — we agreed yesterday.","will meet","am meeting","meet",1,"Договорённость → Present Continuous."],["I'm sure robots ___ replace real teachers.","won't","are not going to","don't",0,"I'm sure + предсказание → Future Simple."],["Look at the dark clouds! It ___ rain.","will","is going to","rains",1,"Есть основание (облака) → be going to."],["If we ___ the library, we will find the book.","will visit","visit","visited",1,"После if — Present Simple."],["When the bell ___, the lesson starts.","will ring","rings","is ringing",1,"Zero Conditional — Present Simple после when."],["Maybe we ___ wear uniforms in 2050.","won't","aren't going to","don't have to",0,"Maybe = неопределённое предсказание → will/won't."]];
+(function(){var c=document.getElementById("gq");for(var i=0;i<gqs.length;i++){(function(q){var d=document.createElement("div");d.className="gq";d.innerHTML="<p>"+q[0]+"</p>";
+var o=document.createElement("div");o.className="opts";
+for(var j=1;j<4;j++){(function(idx){var b=document.createElement("button");b.textContent=q[idx];
+b.onclick=function(){if(o.done)return;o.done=true;
+var bs=o.querySelectorAll("button");for(var k=0;k<bs.length;k++){if(bs[k]===this){bs[k].className=(idx-1===q[4]?"ok":"bad");}else if(idx-1===q[4]){bs[k].className="ok";}}
+var fb=document.createElement("div");fb.className=(idx-1===q[4]?"fb ok":"fb bad");fb.textContent=(idx-1===q[4]?"✔ Верно! ":"✘ Неверно. ")+q[5];d.appendChild(fb);};o.appendChild(b);})(j);}
+d.appendChild(o);c.appendChild(d);})(gqs[i]);}})();
+// rules
+var rq=[["Pupils ___ be polite to teachers.","must"],["Pupils ___ run in the corridors.","mustn't"],["We ___ wear a uniform at our school.","have to"],["You ___ use mobile phones during lessons.","mustn't"],["We ___ keep silence in the library.","must"],["Pupils ___ stay at school after 14:00 on Fridays.","don't have to"]];
+(function(){var c=document.getElementById("rules");var opts=["must","mustn't","have to","don't have to"];
+for(var i=0;i<rq.length;i++){(function(q){var d=document.createElement("div");d.className="gq";d.innerHTML="<p>"+q[0]+"</p>";
+var o=document.createElement("div");o.className="sortopts";
+for(var j=0;j<opts.length;j++){(function(op){var b=document.createElement("button");b.textContent=op;
+b.onclick=function(){if(o.done)return;o.done=true;
+var bs=o.querySelectorAll("button");for(var k=0;k<bs.length;k++){if(bs[k]===this){bs[k].className=(op===q[1]?"ok":"bad");}else if(op===q[1]){bs[k].className="ok";}}};o.appendChild(b);})(opts[j]);}
+d.appendChild(o);c.appendChild(d);})(rq[i]);}})();
+// reorder
+var rsteps=["Turn on your computer.","Connect to the Internet.","Access your email account.","Click on «Create a message» and type it in.","Include the email address of the person.","Check the message.","Click on «Send»."];
+(function(){var L=document.getElementById("rlines"),S=document.getElementById("rslot"),ord=[],idx=rsteps.map(function(_,i){return i;});
+idx.sort(function(a,b){return rsteps[a].length-rsteps[b].length;});
+var step=0;
+for(var j=0;j<idx.length;j++){(function(i){var b=document.createElement("span");b.className="rline";b.textContent=rsteps[i];
+b.onclick=function(){this.classList.add("used");ord.push(i);
+var t=document.createElement("span");t.className="rline";t.style.cursor="default";t.textContent=(ord.length)+") "+rsteps[i];S.appendChild(t);
+if(ord.length===rsteps.length){var ok=true;for(var k=0;k<ord.length;k++)if(ord[k]!==k)ok=false;
+document.getElementById("rres").textContent=ok?"🎉 Идеально! Инструкция собрана верно!":"Есть ошибки — нажмите «Сбросить» и попробуйте ещё раз.";}};L.appendChild(b);})(idx[j]);}
+window.reordReset=function(){S.innerHTML="";document.getElementById("rres").textContent="";var u=document.querySelectorAll(".rline.used");for(var k=0;k<u.length;k++)u[k].classList.remove("used");};})();
+// true/false
+var tfs=[["Mark thinks that paper textbooks will disappear.",true,"He says all books will be stored in tablets."],["Jennifer believes robotic teachers will replace real people.",false,"She thinks robots can't support you like friends."],["Brad is sure students will miss their friends if they study at home.",true,"«We are going to miss our friends.»"],["Jake wants to keep the school uniform tradition.",false,"He is sure schools won't have uniforms in 2050."],["Brad thinks online lessons will save time on the school bus.",true,"«If we study from home, we won't spend an hour on the bus.»"],["Jake's sister believes a uniform helps nobody feel different.",true,"«When everyone wears the same clothes, nobody feels different.»"]];
+(function(){var c=document.getElementById("tf"),sc=0;
+for(var i=0;i<tfs.length;i++){(function(q){var d=document.createElement("div");d.className="tfrow";
+var s=document.createElement("div");s.className="s";s.innerHTML="<p>"+(i+1)+". "+q[0]+"</p><div class=exp>"+(q[1]?"✔ ":"✘ ")+q[2]+"</div>";d.appendChild(s);
+function mkB(txt,val){var b=document.createElement("button");b.textContent=txt;
+b.onclick=function(){if(d.done)return;d.done=true;
+if(val===q[1]){b.className="ok";sc++;}else{b.className="bad";}
+var ex=d.querySelector(".exp");ex.className="exp show";
+document.getElementById("tfscore").textContent="Правильно: "+sc+" / 6";};return b;}
+d.appendChild(mkB("True",true));d.appendChild(mkB("False",false));c.appendChild(d);})(tfs[i]);}})();
+// quiz
+var quiz=[["What will textbooks be stored in, in Mark's opinion?","paper folders","small tablets","big boxes",1],["Why doesn't Jennifer believe in robotic teachers?","they are too expensive","they can't support you like friends","they don't know Maths",1],["Brad is going to miss ___ if he studies from home.","his friends","his tablet","his uniform",0],["Who wants to keep the uniform tradition?","Jake","Jake's sister","Brad",1],["Choose the correct sentence:","If we will study at home, we will save time.","If we study at home, we will save time.","If we studied at home, we will save time.",1],["Pupils ___ use mobile phones during lessons.","must","mustn't","have to",1],["A person who helps you find books in the library is…","a librarian","a canteen","a rule",0],["«Make sure you click on «Send»» is said by…","a person asking for instructions","a person giving instructions","the librarian",1]];
+(function(){var c=document.getElementById("quiz"),sc=0;
+for(var i=0;i<quiz.length;i++){(function(q){var d=document.createElement("div");d.className="quizq";d.innerHTML="<h4>"+(i+1)+". "+q[0]+"</h4>";
+for(var j=1;j<4;j++){(function(idx){var b=document.createElement("button");b.className="opt";b.textContent=q[idx];
+b.onclick=function(){if(d.done)return;d.done=true;
+var bs=d.querySelectorAll(".opt");for(var k=0;k<bs.length;k++){if(bs[k]===this){bs[k].classList.add(idx-1===q[4]?"ok":"bad");}else if(idx-1===q[4]){bs[k].classList.add("ok");}}
+if(idx-1===q[4])sc++;
+var g=Math.round(sc/quiz.length*100);
+document.getElementById("qres").textContent="Результат: "+sc+" из "+quiz.length+" ("+g+"%)"+(g>=85?" — оценка «5»! 🎉":g>=60?" — оценка «4» 🙂":g>=35?" — оценка «3», стоит повторить лексику":" — повторите урок и попробуйте снова!");};d.appendChild(b);})(j);}
+c.appendChild(d);})(quiz[i]);}})();
+upd();
+</script>
+</body>
+</html>
