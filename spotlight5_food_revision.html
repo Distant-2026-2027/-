@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping: Food — интерактивный урок английского, 5 класс</title>
+<style>
+  :root{
+    --cream:#fff7ec; --paper:#fffdf6; --tomato:#e2572b; --green:#3e7d4e;
+    --gold:#d9a441; --ink:#3a2c22; --soft:#f4e6d0; --blue:#2e6f9e;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Segoe UI',Verdana,sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;}
+  .screen{display:none;max-width:960px;margin:0 auto;padding:34px 26px 96px;animation:fade .45s;}
+  .screen.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+  h1{font-size:1.9em;color:var(--tomato);margin-bottom:8px;}
+  h2{font-size:1.45em;color:var(--green);border-bottom:3px double var(--gold);padding-bottom:6px;margin-bottom:16px;}
+  h3{color:var(--blue);margin:14px 0 8px;font-size:1.1em;}
+  p{line-height:1.55;margin-bottom:10px;}
+  .tag{display:inline-block;background:var(--green);color:#fff;border-radius:20px;padding:4px 14px;font-size:.85em;margin:3px 4px 3px 0;}
+  .tag.o{background:var(--tomato);}
+  .tag.b{background:var(--blue);}
+  .card{background:var(--paper);border:1px solid #e8d9c0;border-radius:14px;padding:16px 20px;margin:12px 0;box-shadow:0 2px 8px rgba(150,110,60,.12);}
+  .grid{display:grid;gap:12px;}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+  .word{cursor:pointer;padding:10px 14px;border-radius:10px;background:#fff;border:1.5px solid #e5d3b8;transition:.2s;}
+  .word:hover{border-color:var(--tomato);transform:translateY(-2px);box-shadow:0 4px 10px rgba(226,87,43,.2);}
+  .word .en{font-weight:700;color:var(--tomato);font-size:1.05em;}
+  .word .tr{color:#8a7a68;font-size:.9em;font-family:Georgia,serif;}
+  .word .ru{font-size:.92em;margin-top:3px;}
+  .word.hl{background:#ffe9d9;border-color:var(--tomato);}
+  .flip{perspective:900px;height:130px;cursor:pointer;}
+  .flip .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;}
+  .flip.on .inner{transform:rotateY(180deg);}
+  .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;}
+  .front{background:var(--tomato);color:#fff;font-size:1.25em;font-weight:700;}
+  .front .tr{font-weight:400;font-size:.75em;margin-top:5px;font-family:Georgia,serif;}
+  .back{background:#fff;border:2px solid var(--tomato);transform:rotateY(180deg);font-size:.92em;}
+  .back b{color:var(--green);font-size:1.05em;}
+  .row{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap;}
+  select,input[type=text]{padding:7px 10px;border:1.5px solid #d8c5a5;border-radius:8px;font-size:1em;background:#fff;font-family:inherit;}
+  button{background:var(--tomato);color:#fff;border:none;border-radius:9px;padding:9px 20px;font-size:1em;cursor:pointer;font-family:inherit;transition:.2s;}
+  button:hover{filter:brightness(1.1);transform:translateY(-1px);}
+  button.sec{background:var(--green);}
+  .ok{color:var(--green);font-weight:700;}
+  .no{color:#c23b3b;font-weight:700;}
+  .msg{margin-top:8px;font-weight:600;min-height:1.4em;}
+  .shake{animation:sh .4s;}
+  @keyframes sh{0%,100%{transform:none;}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+  .pairbox{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;}
+  .chip{padding:9px 16px;border-radius:22px;background:#fff;border:2px solid #e0cdb0;cursor:pointer;font-size:.95em;transition:.2s;}
+  .chip:hover{border-color:var(--blue);}
+  .chip.sel{background:var(--blue);color:#fff;border-color:var(--blue);}
+  .chip.done{opacity:.45;pointer-events:none;background:#d9efdd;border-color:var(--green);}
+  .score{font-weight:700;color:var(--green);}
+  table{width:100%;border-collapse:collapse;margin:12px 0;background:#fff;}
+  th{background:var(--green);color:#fff;padding:8px 10px;text-align:left;font-size:.95em;}
+  td{border:1px solid #e3d3b5;padding:8px 10px;vertical-align:top;font-size:.95em;}
+  tr:nth-child(even) td{background:#fdf6ea;}
+  .dialog{background:#fff;border-left:5px solid var(--blue);padding:12px 16px;border-radius:8px;margin:8px 0;line-height:1.6;}
+  .q{margin:12px 0;padding:12px 16px;background:#fff;border:1.5px solid #e8d9c0;border-radius:12px;}
+  .opt{display:block;margin:6px 0;padding:9px 14px;border:1.5px solid #ddd0b5;border-radius:9px;cursor:pointer;background:#fbf7ee;transition:.15s;}
+  .opt:hover{border-color:var(--tomato);}
+  .opt.right{background:#d9efdd;border-color:var(--green);}
+  .opt.wrong{background:#f8dcdc;border-color:#c23b3b;}
+  .nav{position:fixed;bottom:0;left:0;right:0;background:#fff8ee;border-top:2px solid var(--gold);padding:9px 14px;display:flex;align-items:center;justify-content:center;gap:14px;z-index:50;box-shadow:0 -3px 10px rgba(120,80,30,.12);}
+  .nav button{padding:8px 18px;}
+  .dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;}
+  .dot{width:11px;height:11px;border-radius:50%;background:#dcc7a4;cursor:pointer;transition:.2s;}
+  .dot.on{background:var(--tomato);transform:scale(1.25);}
+  .small{font-size:.85em;color:#8a7a68;}
+  .big{font-size:1.15em;}
+  .emph{background:#fdeee2;border-radius:8px;padding:2px 8px;font-weight:700;color:var(--tomato);}
+  .src{font-size:.8em;color:#9a8a75;margin-top:6px;}
+</style>
+</head>
+<body>
+
+<!-- 1. ТИТУЛ -->
+<section class="screen active">
+  <div style="text-align:center;padding:26px 0 8px;">
+    <div style="font-size:3.2em;">🛒🍎🥖</div>
+    <h1 style="margin-top:10px;">Shopping: Food</h1>
+    <p class="big"><b>Повторяем тему «Покупки: продукты питания»</b></p>
+    <p class="small">УМК Spotlight 5 · Module 9 «Shop till you drop» · 5 класс</p>
+    <div style="margin:16px 0;">
+      <span class="tag">ФГОС</span><span class="tag o">ФРП</span><span class="tag b">45 минут</span><span class="tag">обобщающий урок</span>
+    </div>
+    <div class="card" style="text-align:left;">
+      <p><b>Как работать:</b> листайте страницы кнопками и стрелками ← →, выполняйте задания по порядку, нажимайте на слова и карточки — всё интерактивное можно проверять сразу!</p>
+    </div>
+    <p class="small">Интерактивный урок · английский язык</p>
+  </div>
+</section>
+
+<!-- 2. ЦЕЛИ -->
+<section class="screen">
+  <h2>🎯 Цели урока</h2>
+  <div class="card">
+    <h3>Предметные результаты (ФРП)</h3>
+    <ul style="margin-left:20px;line-height:1.7;">
+      <li>узнаём и употребляем лексику по теме «Продукты питания» (14+ единиц);</li>
+      <li>различаем <b>countable / uncountable</b> существительные;</li>
+      <li>правильно употребляем <b>some / any / much / many</b>;</li>
+      <li>умем вести мини-диалог «В магазине» с опорой на образец.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Метапредметные и личностные УУД</h3>
+    <p>Работа в парах в ролевой игре, самопроверка и взаимопроверка, осознание ценности здорового питания и планирования бюджета.</p>
+  </div>
+  <table>
+    <tr><th>Этап</th><th>Время</th><th>Что делаем</th></tr>
+    <tr><td>Warm-up</td><td>5 мин</td><td>Разминка, угадываем тему</td></tr>
+    <tr><td>Лексика</td><td>10 мин</td><td>Фонетическая зарядка, флешкарты, matching</td></tr>
+    <tr><td>Грамматика</td><td>12 мин</td><td>Countable/uncountable, some/any/much/many</td></tr>
+    <tr><td>Речь</td><td>10 мин</td><td>Диалог «At the shop»</td></tr>
+    <tr><td>Викторина и рефлексия</td><td>8 мин</td><td>Проверяем себя, записываем ДЗ</td></tr>
+  </table>
+</section>
+
+<!-- 3. WARM-UP -->
+<section class="screen">
+  <h2>💬 Warm-up: поговорим о еде!</h2>
+  <div class="card">
+    <p><b>Answer the questions:</b></p>
+    <ul style="margin-left:20px;line-height:1.9;">
+      <li>What food do you like? <i>— I like cheese and apples!</i></li>
+      <li>What food don't you like?</li>
+      <li>Who does the shopping in your family? <i>— Mum does the shopping.</i></li>
+      <li>How often do you go to the shop?</li>
+    </ul>
+    <p class="small" style="margin-top:8px;">Опоры: <span class="emph">I like…</span> <span class="emph">I don't like…</span> <span class="emph">My favourite food is…</span></p>
+  </div>
+  <div class="card">
+    <h3>Угадай тему!</h3>
+    <p>Посмотрите на картинку слов: <b>bread, milk, apples, juice…</b> Что объединяет эти слова?</p>
+    <p class="ok">Правильно! Сегодня повторяем FOOD и Shopping — Module 9! 🛒</p>
+  </div>
+</section>
+
+<!-- 4. ФОНЕТИЧЕСКАЯ ЗАРЯДКА -->
+<section class="screen">
+  <h2>🔊 Фонетическая зарядка: повторяем слова</h2>
+  <p>Нажмите на слово — оно подсветится. Прочитайте вслух, следите за ударением (знак ˈ показывает ударный слог).</p>
+  <div class="grid g3" id="phon"></div>
+  <p class="small">Обратите внимание: <b>bread /bred/</b> — пишется ea, читается как [e]; <b>cheese /tʃiːz/</b> — долгий [iː]; <b>onions /ˈʌnjənz/</b> — ударение на первый слог.</p>
+</section>
+
+<!-- 5. ФЛЕШКАРТЫ -->
+<section class="screen">
+  <h2>🃏 Флешкарты: вспомни перевод</h2>
+  <p>Нажмите на карточку — она перевернётся. Проговорите перевод вслух до того, как перевернёте!</p>
+  <div class="grid g3" id="flash"></div>
+</section>
+
+<!-- 6. MATCHING -->
+<section class="screen">
+  <h2>🧩 Matching: соедини слово и описание</h2>
+  <p>Нажмите слово слева, потом его описание справа. Правильная пара позеленеет!</p>
+  <div class="pairbox" id="mL"></div>
+  <div style="height:12px;"></div>
+  <div class="pairbox" id="mR"></div>
+  <p class="msg" id="mMsg"></p>
+  <p class="score" id="mScore"></p>
+</section>
+
+<!-- 7. COUNTABLE / UNCOUNTABLE -->
+<section class="screen">
+  <h2>📦 Grammar: Countable or Uncountable?</h2>
+  <div class="card">
+    <table>
+      <tr><th></th><th>Countable (можно посчитать)</th><th>Uncountable (нельзя посчитать)</th></tr>
+      <tr><td><b>Примеры</b></td><td>apples, eggs, tomatoes, bananas</td><td>milk, bread, cheese, sugar, juice, rice, honey, butter</td></tr>
+      <tr><td><b>Со словами</b></td><td>many, a lot of, few</td><td>much, a lot of, little</td></tr>
+    </table>
+    <p><b>Некоторые продукты можно посчитать только в упаковках:</b> a loaf of bread, a carton of milk, a jar of honey, a box of chocolates, a kilo of rice, a bottle of juice.</p>
+  </div>
+  <div class="card">
+    <h3>Игра «Сортировка»: countable или uncountable?</h3>
+    <p>Нажмите слово, потом выберите корзину 🧺 — Countable или Uncountable.</p>
+    <div class="pairbox" id="sortW"></div>
+    <div class="row" style="margin-top:12px;">
+      <button class="sec" onclick="sortPick('c')">✅ Countable</button>
+      <button onclick="sortPick('u')">🥛 Uncountable</button>
+    </div>
+    <p class="msg" id="sMsg"></p>
+    <p class="score" id="sScore"></p>
+  </div>
+</section>
+
+<!-- 8. SOME/ANY/MUCH/MANY -->
+<section class="screen">
+  <h2>✏️ Grammar: some / any / much / many</h2>
+  <div class="card">
+    <table>
+      <tr><th>Слово</th><th>Когда употребляем</th><th>Пример</th></tr>
+      <tr><td><b>some</b></td><td>в утверждениях (+)</td><td>There is <b>some</b> milk in the fridge.</td></tr>
+      <tr><td><b>any</b></td><td>в вопросах (?) и отрицаниях (−)</td><td>Have we got <b>any</b> eggs? We haven't got <b>any</b> cheese.</td></tr>
+      <tr><td><b>many</b></td><td>+ countable мн. ч.</td><td>How <b>many</b> apples do you need?</td></tr>
+      <tr><td><b>much</b></td><td>+ uncountable</td><td>How <b>much</b> sugar do you want?</td></tr>
+    </table>
+  </div>
+  <h3>Выберите правильное слово:</h3>
+  <div id="gaps"></div>
+  <p class="msg" id="gapMsg"></p>
+</section>
+
+<!-- 9. РОЛЕВАЯ ИГРА -->
+<section class="screen">
+  <h2>🎭 Ролевая игра: At the Shop</h2>
+  <div class="card">
+    <h3>Образец диалога</h3>
+    <div class="dialog"><b>Shop assistant:</b> Hello! Can I help you?<br>
+    <b>Customer:</b> Yes, please. Have you got any apples?<br>
+    <b>Shop assistant:</b> Of course! How many apples do you want?<br>
+    <b>Customer:</b> A kilo, please. And a carton of milk.<br>
+    <b>Shop assistant:</b> Here you are. Anything else?<br>
+    <b>Customer:</b> That's all. How much is it?<br>
+    <b>Shop assistant:</b> That's 250 roubles, please.<br>
+    <b>Customer:</b> Thank you! Goodbye!</div>
+    <h3>Полезные фразы</h3>
+    <ul style="margin-left:20px;line-height:1.8;">
+      <li><span class="emph">Can I help you?</span> — Чем могу помочь?</li>
+      <li><span class="emph">Have you got any…?</span> — У вас есть…?</li>
+      <li><span class="emph">How much / How many…?</span> — Сколько…?</li>
+      <li><span class="emph">Here you are.</span> — Вот, пожалуйста.</li>
+      <li><span class="emph">How much is it?</span> — Сколько это стоит?</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Собери диалог</h3>
+    <p>Нажимайте реплики в правильном порядке — покупатель начинает!</p>
+    <div class="pairbox" id="dW"></div>
+    <div style="height:10px;"></div>
+    <div class="dialog" id="dOut" style="min-height:60px;"><i>Диалог появится здесь…</i></div>
+    <p class="msg" id="dMsg"></p>
+  </div>
+</section>
+
+<!-- 10. ВИКТОРИНА -->
+<section class="screen">
+  <h2>🧠 Викторина: проверь себя!</h2>
+  <p>6 вопросов. Отвечайте честно — оценка за викторину покажет, как вы усвоили Module 9!</p>
+  <div id="quiz"></div>
+  <button onclick="finishQuiz()">Показать результат</button>
+  <p class="msg" id="qResult"></p>
+</section>
+
+<!-- 11. РЕФЛЕКСИЯ И ДЗ -->
+<section class="screen">
+  <h2>🪞 Рефлексия и домашнее задание</h2>
+  <div class="card">
+    <h3>Рефлексия «Мой продуктовый пакет» 🛍</h3>
+    <ul style="margin-left:20px;line-height:1.8;">
+      <li>🥔 <b>Картошка</b> — что нового я узнал(а) сегодня?</li>
+      <li>🥛 <b>Молоко</b> — что было самым полезным?</li>
+      <li>🍬 <b>Конфета</b> — что понравилось больше всего?</li>
+      <li>🧅 <b>Лук</b> — что было самым трудным?</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Домашнее задание</h3>
+    <p><b>Базовый уровень:</b> WB Module 9, повторить слова урока с транскрипцией.</p>
+    <p><b>Повышенный уровень:</b> написать список покупок на английском (10 продуктов) и составить мини-диалог «At the shop» из 8 реплик.</p>
+  </div>
+  <div class="card" style="text-align:center;">
+    <p class="big">Great job today! Well done, class! 🌟</p>
+  </div>
+</section>
+
+<!-- 12. ТЕХКАРТА -->
+<section class="screen">
+  <h2>📋 Технологическая карта для учителя</h2>
+  <table>
+    <tr><th>№</th><th>Этап (время)</th><th>Деятельность учителя</th><th>Деятельность учащихся</th><th>Планируемые результаты / ФРП</th></tr>
+    <tr><td>1</td><td>Организация (1 мин)</td><td>Приветствие, объявление темы</td><td>Настраиваются на урок</td><td>Личностные: мотивация</td></tr>
+    <tr><td>2</td><td>Целеполагание (2 мин)</td><td>Подводит к цели через вопросы о еде</td><td>Формулируют цель</td><td>Регулятивные: ставить цель</td></tr>
+    <tr><td>3</td><td>Warm-up (5 мин)</td><td>Речевая разминка с опорами</td><td>Отвечают полными предложениями</td><td>Коммуникативные: монологическая речь</td></tr>
+    <tr><td>4</td><td>Лексика (10 мин)</td><td>Организует фонетическую зарядку, флешкарты, matching</td><td>Повторяют 14 слов, соединяют пары</td><td>Предметные: ЛЕ по теме «Еда»</td></tr>
+    <tr><td>5</td><td>Грамматика (12 мин)</td><td>Актуализирует правила some/any/much/many</td><td>Сортируют существительные, заполняют пропуски</td><td>Предметные: countable/uncountable</td></tr>
+    <tr><td>6</td><td>Речевая практика (10 мин)</td><td>Организует ролевую игру в парах</td><td>Собирают диалог, играют в парах</td><td>Коммуникативные: диалогическая речь</td></tr>
+    <tr><td>7</td><td>Викторина (4 мин)</td><td>Контроль усвоения</td><td>Отвечают, получают оценку</td><td>Предметные: самоконтроль</td></tr>
+    <tr><td>8</td><td>Рефлексия, ДЗ (1 мин)</td><td>Объясняет рефлексию и ДЗ</td><td>Оценивают себя, записывают ДЗ</td><td>Регулятивные: рефлексия</td></tr>
+  </table>
+  <p class="small">Урок построен на материале УМК Spotlight 5 (Ю.Е. Ваулина, Д. Дули и др.), Module 9 «Shop till you drop». Соответствует ФГОС ООО и ФРП по английскому языку.</p>
+</section>
+
+<div class="nav">
+  <button onclick="go(-1)">← Назад</button>
+  <div class="dots" id="dots"></div>
+  <button onclick="go(1)">Вперёд →</button>
+</div>
+
+<script>
+var screens=document.querySelectorAll('.screen'),cur=0;
+var dotsBox=document.getElementById('dots');
+for(var i=0;i<screens.length;i++){var d=document.createElement('div');d.className='dot'+(i===0?' on':'');d.onclick=(function(n){return function(){show(n);};})(i);dotsBox.appendChild(d);}
+function show(n){screens[cur].classList.remove('active');cur=n;screens[cur].classList.add('active');
+ var ds=document.querySelectorAll('.dot');for(var i=0;i<ds.length;i++){ds[i].classList.toggle('on',i===cur);}window.scrollTo(0,0);}
+function go(d){var n=cur+d;if(n<0)n=screens.length-1;if(n>=screens.length)n=0;show(n);}
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+
+var phon=[['bread','/bred/','хлеб'],['milk','/mɪlk/','молоко'],['cheese','/tʃiːz/','сыр'],['butter','/ˈbʌtə/','масло'],['meat','/miːt/','мясо'],['sugar','/ˈʃʊɡə/','сахар'],['tomatoes','/təˈmɑːtəʊz/','помидоры'],['potatoes','/pəˈteɪtəʊz/','картофель'],['apples','/ˈæplz/','яблоки'],['juice','/dʒuːs/','сок'],['eggs','/eɡz/','яйца'],['rice','/raɪs/','рис'],['onions','/ˈʌnjənz/','лук'],['honey','/ˈhʌni/','мёд']];
+var pb=document.getElementById('phon');
+phon.forEach(function(w){var d=document.createElement('div');d.className='word';d.innerHTML='<div class="en">'+w[0]+'</div><div class="tr">'+w[1]+'</div><div class="ru">'+w[2]+'</div>';
+ d.onclick=function(){d.classList.toggle('hl');};pb.appendChild(d);});
+
+var flash=[['bread','хлеб','I buy a loaf of bread.'],['milk','молоко','A carton of milk, please.'],['cheese','сыр','Cheese is made from milk.'],['butter','масло','I put butter on my bread.'],['sugar','сахар','How much sugar do you want?'],['tomatoes','помидоры','Tomatoes are vegetables.'],['potatoes','картофель','We need two kilos of potatoes.'],['juice','сок','A bottle of orange juice.'],['eggs','яйца','How many eggs are there?'],['rice','рис','Rice with chicken, please.'],['onions','лук','Onions make me cry! 😢'],['honey','мёд','A jar of honey, please.']];
+var fb=document.getElementById('flash');
+flash.forEach(function(f){var d=document.createElement('div');d.className='flip';
+ d.innerHTML='<div class="inner"><div class="face front">'+f[0]+'<div class="tr">нажми ↻</div></div><div class="face back"><b>'+f[1]+'</b><br>'+f[2]+'</div></div>';
+ d.onclick=function(){d.classList.toggle('on');};fb.appendChild(d);});
+
+var pairs=[['apples','They grow on trees and can be red or green.'],['milk','We get it from cows and drink it.'],['bread','We make sandwiches with it.'],['eggs','Hens lay them.'],['cheese','It is yellow or white and made from milk.'],['rice','People in Asia eat it every day.'],['honey','Bees make it — it is very sweet!'],['meat','We get it from animals.']];
+var left=[].concat(pairs),right=[].concat(pairs);
+left.sort(function(){return Math.random()-0.5;});right.sort(function(){return Math.random()-0.5;});
+var selL=null,score=0,need=left.length;
+var mL=document.getElementById('mL'),mR=document.getElementById('mR');
+left.forEach(function(w){var c=document.createElement('div');c.className='chip';c.textContent=w[0];
+ c.onclick=function(){if(selL)selL.classList.remove('sel');selL=c;c.classList.add('sel');};mL.appendChild(c);});
+right.forEach(function(w){var c=document.createElement('div');c.className='chip';c.textContent=w[1];
+ c.onclick=function(){if(!selL)return;
+  if(selL.textContent===w[0]){c.classList.add('done');selL.classList.remove('sel');selL.classList.add('done');selL=null;score++;
+   document.getElementById('mMsg').innerHTML='<span class="ok">✔ Верно!</span>';
+   if(score===need){document.getElementById('mScore').textContent='Все пары собраны: '+score+' из '+need+'! Отлично! 🎉';}}
+  else{document.getElementById('mMsg').innerHTML='<span class="no">✘ Не та пара, попробуйте ещё!</span>';
+   c.classList.add('shake');setTimeout(function(){c.classList.remove('shake');},400);}};
+ mR.appendChild(c);});
+
+var sortItems=[['eggs','c'],['apples','c'],['tomatoes','c'],['potatoes','c'],['bananas','c'],['onions','c'],['milk','u'],['bread','u'],['cheese','u'],['sugar','u'],['juice','u'],['honey','u']];
+sortItems.sort(function(){return Math.random()-0.5;});
+var sIdx=0,sScore=0,curW=null;
+var sw=document.getElementById('sortW');
+function drawSort(){sw.innerHTML='';if(sIdx>=sortItems.length){document.getElementById('sScore').textContent='Все слова разложены правильно: '+sScore+' из '+sortItems.length+'! 🧺✨';return;}
+ var it=sortItems[sIdx];var c=document.createElement('div');c.className='chip sel';c.textContent=it[0];sw.appendChild(c);curW=it;}
+function sortPick(k){if(!curW)return;
+ if(curW[1]===k){sScore++;document.getElementById('sMsg').innerHTML='<span class="ok">✔ Правильно! '+curW[0]+' — '+(k==='c'?'countable':'uncountable')+'</span>';}
+ else{document.getElementById('sMsg').innerHTML='<span class="no">✘ Нет! '+curW[0]+' — '+(curW[1]==='c'?'countable':'uncountable')+'</span>';}
+ sIdx++;drawSort();}
+drawSort();
+
+var gaps=[['How ___ apples do we need?','many'],['There is ___ milk in the fridge.','some'],['We haven\'t got ___ bread.','any'],['How ___ sugar do you want?','much'],['I need ___ eggs for the cake.','some'],['How ___ juice is there in the bottle?','much']];
+var gp=document.getElementById('gaps');
+gaps.forEach(function(g,ix){var d=document.createElement('div');d.className='row';
+ d.innerHTML='<span style="min-width:290px;">'+(ix+1)+'. '+g[0].replace('___','<b>___</b>')+'</span>';
+ ['some','any','much','many'].forEach(function(o){var b=document.createElement('button');b.textContent=o;b.style.padding='5px 12px';b.style.fontSize='.9em';
+  b.onclick=function(){if(o===g[1]){b.classList.add('sec');d.querySelectorAll('button').forEach(function(x){x.disabled=true;});document.getElementById('gapMsg').innerHTML='<span class="ok">✔ Верно!</span>';}
+  else{d.classList.add('shake');setTimeout(function(){d.classList.remove('shake');},400);document.getElementById('gapMsg').innerHTML='<span class="no">✘ Подумайте ещё!</span>';}};
+  d.appendChild(b);});gp.appendChild(d);});
+
+var dlg=[['Customer:','Yes, please. Have you got any apples?'],['Shop assistant:','Of course! How many apples do you want?'],['Customer:','A kilo, please. And a carton of milk.'],['Shop assistant:','Here you are. Anything else?'],['Customer:','That\'s all. How much is it?'],['Shop assistant:','That\'s 250 roubles, please.'],['Customer:','Thank you! Goodbye!']];
+var dW=document.getElementById('dW'),dOut=document.getElementById('dOut'),dSteps=0;
+[['Shop assistant:','Hello! Can I help you?']].concat(dlg).forEach(function(p){
+ var c=document.createElement('div');c.className='chip';c.textContent=p[0]+' '+p[1];
+ c.onclick=function(){dSteps++;
+  if(dSteps===1&&p[0]==='Shop assistant:'){dOut.innerHTML='';dOut.innerHTML+='<b>'+p[0]+'</b> '+p[1]+'<br>';c.classList.add('done');}
+  else if(dOut.textContent.indexOf(p[1])<0){dOut.innerHTML+='<b>'+p[0]+'</b> '+p[1]+'<br>';c.classList.add('done');
+   if(dSteps===dlg.length+1){document.getElementById('dMsg').innerHTML='<span class="ok">✔ Диалог собран! Теперь разыграйте его в парах, меняя продукты! 🎭</span>';}}
+  else{document.getElementById('dMsg').innerHTML='<span class="no">Эта реплика уже есть в диалоге!</span>';}};
+ dW.appendChild(c);});
+dOut.innerHTML='<i>Диалог появится здесь…</i>';
+
+var quiz=[
+ {q:'How ___ sugar do you want?',o:['much','many'],a:0},
+ {q:'There isn\'t ___ cheese in the fridge.',o:['some','any'],a:1},
+ {q:'«Яйца» по-английски — это…',o:['eggs','milk'],a:0},
+ {q:'Which word is UNCOUNTABLE?',o:['apples','honey'],a:1},
+ {q:'«У вас есть хлеб?» — это…',o:['Have you got any bread?','How many bread have you got?'],a:0},
+ {q:'Покупают хлеб в пакете:',o:['a loaf of bread','a carton of bread'],a:0}];
+var qBox=document.getElementById('quiz');
+quiz.forEach(function(item,ix){var d=document.createElement('div');d.className='q';
+ d.innerHTML='<b>'+(ix+1)+'.</b> '+item.q;
+ item.o.forEach(function(o,i){var l=document.createElement('div');l.className='opt';l.textContent=o;
+  l.onclick=function(){d.querySelectorAll('.opt').forEach(function(x){x.style.pointerEvents='none';});
+   if(i===item.a){l.classList.add('right');d.dataset.ok='1';}
+   else{l.classList.add('wrong');d.querySelectorAll('.opt')[item.a].classList.add('right');}};
+  d.appendChild(l);});qBox.appendChild(d);});
+function finishQuiz(){var ok=0;document.querySelectorAll('#quiz .q').forEach(function(d){if(d.dataset.ok==='1')ok++;});
+ var grade=ok>=6?'5':ok>=4?'4':ok>=3?'3':'2';
+ var msg='Результат: <span class="ok">'+ok+' из 6</span> — оценка <span class="ok">'+grade+'</span> ';
+ if(grade==='5')msg+='Отлично! Вы настоящая звезда Module 9! 🌟';
+ else if(grade==='4')msg+='Хорошо! Повторите слова — и будет 5!';
+ else msg+='Повторите флешкарты и таблицу some/any/much/many — всё получится!';
+ document.getElementById('qResult').innerHTML=msg;}
+</script>
+</body>
+</html>
