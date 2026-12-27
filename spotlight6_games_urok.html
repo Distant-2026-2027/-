@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Games: Past and Present — Spotlight 6, Module 6 — 6 класс</title>
+<style>
+:root{--bg:#241a3d;--bg2:#33245c;--card:#fdf8ee;--ink:#2c2350;--acc:#ffb62e;--acc2:#ff5c7a;--good:#2fa36b;--bad:#d84a4a;--soft:#efe6d4;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Verdana,Arial,sans-serif;background:linear-gradient(160deg,var(--bg) 0%,var(--bg2) 60%,#4a2f7a 100%);color:var(--ink);min-height:100vh}
+.screen{display:none;max-width:960px;margin:0 auto;padding:26px 22px 96px}
+.screen.active{display:block}
+h1,h2,h3{font-family:Georgia,serif}
+h2{color:#fff;font-size:1.6em;margin-bottom:6px;text-align:center}
+.sub{color:#ffd97a;text-align:center;margin-bottom:18px;font-size:.95em}
+.panel{background:var(--card);border-radius:16px;padding:20px 24px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.btn{display:inline-block;background:var(--acc);color:#4a2a00;border:none;border-radius:24px;padding:10px 22px;font-size:1em;font-weight:bold;cursor:pointer;margin:4px 6px 4px 0}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:#e6dcc6;color:#4a3a20}
+.btn.small{padding:6px 14px;font-size:.9em}
+.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(20,12,40,.92);padding:10px 14px;display:flex;justify-content:center;gap:14px;align-items:center;z-index:50}
+.nav button{background:var(--acc);border:none;border-radius:20px;padding:8px 20px;font-weight:bold;cursor:pointer;font-size:.95em}
+.nav .dot{color:#cbb6f0;font-size:.8em}
+.tagline{color:#e8dcff;font-size:.9em;margin-top:8px}
+.badge{display:inline-block;background:var(--acc2);color:#fff;border-radius:12px;padding:3px 12px;font-size:.78em;font-weight:bold;margin:2px 4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.card{background:#fff;border:2px solid #e8d9b8;border-radius:12px;padding:12px 14px}
+.flip{perspective:900px;height:120px;cursor:pointer}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.f-front,.f-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;text-align:center}
+.f-front{background:linear-gradient(135deg,#5b3fa8,#7a5cc9);color:#fff;font-weight:bold;font-size:1.05em}
+.f-front .tr{font-size:.75em;color:#ffd97a;margin-top:6px;font-weight:normal}
+.f-back{background:#fff;border:2px solid #b79ae0;transform:rotateY(180deg);font-size:.85em}
+.match-item{padding:9px 12px;border:2px solid #d8c9a6;border-radius:10px;margin:5px 0;cursor:pointer;background:#fff}
+.match-item.sel{border-color:var(--acc);background:#fff4d8}
+.match-item.done{border-color:var(--good);background:#e3f6ec;cursor:default}
+.match-item.err{animation:shake .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.gap-in{border:none;border-bottom:2px solid #b79ae0;background:#fff8e6;font-weight:bold;width:120px;padding:3px 6px;text-align:center;font-size:1em}
+.quiz-opt{display:block;padding:9px 14px;border:2px solid #d8c9a6;border-radius:10px;margin:6px 0;cursor:pointer;background:#fff}
+.quiz-opt:hover{border-color:var(--acc)}
+.quiz-opt.ok{border-color:var(--good);background:#e3f6ec}
+.quiz-opt.no{border-color:var(--bad);background:#fdeaea}
+.tf{display:flex;gap:8px;align-items:center;border-bottom:1px dashed #d8c9a6;padding:8px 2px}
+.tf button{border:1.5px solid #b79ae0;background:#fff;border-radius:10px;padding:4px 12px;cursor:pointer;font-weight:bold}
+.tf .ok{background:#e3f6ec;border-color:var(--good)}
+.tf .no{background:#fdeaea;border-color:var(--bad)}
+table{border-collapse:collapse;width:100%;background:#fff;margin:10px 0}
+th,td{border:1px solid #d8c9a6;padding:8px 10px;font-size:.92em;text-align:left;vertical-align:top}
+th{background:#5b3fa8;color:#fff}
+.src-note{font-size:.8em;color:#6b5a3e;margin-top:14px;border-top:1px solid #e0d4ba;padding-top:8px}
+.big-q{font-size:1.15em;font-weight:bold;margin:10px 0 4px;color:#4a2a80}
+.phr{background:#fff4d8;border-left:4px solid var(--acc);padding:8px 12px;border-radius:8px;margin:6px 0;font-size:.95em}
+.dlg-line{padding:8px 12px;border:2px solid #d8c9a6;border-radius:10px;margin:5px 0;background:#fff;cursor:pointer}
+.dlg-line.used{opacity:.35;cursor:default}
+.dlg-slot{border:2px dashed #b79ae0;border-radius:10px;padding:8px 12px;margin:5px 0;background:#faf5ff;font-size:.95em}
+.score{font-weight:bold;color:#4a2a80;margin:8px 0}
+.hidden{display:none}
+.refl{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.refl .card{flex:1 1 180px}
+.cent{text-align:center}
+ul,ol{margin:8px 0 8px 22px}
+li{margin:4px 0}
+.dice{font-size:2em}
+.logo{font-size:3.2em;text-align:center;margin:6px 0}
+.notes textarea{width:100%;min-height:60px;border:2px solid #d8c9a6;border-radius:10px;padding:8px;font-family:inherit;font-size:1em}
+</style>
+</head>
+<body>
+
+<!-- 1 ТИТУЛ -->
+<section class="screen active" id="s0">
+  <div class="panel cent">
+    <div class="logo">🎲🎮🕹️</div>
+    <h1 style="color:#4a2a80;font-size:1.7em">Games: Past and Present</h1>
+    <p style="font-size:1.05em;margin:8px 0">Досуг и развлечения современного подростка.<br>Игры в прошлом и настоящем.</p>
+    <span class="badge">УМК Spotlight 6</span><span class="badge">Module 6 «Free time»</span><span class="badge">Unit 6b «Game on!» + English in Use</span>
+    <p class="tagline">Интерактивный урок английского языка • 6 класс • 45 минут • ФГОС и ФРП</p>
+    <div class="dice" style="margin-top:10px">⚀ ⚂ ⚂</div>
+    <p style="margin-top:14px;font-size:.9em">Листайте кнопками внизу или стрелками ← → на клавиатуре.<br>Все задания интерактивные — нажимайте на карточки, слова и варианты!</p>
+    <button class="btn" onclick="show(1)">Start the game! ▶</button>
+  </div>
+</section>
+
+<!-- 2 ЦЕЛИ -->
+<section class="screen" id="s1">
+  <h2>Lesson objectives — Цели урока</h2>
+  <div class="panel">
+    <h3>Предметные результаты (ФРП)</h3>
+    <ul>
+      <li>употреблять лексику по теме «Игры и досуг»: board game, chess, dice, counter, hide-and-seek, tag и др.;</li>
+      <li>рассказывать об играх прошлого и настоящего, сравнивать их;</li>
+      <li>употреблять <b>Past Simple</b> и <b>Past Continuous</b> в рассказе о играх;</li>
+      <li>вести диалог-расспрос «Покупка подарка» в магазине игрушек (English in Use).</li>
+    </ul>
+    <h3>Метапредметные УУД</h3>
+    <ul>
+      <li>сравнивать, группировать информацию о играх разных эпох (познавательные УУД);</li>
+      <li>планировать высказывание и проверять себя по ключам (регулятивные УУД);</li>
+      <li>работать в парах и группах, задавать вопросы (коммуникативные УУД).</li>
+    </ul>
+    <h3>Личностные результаты</h3>
+    <ul>
+      <li>интерес к истории и культуре своей страны и стран изучаемого языка (Tetris — русская игра!), бережное отношение к семейным традициям.</li>
+    </ul>
+    <table>
+      <tr><th>Этап</th><th>Экран</th><th>Время</th></tr>
+      <tr><td>Warm-up + фонетика</td><td>3–4</td><td>7 мин</td></tr>
+      <tr><td>Лексика: флешкарты, matching</td><td>5–6</td><td>10 мин</td></tr>
+      <tr><td>Чтение: Games Through Time</td><td>7–9</td><td>12 мин</td></tr>
+      <tr><td>Грамматика: Past Simple / Past Continuous</td><td>8</td><td>включено</td></tr>
+      <tr><td>Ролевая игра «Buying a present»</td><td>10</td><td>8 мин</td></tr>
+      <tr><td>Викторина, рефлексия, ДЗ</td><td>11–12</td><td>8 мин</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 3 WARM-UP -->
+<section class="screen" id="s2">
+  <h2>Warm-up — Speaking</h2>
+  <div class="panel">
+    <div class="big-q">🗣 Answer the questions:</div>
+    <ol>
+      <li>What do you like doing in your free time?</li>
+      <li>Do you prefer computer games or board games? Why?</li>
+      <li>What games did your parents play when they were children?</li>
+    </ol>
+    <h3>Useful phrases (из упр. 1, с. 56):</h3>
+    <div class="phr">I'm <b>keen on</b> … — Я увлекаюсь…</div>
+    <div class="phr">I'm <b>fond of</b> … — Я люблю…</div>
+    <div class="phr">I'm <b>mad about</b> … — Я без ума от…</div>
+    <div class="phr">I'm <b>interested in</b> … — Мне интересно…</div>
+    <p style="margin-top:10px">💡 Работа в парах: спросите партнёра и запомните его ответ — он пригодится на экране «Рефлексия».</p>
+  </div>
+</section>
+
+<!-- 4 ФОНЕТИКА -->
+<section class="screen" id="s3">
+  <h2>Phonetic drill — Фонетическая зарядка</h2>
+  <div class="panel">
+    <p>Повторяйте за учителем. Кликните по слову — оно подсветится.</p>
+    <div id="phon"></div>
+  </div>
+</section>
+
+<!-- 5 ФЛЕШКАРТЫ -->
+<section class="screen" id="s4">
+  <h2>Flashcards — Флешкарты</h2>
+  <div class="panel">
+    <p>Кликните по карточке — она перевернётся. Прочитайте перевод и пример.</p>
+    <div class="grid2" id="cards"></div>
+  </div>
+</section>
+
+<!-- 6 MATCHING -->
+<section class="screen" id="s5">
+  <h2>Matching — «Guess the game!»</h2>
+  <div class="panel">
+    <p>Соедините слово и его описание. Счёт: <span id="mscore" class="score">0 / 8</span></p>
+    <div class="grid2">
+      <div id="mA"></div>
+      <div id="mB"></div>
+    </div>
+    <button class="btn ghost" onclick="matchReset()">Начать заново</button>
+  </div>
+</section>
+
+<!-- 7 ЧТЕНИЕ -->
+<section class="screen" id="s6">
+  <h2>Reading — «Games Through Time»</h2>
+  <div class="panel">
+    <div class="card">
+      <p>People have played games for thousands of years. In ancient Egypt, children and grown-ups played <b>Senet</b> about 5,000 years ago. In China, people played <b>Go</b>, one of the oldest games in the world. <b>Chess</b> appeared in India more than 1,500 years ago and slowly travelled to Europe.</p>
+      <p>In the 20th century, board games became popular all over the world. <b>Monopoly</b> (1935) is still one of the best-selling games today. Before computers, children played <b>hide-and-seek, tag, hopscotch</b> and <b>marbles</b> in the street — they didn't need anything except friends and free time!</p>
+      <p>Computer games are much younger. The famous game <b>Pong</b> appeared in 1972. In 1984, Russian engineer <b>Alexey Pajitnov</b> created <b>Tetris</b> — one of the most popular games in history! Today millions of teens play online with friends from different countries.</p>
+    </div>
+    <p class="src-note">Текст адаптирован по тематике Module 6 (Game on! / Board games), Spotlight 6.</p>
+    <div class="big-q">Questions:</div>
+    <div id="rdq"></div>
+  </div>
+</section>
+
+<!-- 8 ГРАММАТИКА -->
+<section class="screen" id="s7">
+  <h2>Grammar — Past Simple vs Past Continuous</h2>
+  <div class="panel">
+    <table>
+      <tr><th></th><th>Past Simple</th><th>Past Continuous</th></tr>
+      <tr><td><b>Когда?</b></td><td>действие произошло в прошлом: yesterday, last week, two years ago</td><td>действие было в процессе в определённый момент прошлого: at 5 pm yesterday, while…</td></tr>
+      <tr><td><b>Как образуется</b></td><td>V<sub>2</sub> / did + V: <i>He played chess yesterday.</i></td><td>was/were + V-ing: <i>He was playing chess at 5 pm.</i></td></tr>
+    </table>
+    <div class="phr">When I <b>came</b> home, my brother <b>was playing</b> a new video game. — Когда я пришёл, брат играл (был занят игрой).</div>
+    <h3>Exercise 1. Choose the correct form:</h3>
+    <div id="gram1"></div>
+    <h3>Exercise 2. Make sentences true about the past:</h3>
+    <div id="gram2"></div>
+  </div>
+</section>
+
+<!-- 9 TRUE/FALSE -->
+<section class="screen" id="s8">
+  <h2>True or False?</h2>
+  <div class="panel">
+    <p>Прочитайте утверждения о тексте «Games Through Time» и проверьте себя.</p>
+    <div id="tf"></div>
+    <div class="score" id="tfscore"></div>
+  </div>
+</section>
+
+<!-- 10 РОЛЕВАЯ ИГРА -->
+<section class="screen" id="s9">
+  <h2>Role-play — Buying a present</h2>
+  <div class="panel">
+    <p><b>English in Use:</b> представьте, что вы покупаете настольную игру в подарок другу. Диалог в парах: покупатель — продавец.</p>
+    <h3>Useful phrases:</h3>
+    <div class="phr">Shop assistant: Good morning! Can I help you?</div>
+    <div class="phr">Customer: Yes, please. I'm looking for a board game for my friend.</div>
+    <div class="phr">How much is it? — It's 900 roubles.</div>
+    <div class="phr">I'll take it. / I'll think about it, thank you.</div>
+    <h3>Exercise: put the dialogue in the right order — click the lines:</h3>
+    <div id="dlgShuffled"></div>
+    <div class="big-q">Your dialogue:</div>
+    <div id="dlgSlots"></div>
+    <div class="score" id="dlgScore"></div>
+    <button class="btn ghost small" onclick="dlgReset()">Начать заново</button>
+  </div>
+</section>
+
+<!-- 11 ВИКТОРИНА -->
+<section class="screen" id="s10">
+  <h2>Quiz — Викторина</h2>
+  <div class="panel">
+    <p>8 вопросов по уроку. За 8 правильных — «5»!</p>
+    <div id="quiz"></div>
+    <div class="score" id="qscore"></div>
+  </div>
+</section>
+
+<!-- 12 РЕФЛЕКСИЯ -->
+<section class="screen" id="s11">
+  <h2>Reflection & Homework</h2>
+  <div class="panel">
+    <h3>🪞 Рефлексия «3–2–1»</h3>
+    <div class="refl">
+      <div class="card">✅ <b>3</b> — три новых слова, которые я запомнил(а)</div>
+      <div class="card">✍️ <b>2</b> — два предложения о играх прошлого и настоящего</div>
+      <div class="card">❓ <b>1</b> — один вопрос, который я хочу задать</div>
+    </div>
+    <div class="notes" style="margin-top:10px"><textarea placeholder="Впишите свои 3–2–1 здесь…"></textarea></div>
+    <h3 style="margin-top:14px">🏠 Homework</h3>
+    <ul>
+      <li><b>Базовый уровень:</b> WB Module 6, словарные слова + 5 предложений о любимой игре (Past Simple / Past Continuous).</li>
+      <li><b>Повышенный уровень:</b> спросите у родителей или бабушек и дедушек, в какие игры они играли в детстве, и запишите 2–3 факта по-английски: <i>My granny often played hopscotch with her friends.</i></li>
+      <li><b>Творческое задание:</b> придумайте свою настольную игру и напишите 3 правила на английском (Game on!).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 13 ТЕХКАРТА -->
+<section class="screen" id="s12">
+  <h2>Технологическая карта для учителя</h2>
+  <div class="panel">
+    <table>
+      <tr><th>№</th><th>Этап урока</th><th>Время</th><th>Деятельность</th><th>ФРП / УУД</th></tr>
+      <tr><td>1</td><td>Орг. момент, мотивация</td><td>2 мин</td><td>Титульный экран, тема, план</td><td>Регулятивные: целеполагание</td></tr>
+      <tr><td>2</td><td>Речевая разминка</td><td>4 мин</td><td>Вопросы + структуры keen on / fond of</td><td>Коммуникативные</td></tr>
+      <tr><td>3</td><td>Фонетическая зарядка</td><td>3 мин</td><td>14 слов, хоровая и индивидуальная отработка</td><td>Фонетические навыки</td></tr>
+      <tr><td>4</td><td>Введение и первичное закрепление лексики</td><td>10 мин</td><td>Флешкарты, matching «Guess the game»</td><td>Познавательные: классификация</td></tr>
+      <tr><td>5</td><td>Чтение с пониманием</td><td>8 мин</td><td>Текст «Games Through Time», вопросы</td><td>Смысловое чтение</td></tr>
+      <tr><td>6</td><td>Грамматика + True/False</td><td>7 мин</td><td>Past Simple vs Past Continuous, проверка понимания</td><td>Языковая догадка</td></tr>
+      <tr><td>7</td><td>Ролевая игра</td><td>8 мин</td><td>Диалог «Buying a present» в парах</td><td>Коммуникативные: диалог-расспрос</td></tr>
+      <tr><td>8</td><td>Викторина, рефлексия, ДЗ</td><td>3 мин</td><td>Самооценка, 3–2–1, дифференцированное ДЗ</td><td>Регулятивные: самоконтроль</td></tr>
+    </table>
+    <p class="src-note">Урок построен по материалам УМК «Английский в фокусе» (Spotlight 6), Module 6 «Free time»: 6a Free time, 6b Game on!, Culture corner (Board games), English in Use (Buying a present) — Ю. Е. Ваулина, Д. Дули, О. Е. Подоляко, В. Эванс.</p>
+  </div>
+</section>
+
+<div class="nav">
+  <button onclick="prev()">←</button>
+  <span class="dot" id="dots"></span>
+  <button onclick="next()">→</button>
+</div>
+
+<script>
+var N=13,cur=0;
+function show(n){cur=n;var ss=document.querySelectorAll(".screen");for(var i=0;i<ss.length;i++)ss[i].classList.remove("active");document.getElementById("s"+n).classList.add("active");var d="";for(var j=0;j<N;j++)d+=(j===n?"●":"○")+" ";document.getElementById("dots").textContent=d;window.scrollTo(0,0);}
+function next(){if(cur<N-1)show(cur+1);}
+function prev(){if(cur>0)show(cur-1);}
+document.addEventListener("keydown",function(e){if(e.key==="ArrowRight")next();if(e.key==="ArrowLeft")prev();});
+
+/* ФОНЕТИКА */
+var phon=[["board game","ˈbɔːd ɡeɪm","настольная игра"],["chess","tʃes","шахматы"],["draughts","drɑːfts","шашки"],["darts","dɑːts","дартс"],["dice","daɪs","кубик"],["counter","ˈkaʊntə","фишка"],["marbles","ˈmɑːblz","шарики"],["hide-and-seek","ˌhaɪd ənd ˈsiːk","прятки"],["tag","tæɡ","салки"],["hopscotch","ˈhɒpskɒtʃ","классики"],["ladder","ˈlædlə","лестница"],["console","kənˈsəʊl","игровая приставка"],["joystick","ˈdʒɔɪstɪk","джойстик"],["keen on","kiːn ɒn","увлекаться"]];
+(function(){var h="";for(var i=0;i<phon.length;i++){h+="<span class='match-item' style='display:inline-block;margin:4px' onclick=\"this.classList.add('sel')\" onmouseout=\"this.classList.remove('sel')\"><b>"+phon[i][0]+"</b> ["+phon[i][1]+"] — "+phon[i][2]+"</span> ";}document.getElementById("phon").innerHTML=h;})();
+
+/* ФЛЕШКАРТЫ */
+var cards=[["chess","Шахматы","Chess is a game for two players."],["draughts","Шашки","Draughts is easier than chess."],["darts","Дартс","You throw darts at a target."],["dice","Кубик","Roll the dice, please!"],["counter","Фишка","Move your counter three squares."],["marbles","Шарики","My grandpa collected marbles."],["hide-and-seek","Прятки","We played hide-and-seek in the yard."],["tag","Салки","Tag is a fast street game."],["hopscotch","Классики","Hopscotch needs only chalk."],["board game","Настольная игра","Monopoly is a famous board game."],["console","Игровая приставка","He got a new console for his birthday."],["joystick","Джойстик","Hold the joystick with both hands."]];
+(function(){var h="";for(var i=0;i<cards.length;i++){h+="<div class='flip' onclick=\"this.classList.toggle('on')\"><div class='flip-in'><div class='f-front'>"+cards[i][0]+"<span class='tr'>нажми ↻</span></div><div class='f-back'><b>"+cards[i][1]+"</b><br><i>"+cards[i][2]+"</i></div></div></div>";}document.getElementById("cards").innerHTML=h;})();
+
+/* MATCHING */
+var mA=[["dice","You roll it and count the dots."],["chess","Two players, 32 pieces, a black-and-white board."],["darts","Players throw small arrows at a round target."],["hide-and-seek","One child counts to ten, others hide."],["hopscotch","You jump over squares drawn with chalk."],["marbles","Small glass balls you flick on the ground."],["counter","You move it along the board, not a dice."],["joystick","You hold it to play video games."]];
+var mB=["dice","chess","darts","hide-and-seek","hopscotch","marbles","counter","joystick"];
+var mselA=null,mselB=null,mfound=0,mlocked=false;
+function matchRender(){var a="",b="";for(var i=0;i<mA.length;i++){a+="<div class='match-item"+(mfound>mA[i][0].length*0?"":"")+"' data-k='"+mA[i][0]+"' onclick='mClick(this,\"A\")'>"+mA[i][1]+"</div>";}var shuf=mB.slice();shuf.sort(function(){return Math.random()-0.5;});for(var j=0;j<shuf.length;j++){b+="<div class='match-item' data-k='"+shuf[j]+"' onclick='mClick(this,\"B\")'><b>"+shuf[j]+"</b></div>";}document.getElementById("mA").innerHTML=a;document.getElementById("mB").innerHTML=b;}
+function mClick(el,side){if(el.classList.contains("done"))return;if(side==="A")mselA=el;else mselB=el;document.querySelectorAll(".match-item").forEach(function(x){if(!x.classList.contains("done"))x.classList.remove("sel");});el.classList.add("sel");if(mselA&&mselB){if(mselA.dataset.k===mselB.dataset.k){mselA.classList.add("done");mselB.classList.add("done");mselA.classList.remove("sel");mselB.classList.remove("sel");mfound++;document.getElementById("mscore").textContent=mfound+" / 8";mselA=null;mselB=null;}else{var a2=mselA,b2=mselB;a2.classList.add("err");b2.classList.add("err");setTimeout(function(){a2.classList.remove("err","sel");b2.classList.remove("err","sel");},350);mselA=null;mselB=null;}}}
+function matchReset(){mfound=0;document.getElementById("mscore").textContent="0 / 8";matchRender();}
+matchRender();
+
+/* ЧТЕНИЕ: вопросы */
+var rdq=[["Where and when did people play Senet?","In ancient Egypt, about 5,000 years ago."],["Which country gave the world chess?","India — more than 1,500 years ago."],["What street games did children play before computers?","Hide-and-seek, tag, hopscotch and marbles."],["Who created Tetris and when?","Russian engineer Alexey Pajitnov, in 1984."]];
+(function(){var h="";for(var i=0;i<rdq.length;i++){h+="<div class='card' style='margin:8px 0'><b>"+rdq[i][0]+"</b><br><button class='btn small' onclick='this.nextElementSibling.classList.remove(\"hidden\")'>Show answer</button><span class='hidden'> "+rdq[i][1]+"</span></div>";}document.getElementById("rdq").innerHTML=h;})();
+
+/* ГРАММАТИКА */
+var g1=[["When I came home, my sister ___ a board game with her friend.","1) played  2) was playing",1],["We ___ to the park yesterday.","1) went  2) were going",0],["At 6 pm yesterday he ___ his homework.","1) did  2) was doing",1],["They ___ chess every Sunday last year.","1) played  2) were playing",0],["While mum was cooking, I ___ marbles with my brother.","1) played  2) was playing",1],["She ___ a new console last month.","1) bought  2) was buying",0]];
+(function(){var h="";for(var i=0;i<g1.length;i++){h+="<div class='card' style='margin:8px 0'><p>"+g1[i][0]+"</p><div>"+g1[i][1].split("  ").map(function(o,j){return "<button class='btn small ghost' onclick='gCheck(this,"+(j===g1[i][2]?1:0)+")'>"+o+"</button>";}).join(" ")+"</div></div>";}document.getElementById("gram1").innerHTML=h;})();
+function gCheck(btn,ok){btn.style.background=ok?"#c9ecd9":"#f8cfcf";btn.style.borderColor=ok?"var(--good)":"var(--bad)";}
+var g2=[["My friends play video games now. (yesterday)","My friends played video games yesterday."],["I read a book at 8 pm yesterday. (while)","I was reading a book at 8 pm yesterday."],["We win the game! (last Saturday)","We won the game last Saturday."]];
+(function(){var h="";for(var i=0;i<g2.length;i++){h+="<div class='card' style='margin:8px 0'><p>"+g2[i][0]+"</p><button class='btn small' onclick='this.nextElementSibling.classList.remove(\"hidden\")'>Show answer</button><span class='hidden'> "+g2[i][1]+"</span></div>";}document.getElementById("gram2").innerHTML=h;})();
+
+/* TRUE/FALSE */
+var tf=[["Senet appeared in ancient Egypt.",1],["Chess appeared in Europe 1,500 years ago.",0],["Monopoly appeared in 1935.",1],["Before computers, children needed special devices to play street games.",0],["Pong appeared in 1972.",1],["Tetris was created by an American engineer.",0]];
+(function(){var h="";for(var i=0;i<tf.length;i++){h+="<div class='tf'><span style='flex:1'>"+tf[i][0]+"</span><button onclick='tfCheck(this,"+tf[i][1]+")'>True</button><button onclick='tfCheck(this,"+(1-tf[i][1])+")'>False</button></div>";}document.getElementById("tf").innerHTML=h;})();
+var tfn=0,tfd=0;
+function tfCheck(btn,ok){var row=btn.parentNode;if(row.dataset.done)return;row.dataset.done=1;tfd++;if(ok){btn.classList.add("ok");tfn++;}else btn.classList.add("no");document.getElementById("tfscore").textContent="Правильно: "+tfn+" из "+tfd;}
+
+/* ДИАЛОГ */
+var dlg=[["Good morning! Can I help you?","sa"],["Yes, please. I'm looking for a board game for my friend. It's his birthday on Saturday.","c"],["What kind of game does he like?","sa"],["He is keen on strategy games. Maybe chess?","c"],["Certainly! We have this beautiful chess set.","sa"],["How much is it?","c"],["It's 900 roubles.","sa"],["Great! I'll take it. Thank you very much!","c"]];
+var dlgOrder=[],dlgDone=[];
+function dlgRender(){var h="";var idx=dlg.map(function(_,i){return i;}).sort(function(){return Math.random()-0.5;});for(var j=0;j<idx.length;j++){var i2=idx[j];h+="<div class='dlg-line"+(dlgDone.indexOf(i2)>-1?" used":"")+"' data-i='"+i2+"' onclick='dlgPick(this)'>"+dlg[i2][0]+"</div>";}document.getElementById("dlgShuffled").innerHTML=h;var s2="";for(var k=0;k<dlgOrder.length;k++)s2+="<div class='dlg-slot'>"+(k+1)+". "+dlg[dlgOrder[k]][0]+"</div>";document.getElementById("dlgSlots").innerHTML=s2;}
+function dlgPick(el){var i=parseInt(el.dataset.i);if(dlgDone.indexOf(i)>-1)return;if(i===dlgOrder.length){dlgOrder.push(i);dlgDone.push(i);el.classList.add("used");if(dlgOrder.length===dlg.length)document.getElementById("dlgScore").textContent="✔ Отлично! Диалог собран полностью!";dlgRender();}else{el.classList.add("err");document.getElementById("dlgScore").textContent="Не тот порядок — попробуйте другую реплику!";setTimeout(function(){el.classList.remove("err");},400);}}
+function dlgReset(){dlgOrder=[];dlgDone=[];document.getElementById("dlgScore").textContent="";dlgRender();}
+dlgRender();
+
+/* ВИКТОРИНА */
+var quiz=[["Which game appeared in ancient Egypt?","Chess","Senet","Tetris",1],["What do you roll in many board games?","A counter","A dice","A joystick",1],["Hide-and-seek — это…","Прятки","Классики","Салки",0],["Alexey Pajitnov created…","Monopoly","Go","Tetris",2],["Choose Past Continuous:","He played chess yesterday.","He was playing chess at 5 pm.","He plays chess.",1],["Before computers children played…","Only console games","Street games like tag and marbles","Online games",1],["«How much is it?» — спрашивают, чтобы узнать…","Правила игры","Цену","Время",1],["I'm keen on football means…","Я не люблю футбол","Я увлекаюсь футболом","Я играю вратарём",1]];
+var qn=0,qok=0;
+(function(){var h="";for(var i=0;i<quiz.length;i++){h+="<div class='card' style='margin:10px 0'><b>"+(i+1)+". "+quiz[i][0]+"</b>";for(var j=0;j<3;j++){h+="<span class='quiz-opt' data-ok='"+(j===quiz[i][3]?1:0)+"' onclick='qPick(this,"+(j===quiz[i][3]?1:0)+")'>"+quiz[i][j+1]+"</span>";}h+="</div>";}document.getElementById("quiz").innerHTML=h;})();
+function qPick(el,ok){var card=el.parentNode;if(card.dataset.done)return;card.dataset.done=1;qn++;if(ok){el.classList.add("ok");qok++;}else{el.classList.add("no");var opts=card.querySelectorAll(".quiz-opt");for(var q=0;q<opts.length;q++){if(opts[q].dataset.ok==="1")opts[q].classList.add("ok");}}var g="";if(qn===8){g=qok===8?"Ваш результат: 8 из 8 — оценка «5»! 🏆":qok>=6?"Ваш результат: "+qok+" из 8 — оценка «4»!":"Ваш результат: "+qok+" из 8 — повторите слова и попробуйте снова.";document.getElementById("qscore").textContent=g;}}
+show(0);
+</script>
+</body>
+</html>
