@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earth Alert! Natural Disasters — Spotlight 10, Module 4</title>
+<style>
+:root{--bg:#f5f1e8;--ink:#252a33;--acc:#e8611f;--acc2:#1f6f6b;--card:#ffffff;--ok:#2e7d32;--err:#c62828;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;}
+.screen{display:none;max-width:900px;margin:0 auto;padding:20px 18px 90px;}
+.screen.active{display:block;}
+header.top{background:#2b2320;color:#fff;padding:22px 18px;text-align:center;}
+header.top h1{font-size:1.5rem;letter-spacing:.5px;}
+header.top p{opacity:.85;margin-top:6px;font-size:.95rem;}
+h2{color:var(--acc2);margin:14px 0 10px;font-size:1.3rem;border-bottom:3px solid var(--acc);display:inline-block;padding-bottom:3px;}
+.card{background:var(--card);border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,.08);}
+.btn{background:var(--acc);color:#fff;border:none;border-radius:24px;padding:9px 20px;font-size:.95rem;cursor:pointer;margin:4px 4px 0 0;}
+.btn:hover{filter:brightness(1.1);}
+.btn.ghost{background:var(--acc2);}
+.btn.small{padding:5px 12px;font-size:.85rem;}
+nav.bottom{position:fixed;bottom:0;left:0;right:0;background:#2b2320;padding:10px;display:flex;justify-content:center;gap:10px;z-index:5;}
+nav.bottom button{background:#e8611f;color:#fff;border:none;border-radius:20px;padding:8px 18px;font-size:.9rem;cursor:pointer;}
+nav.bottom .step{color:#fff;opacity:.8;font-size:.9rem;align-self:center;}
+table{width:100%;border-collapse:collapse;margin:10px 0;}
+th,td{border:1px solid #d8d2c4;padding:8px 10px;text-align:left;font-size:.95rem;}
+th{background:#1f6f6b;color:#fff;}
+tr:nth-child(even) td{background:#faf7f0;}
+.speak{background:#1f6f6b;color:#fff;border:none;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:.85rem;flex:none;}
+.vocabrow{display:flex;align-items:center;gap:10px;padding:8px;border-bottom:1px solid #eee;flex-wrap:wrap;}
+.vocabrow .w{font-weight:600;min-width:110px;}
+.vocabrow .tr{color:#777;}
+.flip{perspective:900px;height:190px;cursor:pointer;}
+.flip .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;}
+.flip.flipped .inner{transform:rotateY(180deg);}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;text-align:center;}
+.face.front{background:#e8611f;color:#fff;font-size:1.35rem;font-weight:700;}
+.face.back{background:#fff;border:2px solid #e8611f;transform:rotateY(180deg);}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+@media(max-width:700px){.grid3{grid-template-columns:1fr 1fr;}}
+.matchitem{background:#fff;border:2px solid #d8d2c4;border-radius:10px;padding:10px 12px;margin:5px 0;cursor:pointer;font-size:.95rem;}
+.matchitem.sel{border-color:var(--acc);background:#fff1e8;}
+.matchitem.done{border-color:#2e7d32;background:#eaf6ea;cursor:default;opacity:.75;}
+.matchitem.wrong{animation:shake .4s;}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.opts label{display:block;background:#fff;border:2px solid #d8d2c4;border-radius:10px;padding:10px 12px;margin:6px 0;cursor:pointer;}
+.opts input{margin-right:8px;}
+.opts .right{border-color:#2e7d32;background:#eaf6ea;}
+.opts .wrongopt{border-color:#c62828;background:#fdecea;}
+.feedback{margin-top:8px;font-weight:600;min-height:22px;}
+.good{color:var(--ok);} .bad{color:var(--err);}
+input.wf{padding:8px;border:2px solid #d8d2c4;border-radius:8px;font-size:.95rem;width:170px;}
+.sortbtns button{margin:2px;}
+.safitem{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:2px solid #d8d2c4;border-radius:10px;padding:10px 12px;margin:6px 0;flex-wrap:wrap;}
+.safitem.ok{border-color:#2e7d32;background:#eaf6ea;} .safitem.no{border-color:#c62828;background:#fdecea;}
+textarea{width:100%;min-height:120px;border:2px solid #d8d2c4;border-radius:10px;padding:10px;font-size:1rem;font-family:inherit;}
+.pill{display:inline-block;background:#e8611f;color:#fff;border-radius:20px;padding:3px 12px;font-size:.85rem;margin:2px;}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>🌍 EARTH ALERT! Natural Disasters</h1>
+<p>Английский язык · 10 класс · Spotlight 10, Module 4 «Earth Alert!» · 45 минут</p>
+<p style="font-size:.85rem">Соответствует ФГОС СОО и обновлённому ФРП. Интерактивный урок — открывается в любом браузере, интернет не нужен (озвучка слов работает в Chrome и Яндекс Браузере).</p>
+</header>
+
+<!-- 1 ТИТУЛ И ЦЕЛИ -->
+<section class="screen active">
+<h2>🎯 Цели урока</h2>
+<div class="card">
+<p><b>Тема:</b> «Стихийные бедствия» (Natural Disasters) — лексика модуля 4 «Earth Alert!».</p>
+<p><b>Предметные результаты (ФРП):</b></p>
+<ul style="margin:8px 0 8px 22px">
+<li>владеть лексикой по теме «Природные катастрофы» (14 единиц) и словообразованием (суффиксы -ous, -tion);</li>
+<li>употреблять модальные глаголы must / mustn't / should / shouldn't и might, в том числе could have done, в ситуациях предупреждения и безопасности;</li>
+<li>читать текст с пониманием основного содержания и выборочным пониманием;</li>
+<li>писать короткий отчёт о чрезвычайной ситуации по опоре.</li>
+</ul>
+<p><b>УУД:</b> планирование действий в проблемной ситуации, работа с текстом, формулирование выводов о безопасности, оценка результата.</p>
+<p><b>Ход урока:</b> разминка (5 мин) → лексика и флешкарты (10 мин) → чтение (10 мин) → грамматика и правила безопасности (12 мин) → викторина (5 мин) → рефлексия и ДЗ (3 мин).</p>
+</div>
+<div class="card" style="background:#fff1e8">
+<b>Как пользоваться:</b> листайте экраны кнопками внизу или стрелками ← →. Слова озвучиваются кнопкой 🔊. Флешкарты переворачиваются кликом. Все ответы можно проверить сразу — ошибок не бойтесь, ошибаться тут полезно 🙂
+</div>
+</section>
+
+<!-- 2 WARM-UP -->
+<section class="screen">
+<h2>💬 Warm-up</h2>
+<div class="card">
+<p><b>Ответьте на вопросы устно:</b></p>
+<ul style="margin:8px 0 8px 22px">
+<li>What was the weather like yesterday? What is it like today?</li>
+<li>Have you ever seen heavy rain, strong wind or snow? What was it like?</li>
+<li>Which natural disasters do you know? Name as many as you can.</li>
+<li>Do you think the weather is becoming more extreme? Why?</li>
+</ul>
+<p><b>Опоры для ответа:</b></p>
+<p><span class="pill">It's raining cats and dogs</span> <span class="pill">a strong wind was blowing</span> <span class="pill">It seemed to me that…</span> <span class="pill">As far as I know…</span></p>
+</div>
+</section>
+
+<!-- 3 СЛОВАРЬ -->
+<section class="screen">
+<h2>📖 Vocabulary — 14 слов с озвучкой</h2>
+<div class="card" id="vocab-list"></div>
+<div class="card" style="background:#eef5f4">
+<b>Словообразование в модуле:</b> disaster → dis<b>astrous</b>, erupt → erupt<b>ion</b>, destroy → destruct<b>ion</b>. Обращайте внимание на суффиксы — они часто встречаются в заданиях формата ЕГЭ.
+</div>
+</section>
+
+<!-- 4 ФЛЕШКАРТЫ -->
+<section class="screen">
+<h2>🃏 Флешкарты — 12 карточек</h2>
+<div class="card">
+<p>Нажмите на карточку, чтобы перевернуть. Кнопка 🔊 озвучит слово на обеих сторонах.</p>
+</div>
+<div class="grid3" id="cards-grid"></div>
+</section>
+
+<!-- 5 MATCHING -->
+<section class="screen">
+<h2>🎯 Matching: найдите пару</h2>
+<div class="card">
+<p>Кликните слово, затем — его определение. Счёт: <b id="m-score">0 / 8</b></p>
+<p id="m-msg" class="feedback good"></p>
+<div style="display:flex;gap:16px;flex-wrap:wrap">
+<div style="flex:1;min-width:220px"><b>Слова</b><div id="m-words"></div></div>
+<div style="flex:1;min-width:220px"><b>Определения</b><div id="m-defs"></div></div>
+</div>
+</div>
+</section>
+
+<!-- 6 СЛОВООБРАЗОВАНИЕ -->
+<section class="screen">
+<h2>✍️ Word formation</h2>
+<div class="card">
+<p>Впишите недостающую форму слова. После ввода нажмите «Проверить».</p>
+<div id="wf-box"></div>
+<button class="btn" onclick="checkWF()">Проверить</button>
+<div class="feedback" id="wf-msg"></div>
+</div>
+</section>
+
+<!-- 7 ЧТЕНИЕ -->
+<section class="screen">
+<h2>📖 Reading: Nature's Fury — Living on a Restless Planet</h2>
+<div class="card">
+<p style="font-style:italic">Floods, wildfires, hurricanes — every year our planet reminds us that it is full of energy. For centuries people believed that disasters "can't happen to us". Today we know better: more and more people live near rivers, on sea coasts and on mountain slopes, so a natural event can easily turn into a human problem. Scientists also say that the climate is changing, and this makes storms and heavy rains more extreme.</p>
+<p style="font-style:italic">Not all disasters are atmospheric. Earthquakes begin deep underground, when huge plates of the Earth's crust move. Volcanoes are openings in that crust too. Underwater earthquakes can raise enormous sea waves — tsunamis.</p>
+<p style="font-style:italic">Can we do anything? Modern services use satellites, mobile alerts and radio to warn people hours — sometimes minutes — before trouble arrives. That is why every second counts. Emergency services, such as Russia's EMERCOM, train for floods and fires all year round and rescue thousands of people annually.</p>
+<p style="font-style:italic">The most important team, however, is a family. Experts advise everyone to plan what to do in an emergency, keep documents and medicines together, and prepare a simple kit: drinking water, canned food, a torch, a power bank and warm clothes. Prepared people are calmer — and calm people make fewer mistakes.</p>
+</div>
+<div id="rq-box"></div>
+</section>
+
+<!-- 8 ГРАММАТИКА И БЕЗОПАСНОСТЬ -->
+<section class="screen">
+<h2>📏 Grammar: модальные глаголы и безопасность</h2>
+<div class="card">
+<table>
+<tr><th>Модальный глагол</th><th>Значение</th><th>Пример</th></tr>
+<tr><td><b>must / mustn't</b></td><td>строгое правило / запрет</td><td>You <b>mustn't</b> stay near windows during a hurricane.</td></tr>
+<tr><td><b>should / shouldn't</b></td><td>совет</td><td>You <b>should</b> charge your phone before a storm.</td></tr>
+<tr><td><b>have to</b></td><td>необходимость (обстоятельства)</td><td>We <b>have to</b> follow the evacuation route.</td></tr>
+<tr><td><b>might</b></td><td>вероятность</td><td>The river <b>might</b> overflow tonight.</td></tr>
+<tr><td><b>should / could have done</b></td><td>упрёк или возможность в прошлом</td><td>They <b>should have left</b> earlier.</td></tr>
+</table>
+<p><b>Задание 1.</b> Выберите правильный глагол:</p>
+<div id="gr-box"></div>
+</div>
+<div class="card">
+<p><b>Задание 2. «Правила безопасности».</b> Решите, что нужно делать, а что — строго запрещено:</p>
+<div id="saf-box"></div>
+<div class="feedback" id="saf-msg"></div>
+</div>
+</section>
+
+<!-- 9 ВИКТОРИНА -->
+<section class="screen">
+<h2>🧠 Викторина — 8 вопросов</h2>
+<div class="card">
+<p>Выберите один вариант в каждом вопросе, затем нажмите «Завершить». Шкала: 8–7 правильных — «5», 6 — «4», 4–5 — «3».</p>
+<div id="quiz-box"></div>
+<button class="btn" onclick="finishQuiz()">Завершить и узнать результат</button>
+<div class="feedback" id="qz-res" style="font-size:1.05rem"></div>
+</div>
+</section>
+
+<!-- 10 РЕФЛЕКСИЯ И ДЗ -->
+<section class="screen">
+<h2>📝 Рефлексия и домашнее задание</h2>
+<div class="card">
+<p><b>Метод «3–2–1»:</b></p>
+<p>3 слова по теме, которые вы запомнили:</p>
+<textarea id="ref3"></textarea>
+<p style="margin-top:8px">2 факта о стихийных бедствиях, которые вас удивили:</p>
+<textarea id="ref2"></textarea>
+<p style="margin-top:8px">1 вопрос, который у вас остался:</p>
+<textarea id="ref1"></textarea>
+<button class="btn" onclick="saveRef()">Записать</button>
+<div class="feedback" id="ref-msg"></div>
+</div>
+<div class="card" style="background:#eef5f4">
+<p><b>Домашнее задание (дифференцированное):</b></p>
+<ul style="margin:8px 0 8px 22px">
+<li><b>Базовый уровень:</b> выучить 14 слов модуля, выполнить WB Module 4 по лексике; повторить GR по модальным глаголам.</li>
+<li><b>Повышенный уровень:</b> написать отчёт о чрезвычайной ситуации (80–100 слов) по опоре: What happened? — Where? — What did people do? — What can we learn from it? Используйте Present Perfect и Past Simple.</li>
+<li><b>Творческий уровень:</b> составьте семейный план безопасности на случай чрезвычайной ситуации (английский язык, 6 пунктов) или плакат «Prepare. Don't panic» с 5 правилами и 5 новыми словами.</li>
+</ul>
+</div>
+</section>
+
+<!-- 11 ТЕХКАРТА -->
+<section class="screen">
+<h2>🗂 Технологическая карта</h2>
+<div class="card">
+<table>
+<tr><th>Этап</th><th>Время</th><th>Деятельность</th><th>УУД</th></tr>
+<tr><td>1. Организационный</td><td>2 мин</td><td>Приветствие, цели урока (экран 1)</td><td>целеполагание</td></tr>
+<tr><td>2. Речевая разминка</td><td>3 мин</td><td>Warm-up, опоры для высказываний</td><td>владение речью</td></tr>
+<tr><td>3. Лексика</td><td>10 мин</td><td>Словарь с озвучкой, флешкарты, matching</td><td>запоминание, самооценка</td></tr>
+<tr><td>4. Словообразование</td><td>5 мин</td><td>Word formation, проверка в паре</td><td>анализ</td></tr>
+<tr><td>5. Чтение</td><td>10 мин</td><td>Текст «Nature's Fury», вопросы</td><td>поиск информации</td></tr>
+<tr><td>6. Грамматика</td><td>10 мин</td><td>Модальные глаголы, правила безопасности</td><td>применение правил</td></tr>
+<tr><td>7. Викторина</td><td>3 мин</td><td>8 вопросов, самооценка</td><td>контроль</td></tr>
+<tr><td>8. Рефлексия и ДЗ</td><td>2 мин</td><td>«3–2–1», дифференцированное ДЗ</td><td>оценка результата</td></tr>
+</table>
+<p style="font-size:.9rem;color:#777">Урок построен по структуре Module 4 «Earth Alert!» Spotlight 10 (4a — лексика и чтение, 4c — модальные глаголы, 4e — письмо).</p>
+</div>
+</section>
+
+<nav class="bottom">
+<button onclick="prev()">← Назад</button>
+<span class="step" id="step">1 / 11</span>
+<button onclick="next()">Вперёд →</button>
+</nav>
+<script>
+const DATA={"vocab": [["earthquake", "/ˈɜːθkweɪk/", "землетрясение", "A strong earthquake hit Japan last year."], ["flood", "/flʌd/", "наводнение; затоплять", "Heavy rains caused a serious flood."], ["drought", "/draʊt/", "засуха", "The drought destroyed all the crops."], ["tsunami", "/tsuːˈnɑːmi/", "цунами", "The tsunami reached the coast in minutes."], ["hurricane", "/ˈhʌrɪkən/", "ураган", "The hurricane damaged thousands of houses."], ["tornado", "/tɔːˈneɪdəʊ/", "торнадо, смерч", "A tornado touched down near the town."], ["avalanche", "/ˈævəlɑːnʃ/", "лавина", "Skiers can trigger an avalanche."], ["landslide", "/ˈlændslaɪd/", "оползень", "The landslide blocked the mountain road."], ["wildfire", "/ˈwaɪldfaɪə(r)/", "лесной пожар", "The wildfire spread fast in the dry heat."], ["eruption", "/ɪˈrʌpʃn/", "извержение (вулкана)", "The eruption covered the village in ash."], ["evacuation", "/ɪˌvækjuˈeɪʃn/", "эвакуация", "The evacuation of the town took two hours."], ["rescue", "/ˈreskjuː/", "спасение; спасать", "The rescue team arrived at dawn."], ["survivor", "/səˈvaɪvə(r)/", "выживший", "The survivors spent two days on the roof."], ["warning", "/ˈwɔːnɪŋ/", "предупреждение", "We got a storm warning on our phones."]], "cards": [["earthquake", "землетрясение", "/ˈɜːθkweɪk/", "The ground shook for 30 seconds."], ["flood", "наводнение", "/flʌd/", "People climbed onto the roofs."], ["drought", "засуха", "/draʊt/", "There was no rain for three months."], ["tsunami", "цунами", "/tsuːˈnɑːmi/", "A giant wave flooded the harbour."], ["hurricane", "ураган", "/ˈhʌrɪkən/", "Winds reached 150 km per hour."], ["tornado", "торнадо", "/tɔːˈneɪdəʊ/", "The funnel cloud destroyed the barn."], ["avalanche", "лавина", "/ˈævəlɑːnʃ/", "Snow buried the road."], ["landslide", "оползень", "/ˈlændslaɪd/", "Rocks and mud came down the hill."], ["wildfire", "лесной пожар", "/ˈwaɪldfaɪə(r)/", "Smoke covered the whole valley."], ["eruption", "извержение", "/ɪˈrʌpʃn/", "Lava flowed down the volcano."], ["evacuation", "эвакуация", "/ɪˌvækjuˈeɪʃn/", "Everyone left in buses and cars."], ["rescue", "спасение", "/ˈreskjuː/", "Helicopters lifted people to safety."]], "match": [["earthquake", "a sudden strong movement of the ground"], ["drought", "a long period with no rain"], ["tsunami", "a huge sea wave after an underwater earthquake"], ["tornado", "a violent spinning wind shaped like a funnel"], ["avalanche", "a mass of snow and ice falling down a mountain"], ["landslide", "rocks and earth sliding down a slope"], ["evacuation", "moving people away from a dangerous place"], ["survivor", "a person who has lived through a disaster"]], "wf": [["disaster", "disastrous", "adjective: \"This flood was simply ___\" (катастрофический)"], ["erupt", "eruption", "noun: \"The ___ of Mount Vesuvius is famous\""], ["destroy", "destruction", "noun: \"The ___ caused by the storm was huge\""], ["flood", "flooded", "past form: \"The river ___ the whole valley\""], ["danger", "dangerous", "adjective: \"Swimming here is ___\""], ["warn", "warning", "noun: \"The ___ came only ten minutes before\""]], "read_q": [["Why can scientists no longer say that disasters 'can't happen to us'?", ["Because disasters happen only in faraway countries", "Because more people live in risky areas and the climate is changing", "Because the Earth is calmer than before", "Because people have stopped building near rivers"], 1], ["What does the word 'atmospheric' mean in the text?", ["connected with the air and weather around the Earth", "connected with space rockets", "connected with sea depths", "connected with ancient history"], 0], ["What do modern services use to warn people?", ["carrier pigeons", "smoke signals", "satellites, mobile alerts and radio", "loudspeakers only"], 2], ["What is the best thing a family can do before a disaster, according to the text?", ["Buy a very expensive house", "Plan what to do and prepare a safety kit", "Wait for instructions at home", "Move to another country"], 1]], "gr_ex": [["The river is rising — we ___ leave immediately.", ["must", "mustn't", "shouldn't", "don't have to"], 0], ["You ___ swim in the sea during a storm. It's a strict rule.", ["must", "mustn't", "should", "can"], 1], ["It looks cloudy and windy. It ___ rain later.", ["should", "mustn't", "might", "must"], 2], ["You ___ have prepared an emergency kit before the flood. Now there is no time.", ["should", "must", "can", "may"], 0], ["Pupils ___ listen to evacuation instructions calmly. It's a rule at school.", ["mustn't", "have to", "shouldn't", "might"], 1], ["The road to the mountains is closed — there ___ be an avalanche. Let's stay in town.", ["might", "mustn't", "shouldn't", "don't have to"], 0]], "safety": [["Pack a kit with water, food and a torch", "do"], ["Stay near windows during a hurricane", "dont"], ["Charge your phone before the storm", "do"], ["Ignore official warnings and alerts", "dont"], ["Follow the evacuation route on foot or by bus", "do"], ["Try to cross a flooded river or road", "dont"]], "quiz": [["A long period without rain is called…", ["a drought", "a flood", "an avalanche", "a tsunami"], 0], ["A huge wave after an underwater earthquake is…", ["a tornado", "a tsunami", "a landslide", "a blizzard"], 1], ["People who have lived through a disaster are…", ["rescuers", "survivors", "meteorologists", "volunteers"], 1], ["The emergency service that rescues people in Russia is…", ["EMERCOM", "NASA", "INTERPOL", "Greenpeace"], 0], ["Choose the correct advice: before a hurricane you ___ charge your phone.", ["should", "mustn't", "shouldn't", "don't have to"], 0], ["It's a strict rule: you ___ run back into a burning building.", ["must", "mustn't", "might", "can"], 1], ["The eruption ___ the village in ash before the rescuers arrived.", ["covered", "had covered", "covers", "cover"], 1], ["We ___ this road yesterday — the landslide blocked it at 6 a.m.", ["mustn't use", "couldn't use", "shouldn't use", "don't use"], 1]]};
+const ALL_WORDS=["earthquake", "flood", "drought", "tsunami", "hurricane", "tornado", "avalanche", "landslide", "wildfire", "eruption", "evacuation", "rescue", "survivor", "warning"];
+
+const D=DATA, S=speechSynthesis;
+function speak(w){if(S){S.cancel();const u=new SpeechSynthesisUtterance(w);u.lang='en-GB';u.rate=0.9;S.speak(u);}}
+function show(i){
+ document.querySelectorAll('.screen').forEach((s,k)=>s.classList.toggle('active',k===i));
+ cur=i;document.getElementById('step').textContent=(i+1)+' / '+TOTAL;
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+let cur=0;const TOTAL=document.querySelectorAll('.screen').length;
+function next(){if(cur<TOTAL-1)show(cur+1);} function prev(){if(cur>0)show(cur-1);}
+function flip(el){el.classList.toggle('flipped');const w=el.dataset.word;const on=el.classList.contains('flipped');speak(w);}
+/* vocabulary list */
+const vwrap=document.getElementById('vocab-list');
+D.vocab.forEach(v=>{const d=document.createElement('div');d.className='vocabrow';
+ d.innerHTML='<button class="speak" onclick="speak(\''+v[0]+'\')">🔊</button><span class="w">'+v[0]+'</span><span class="tr">'+v[1]+'</span><span class="tr">'+v[2]+'</span><span class="tr" style="font-style:italic">'+v[3]+'</span>';
+ vwrap.appendChild(d);});
+/* flashcards */
+const cwrap=document.getElementById('cards-grid');
+D.cards.forEach(c=>{const el=document.createElement('div');el.className='flip';el.dataset.word=c[0];
+ el.innerHTML='<div class="inner"><div class="face front"><span>'+c[0]+'</span><button class="speak" onclick="event.stopPropagation();speak(\''+c[0]+'\')">🔊</button><small style="opacity:.8">нажми, чтобы перевернуть</small></div>'+
+ '<div class="face back"><b style="font-size:1.2rem">'+c[1]+'</b><span class="tr" style="color:#777">'+c[2]+'</span><i style="font-size:.9rem">'+c[3]+'</i><button class="speak" onclick="event.stopPropagation();speak(\''+c[0]+'\')">🔊</button></div></div>';
+ el.onclick=()=>flip(el);cwrap.appendChild(el);});
+/* matching */
+let selW=null,matched=0;
+function buildMatch(){
+ const wc=document.getElementById('m-words'),dc=document.getElementById('m-defs');
+ const ws=[...D.match].sort(()=>Math.random()-.5).map(x=>x[0]);
+ const ds=[...D.match].sort(()=>Math.random()-.5).map(x=>x[1]);
+ ws.forEach(w=>{const el=document.createElement('div');el.className='matchitem';el.textContent=w;el.onclick=()=>sel(w,el);wc.appendChild(el);});
+ ds.forEach(d=>{const el=document.createElement('div');el.className='matchitem';el.textContent=d;el.onclick=()=>pair(el);dc.appendChild(el);});
+}
+function sel(w,el){if(el.classList.contains('done'))return;document.querySelectorAll('#m-words .matchitem').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');selW=w;speak(w);}
+function pair(el){if(!selW||el.classList.contains('done'))return;const item=D.match.find(x=>x[0]===selW);
+ if(item[1]===el.textContent){el.classList.add('done');document.querySelector('#m-words .matchitem.sel').classList.add('done');document.querySelector('#m-words .matchitem.sel').classList.remove('sel');matched++;document.getElementById('m-score').textContent=matched+' / 8';if(matched===8)document.getElementById('m-msg').textContent='Отлично! Все пары найдены!';}
+ else{el.classList.add('wrong');setTimeout(()=>el.classList.remove('wrong'),400);}
+ selW=null;}
+buildMatch();
+/* word formation */
+function buildWF(){
+ const box=document.getElementById('wf-box');
+ D.wf.forEach((f,i)=>{const row=document.createElement('div');row.className='safitem';
+  row.innerHTML='<div style="flex:1"><b>'+f[0]+'</b> → <input class="wf" id="wf'+i+'" placeholder="введите слово"><div style="font-size:.85rem;color:#777;margin-top:4px">'+f[2]+'</div></div>';
+  box.appendChild(row);});
+}
+buildWF();
+function checkWF(){
+ let ok=0;
+ D.wf.forEach((f,i)=>{const inp=document.getElementById('wf'+i);const v=inp.value.trim().toLowerCase();
+  inp.style.borderColor=(v===f[1])?'#2e7d32':'#c62828';if(v===f[1])ok++;});
+ document.getElementById('wf-msg').textContent='Правильных ответов: '+ok+' из 6'+(ok===6?' — блестяще!':'');
+}
+/* reading questions */
+function buildRQ(){
+ const box=document.getElementById('rq-box');
+ D.read_q.forEach((q,i)=>{const c=document.createElement('div');c.className='card';
+  c.innerHTML='<p><b>'+(i+1)+'. '+q[0]+'</b></p><div class="opts" id="rq'+i+'">'+q[1].map((o,j)=>'<label><input type="radio" name="rq'+i+'" value="'+j+'" onchange="checkRQ('+i+')">'+o+'</label>').join('')+'</div><div class="feedback" id="rqf'+i+'"></div>';
+  box.appendChild(c);});
+}
+function checkRQ(i){
+ const q=D.read_q[i];let ans=-1;
+ document.querySelectorAll('input[name=rq'+i+']').forEach((r,j)=>{if(r.checked)ans=j;});
+ const labels=document.querySelectorAll('input[name=rq'+i+']');
+ labels.forEach((r,j)=>{r.parentElement.classList.remove('right','wrongopt');
+  if(j===q[2])r.parentElement.classList.add('right');
+  else if(r.checked)r.parentElement.classList.add('wrongopt');});
+ const f=document.getElementById('rqf'+i);
+ f.textContent=(ans===q[2])?'✔ Верно!':'✘ Подумай ещё раз.';
+ f.className='feedback '+(ans===q[2]?'good':'bad');
+}
+buildRQ();
+/* grammar */
+function buildGR(){
+ const box=document.getElementById('gr-box');
+ D.gr_ex.forEach((q,i)=>{const c=document.createElement('div');c.className='safitem';c.style.flexDirection='column';c.style.alignItems='stretch';
+  c.innerHTML='<div><b>'+(i+1)+'. </b>'+q[0]+'</div><div class="sortbtns" id="gr'+i+'">'+q[1].map((o,j)=>'<button class="btn small ghost" onclick="checkGR('+i+','+j+',this)">'+o+'</button>').join('')+'</div><div class="feedback" id="grf'+i+'"></div>';
+  box.appendChild(c);});
+}
+function checkGR(i,j,btn){
+ const q=D.gr_ex[i];const f=document.getElementById('grf'+i);
+ const btns=document.querySelectorAll('#gr'+i+' button');
+ btns.forEach(b=>b.style.background='');
+ btn.style.background=(j===q[2])?'#2e7d32':'#c62828';
+ f.textContent=(j===q[2])?'✔ Верно!':'✘ Правильный ответ: '+q[1][q[2]];
+ f.className='feedback '+(j===q[2]?'good':'bad');
+}
+buildGR();
+/* safety sort */
+function buildSafety(){
+ const box=document.getElementById('saf-box');
+ D.safety.forEach((s,i)=>{const row=document.createElement('div');row.className='safitem';
+  row.innerHTML='<span style="flex:1">'+(i+1)+'. '+s[0]+'</span><span><button class="btn small" onclick="saf(' + i + ',1,this)">✔ Так</button><button class="btn small ghost" onclick="saf(' + i + ',0,this)">✘ Так нельзя</button></span>';
+  box.appendChild(row);});
+}
+function saf(i,val,btn){
+ const s=D.safety[i];const row=btn.closest('.safitem');
+ const right=(val===1&&s[1]==='do')||(val===0&&s[1]==='dont');
+ row.classList.remove('ok','no');row.classList.add(right?'ok':'no');
+ const f=document.getElementById('saf-msg');
+ f.textContent=right?'✔ Верно! Это '+((s[1]==='do')?'нужно делать.':'строго запрещено.'):'✘ Подумай ещё: может ли это спасти жизнь?';
+ f.className='feedback '+(right?'good':'bad');
+}
+buildSafety();
+/* quiz */
+function buildQuiz(){
+ const box=document.getElementById('quiz-box');
+ D.quiz.forEach((q,i)=>{const c=document.createElement('div');c.className='card';
+  c.innerHTML='<p><b>'+(i+1)+'. '+q[0]+'</b></p><div class="opts">'+q[1].map((o,j)=>'<label><input type="radio" name="qz'+i+'" value="'+j+'">'+o+'</label>').join('')+'</div>';
+  box.appendChild(c);});
+}
+buildQuiz();
+function finishQuiz(){
+ let ok=0,un=0;
+ D.quiz.forEach((q,i)=>{
+  let ans=-1;document.querySelectorAll('input[name=qz'+i+']').forEach((r,j)=>{if(r.checked)ans=j;});
+  const labels=document.querySelectorAll('input[name=qz'+i+']');
+  labels.forEach((r,j)=>{r.parentElement.classList.remove('right','wrongopt');
+   if(j===q[2])r.parentElement.classList.add('right');
+   else if(r.checked)r.parentElement.classList.add('wrongopt');});
+  if(ans===-1)un++;if(ans===q[2])ok++;});
+ const res=document.getElementById('qz-res');
+ let grade='';
+ if(ok===8)grade=' — оценка «5», великолепно!';
+ else if(ok>=6)grade=' — оценка «4», хорошо.';
+ else if(ok>=4)grade=' — стоит повторить слова.';
+ else grade=' — повтори словарь и грамматику ещё раз.';
+ res.innerHTML='Правильных ответов: <b>'+ok+' из 8</b>'+(un?' (не отвечено: '+un+')':'')+grade;
+}
+/* reflection */
+function saveRef(){
+ const t=document.getElementById('ref3').value+' || '+document.getElementById('ref2').value+' || '+document.getElementById('ref1').value;
+ document.getElementById('ref-msg').textContent=t.trim()?'✔ Записано. Обсудим на уроке!':'Напишите хотя бы один пункт.';
+}
+
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev();});
+
+</script>
+</body>
+</html>
