@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School Days — Контрольная работа, 7 класс</title>
+<style>
+:root{--board:#1e4d3a;--cream:#faf6ee;--coral:#e2694a;--ink:#2b2b2b;--gold:#c9a227;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5;}
+.wrap{max-width:900px;margin:0 auto;padding:16px;}
+header.board{background:var(--board);color:#fff;border-radius:14px;padding:26px 24px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.15);}
+header.board h1{font-size:1.5rem;letter-spacing:.5px;}
+header.board .sub{color:#ffe9a8;margin-top:6px;font-size:.95rem;}
+.tag{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);border-radius:20px;padding:2px 12px;font-size:.75rem;margin:8px 4px 0;}
+.screen{display:none;background:#fff;border-radius:12px;padding:22px;margin-top:16px;box-shadow:0 2px 8px rgba(0,0,0,.08);}
+.screen.active{display:block;}
+h2{color:var(--board);margin-bottom:12px;font-size:1.2rem;}
+h2 .pts{font-size:.75rem;color:var(--coral);font-weight:normal;}
+.btn{background:var(--coral);color:#fff;border:none;border-radius:8px;padding:11px 26px;font-size:1rem;cursor:pointer;font-weight:bold;}
+.btn:hover{background:#c8542f;}
+.btn.ghost{background:#fff;color:var(--board);border:2px solid var(--board);}
+.nav{display:flex;justify-content:space-between;margin-top:18px;gap:10px;}
+.timerbar{position:sticky;top:0;z-index:50;background:var(--board);color:#fff;padding:10px 16px;border-radius:0 0 12px 12px;display:none;justify-content:space-between;align-items:center;font-weight:bold;}
+.timerbar.warn{background:#8c2f1b;animation:blink 1s infinite;}
+@keyframes blink{50%{opacity:.7;}}
+table{width:100%;border-collapse:collapse;margin:10px 0;}
+td,th{border:1px solid #d8d2c4;padding:8px 10px;font-size:.95rem;text-align:left;}
+th{background:#eef3ef;color:var(--board);}
+select,.inp{padding:7px;border:1.5px solid #cfc8b8;border-radius:6px;font-size:.95rem;background:#fff;}
+.gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--board);}
+.word{display:inline-block;background:#eef3ef;border:1.5px solid var(--board);color:var(--board);border-radius:8px;padding:5px 14px;margin:4px;font-weight:bold;cursor:pointer;user-select:none;}
+.word.used{opacity:.35;pointer-events:none;}
+.word.picked{background:var(--coral);border-color:var(--coral);color:#fff;}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;}
+.opt{border:2px solid #cfc8b8;border-radius:8px;padding:6px 14px;cursor:pointer;background:#fff;font-size:.92rem;}
+.opt:hover{border-color:var(--coral);}
+.opt.sel{background:var(--board);border-color:var(--board);color:#fff;}
+.q{margin:14px 0;padding:12px;border:1px solid #e5dfd2;border-radius:10px;background:#fdfbf6;}
+.q p{font-weight:bold;margin-bottom:4px;}
+textarea{width:100%;min-height:180px;border:1.5px solid #cfc8b8;border-radius:8px;padding:10px;font-size:1rem;font-family:inherit;resize:vertical;}
+.wc{font-size:.85rem;color:var(--coral);font-weight:bold;margin-top:4px;}
+.crit{font-size:.9rem;background:#eef3ef;border-radius:8px;padding:10px 14px;margin-top:10px;}
+.score-big{font-size:2.2rem;color:var(--board);font-weight:bold;text-align:center;margin:10px 0;}
+.grade{font-size:1.6rem;text-align:center;color:var(--coral);font-weight:bold;}
+.fb{border-radius:8px;padding:8px 12px;margin:6px 0;font-size:.92rem;}
+.ok{background:#e2f0e5;color:#1e4d3a;}
+.bad{background:#fbe4dc;color:#8c2f1b;}
+.hidden{display:none;}
+.memo{background:#fff8e6;border:2px dashed var(--gold);border-radius:10px;padding:14px;}
+.small{font-size:.82rem;color:#666;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="board">
+<h1>🎓 SCHOOL DAYS — Test</h1>
+<div class="sub">Контрольная работа по теме «Школа и школьная жизнь» • Spotlight 7, Module 5</div>
+<div><span class="tag">ФГОС</span><span class="tag">ФРП</span><span class="tag">45 минут</span><span class="tag">45 + письмо</span></div>
+</header>
+
+<div class="timerbar" id="timerbar"><span>⏱ Осталось: <span id="clock">45:00</span></span><span id="tstate">Время идёт</span></div>
+
+<!-- ЭКРАН 1: титул -->
+<section class="screen active" id="s0">
+<h2>Добро пожаловать на контрольную работу!</h2>
+<p><b>Инструкция:</b></p>
+<ul style="margin:10px 0 10px 20px;">
+<li>Работа состоит из <b>7 заданий</b>: лексика, грамматика, правила школы, чтение и письмо.</li>
+<li>На всю работу отводится <b>45 минут</b>. Таймер запустится после нажатия кнопки.</li>
+<li>За тестовые задания — максимум <b>45 баллов</b>. Письмо оценивается учителем отдельно.</li>
+<li>Сначала внимательно прочитайте задание, выберите ответ, затем переходите дальше кнопкой «Далее».</li>
+<li>Вернуться к предыдущему заданию можно кнопкой «Назад». Пока работа не завершена — ответы можно менять.</li>
+</ul>
+<div class="crit">📌 <b>Шкала оценивания:</b> 90–100% — «5» • 70–89% — «4» • 50–69% — «3» • меньше 50% — «2»</div>
+<div class="nav"><span></span><button class="btn" onclick="startTest()">Начать работу ▶</button></div>
+</section>
+
+<!-- ЭКРАН 2: Задание 1 -->
+<section class="screen" id="s1">
+<h2>Задание 1. Vocabulary: match the words <span class="pts">10 баллов</span></h2>
+<p>Выберите правильный перевод к каждому слову.</p>
+<table id="t1"></table>
+<div class="nav"><button class="btn ghost" onclick="go(0)">◀ Назад</button><button class="btn" onclick="go(2)">Далее ▶</button></div>
+</section>
+
+<!-- ЭКРАН 3: Задание 2 -->
+<section class="screen" id="s2">
+<h2>Задание 2. Fill in the gaps <span class="pts">8 баллов</span></h2>
+<p>Вставьте слово из рамки. Каждое слово используется один раз.</p>
+<div id="wordbox"></div>
+<div id="t2"></div>
+<div class="nav"><button class="btn ghost" onclick="go(1)">◀ Назад</button><button class="btn" onclick="go(3)">Далее ▶</button></div>
+</section>
+
+<!-- ЭКРАН 4: Задание 3 -->
+<section class="screen" id="s3">
+<h2>Задание 3. Grammar: Future <span class="pts">10 баллов</span></h2>
+<p>Выберите правильную форму глагола: <b>Future Simple</b>, <b>be going to</b> или <b>Present Continuous</b>.</p>
+<div id="t3"></div>
+<div class="nav"><button class="btn ghost" onclick="go(2)">◀ Назад</button><button class="btn" onclick="go(4)">Далее ▶</button></div>
+</section>
+
+<!-- ЭКРАН 5: Задание 4 -->
+<section class="screen" id="s4">
+<h2>Задание 4. School rules <span class="pts">6 баллов</span></h2>
+<p>Выберите: <b>must</b>, <b>mustn't</b>, <b>have to</b> или <b>don't have to</b>.</p>
+<div id="t4"></div>
+<div class="nav"><button class="btn ghost" onclick="go(3)">◀ Назад</button><button class="btn" onclick="go(5)">Далее ▶</button></div>
+</section>
+
+<!-- ЭКРАН 6: Задание 5 -->
+<section class="screen" id="s5">
+<h2>Задание 5. Conditionals <span class="pts">5 баллов</span></h2>
+<p>Выберите правильную форму: <b>Zero Conditional</b> или <b>First Conditional</b>.</p>
+<div id="t5"></div>
+<div class="nav"><button class="btn ghost" onclick="go(4)">◀ Назад</button><button class="btn" onclick="go(6)">Далее ▶</button></div>
+</section>
+
+<!-- ЭКРАН 7: Задание 6 -->
+<section class="screen" id="s6">
+<h2>Задание 6. Reading <span class="pts">6 баллов</span></h2>
+<div class="crit"><p><b>A Letter from a British School</b></p>
+<p>Hi Ann! You asked me about my school, so here is the answer. Our school is a small secondary school in Manchester. We wear a uniform: a white shirt, a dark blue jumper and a grey skirt or trousers. I don't mind the uniform — it saves time in the morning! My favourite subject is Chemistry because our teacher does amazing experiments. My least favourite is Maths — I find it really difficult. We study from 9 a.m. till 3:30 p.m., and after lessons many pupils go to clubs: football, drama or the school choir. My favourite place is the resource centre — a big library with computers. The librarian, Mrs Scott, helps us to find information for projects. You can borrow up to four books and use the computers for free. We can't use phones during lessons, but we may listen to music in the library. Write soon and tell me about your school! Best wishes, Emily</p></div>
+<div id="t6"></div>
+<div class="nav"><button class="btn ghost" onclick="go(5)">◀ Назад</button><button class="btn" onclick="go(7)">Далее ▶</button></div>
+</section>
+
+<!-- ЭКРАН 8: Задание 7 -->
+<section class="screen" id="s7">
+<h2>Задание 7. Writing: a letter to your pen-friend <span class="pts">оценивает учитель</span></h2>
+<p>Вы получили письмо от друга по переписке. Напишите ответ (<b>60–80 слов</b>) по плану:</p>
+<ul style="margin:8px 0 8px 20px;">
+<li>обращение и благодарность за письмо;</li>
+<li>ответы на 3 вопроса: какой твой любимый предмет и почему; есть ли в твоей школе форма; что ты делаешь в школьной библиотеке;</li>
+<li>3 вопроса другу о его школе;</li>
+<li>завершение письма.</li>
+</ul>
+<div class="crit">📋 <b>Критерии учителя (по 1 баллу):</b> соответствие теме и объёму • решение коммуникативной задачи • лексика и грамматика • орфография и пунктуация • оформление письма</div>
+<textarea id="letter" oninput="countWords()" placeholder="Dear Emily, ..."></textarea>
+<div class="wc" id="wc">Слов: 0 (нужно 60–80)</div>
+<div class="nav"><button class="btn ghost" onclick="go(6)">◀ Назад</button><button class="btn" onclick="finishTest()">Завершить работу ✔</button></div>
+</section>
+
+<!-- ЭКРАН 9: Итоги -->
+<section class="screen" id="s8">
+<h2>Результаты работы</h2>
+<div class="score-big"><span id="scoreNum"></span> из 45 баллов</div>
+<div class="grade" id="gradeTxt"></div>
+<div class="wc" id="letterInfo"></div>
+<h2 style="margin-top:16px;">Разбор ответов</h2>
+<div id="review"></div>
+<p class="small" style="margin-top:10px;">Письмо проверит учитель по критериям на предыдущем экране. Покажите этот экран учителю!</p>
+</section>
+
+<!-- ЭКРАН 10: Памятка учителя (скрыта) -->
+<section class="screen hidden" id="s9">
+<h2>Памятка для учителя (ключи)</h2>
+<div class="memo" id="memo"></div>
+</section>
+
+<div style="text-align:right;margin-top:8px;"><a href="#" onclick="showMemo();return false;" style="color:#999;font-size:.78rem;">Ключи для учителя</a></div>
+</div>
+
+<script>
+var KEY1=["Школьная форма","Расписание","Библиотекарь","Ресурсный центр","Предмет","Скрипка (муз. инструмент)","Понедельник","Перемена","Правило","Каникулы"];
+var W2=["timetable","subjects","uniform","librarian","rules","break","Chemistry","holidays"];
+var T3=[
+ {q:"1. I think our school ___ robotic teachers in 2050.",a:"will have",b:["will have","is going to have","have"]},
+ {q:"2. Look at the clouds! It ___ rain soon.",a:"is going to",b:["will","is going to","rains"]},
+ {q:"3. We ___ a test on Friday — the teacher has already told us.",a:"are going to have",b:["will have","are going to have","having"]},
+ {q:"4. Don't worry, I ___ help you with Maths.",a:"will",b:["will","am going to","help"]},
+ {q:"5. My train ___ at 7 a.m. tomorrow, so I must go to bed early.",a:"leaves",b:["will leave","leaves","leaving"]},
+ {q:"6. — What ___ you ___ after school today? — I'm meeting my friend.",a:"are / doing",b:["will / do","are / doing","do / do"]},
+ {q:"7. I promise I ___ be late for the next lesson.",a:"won't",b:["won't","don't","am not going"]},
+ {q:"8. She ___ to be a librarian when she grows up.",a:"is going",b:["is going","will","goes"]},
+ {q:"9. Maybe pupils ___ need school bags in the future.",a:"won't",b:["don't","aren't","won't"]},
+ {q:"10. We ___ our new classroom tomorrow at 10 o'clock (arrangement).",a:"are visiting",b:["will visit","are visiting","visit"]}
+];
+var T4=[
+ {q:"1. Pupils ___ run in the corridors.",a:"mustn't",b:["must","mustn't","have to","don't have to"]},
+ {q:"2. You ___ wear a uniform at our school — it's a rule.",a:"have to",b:["must","mustn't","have to","don't have to"]},
+ {q:"3. On Saturday we ___ go to school. Free day!",a:"don't have to",b:["mustn't","don't have to","must","have to"]},
+ {q:"4. You ___ be quiet in the library.",a:"must",b:["must","mustn't","don't have to","haven't"]},
+ {q:"5. Pupils ___ use phones during lessons.",a:"mustn't",b:["must","mustn't","have to","don't have to"]},
+ {q:"6. It's Sunday, so I ___ do my homework today.",a:"don't have to",b:["mustn't","don't have to","must","have to"]}
+];
+var T5=[
+ {q:"1. If you read a lot, you ___ a lot of new words.",a:"learn",b:["learn","will learn"]},
+ {q:"2. If it rains tomorrow, we ___ the excursion to the museum.",a:"will cancel",b:["cancel","will cancel"]},
+ {q:"3. If the librarian is busy, she ___ you in a minute.",a:"will help",b:["helps","will help"]},
+ {q:"4. If you don't know a word, you ___ it up in the dictionary.",a:"look",b:["look","will look"]},
+ {q:"5. If I finish my project today, I ___ free on Sunday.",a:"will be",b:["am","will be"]}
+];
+var T6=[
+ {q:"1. Where is Emily's school?",a:"In Manchester",b:["In London","In Manchester","In Oxford"]},
+ {q:"2. What do pupils wear at Emily's school?",a:"A white shirt and a dark blue jumper",b:["A T-shirt and jeans","A white shirt and a dark blue jumper","A red jumper"]},
+ {q:"3. What is Emily's favourite subject?",a:"Chemistry",b:["Maths","Chemistry","History"]},
+ {q:"4. Why does Emily like the resource centre?",a:"There are books and free computers there",b:["You can eat there","There are books and free computers there","There are no rules there"]},
+ {q:"5. How many books can you borrow?",a:"Four",b:["Two","Three","Four"]},
+ {q:"6. What can pupils do in the library?",a:"Listen to music",b:["Use phones during lessons","Listen to music","Play football"]}
+];
+var K6=["b","b","b","b","c","b"];
+var K3=["a","b","b","a","b","b","a","a","c","b"];
+var cur=0,timerId=null,sec=2700,finished=false;
+var screens=["s0","s1","s2","s3","s4","s5","s6","s7","s8"];
+
+// Задание 1: слова и варианты переводов
+var LEX=[
+ {w:"uniform",o:["школьная форма","учитель","расписание"],k:0},
+ {w:"timetable",o:["расписание","перемена","оценка"],k:0},
+ {w:"librarian",o:["писатель","библиотекарь","ученик"],k:1},
+ {w:"resource centre",o:["спортзал","ресурсный центр","столовая"],k:1},
+ {w:"subject",o:["предмет","урок перемены","книга"],k:0},
+ {w:"violin",o:["флейта","скрипка","барабан"],k:1},
+ {w:"Monday",o:["воскресенье","суббота","понедельник"],k:2},
+ {w:"break",o:["перемена","урок","экзамен"],k:0},
+ {w:"rule",o:["ручка","правило","линейка"],k:1},
+ {w:"holidays",o:["домашняя работа","каникулы","будни"],k:1}
+];
+function build1(){
+ var h='<tr><th>Слово</th><th>Перевод</th></tr>';
+ LEX.forEach(function(x,i){
+  h+='<tr><td><b>'+x.w+'</b></td><td><select onchange="mark(this)"><option value="">— выберите —</option>';
+  x.o.forEach(function(o,j){h+='<option value="'+j+'">'+o+'</option>';});
+  h+='</select></td></tr>';
+ });
+ document.getElementById('t1').innerHTML=h;
+}
+function mark(el){
+ var tr=el.parentNode.parentNode;
+ tr.querySelectorAll('select').forEach(function(s){if(s!==el)s.selectedIndex=0;});
+}
+// Задание 2
+var G2=[
+ {before:"1. Look at the ",gap:"timetable",after:" — we have Art on Monday."},
+ {before:"2. How many ",gap:"subjects",after:" do you study this year?"},
+ {before:"3. We wear a school ",gap:"uniform",after:" — white shirts and dark jumpers."},
+ {before:"4. Ask the ",gap:"librarian",after:" if you need a book for your project."},
+ {before:"5. Follow the ",gap:"rules",after:" in our school: be polite and be on time."},
+ {before:"6. We play and talk during the ",gap:"break",after:"."},
+ {before:"7. My favourite subject is ",gap:"Chemistry",after:" — we do experiments!"},
+ {before:"8. I love summer ",gap:"holidays",after:" because we go to the sea."}
+];
+function build2(){
+ var box=document.getElementById('wordbox');
+ box.innerHTML='<p style="margin:8px 0;">Слова: <span class="small">(нажмите на слово, затем на пропуск)</span></p>';
+ W2.forEach(function(w){var s=document.createElement('span');s.className='word';s.textContent=w;s.onclick=function(){pickWord(this);};box.appendChild(s);});
+ var c=document.createElement('div');c.id='t2c';box.appendChild(c);
+ var h='';
+ G2.forEach(function(g,i){
+  h+='<div class="q" style="padding:8px 12px;">'+g.before+' <span class="gap" id="g2_'+i+'" onclick="clickGap('+i+')">&nbsp;</span> '+g.after+'</div>';
+ });
+ document.getElementById('t2').innerHTML=h;
+}
+var pickedWord=null;
+function pickWord(el){
+ document.querySelectorAll('#wordbox .word').forEach(function(w){w.classList.remove('picked');});
+ el.classList.add('picked');pickedWord=el.textContent;
+}
+function clickGap(i){
+ if(!pickedWord)return;
+ document.getElementById('g2_'+i).textContent=pickedWord;
+ document.getElementById('g2_'+i).dataset.val=pickedWord;
+ document.querySelectorAll('#wordbox .word').forEach(function(w){if(w.textContent===pickedWord)w.classList.add('used');});
+ pickedWord=null;
+}
+// Радио-задания
+function buildRadio(id,arr){
+ var h='';
+ arr.forEach(function(x,i){
+  h+='<div class="q"><p>'+x.q+'</p><div class="opts">';
+  x.b.forEach(function(o,j){h+='<span class="opt" onclick="choose(this,'+i+')">'+o+'</span>';});
+  h+='</div></div>';
+ });
+ document.getElementById(id).innerHTML=h;
+}
+function choose(el,i){
+ el.parentNode.querySelectorAll('.opt').forEach(function(o){o.classList.remove('sel');});
+ el.classList.add('sel');
+}
+function getAnswers(id){
+ var res=[];
+ document.querySelectorAll('#'+id+' .q').forEach(function(q){
+  var sel=null;
+  q.querySelectorAll('.opt').forEach(function(o,i){if(o.classList.contains('sel'))sel=i;});
+  res.push(sel);
+ });
+ return res;
+}
+function startTest(){
+ document.getElementById('timerbar').style.display='flex';
+ timerId=setInterval(tick,1000);
+ go(1);
+}
+function tick(){
+ sec--;
+ if(sec<=0){clearInterval(timerId);finishTest();return;}
+ var m=Math.floor(sec/60),s=sec%60;
+ document.getElementById('clock').textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+ if(sec<=300){document.getElementById('timerbar').classList.add('warn');document.getElementById('tstate').textContent='Время истекает!';}
+}
+function countWords(){
+ var t=document.getElementById('letter').value.trim();
+ var n=t?t.split(/\s+/).length:0;
+ document.getElementById('wc').textContent='Слов: '+n+' (нужно 60–80)';
+}
+function go(n){
+ document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active','hidden');});
+ document.getElementById('s9').classList.add('hidden');
+ document.getElementById(screens[n]).classList.add('active');
+ cur=n;
+ window.scrollTo(0,0);
+}
+function showMemo(){
+ document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active','hidden');});
+ document.getElementById('s9').classList.add('active');
+ document.getElementById('timerbar').style.display='none';
+}
+function finishTest(){
+ if(finished)return;finished=true;
+ clearInterval(timerId);
+ document.getElementById('timerbar').style.display='none';
+ var pts=0,rev='',wrong=0;
+ // Задание 1
+ rev+='<h3>Задание 1 — лексика</h3>';
+ var sel1=[];document.querySelectorAll('#t1 select').forEach(function(s){sel1.push(s.value===''?-1:+s.value);});
+ LEX.forEach(function(x,i){
+  var ok=sel1[i]===x.k;if(ok)pts++;
+  rev+='<div class="fb '+(ok?'ok':'bad')+'">'+(i+1)+'. '+x.w+' — «'+x.o[x.k]+'»'+(ok?' ✔':' ✘ (ваш выбор: '+(sel1[i]>=0?x.o[sel1[i]]:'нет ответа')+')')+'</div>';
+ });
+ // Задание 2
+ rev+='<h3>Задание 2 — пропуски</h3>';
+ G2.forEach(function(g,i){
+  var got=document.getElementById('g2_'+i).dataset.val||'';
+  var ok=got===g.gap;if(ok)pts++;
+  rev+='<div class="fb '+(ok?'ok':'bad')+'">'+(i+1)+'. '+g.gap+(ok?' ✔':' ✘ (у вас: '+(got||'—')+')')+'</div>';
+ });
+ // Задания 3–6
+ var K4='bcbabb',K5='abbab',K3s='abbbab',K6s='bbbbcb';
+ var sets=[['Задание 3 — Future',K3s,'t3'],['Задание 4 — правила',K4,'t4'],['Задание 5 — условные',K5,'t5'],['Задание 6 — чтение',K6s,'t6']];
+ sets.forEach(function(st){
+  var ans=getAnswers(st[2]);
+  rev+='<h3>'+st[0]+'</h3>';
+  ans.forEach(function(a,i){
+   var ok=a===(st[1].charCodeAt(i)-97);if(ok)pts++;
+   rev+='<div class="fb '+(ok?'ok':'bad')+'">'+(i+1)+'. Правильный ответ: '+st[1][i]+(ok?' ✔':' ✘ (у вас: '+(a>=0?String.fromCharCode(97+a):'—')+')')+'</div>';
+  });
+ });
+ var pct=Math.round(pts/45*100),gr;
+ if(pct>=90)gr='«5» — отлично!';else if(pct>=70)gr='«4» — хорошо!';else if(pct>=50)gr='«3» — можно лучше';else gr='«2» — нужно повторить тему';
+ document.getElementById('scoreNum').textContent=pts;
+ document.getElementById('gradeTxt').textContent=pct+'% → оценка '+gr;
+ var lt=document.getElementById('letter').value.trim(),wn=lt?lt.split(/\s+/).length:0;
+ document.getElementById('letterInfo').textContent='Письмо: '+wn+' слов — проверит учитель.';
+ document.getElementById('review').innerHTML=rev;
+ go(8);
+}
+// Ключи в памятке
+document.getElementById('memo').innerHTML=
+ '<b>Задание 1:</b> uniform — школьная форма; timetable — расписание; librarian — библиотекарь; resource centre — ресурсный центр; subject — предмет; violin — скрипка; Monday — понедельник; break — перемена; rule — правило; holidays — каникулы.<br><br>'+
+ '<b>Задание 2:</b> 1 timetable, 2 subjects, 3 uniform, 4 librarian, 5 rules, 6 break, 7 Chemistry, 8 holidays.<br><br>'+
+ '<b>Задание 3:</b> 1 will have; 2 is going to; 3 are going to have; 4 will; 5 leaves; 6 are / doing; 7 won\u2019t; 8 is going; 9 won\u2019t; 10 are visiting.<br><br>'+
+ '<b>Задание 4:</b> 1 mustn\u2019t; 2 have to; 3 don\u2019t have to; 4 must; 5 mustn\u2019t; 6 don\u2019t have to.<br><br>'+
+ '<b>Задание 5:</b> 1 learn (Zero); 2 will cancel (First); 3 will help (First); 4 look (Zero); 5 will be (First).<br><br>'+
+ '<b>Задание 6:</b> 1 In Manchester; 2 A white shirt and a dark blue jumper; 3 Chemistry; 4 There are books and free computers there; 5 Four; 6 Listen to music.<br><br>'+
+ '<b>Письмо:</b> по 1 баллу за каждое из 5 критериев. Максимум за работу: 45 баллов за тест + 5 за письмо = 50.';
+
+build1();build2();buildRadio('t3',T3);buildRadio('t4',T4);buildRadio('t5',T5);buildRadio('t6',T6);
+</script>
+</body>
+</html>
