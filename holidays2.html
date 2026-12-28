@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merry Christmas, everybody! — Spotlight 3</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Georgia,"Times New Roman",serif}
+body{background:#eaf2fb;color:#22314a;font-size:17px;line-height:1.5}
+header{background:linear-gradient(160deg,#123a6d,#1e5fa8);color:#fff;padding:18px 16px;text-align:center}
+header h1{font-size:24px}header p{opacity:.9;font-size:14px;margin-top:4px}
+main{max-width:860px;margin:0 auto;padding:16px}
+.scr{display:none;background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(30,60,120,.12);margin-bottom:14px}
+.scr.on{display:block}
+h2{color:#b3132f;font-size:21px;margin-bottom:12px}
+.btn{display:inline-block;background:#b3132f;color:#fff;border:0;border-radius:10px;padding:9px 18px;font-size:16px;cursor:pointer;margin:4px 4px 4px 0;font-family:inherit}
+.btn:hover{background:#8f0f25}
+.btn.blue{background:#1e5fa8}.btn.blue:hover{background:#123a6d}
+.snd{background:#1e7a4f;border:0;color:#fff;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:14px}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+td,th{border:1px solid #c9d6ea;padding:7px 9px;text-align:left;font-size:15px}
+th{background:#dbe8f7}
+.vocab td{font-size:16px}
+.card{width:180px;height:150px;perspective:900px;display:inline-block;margin:7px;cursor:pointer}
+.in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.card.fl .in{transform:rotateY(180deg)}
+.fc{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px}
+.fr{background:linear-gradient(160deg,#b3132f,#d94b60);color:#fff;font-size:19px;font-weight:bold}
+.bk{background:#fff;border:3px solid #1e7a4f;transform:rotateY(180deg);font-size:14px}
+.bk b{font-size:17px;color:#1e7a4f}
+.mch{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.it{background:#fff;border:2px solid #1e5fa8;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:15px;max-width:300px}
+.it.sel{background:#ffd84d}.it.ok{background:#bfe8cf;border-color:#1e7a4f;pointer-events:none}.it.er{background:#f6c9c9;border-color:#b3132f;animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.q{background:#f6f9fd;border:1px solid #d5e2f2;border-radius:10px;padding:12px;margin:10px 0}
+.opt{display:inline-block;background:#fff;border:2px solid #c9d6ea;border-radius:8px;padding:6px 12px;margin:4px;cursor:pointer;font-size:15px}
+.opt.ok{background:#bfe8cf;border-color:#1e7a4f;pointer-events:none}.opt.er{background:#f6c9c9;border-color:#b3132f}
+.fb{font-size:14px;margin-top:6px;color:#5a6b85}
+.lstep{display:inline-block;background:#fff;border:2px dashed #b3132f;border-radius:10px;padding:7px 12px;margin:4px;cursor:pointer;font-size:15px}
+.lstep.done{background:#bfe8cf;border-style:solid;border-color:#1e7a4f;cursor:default;pointer-events:none}
+#letter{background:#fffdf3;border:1px solid #d9c98a;border-radius:10px;padding:12px;margin-top:10px;font-family:"Courier New",monospace;white-space:pre-wrap}
+nav{display:flex;justify-content:space-between;align-items:center;max-width:860px;margin:0 auto 30px;padding:0 16px}
+.cnt{font-size:14px;color:#5a6b85}
+</style>
+</head>
+<body>
+<header><h1>🎄 Merry Christmas, everybody! Holidays with My Family</h1>
+<p>Английский язык • 3 класс • Spotlight 3 «Special Days» • 45 минут • ФГОС НОО / ФРП</p></header>
+<main>
+
+<section class="scr" id="s0">
+<h2>Титул и цели урока</h2>
+<p><b>Тема:</b> Каникулы с моей семьёй. Рождество и новогодние праздники (Special Days: Merry Christmas, everybody!).</p>
+<p><b>Цели:</b> повторить и активизировать лексику по темам «Праздники» и «Семья»; тренировать Present Continuous; научиться писать короткое письмо Father Christmas (30–40 слов).</p>
+<p><b>Результаты (ФРП):</b> ученик называет рождественские слова с правильным произношением, составляет предложения о действиях в момент речи и пишет короткое поздравительное письмо по опоре.</p>
+<p><b>УУД:</b> работа с информацией, взаимоконтроль, самооценка.</p>
+<p><b>Как работать:</b> читайте, нажимайте кнопки 🔊 и ✅, переходите по кнопкам внизу страницы. Интернет не нужен.</p>
+</section>
+
+<section class="scr" id="s1">
+<h2>Warm-up: говорим о праздниках</h2>
+<p>Ответьте полным предложением:</p>
+<table><tr><th>Вопрос</th><th>Опора для ответа</th></tr>
+<tr><td>Do you like Christmas? Why?</td><td>Yes, I do! Because…</td></tr>
+<tr><td>What can you see at Christmas?</td><td>I can see a Christmas tree and presents.</td></tr>
+<tr><td>What do you do with your family on holidays?</td><td>I watch films with my family.</td></tr>
+<tr><td>What present do you want?</td><td>I want…</td></tr></table>
+<p><b>Фраза дня:</b> <i>Merry Christmas, everybody!</i> — скажите её хором 🙂</p>
+</section>
+
+<section class="scr" id="s2">
+<h2>Словарь: 12 слов праздника</h2>
+<table class="vocab"><tr><th>Слово</th><th>Транскрипция</th><th>Перевод</th><th>Пример</th></tr><tbody id="vocab"></tbody></table>
+<p class="fb">Нажмите 🔊, чтобы послушать слово. Прочитайте каждое слово 2 раза вслух.</p>
+</section>
+
+<section class="scr" id="s3">
+<h2>Флешкарты: переверни и запомни</h2>
+<p>Нажмите на карточку — она перевернётся. Озвучка есть на обеих сторонах.</p>
+<div id="cards"></div>
+</section>
+
+<section class="scr" id="s4">
+<h2>Игра «Собери праздник!»</h2>
+<p>Соедините слово и его описание. Выберите слово, затем описание.</p>
+<div class="mch" id="mch"></div>
+<p class="fb" id="mres"></p>
+</section>
+
+<section class="scr" id="s5">
+<h2>Grammar: Present Continuous</h2>
+<p>Действие происходит <b>прямо сейчас</b> → <b>am / is / are + глагол-ing</b>.</p>
+<table><tr><th>Who?</th><th>Форма</th><th>Пример</th></tr>
+<tr><td>I</td><td>am decorating</td><td>I am decorating the tree.</td></tr>
+<tr><td>he, she, it</td><td>is singing</td><td>Santa is coming!</td></tr>
+<tr><td>you, we, they</td><td>are opening</td><td>The children are opening presents.</td></tr></table>
+<p>Слова-подсказки: <b>Look!</b>, <b>Listen!</b>, <b>now</b>.</p>
+<div id="gr"></div>
+</section>
+
+<section class="scr" id="s6">
+<h2>Письмо Father Christmas</h2>
+<p>Соберите письмо: нажимайте части <b>по порядку</b> — от приветствия до подписи.</p>
+<div id="lst"></div>
+<div id="letter"></div>
+<p><b>Опоры для своего письма:</b> <i>Dear Father Christmas, My name is… I am … I want… Thank you! Love, …</i></p>
+</section>
+
+<section class="scr" id="s7">
+<h2>Викторина: 8 вопросов</h2>
+<div id="qz"></div>
+<p class="fb" id="qres"></p>
+</section>
+
+<section class="scr" id="s8">
+<h2>Рефлексия «3–2–1» и домашнее задание</h2>
+<p><b>3–2–1:</b> назовите 3 новых слова, 2 предложения в Present Continuous и 1 вопрос о праздниках.</p>
+<table><tr><th>Уровень</th><th>Задание</th></tr>
+<tr><td>Базовый</td><td>Выучить 12 слов (со звуком 🔊), WB: упр. по разделу «Special Days».</td></tr>
+<tr><td>Повышенный</td><td>Написать письмо Father Christmas (30–40 слов) по опорам экрана 7.</td></tr>
+<tr><td>Творческий</td><td>Сделать рождественскую открытку для семьи с поздравлением на английском.</td></tr></table>
+</section>
+
+<section class="scr" id="s9">
+<h2>Технологическая карта</h2>
+<table><tr><th>Этап</th><th>Время</th><th>Деятельность</th><th>УУД</th></tr>
+<tr><td>1. Оргмомент и цели</td><td>2 мин</td><td>Титул, цели урока</td><td>Регулятивные</td></tr>
+<tr><td>2. Warm-up</td><td>5 мин</td><td>Вопросы–ответы, фраза дня</td><td>Коммуникативные</td></tr>
+<tr><td>3. Словарь</td><td>7 мин</td><td>12 слов с озвучкой, повторение хором</td><td>Познавательные</td></tr>
+<tr><td>4. Флешкарты</td><td>5 мин</td><td>Перевёрнутые карточки, самопроверка</td><td>Регулятивные</td></tr>
+<tr><td>5. Игра «Собери праздник»</td><td>5 мин</td><td>Соотнесение слов и описаний</td><td>Познавательные</td></tr>
+<tr><td>6. Грамматика</td><td>8 мин</td><td>Present Continuous, задания с проверкой</td><td>Познавательные</td></tr>
+<tr><td>7. Письмо Santa</td><td>7 мин</td><td>Сборка письма по опорам</td><td>Коммуникативные</td></tr>
+<tr><td>8. Викторина, рефлексия, ДЗ</td><td>6 мин</td><td>Оценка, «3–2–1», ДЗ</td><td>Регулятивные</td></tr></table>
+</section>
+
+</main>
+<nav>
+<button class="btn blue" onclick="go(-1)">← Назад</button>
+<span class="cnt" id="cnt"></span>
+<button class="btn blue" onclick="go(1)">Вперёд →</button>
+</nav>
+
+<script>
+var V=[
+["Christmas tree","ˈkrɪsməs triː","рождественская ёлка","The Christmas tree is beautiful."],
+["present","ˈpreznt","подарок","I have got many presents."],
+["stocking","ˈstɒkɪŋ","рождественский носок","Look at my stocking!"],
+["Father Christmas","ˌfɑːðə ˈkrɪsməs","Дед Мороз / Санта","Father Christmas brings presents."],
+["reindeer","ˈreɪndɪə","северный олень","Santa rides a reindeer."],
+["family","ˈfæməli","семья","I love my family."],
+["dinner","ˈdɪnə","ужин","We have a big dinner."],
+["card","kɑːd","открытка","I make a card for Mum."],
+["snowman","ˈsnəʊmən","снеговик","Look! The snowman is big."],
+["cracker","ˈkrækə","хлопушка","We pull Christmas crackers."],
+["star","stɑː","звезда","The star is on the tree."],
+["letter","ˈletə","письмо","I write a letter to Santa."]
+];
+
+function sp(w){try{var u=new SpeechSynthesisUtterance(w);u.lang="en-GB";speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+/* Словарь */
+var sv="";
+V.forEach(function(v){
+  sv+='<tr><td><b>'+v[0]+'</b> <button class="snd" onclick="sp(\''+v[0]+'\')">🔊</button></td>'
+    +'<td>['+v[1]+']</td><td>'+v[2]+'</td><td>'+v[3]+'</td></tr>';
+});
+document.getElementById("vocab").innerHTML=sv;
+
+/* Флешкарты */
+var S=V.slice(0,10),ch="";
+S.forEach(function(v){
+  ch+='<div class="card" onclick="this.classList.toggle(\'fl\')">'
+    +'<div class="in">'
+    +'<div class="fc fr"><div>'+v[0]+'</div><button class="snd" onclick="event.stopPropagation();sp(\''+v[0]+'\')">🔊</button></div>'
+    +'<div class="fc bk"><b>'+v[2]+'</b><br>['+v[1]+']<br><i>'+v[3]+'</i><br><button class="snd" onclick="event.stopPropagation();sp(\''+v[0]+'\')">🔊</button></div>'
+    +'</div></div>';
+});
+document.getElementById("cards").innerHTML=ch;
+
+function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+/* Игра «Собери праздник!» */
+var M=[
+["reindeer","На них Санта везёт подарки"],
+["stocking","Вешаем над камином"],
+["card","Её делают и дарят семье"],
+["dinner","Большой семейный ужин"],
+["cracker","Её тянут вдвоём — бум!"],
+["snowman","Его лепят из снега"],
+["star","Она на макушке ёлки"],
+["letter","Его пишут Санте"]
+];
+var mhtml="",mfl=-1,mok=0;
+M.forEach(function(m,i){mhtml+='<span class="it" onclick="pw('+i+',this)">'+m[0]+'</span>'});
+mhtml+='<br>';
+var defs=[];for(var i=0;i<M.length;i++)defs.push(i);
+shuf(defs);
+defs.forEach(function(i){mhtml+='<span class="it" onclick="pd('+i+',this)">'+M[i][1]+'</span>'});
+document.getElementById("mch").innerHTML=mhtml;
+function pw(i,el){
+  mfl=i;
+  var es=document.querySelectorAll('#mch [data-w]');
+  for(var k=0;k<es.length;k++)es[k].classList.remove("sel");
+  el.classList.add("sel");
+}
+function pd(i,el){
+  if(mfl<0)return;
+  if(mfl===i){
+    el.classList.add("ok");
+    var w=document.querySelector('#mch [data-w="'+i+'"]');
+    if(w){w.classList.add("ok");w.classList.remove("sel")}
+    mok++;
+    document.getElementById("mres").textContent=mok===8?"Всё собрано! Отличная работа! 🎄":"Верно! Собрано пар: "+mok+" из 8.";
+  }else{
+    el.classList.add("er");
+    setTimeout(function(){el.classList.remove("er")},400);
+    document.getElementById("mres").textContent="Не та пара, попробуйте ещё!";
+  }
+  mfl=-1;
+}
+var mes=document.querySelectorAll("#mch .it");
+M.forEach(function(m,i){mes[i].setAttribute("data-w",i)});
+var mes2=document.querySelectorAll("#mch .it");
+/* отмечаем вторую половину как defs */
+for(var k=0;k<8;k++){mes2[9+k].setAttribute("data-d",k)}
+
+/* Грамматика: Present Continuous */
+var G=[
+["Look! The children ___ the tree.",["decorate","are decorating","is decorating"],1,"Look! — действие происходит сейчас."],
+["Listen! Santa ___ a song.",["sings","is singing","singing"],1,"Listen! — подсказка Present Continuous."],
+["I ___ a letter now.",["am writing","is writing","write"],0,"I — значит am writing."],
+["My sister ___ a snowman.",["are making","is making","make"],1,"She — значит is making."],
+["They ___ Christmas dinner now.",["is having","having","are having"],2,"They — значит are having."],
+["___ you watching TV?",["Is","Are","Am"],1,"You — значит Are watching."]
+];
+var g="";
+G.forEach(function(t,qi){
+  g+='<div class="q"><b>'+(qi+1)+'.</b> '+t[0]+'<br>';
+  t[1].forEach(function(o,oi){g+='<span class="opt" onclick="ga(this,'+qi+','+oi+')">'+o+'</span>'});
+  g+='<div class="fb" id="fb'+qi+'"></div></div>';
+});
+document.getElementById("gr").innerHTML=g;
+function ga(el,qi,oi){
+  var fb=document.getElementById("fb"+qi);
+  if(oi===G[qi][2]){el.classList.add("ok");fb.textContent="✔ "+G[qi][3];fb.style.color="#1e7a4f"}
+  else{el.classList.add("er");fb.textContent="✘ Подумайте ещё: "+G[qi][3]}
+}
+
+/* Письмо Father Christmas */
+var L=[
+"Dear Father Christmas,",
+"My name is Masha.",
+"I am eight years old.",
+"I want a new bike and a book.",
+"Thank you!",
+"Love, Masha"
+];
+var ldone=0,li="",lsteps="";
+var lidx=[];for(var i=0;i<L.length;i++)lidx.push(i);
+shuf(lidx);
+lidx.forEach(function(i){lsteps+='<span class="lstep" onclick="lp('+i+',this)">'+L[i]+'</span> '});
+document.getElementById("lst").innerHTML=lsteps;
+function lp(i,el){
+  if(i===ldone){
+    el.classList.add("done");el.style.cursor="default";
+    li+=L[i]+"\n";ldone++;
+    if(ldone===L.length){li+="\n…и письмо готово! Теперь напишите своё 🙂"}
+    document.getElementById("letter").textContent=li;
+  }else{
+    document.getElementById("letter").textContent="Сначала выберите предыдущую строку!";
+  }
+}
+
+/* Викторина */
+var Q=[
+["What do children put at the top of the Christmas tree?",["A star","A stocking","A snowman"],0,"A star — звезда на макушке ёлки."],
+["Who brings presents at Christmas?",["Father Christmas","The snowman","A cracker"],0,"Father Christmas приносит подарки."],
+["What does Santa ride?",["A sleigh with reindeer","A bike","A boat"],0,"Санта едет на санях с оленями."],
+["Where do we hang the stocking?",["Over the fireplace","On the door","In the box"],0,"Носок вешают над камином."],
+["Look! The family ___ dinner.",["is having","are having","have"],1,"Family here = they → are having."],
+["What do we write to Father Christmas?",["A letter","A card","A snowman"],0,"Мы пишем письмо — letter."],
+["Choose the Present Continuous sentence:",["I am opening my present.","I open my present every day.","I opened it."],0,"am opening — действие сейчас."],
+["What do you say at Christmas?",["Merry Christmas!","Good night!","See you later!"],0,"Merry Christmas! — рождественское поздравление."]
+];
+var qq="",qok=0,qdone=0;
+Q.forEach(function(t,qi){
+  qq+='<div class="q"><b>'+(qi+1)+'.</b> '+t[0]+'<br>';
+  t[1].forEach(function(o,oi){qq+='<span class="opt" onclick="qa(this,'+qi+','+oi+')">'+o+'</span>'});
+  qq+='<div class="fb" id="fq'+qi+'"></div></div>';
+});
+document.getElementById("qz").innerHTML=qq;
+function qa(el,qi,oi){
+  var fb=document.getElementById("fq"+qi);
+  if(oi===Q[qi][2]){el.classList.add("ok");fb.textContent="✔ Верно! "+Q[qi][3];fb.style.color="#1e7a4f";qok++}
+  else{el.classList.add("er");fb.textContent="✘ Неверно. "+Q[qi][3];fb.style.color="#b3132f"}
+  qdone++;
+  var r=document.getElementById("qres");
+  if(qdone===Q.length){
+    var m=qok>=7?"5":(qok===6?"4":"Молодец, но повтори слова!");
+    r.innerHTML="<b>Результат: "+qok+" из 8. Оценка: "+m+"</b>";
+    r.style.color=qok>=6?"#1e7a4f":"#b3132f";
+  }else{
+    r.textContent="Пройдено: "+qdone+" из 8";
+  }
+}
+
+/* Навигация */
+var scr=document.querySelectorAll(".scr"),cur=0;
+function show(){
+  for(var i=0;i<scr.length;i++)scr[i].classList.remove("on");
+  scr[cur].classList.add("on");
+  document.getElementById("cnt").textContent=(cur+1)+" / "+scr.length;
+  window.scrollTo(0,0);
+}
+function go(d){cur=Math.min(Math.max(cur+d,0),scr.length-1);show()}
+show();
+</script>
+</body>
+</html>
