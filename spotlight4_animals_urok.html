@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wild about animals! — Spotlight 4, Module 4</title>
+<style>
+:root{--green:#2e7d32;--green2:#43a047;--sky:#e8f5e9;--sand:#fdf6e3;--sun:#f9a825;--ink:#263238;--card:#ffffff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--sand);color:var(--ink);line-height:1.5}
+header{background:linear-gradient(135deg,#1565c0,#43a047);color:#fff;padding:22px 16px;text-align:center}
+header h1{font-size:1.6em;margin-bottom:6px}
+header p{font-size:.95em;opacity:.95}
+.badge{display:inline-block;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);border-radius:14px;padding:2px 12px;font-size:.8em;margin:4px 3px}
+main{max-width:860px;margin:0 auto;padding:16px}
+.screen{display:none;animation:fade .3s}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{color:var(--green);margin:14px 0 10px;font-size:1.35em}
+.card{background:var(--card);border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.tip{background:#fff8e1;border-left:4px solid var(--sun);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:.95em}
+.btn{display:inline-block;background:var(--green2);color:#fff;border:none;border-radius:24px;padding:10px 22px;font-size:1em;cursor:pointer;margin:6px 4px}
+.btn:hover{background:var(--green)}
+.btn.gray{background:#78909c}
+nav{position:sticky;bottom:0;background:#fff;box-shadow:0 -2px 8px rgba(0,0,0,.15);padding:8px;text-align:center;z-index:5}
+nav .btn{margin:2px 3px;padding:8px 14px;font-size:.9em}
+table{width:100%;border-collapse:collapse;margin:8px 0}
+th{background:var(--green2);color:#fff;padding:8px}
+td{border:1px solid #cfd8dc;padding:8px;text-align:center}
+tr:nth-child(even) td{background:#f1f8e9}
+.say{background:var(--sun);color:#fff;border:none;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:1em;vertical-align:middle}
+.wordrow{display:flex;align-items:center;gap:10px;padding:8px;border-bottom:1px dashed #cfd8dc;flex-wrap:wrap}
+.wordrow b{min-width:130px}
+.wordrow span{color:#546e7a;font-size:.9em}
+.flash{perspective:1000px;height:190px;margin:8px;flex:1 1 42%;min-width:260px;cursor:pointer}
+.flashin{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash.flipped .flashin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center}
+.face.front{background:linear-gradient(135deg,#66bb6a,#43a047);color:#fff;font-size:1.5em;font-weight:bold}
+.face.front small{font-size:.55em;font-weight:normal;opacity:.9;margin-top:6px}
+.face.back{background:#fff;transform:rotateY(180deg);border:2px solid var(--green2)}
+.face.back .tr{font-size:1.1em;color:var(--green);font-weight:bold}
+.face.back .ex{font-size:.85em;color:#546e7a;margin-top:8px;font-style:italic}
+.cards{display:flex;flex-wrap:wrap}
+.matchopt{display:inline-block;background:#fff;border:2px solid var(--green2);border-radius:20px;padding:8px 14px;margin:5px;cursor:pointer;font-size:1em}
+.matchopt:hover{background:#e8f5e9}
+.matchopt.done{opacity:.35;pointer-events:none;border-color:#9ccc65;background:#e8f5e9}
+.matchopt.err{animation:shake .4s;background:#ffcdd2;border-color:#e53935}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.ex{margin:10px 0}
+.ex .opts{margin-top:6px}
+.opt{display:inline-block;border:2px solid #b0bec5;border-radius:18px;padding:6px 14px;margin:4px;cursor:pointer;background:#fff;font-size:.95em}
+.opt:hover{border-color:var(--green2)}
+.opt.right{background:#c8e6c9;border-color:var(--green);font-weight:bold}
+.opt.wrong{background:#ffcdd2;border-color:#e53935}
+.q{font-weight:bold;margin-bottom:4px}
+.score{font-size:1.2em;font-weight:bold;color:var(--green);margin:8px 0}
+input[type=text]{border:2px solid #b0bec5;border-radius:8px;padding:8px 10px;font-size:1em;width:100%;max-width:420px}
+.checkbtn{margin-top:6px}
+.fb{font-size:.9em;margin-top:6px}
+.fb.ok{color:var(--green)}.fb.no{color:#c62828}
+ul.pts{margin:8px 0 8px 22px}
+.big{font-size:1.1em}
+.animals{font-size:2em;letter-spacing:8px;text-align:center;margin:8px 0}
+footer{text-align:center;color:#90a4ae;font-size:.8em;padding:12px}
+@media(max-width:600px){.flash{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<header>
+<h1>🦁 Wild about animals! 🐬</h1>
+<p>Английский язык, 4 класс — Spotlight 4, Module 4 «At the zoo!», unit 8a</p>
+<div><span class="badge">ФГОС НОО</span><span class="badge">ФРП</span><span class="badge">45 минут</span><span class="badge">🔊 звук включите!</span></div>
+</header>
+<main>
+
+<!-- 1 ТИТУЛ И ЦЕЛИ -->
+<section class="screen active" id="s1">
+<h2>Добро пожаловать в зоопарк! 🎟️</h2>
+<div class="animals">🦒 🐵 🐊 🐬 🦅 🐧</div>
+<div class="card">
+<h2>Цели урока</h2>
+<p class="big"><b>Сегодня мы научимся:</b></p>
+<ul class="pts">
+<li>🔺 называть диких животных и места, где они живут: <i>The camel lives in the desert.</i></li>
+<li>🔺 сравнивать животных: <i>A cheetah is faster than a camel.</i></li>
+<li>🔺 рассказывать, что животные делают сейчас и всегда: <i>Look! The monkey is climbing.</i></li>
+<li>🔺 говорить о правилах в зоопарке: <i>You mustn't feed the animals!</i></li>
+</ul>
+</div>
+<div class="card">
+<p><b>Планируемые результаты (ФРП):</b> вести диалог-расспрос о животных; описывать и сравнивать животных; понимать текст о заповеднике; соблюдать правила чтения.</p>
+<p><b>УУД:</b> работать в парах и группах, сравнивать и классифицировать, оценивать свою работу.</p>
+<p class="tip">🖱️ Листайте урок кнопками внизу или стрелками ← →. Слова можно послушать — нажимайте на 🔊!</p>
+</div>
+</section>
+
+<!-- 2 WARM-UP -->
+<section class="screen" id="s2">
+<h2>Warm-up: давайте поговорим! 🗣️</h2>
+<div class="card">
+<p class="big">Ответьте на вопросы:</p>
+<ul class="pts">
+<li>🦁 Do you like animals? What is your favourite animal?</li>
+<li>🏛️ Have you got a pet at home? / У тебя есть домашний питомец?</li>
+<li>🌿 Where do wild animals live? / Где живут дикие животные?</li>
+<li>🎢 Do you like the zoo? What animals can you see there?</li>
+</ul>
+</div>
+<div class="card">
+<p><b>Полезные опоры для ответа:</b></p>
+<table>
+<tr><th>Вопрос</th><th>Ответ</th></tr>
+<tr><td>What animal is it?</td><td>It's a giraffe. It's got a long neck.</td></tr>
+<tr><td>Where does it live?</td><td>It lives in the savanna.</td></tr>
+<tr><td>Is it big?</td><td>Yes, it is! It's the biggest land animal.</td></tr>
+</table>
+<p class="tip">💬 Спросите соседа по парте о его любимом животном — потом расскажите классу!</p>
+</div>
+</section>
+
+<!-- 3 СЛОВАРЬ -->
+<section class="screen" id="s3">
+<h2>Новые слова с озвучкой 🔊</h2>
+<div class="card" id="vocab"></div>
+<div class="card">
+<p><b>Места обитания — habitats:</b></p>
+<table id="habits"></table>
+</div>
+</section>
+
+<!-- 4 ФЛЕШКАРТЫ -->
+<section class="screen" id="s4">
+<h2>Флешкарты: нажми и переверни! 🃏</h2>
+<p>На лицевой стороне — слово и 🔊. Переверните карточку — там перевод, транскрипция и пример.</p>
+<div class="cards" id="fdeck"></div>
+</section>
+
+<!-- 5 MATCHING -->
+<section class="screen" id="s5">
+<h2>Игра: кто где живёт? 🏝️</h2>
+<p>Соедините животное с его домом! Нажмите на животное, затем на место.</p>
+<div class="card" id="match"></div>
+<p class="score" id="mscore"></p>
+</section>
+
+<!-- 6 ГРАММАТИКА 1 -->
+<section class="screen" id="s6">
+<h2>Grammar time: что делают животные? ✍️</h2>
+<div class="card">
+<table>
+<tr><th>Present Simple (всегда)</th><th>Present Continuous (сейчас!)</th></tr>
+<tr><td>The camel <b>lives</b> in the desert.</td><td>Look! The camel <b>is drinking</b> water.</td></tr>
+<tr><td>Monkeys <b>eat</b> fruit.</td><td>The monkey <b>is eating</b> a banana now.</td></tr>
+<tr><td>Penguins <b>don't fly</b>.</td><td>The penguin <b>isn't flying</b>, it's swimming!</td></tr>
+</table>
+<p class="tip">🔑 Слова-подсказки: <b>always, usually, every day</b> — Present Simple; <b>look, now, at the moment</b> — Present Continuous.</p>
+</div>
+<div class="card" id="g1"></div>
+</section>
+
+<!-- 7 ГРАММАТИКА 2 -->
+<section class="screen" id="s7">
+<h2>Степени сравнения и правила зоопарка 🐾</h2>
+<div class="card">
+<p><b>Unit 8a: сравниваем животных!</b></p>
+<table>
+<tr><th>Прилагательное</th><th>Сравнение</th><th>Пример</th></tr>
+<tr><td>tall</td><td>taller</td><td>A giraffe is <b>taller than</b> a camel.</td></tr>
+<tr><td>big</td><td>bigger</td><td>An elephant is <b>bigger than</b> a monkey.</td></tr>
+<tr><td>fast</td><td>faster</td><td>A cheetah is <b>faster than</b> a lion.</td></tr>
+<tr><td>heavy</td><td>heavier</td><td>A hippo is <b>heavier than</b> a zebra.</td></tr>
+<tr><td>good</td><td>better</td><td>A dolphin is a <b>better</b> swimmer!</td></tr>
+</table>
+</div>
+<div class="card">
+<p><b>Правила в зоопарке (must / mustn't):</b></p>
+<ul class="pts">
+<li>✅ You <b>must</b> stay behind the fence. — Нужно стоять за оградой.</li>
+<li>❌ You <b>mustn't</b> feed the animals. — Нельзя кормить животных!</li>
+<li>❌ You <b>mustn't</b> knock on the glass.</li>
+<li>✅ You <b>must</b> be quiet near the sleeping animals.</li>
+</ul>
+</div>
+<div class="card" id="g2"></div>
+</section>
+
+<!-- 8 ВИКТОРИНА -->
+<section class="screen" id="s8">
+<h2>Викторина: проверь себя! 🧠</h2>
+<div class="card" id="quiz"></div>
+<p class="score" id="qscore"></p>
+<div id="qverdict"></div>
+</section>
+
+<!-- 9 РЕФЛЕКСИЯ И ДЗ -->
+<section class="screen" id="s9">
+<h2>Рефлексия и домашнее задание 🏠</h2>
+<div class="card">
+<p class="big"><b>Метод «3–2–1» — ответьте себе:</b></p>
+<ul class="pts">
+<li>3️⃣ — три новых слова, которые я запомнил(а)</li>
+<li>2️⃣ — два факта о животных, которые меня удивили</li>
+<li>1️⃣ — один вопрос, который я хочу узнать на следующем уроке</li>
+</ul>
+</div>
+<div class="card">
+<h2>Домашнее задание (на выбор) 📚</h2>
+<ul class="pts">
+<li>📗 <b>Базовое:</b> WB Module 4, упражнения на лексику и степени сравнения; выучить 12 слов.</li>
+<li>📘 <b>Повышенное:</b> мини-рассказ «My favourite animal» — 40–50 слов: где живёт, что ест, чем отличается от других животных.</li>
+<li>🏆 <b>Творческое:</b> проект «Животные России» — рисунок и 5 предложений (какой зверь, где живёт, чем питается). Представим на следующем уроке!</li>
+</ul>
+<p class="tip">⭐ Не забудьте: слова с 🔊 можно послушать дома — откройте файл урока и повторяйте за браузером.</p>
+</div>
+</section>
+
+<!-- 10 ТЕХКАРТА -->
+<section class="screen" id="s10">
+<h2>Технологическая карта (для учителя)</h2>
+<div class="card">
+<table>
+<tr><th>Этап</th><th>Время</th><th>Деятельность</th><th>УУД</th></tr>
+<tr><td>Орг. момент и цели</td><td>3 мин</td><td>Приветствие, мотивация «поездка в зоопарк»</td><td>Регулятивные</td></tr>
+<tr><td>Warm-up</td><td>5 мин</td><td>Вопросы о животных, работа в парах</td><td>Коммуникативные</td></tr>
+<tr><td>Лексика</td><td>8 мин</td><td>Словарь с озвучкой, фонетическая отработка</td><td>Познавательные</td></tr>
+<tr><td>Флешкарты</td><td>5 мин</td><td>Самостоятельная работа со словами</td><td>Познавательные</td></tr>
+<tr><td>Игра «Кто где живёт»</td><td>5 мин</td><td>Соотнесение животного и среды обитания</td><td>Логические УУД</td></tr>
+<tr><td>Грамматика 1–2</td><td>10 мин</td><td>Present Simple/Continuous, сравнения, must/mustn't</td><td>Познавательные</td></tr>
+<tr><td>Викторина</td><td>6 мин</td><td>Самопроверка, оценивание</td><td>Регулятивные</td></tr>
+<tr><td>Рефлексия и ДЗ</td><td>3 мин</td><td>Метод «3–2–1», дифференцированное ДЗ</td><td>Личностные</td></tr>
+</table>
+</div>
+</section>
+
+</main>
+<nav>
+<button class="btn gray" onclick="go(-1)">← Назад</button>
+<span id="counter"></span>
+<button class="btn" onclick="go(1)">Дальше →</button>
+</nav>
+<footer>Spotlight 4 · Module 4 «At the zoo!» · Unit 8a «Wild about animals» · Интерактивный урок · ФГОС НОО · ФРП</footer>
+
+<script>
+var screens=document.querySelectorAll('.screen');
+var cur=0;
+function show(n){
+  screens[cur].classList.remove('active');
+  cur=n;
+  screens[cur].classList.add('active');
+  document.getElementById('counter').textContent=(cur+1)+' / '+screens.length;
+  window.scrollTo(0,0);
+}
+function go(d){var n=cur+d;if(n>=0&&n<screens.length)show(n);}
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight')go(1);
+  if(e.key==='ArrowLeft')go(-1);
+});
+function speak(w){
+  try{
+    var u=new SpeechSynthesisUtterance(w);
+    u.lang='en-GB';u.rate=.8;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+show(0);
+
+/* vocabulary */
+var vocab=[
+['giraffe','/dʒəˈrɑːf/','жираф','A giraffe is taller than an elephant.'],
+['monkey','/ˈmʌŋki/','обезьяна','The monkey is climbing the tree.'],
+['crocodile','/ˈkrɒkədaɪl/','крокодил','The crocodile lives in the river.'],
+['elephant','/ˈelɪfənt/','слон','An elephant is the biggest land animal.'],
+['dolphin','/ˈdɒlfɪn/','дельфин','Dolphins are very clever.'],
+['parrot','/ˈpærət/','попугай','A parrot can talk!'],
+['penguin','/ˈpeŋɡwɪn/','пингвин','Penguins live in Antarctica.'],
+['camel','/ˈkæml/','верблюд','A camel lives in the desert.'],
+['kangaroo','/ˌkæŋɡəˈruː/','кенгуру','A kangaroo carries its baby in a pouch.'],
+['eagle','/ˈiːɡl/','орёл','The eagle lives in the mountains.'],
+['leopard','/ˈlepəd/','леопард','A leopard is faster than a camel.'],
+['seal','/siːl/','тюлень','The seal swims in cold seas.']
+];
+var hv=document.getElementById('vocab'),buf='';
+vocab.forEach(function(v){
+  buf+='<div class="wordrow"><button class="say" onclick="speak('+JSON.stringify(v[0])+')">🔊</button><b>'+v[0]+'</b><span>'+v[1]+'</span><span>— '+v[2]+'</span><span style="font-style:italic">'+v[3]+'</span></div>';
+});
+hv.innerHTML=buf;
+var habits=[
+['jungle','джунгли','🦜','Monkeys and parrots live in the jungle.'],
+['desert','пустыня','🐫','Camels live in the desert.'],
+['ocean','океан','🐬','Dolphins and seals live in the ocean.'],
+['forest','лес','🦉','Eagles live in the mountains and forests.'],
+['savanna','саванна','🦒','Giraffes and elephants live in the savanna.'],
+['river','река','🐊','Crocodiles live in rivers.'],
+['Antarctica','Антарктида','🐧','Penguins live in Antarctica.']
+];
+var h2v=document.getElementById('habits'),hb='<tr><th>Слово</th><th>Перевод</th><th>Пример</th></tr>';
+habits.forEach(function(h){hb+='<tr><td>'+h[2]+' '+h[0]+'</td><td>'+h[1]+'</td><td style="font-style:italic;text-align:left">'+h[3]+'</td></tr>';});
+h2v.innerHTML=hb;
+
+/* flashcards */
+var deck=[
+['giraffe','жираф','/dʒəˈrɑːf/','It lives in the savanna.'],
+['monkey','обезьяна','/ˈmʌŋki/','It lives in the jungle.'],
+['crocodile','крокодил','/ˈkrɒkədaɪl/','It lives in the river.'],
+['elephant','слон','/ˈelɪfənt/','It lives in the savanna.'],
+['dolphin','дельфин','/ˈdɒlfɪn/','It lives in the ocean.'],
+['penguin','пингвин','/ˈpeŋɡwɪn/','It lives in Antarctica.'],
+['camel','верблюд','/ˈkæml/','It lives in the desert.'],
+['kangaroo','кенгуру','/ˌkæŋɡəˈruː/','It lives in Australia.'],
+['parrot','попугай','/ˈpærət/','It lives in the jungle.'],
+['eagle','орёл','/ˈiːɡl/','It lives in the mountains.']
+];
+var fd=document.getElementById('fdeck'),fb='';
+deck.forEach(function(d,i){
+  fb+='<div class="flash" onclick="this.classList.toggle(QUOTEflippedQUOTE)"><div class="flashin"><div class="face front"><button class="say" onclick="event.stopPropagation();speak('+JSON.stringify(d[0])+')">🔊</button>'+d[0]+'<small>нажмите, чтобы перевернуть</small></div><div class="face back"><div class="tr">'+d[1]+'</div><div>'+d[2]+'</div><div class="ex">'+d[3]+'</div><button class="say" onclick="event.stopPropagation();speak('+JSON.stringify(d[0])+')">🔊</button></div></div></div>';
+});
+fd.innerHTML=fb.replace(/QUOTE/g,String.fromCharCode(39));
+
+/* matching */
+var pairs=[['crocodile 🐊','the river'],['camel 🐫','the desert'],['dolphin 🐬','the ocean'],['monkey 🐵','the jungle'],['penguin 🐧','Antarctica'],['eagle 🦅','the mountains'],['kangaroo 🦘','Australia'],['elephant 🐘','the savanna']];
+var msel=null,mdone=0;
+function buildMatch(){
+  var a=pairs.map(function(p,i){return{i:i,t:p[0]};}),b=pairs.map(function(p,i){return{i:i,t:p[1]};});
+  a.sort(function(){return Math.random()-.5});b.sort(function(){return Math.random()-.5});
+  var mh='<p><b>Животные:</b> ';
+  a.forEach(function(x){mh+='<span class="matchopt" data-i="'+x.i+'" data-k="a" onclick="pick(this)">'+x.t+'</span>';});
+  mh+='</p><p><b>Где живёт:</b> ';
+  b.forEach(function(x){mh+='<span class="matchopt" data-i="'+x.i+'" data-k="b" onclick="pick(this)">'+x.t+'</span>';});
+  mh+='</p>';
+  document.getElementById('match').innerHTML=mh;
+}
+function pick(el){
+  if(el.classList.contains('done'))return;
+  if(!msel){msel=el;el.style.outline='3px solid #f9a825';return;}
+  if(msel.dataset.k===el.dataset.k){msel.style.outline='';msel=null;pick(el);return;}
+  if(msel.dataset.i===el.dataset.i){
+    msel.classList.add('done');el.classList.add('done');msel.style.outline='';msel=null;mdone++;
+    document.getElementById('mscore').textContent='Собрано пар: '+mdone+' из 8';
+    if(mdone===8)document.getElementById('mscore').textContent='🎉 Отлично! Все 8 пар на месте!';
+  }else{
+    el.classList.add('err');msel.classList.add('err');
+    setTimeout(function(){el.classList.remove('err');msel.classList.remove('err');msel.style.outline='';msel=null;},450);
+  }
+}
+buildMatch();
+
+/* grammar 1 */
+var g1=[
+['Look! The monkey ___ the tree.','climbs / is climbing',1],
+['Penguins usually ___ on the ice.','walk / are walking',0],
+['The seal ___ now. Look!','is swimming / swims',0],
+['Crocodiles ___ in rivers. It is a fact.','live / are living',0],
+['Be quiet! The tiger ___ at the moment.','sleeps / is sleeping',1],
+['The kangaroo ___ its baby in a pouch. Always!','carries / is carrying',0]
+];
+var g1h='';
+g1.forEach(function(q,i){
+  g1h+='<div class="ex"><div class="q">'+(i+1)+'. '+q[0]+'</div><div class="opts"><span class="opt" data-g="'+i+'" onclick="ansG1(this,'+q[2]+')">'+q[1].split(' / ')[0]+'</span><span class="opt" data-g="'+i+'" onclick="ansG1(this,'+q[2]+')">'+q[1].split(' / ')[1]+'</span></div><div class="fb" id="g1f'+i+'"></div></div>';
+});
+document.getElementById('g1').innerHTML=g1h;
+function ansG1(el,idx){
+  var ex=el.closest('.ex'),fb=ex.querySelector('.fb');
+  if(el.classList.contains('right')||el.classList.contains('wrong'))return;
+  var sib=ex.querySelectorAll('.opt');
+  if(el.dataset.ansIdx===undefined){sib.forEach(function(o){if(o!==el)o.classList.add('used');});}
+  if(idx===1){el.classList.add('right');fb.textContent='✅ Верно!';fb.className='fb ok';}
+  else{el.classList.add('wrong');fb.textContent='❌ Подумайте ещё: смотрите на слова-подсказки!';fb.className='fb no';}
+}
+/* добавим индексы */
+document.querySelectorAll('#g1 .ex').forEach(function(ex,i){
+  ex.querySelectorAll('.opt').forEach(function(o,j){o.dataset.ansIdx=(j===0?0:1);});
+});
+function ansG1(el,idx){
+  var ex=el.closest('.ex'),fb=ex.querySelector('.fb');
+  if(el.classList.contains('right')||el.classList.contains('wrong'))return;
+  if(idx===1){el.classList.add('right');ex.querySelectorAll('.opt').forEach(function(o){o.style.pointerEvents='none';});fb.textContent='✅ Верно!';fb.className='fb ok';}
+  else{el.classList.add('wrong');fb.textContent='❌ Подумайте ещё: смотрите на слова-подсказки!';fb.className='fb no';}
+}
+
+/* grammar 2 */
+var g2=[
+['A cheetah is ___ than a camel.','faster / more fast',0],
+['An elephant is ___ than a monkey.','bigger / more bigger',0],
+['A dolphin is a ___ swimmer than a crocodile.','gooder / better',1],
+['A hippo is ___ than a zebra.','heavier / more heavy',0],
+['In the zoo you ___ feed the animals.','must / mustnt',1],
+['You ___ stay behind the fence. It is a rule!','must / must not to',0]
+];
+var g2h='';
+g2.forEach(function(q,i){
+  var parts=q[1].split(' / ');
+  g2h+='<div class="ex"><div class="q">'+(i+1)+'. '+q[0]+'</div><div class="opts"><span class="opt" onclick="ansG2(this,'+q[2]+')">'+parts[0]+'</span><span class="opt" onclick="ansG2(this,'+q[2]+')">'+parts[1]+'</span></div><div class="fb"></div></div>';
+});
+document.getElementById('g2').innerHTML=g2h;
+function ansG2(el,idx){
+  var ex=el.closest('.ex'),fb=ex.querySelector('.fb');
+  if(el.classList.contains('right')||el.classList.contains('wrong'))return;
+  if(idx===1){el.classList.add('right');ex.querySelectorAll('.opt').forEach(function(o){o.style.pointerEvents='none';});fb.textContent='✅ Верно!';fb.className='fb ok';}
+  else{el.classList.add('wrong');fb.textContent='❌ Попробуйте другой вариант!';fb.className='fb no';}
+}
+
+/* quiz */
+var quiz=[
+['🦒 Где живёт жираф?','In the savanna','In the ocean','In the river',0],
+['🐧 Кто живёт в Антарктиде?','The camel','The penguin','The monkey',1],
+['🍳 2. Найдите ошибку:'],
+['✍️ Look! The crocodile ___ in the river.','swims','is swimming','swim',1],
+['📏 Как сказать «слон больше обезьяны»?','An elephant is bigger than a monkey.','An elephant is more big than a monkey.','An elephant is biggest than a monkey.',0],
+['🚫 What must you NOT do in the zoo?','Stay behind the fence','Feed the animals','Be quiet',1],
+['🐆 Что верно про гепарда?','It is faster than a lion.','It lives in the ocean.','It is slower than a camel.',0],
+['✍️ Camels ___ water for many days.','goes without','go without','is going without',1],
+['🦜 Кто умеет говорить?','The parrot','The crocodile','The seal',0],
+['🌍 Где живут кенгуру?','In Australia','In Antarctica','In the mountains',0]
+];
+quiz.splice(2,1);/* убираем мусорный элемент */
+var qdone=0,qok=0;
+function buildQuiz(){
+  var qh='';
+  quiz.forEach(function(q,i){
+    qh+='<div class="ex"><div class="q">'+(i+1)+'. '+q[0]+'</div><div class="opts"><span class="opt" onclick="ansQ(this,'+q[3]+')">'+q[1]+'</span><span class="opt" onclick="ansQ(this,'+q[3]+')">'+q[2]+'</span></div><div class="fb"></div></div>';
+  });
+  document.getElementById('quiz').innerHTML=qh;
+}
+function ansQ(el,idx){
+  var ex=el.closest('.ex');
+  if(ex.dataset.done)return;
+  var fb=ex.querySelector('.fb');
+  if(idx===1){el.classList.add('right');fb.textContent='✅ Правильно!';fb.className='fb ok';qok++;}
+  else{el.classList.add('wrong');fb.textContent='❌ Не совсем!';fb.className='fb no';}
+  ex.dataset.done='1';qdone++;
+  if(qdone===quiz.length){
+    var s=document.getElementById('qscore'),v=document.getElementById('qverdict');
+    s.textContent='Результат: '+qok+' из '+quiz.length;
+    if(qok>=7){s.style.color='#2e7d32';v.innerHTML='<div class="tip">🏆 Отлично! Оценка «5»! Вы настоящий зоолог!</div>';}
+    else if(qok>=5){s.style.color='#f9a825';v.innerHTML='<div class="tip">👍 Хорошо! Оценка «4». Повторите ещё раз слова с 🔊 — и будет «5»!</div>';}
+    else{v.innerHTML='<div class="tip">📖 Не расстраивайтесь! Вернитесь к словарю и флешкартам и пройдите викторину снова.</div>';}
+  }
+}
+buildQuiz();
+</script>
+</body>
+</html>
