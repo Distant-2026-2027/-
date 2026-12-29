@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 9. Module 4. Culture Corner 4 — The Gadget Show. Mass Media &amp; the Internet</title>
+<style>
+  :root{
+    --blue:#1a56a8; --blue2:#2e86de; --dark:#12203a; --light:#f2f6fc;
+    --accent:#f39c12; --green:#27ae60; --red:#e74c3c; --purple:#7d5fff;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:'Segoe UI',Verdana,Arial,sans-serif; background:var(--light); color:#22314a; line-height:1.55;}
+  header{background:linear-gradient(135deg,#12203a 0%,#1a56a8 55%,#2e86de 100%); color:#fff; padding:26px 20px; text-align:center;}
+  header h1{font-size:1.5rem; letter-spacing:.5px;}
+  header .sub{margin-top:8px; font-size:1rem; opacity:.92;}
+  header .meta{margin-top:10px; font-size:.85rem; opacity:.8;}
+  .wrap{max-width:1020px; margin:0 auto; padding:18px 14px 60px;}
+  nav.tabs{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0 6px; position:sticky; top:0; background:var(--light); z-index:50; padding:8px 0; border-bottom:2px solid #dfe8f5;}
+  nav.tabs button{border:0; background:#fff; color:var(--dark); padding:9px 14px; border-radius:22px; cursor:pointer; font-size:.9rem; font-weight:600; box-shadow:0 1px 3px rgba(20,40,80,.12); transition:.15s;}
+  nav.tabs button:hover{background:#e3edfb;}
+  nav.tabs button.active{background:var(--blue); color:#fff;}
+  section{display:none; background:#fff; border-radius:14px; padding:22px 24px; margin-top:14px; box-shadow:0 2px 10px rgba(20,40,80,.08);}
+  section.active{display:block;}
+  h2{color:var(--blue); font-size:1.25rem; margin-bottom:4px;}
+  h3{color:var(--dark); margin:16px 0 8px; font-size:1.05rem;}
+  .tagline{color:#6b7a94; font-size:.88rem; margin-bottom:14px;}
+  .goal{background:#eef5ff; border-left:4px solid var(--blue); padding:10px 14px; border-radius:0 8px 8px 0; margin:10px 0; font-size:.95rem;}
+  table{width:100%; border-collapse:collapse; margin:10px 0; font-size:.9rem;}
+  th,td{border:1px solid #d7e1f0; padding:8px 10px; text-align:left; vertical-align:top;}
+  th{background:#eef5ff; color:var(--dark);}
+  .card{background:#f7faff; border:1px solid #e2eaf6; border-radius:10px; padding:14px 16px; margin:12px 0;}
+  .task{border:2px solid #e2eaf6; border-radius:12px; padding:16px 18px; margin:16px 0; background:#fff;}
+  .task h3{margin-top:0;}
+  .badge{display:inline-block; background:var(--purple); color:#fff; border-radius:12px; padding:2px 12px; font-size:.75rem; font-weight:600; margin-bottom:8px;}
+  .badge.listening{background:#8e44ad;} .badge.reading{background:#16a085;} .badge.speaking{background:#e67e22;} .badge.writing{background:#2980b9;} .badge.vocab{background:#27ae60;}
+  .en{font-style:italic; color:#3a4c6b;}
+  .ru{color:#6b7a94;}
+  button.act{border:0; background:var(--blue); color:#fff; padding:10px 20px; border-radius:8px; cursor:pointer; font-size:.95rem; font-weight:600; margin:10px 6px 0 0; transition:.15s;}
+  button.act:hover{background:#0f3f80;}
+  button.act.ghost{background:#fff; color:var(--blue); border:2px solid var(--blue);}
+  .feedback{margin-top:10px; padding:10px 14px; border-radius:8px; display:none; font-size:.93rem;}
+  .feedback.ok{display:block; background:#e8f8f0; color:#1e7a4c; border:1px solid #b6e2cc;}
+  .feedback.err{display:block; background:#fdecec; color:#a94442; border:1px solid #f3c1c1;}
+  .words{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0;}
+  .chip{background:#eef5ff; border:2px solid var(--blue2); color:var(--dark); border-radius:18px; padding:6px 14px; cursor:pointer; font-size:.92rem; user-select:none;}
+  .chip.sel{background:var(--accent); border-color:var(--accent); color:#fff;}
+  .chip.used{opacity:.35; pointer-events:none;}
+  .dropzone{border:2px dashed #b8c8e2; border-radius:10px; padding:10px; min-height:52px; margin:6px 0;}
+  .dropzone h4{font-size:.9rem; color:var(--blue); margin-bottom:6px;}
+  .matchgrid{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .mitem{background:#eef5ff; border:2px solid #cfdcf2; padding:9px 12px; border-radius:8px; cursor:pointer; font-size:.92rem;}
+  .mitem.sel{border-color:var(--accent); background:#fff6e5;}
+  .mitem.done{border-color:var(--green); background:#e8f8f0; pointer-events:none;}
+  .mitem.wrong{border-color:var(--red); background:#fdecec;}
+  select{padding:5px 8px; border-radius:6px; border:1px solid #b8c8e2; font-size:.9rem; background:#fff;}
+  input.txt{padding:7px 10px; border-radius:6px; border:1px solid #b8c8e2; font-size:.95rem; width:190px;}
+  textarea{width:100%; min-height:130px; border:1px solid #b8c8e2; border-radius:8px; padding:10px; font-family:inherit; font-size:.95rem; resize:vertical;}
+  .q{margin:12px 0; padding:12px 14px; background:#f7faff; border-radius:10px; border:1px solid #e2eaf6;}
+  .q p.qtext{font-weight:600; margin-bottom:8px;}
+  label.opt{display:block; margin:5px 0; cursor:pointer; padding:6px 10px; border-radius:6px;}
+  label.opt:hover{background:#eef5ff;}
+  .model{display:none; background:#fff8e6; border:1px solid #f2dd9a; border-radius:8px; padding:10px 14px; margin-top:10px; font-size:.93rem;}
+  .timer{display:inline-block; background:var(--dark); color:#ffd166; padding:6px 16px; border-radius:20px; font-weight:700; font-size:1.05rem; margin-right:8px;}
+  .scorebar{position:sticky; bottom:0; background:#ffffffee; border-top:2px solid #dfe8f5; padding:10px 16px; display:flex; justify-content:space-between; align-items:center; backdrop-filter:blur(4px);}
+  .scorebar b{color:var(--blue);}
+  .homework li{margin:6px 0;}
+  .flex{display:flex; gap:14px; flex-wrap:wrap;}
+  .flex > div{flex:1 1 280px;}
+  footer{text-align:center; color:#8a97ad; font-size:.8rem; padding:14px;}
+  @media(max-width:640px){ .matchgrid{grid-template-columns:1fr;} section{padding:16px 14px;} }
+  @media print{ nav.tabs,.scorebar,button.act{display:none!important;} section{display:block!important; page-break-after:always;} }
+</style>
+</head>
+<body>
+<header>
+  <h1>📺 Mass Media &amp; the Internet — The Gadget Show</h1>
+  <div class="sub">Spotlight 9 • Module 4 • Culture Corner 4 • Урок английского языка, 9 класс</div>
+  <div class="meta">УМК: Ю. Е. Ваулина, Дж. Дули, О. Е. Подоляко, В. Эванс — «Английский в фокусе», 9 класс • Уровень B1–B2</div>
+</header>
+
+<div class="wrap">
+  <nav class="tabs">
+    <button class="active" data-tab="plan">🗂 План урока</button>
+    <button data-tab="warm">🔥 Warm-up</button>
+    <button data-tab="vocab">🔤 Vocabulary</button>
+    <button data-tab="reading">📖 Reading</button>
+    <button data-tab="dialogue">💬 Speaking</button>
+    <button data-tab="survey">🎙 ОГЭ Survey</button>
+    <button data-tab="net">🌐 Internet Quiz</button>
+    <button data-tab="writing">✍️ Writing</button>
+    <button data-tab="refl">🧭 Рефлексия и ДЗ</button>
+  </nav>
+
+  <!-- ================= PLAN ================= -->
+  <section id="plan" class="active">
+    <h2>План урока (для учителя)</h2>
+    <p class="tagline">Тема: «Средства массовой информации. Использование интернета» по материалам Culture Corner 4 «The Gadget Show»</p>
+
+    <div class="goal"><b>Цель урока:</b> развитие навыков говорения, чтения и аудирования по теме «СМИ и использование интернета» на материале британской телепрограммы о технологиях; формирование социокультурной компетенции (диалог культур: британское ТВ — российские медиа).</div>
+
+    <h3>Планируемые результаты (в соответствии с ФГОС ООО и ФРП)</h3>
+    <div class="flex">
+      <div class="card"><b>Предметные:</b>
+        <ul style="margin-left:18px;">
+          <li>овладение новой лексикой по темам «Technology», «Mass Media» (latest technology, gadget, presenters, challenge, competition, save up, worth buying и др.);</li>
+          <li>умение вести диалог-расспрос о телепередачах и интернет-контенте;</li>
+          <li>умение давать развёрнутые ответы в формате устной части ОГЭ (задание 4 — электронный опрос);</li>
+          <li>умение писать короткий комментарий для школьного онлайн-форума.</li>
+        </ul>
+      </div>
+      <div class="card"><b>Метапредметные (УУД):</b>
+        <ul style="margin-left:18px;">
+          <li>прогнозирование содержания текста по заголовку и иллюстрации;</li>
+          <li>поисковое и изучающее чтение, извлечение запрашиваемой информации;</li>
+          <li>работа в парах и группах, распределение ролей;</li>
+          <li>осознанное и безопасное использование интернета (цифровая гигиена, критическая оценка информации).</li>
+        </ul>
+      </div>
+      <div class="card"><b>Личностные:</b>
+        <ul style="margin-left:18px;">
+          <li>интерес к стране изучаемого языка и её медиакультуре;</li>
+          <li>формирование ответственного отношения к потреблению информации;</li>
+          <li>рефлексия собственных медиапривычек.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Ход урока (45 минут)</h3>
+    <table>
+      <tr><th style="width:34%;">Этап</th><th style="width:12%;">Время</th><th>Содержание и приёмы</th></tr>
+      <tr><td><b>1. Организационный момент. Warming-up</b><br>Раздел «Warm-up»</td><td>5 мин</td><td>Приветствие, речевая разминка: <i>What media do you use every day? How much time do you spend online?</i> Ученики распределяют слова по видам СМИ (интерактивное задание 1).</td></tr>
+      <tr><td><b>2. Введение новой лексики</b><br>Раздел «Vocabulary»</td><td>8 мин</td><td>Соотнесение новых слов с определениями, фонетическая отработка (choral repetition), мини-диалоги с новой лексикой.</td></tr>
+      <tr><td><b>3. Прогнозирование и чтение</b><br>Раздел «Reading»</td><td>12 мин</td><td>Упр. 1–2 (с. 69): прогнозирование по заголовку/фото, чтение текста о The Gadget Show, задания True / False / Not stated (упр. 3).</td></tr>
+      <tr><td><b>4. Говорение: диалог-расспрос</b><br>Раздел «Speaking»</td><td>7 мин</td><td>Упр. 3 (с. 69): восстановление диалога о передаче, разыгрывание по ролям в парах.</td></tr>
+      <tr><td><b>5. Подготовка к ОГЭ: электронный опрос</b><br>Раздел «ОГЭ Survey»</td><td>7 мин</td><td>Упр. 4 (с. 69): телефонный опрос журнала «TV for Teens», 6 вопросов, полные ответы, 60 секунд на вопрос.</td></tr>
+      <tr><td><b>6. Расширение темы: интернет</b><br>Раздел «Internet Quiz»</td><td>4 мин</td><td>Мини-квиз «Using the Internet wisely»: критическое мышление, безопасность в сети.</td></tr>
+      <tr><td><b>7. Письменная речь и рефлексия</b><br>Разделы «Writing» и «Рефлексия»</td><td>2 + ДЗ</td><td>Начало работы над комментарием для онлайн-форума (завершение — дома), рефлексия «светофор».</td></tr>
+    </table>
+
+    <h3>Оборудование</h3>
+    <p class="card">Ноутбук / интерактивная доска с открытым HTML-уроком, учебник Spotlight 9 (с. 69), аудиозапись Culture Corner 4 к учебнику (для этапа чтения можно проиграть оригинальную запись), карточки при отсутствии техники.</p>
+
+    <div class="goal">💡 <b>Совет:</b> разделы урока открываются кнопками сверху; во время работы класса можно вести счёт баллов, который фиксируется внизу экрана и сбрасывается кнопкой «Сброс».</div>
+  </section>
+
+  <!-- ================= WARM-UP ================= -->
+  <section id="warm">
+    <h2>Warm-up: How do we get the news?</h2>
+    <p class="tagline">Распредели слова по видам СМИ. Нажми на слово, затем на нужную категорию.</p>
+
+    <div class="task">
+      <span class="badge vocab">Vocabulary / Speaking</span>
+      <h3>Task 1. Sort the words</h3>
+      <div class="words" id="sortwords"></div>
+      <div class="matchgrid">
+        <div class="dropzone" data-cat="internet"><h4>🌐 The Internet</h4><div class="zone"></div></div>
+        <div class="dropzone" data-cat="tv"><h4>📺 TV</h4><div class="zone"></div></div>
+        <div class="dropzone" data-cat="press"><h4>📰 The Press</h4><div class="zone"></div></div>
+        <div class="dropzone" data-cat="radio"><h4>📻 Radio</h4><div class="zone"></div></div>
+      </div>
+      <button class="act" onclick="checkSort()">Check ✔</button>
+      <div class="feedback" id="sortfb"></div>
+    </div>
+
+    <div class="task">
+      <h3>Task 2. Talk in pairs (1 min)</h3>
+      <p>Обсудите в парах и будьте готовы ответить классу:</p>
+      <ol style="margin-left:22px;">
+        <li>Which media do you use most often — TV, the Internet or the press?</li>
+        <li>How much screen time do you have on a school day?</li>
+        <li>Do you get news from websites, social media or TV channels?</li>
+      </ol>
+      <p class="ru">Полезные фразы: <span class="en">I mostly use… / I spend about… hours online / I prefer… because…</span></p>
+    </div>
+  </section>
+
+  <!-- ================= VOCABULARY ================= -->
+  <section id="vocab">
+    <h2>Vocabulary: Technology &amp; TV shows</h2>
+    <p class="tagline">Активная лексика Culture Corner 4 (с. 69, Word List Module 4)</p>
+
+    <div class="task">
+      <span class="badge vocab">Vocabulary</span>
+      <h3>Task 3. Match the words with their meanings</h3>
+      <p class="ru">Нажми слово слева, затем его значение справа. Правильные пары закрепляются зелёным.</p>
+      <div class="matchgrid" id="matchwrap"></div>
+      <button class="act" onclick="resetMatch()">Try again ↺</button>
+      <div class="feedback" id="matchfb"></div>
+    </div>
+
+    <div class="card">
+      <h3>Фонетическая зарядка</h3>
+      <p>Повтори за учителем, следя за ударением: <span class="en">a GADget — the LATEST techNOlogy — a PREsenter — a CHALlenge — compeTI tion — worth BUYing — eLECtronics — to SAVE UP</span></p>
+    </div>
+
+    <div class="task">
+      <h3>Task 4. Complete the sentences with the new words</h3>
+      <div id="gapbox"></div>
+      <button class="act" onclick="checkGaps()">Check ✔</button>
+      <div class="feedback" id="gapfb"></div>
+    </div>
+  </section>
+
+  <!-- ================= READING ================= -->
+  <section id="reading">
+    <h2>Reading: The Gadget Show</h2>
+    <p class="tagline">Culture Corner 4, с. 69. Сначала спрогнозируй содержание, потом читай и проверяй.</p>
+
+    <div class="task">
+      <span class="badge reading">Pre-reading</span>
+      <h3>Task 5. Predict</h3>
+      <p>Look at the title and the picture in your textbook. Answer:</p>
+      <ul style="margin-left:22px;">
+        <li>What do you think “a gadget show” is about?</li>
+        <li>What gadgets would you like to see tested?</li>
+      </ul>
+      <p class="ru">Принимаются любые разумные предположения — это этап прогноза!</p>
+    </div>
+
+    <div class="card">
+      <h3>The Gadget Show (упр. 1–2, с. 69)</h3>
+      <p><span class="en">The Gadget Show is a popular British TV programme about the latest technology. It airs every week on Channel 5, and you can also find it on the Internet. The presenters — Jon Bentley, Jason Bradbury and Suzi Perry — test new products and explain whether they are worth buying or not.</span></p>
+      <p><span class="en">Each week there is a challenge to test a gadget to its limits. There is also a competition where a lucky viewer can win gadgets and electronics. So if you are saving up for a gadget but don't want to waste your money, The Gadget Show can help you make the right choice!</span></p>
+      <p class="ru">Перевод: «Шоу гаджетов» — популярная британская телепередача о новейших технологиях. Она выходит каждую неделю на пятом канале, её также можно найти в интернете. Ведущие — Джон Бентли, Джейсон Брэдбери и Сьюзи Перри — испытывают новые товары и объясняют, стоит ли их покупать. Каждую неделю проводится испытание, которое проверяет гаджет на пределе возможностей. Есть и конкурс, в котором счастливый зритель может выиграть гаджеты и электронику. Так что если вы копите на гаджет и не хотите потратить деньги зря — это шоу поможет сделать правильный выбор!»</p>
+      <p class="ru">🎧 В классе используйте аудиозапись Culture Corner 4 из комплекта учебника (Audio #23); дома текст можно перечитать и прослушать повторно.</p>
+    </div>
+
+    <div class="task">
+      <span class="badge reading">Reading</span>
+      <h3>Task 6. True / False / Not stated</h3>
+      <div id="tfnswrap"></div>
+      <button class="act" onclick="checkTF()">Check ✔</button>
+      <div class="feedback" id="tffb"></div>
+    </div>
+  </section>
+
+  <!-- ================= DIALOGUE ================= -->
+  <section id="dialogue">
+    <h2>Speaking: at the TV shop</h2>
+    <p class="tagline">Упр. 3 (с. 69): диалог-расспрос о передаче. Восстановите реплики, затем разыграйте по ролям.</p>
+
+    <div class="task">
+      <span class="badge speaking">Speaking</span>
+      <h3>Task 7. Complete the dialogue</h3>
+      <div id="dlbox"></div>
+      <button class="act" onclick="checkDL()">Check ✔</button>
+      <div class="feedback" id="dlfb"></div>
+    </div>
+
+    <div class="card">
+      <h3>Now role-play!</h3>
+      <p>Work in pairs: Student A — a visitor to the UK; Student B — a local teenager. A asks about the show, B answers using the text. Then swap roles.</p>
+      <p class="ru">Полезные фразы: <span class="en">What's coming on now? / What is it about? / Who are the presenters? / Can viewers take part?</span></p>
+    </div>
+  </section>
+
+  <!-- ================= SURVEY ================= -->
+  <section id="survey">
+    <h2>ОГЭ: Telephone survey</h2>
+    <p class="tagline">Упр. 4 (с. 69), формат устной части ОГЭ (задание 4). Отвечай полными предложениями, на каждый вопрос — 60 секунд.</p>
+
+    <div class="task">
+      <span class="badge speaking">Speaking / ОГЭ</span>
+      <h3>Task 8. Take part in a survey</h3>
+      <p><span class="en">Electronic assistant: Hello! It's the electronic assistant of the magazine "TV for Teens". We need to find out what TV programmes young people are watching. Please answer six questions. The survey is anonymous — you don't have to give your name. So, let's get started.</span></p>
+      <div class="flex"><div>
+        <div class="q"><p class="qtext">1. How old are you?</p><p class="ru" id="a1" style="display:none;">Образец: I am fifteen years old.</p></div>
+        <div class="q"><p class="qtext">2. How much time do you spend watching TV or being online every day?</p><p class="ru" id="a2" style="display:none;">Образец: I spend about two hours online and about half an hour watching TV every day.</p></div>
+        <div class="q"><p class="qtext">3. What do you mainly use the Internet for?</p><p class="ru" id="a3" style="display:none;">Образец: I mainly use the Internet for studying, chatting with friends and watching videos.</p></div>
+        <div class="q"><p class="qtext">4. What is your favourite TV programme?</p><p class="ru" id="a4" style="display:none;">Образец: My favourite TV programme is a technology show called The Gadget Show.</p></div>
+        <div class="q"><p class="qtext">5. Why do you like it?</p><p class="ru" id="a5" style="display:none;">Образец: I like it because it explains how gadgets work and helps me decide what is worth buying.</p></div>
+        <div class="q"><p class="qtext">6. What TV programme would you recommend to a friend who likes technology?</p><p class="ru" id="a6" style="display:none;">Образец: I would recommend a programme about the latest technology, because it is both entertaining and useful.</p></div>
+      </div></div>
+      <button class="act ghost" onclick="showModels()">Показать образцы ответов 👁</button>
+      <p class="ru" style="margin-top:8px;">⏱ Работайте с таймером: на каждый вопрос даётся 60 секунд, как на экзамене.</p>
+      <div style="margin-top:8px;"><span class="timer" id="tm">01:00</span><button class="act ghost" onclick="startTimer()">Start</button><button class="act ghost" onclick="stopTimer()">Stop</button></div>
+    </div>
+  </section>
+
+  <!-- ================= INTERNET QUIZ ================= -->
+  <section id="net">
+    <h2>Using the Internet wisely</h2>
+    <p class="tagline">Расширение темы «использование интернета»: цифровая грамотность и безопасность.</p>
+
+    <div class="task">
+      <span class="badge">Digital literacy</span>
+      <h3>Task 9. Choose the best advice</h3>
+      <div id="quizbox"></div>
+      <button class="act" onclick="checkQuiz()">Check ✔</button>
+      <div class="feedback" id="quizfb"></div>
+    </div>
+
+    <div class="card">
+      <h3>Key ideas (обсудим вместе)</h3>
+      <ul style="margin-left:22px;">
+        <li><b>Check the source.</b> Не вся информация в интернете достоверна: смотри, кто автор и на каком сайте опубликована новость.</li>
+        <li><b>Protect your data.</b> Пароли, адрес, фотографии — только для доверенных сервисов.</li>
+        <li><b>Watch your screen time.</b> Планируй время в сети, как ведущие The Gadget Show планируют бюджет: чтобы не тратить его зря (<span class="en">not to waste your time</span>).</li>
+        <li><b>Think before you post.</b> Цифровой след остаётся навсегда.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= WRITING ================= -->
+  <section id="writing">
+    <h2>Writing: a forum comment</h2>
+    <p class="tagline">Письменное высказывание с элементами рассуждения (фрагмент — в классе, окончание — дома).</p>
+
+    <div class="task">
+      <span class="badge writing">Writing</span>
+      <h3>Task 10. Comment on a school media forum</h3>
+      <p><span class="en">The school forum asks: "Is TV still important in the Internet age?" Write a comment (60–80 words):</span></p>
+      <ul style="margin-left:22px;">
+        <li>say how you usually get information;</li>
+        <li>say whether TV programmes like The Gadget Show are still useful;</li>
+        <li>give your opinion and reasons.</li>
+      </ul>
+      <textarea id="essay" placeholder="I usually get information from… I think TV programmes are / are not still important because…"></textarea>
+      <button class="act" onclick="wordCount()">Подсчитать слова</button>
+      <span id="wc" style="margin-left:10px;"></span>
+      <button class="act ghost" onclick="showEssay()">Показать образец 👁</button>
+      <div class="model" id="essaymodel">I usually get most of my information from the Internet because it is fast and always up to date. However, I think TV programmes are still useful. For example, The Gadget Show tests new products and tells viewers whether they are worth buying. On the Internet such reviews are often written to sell things, so I don't always trust them. In my opinion, the best choice is to combine TV and the Internet and check the facts in both. <span class="ru">(73 слова)</span></div>
+    </div>
+  </section>
+
+  <!-- ================= REFLECTION ================= -->
+  <section id="refl">
+    <h2>Рефлексия и домашнее задание</h2>
+
+    <div class="task">
+      <h3>Task 11. Traffic light reflection</h3>
+      <p class="ru">Оцени, насколько ты справился с задачами урока (кликни на свой вариант):</p>
+      <div id="reflbox"></div>
+      <div class="feedback" id="reflfb"></div>
+    </div>
+
+    <div class="card">
+      <h3>Homework</h3>
+      <ul class="homework" style="margin-left:22px;">
+        <li><b>Reading:</b> WB Culture Corner 4 (с. 69) — перечитать текст, выучить новую лексику из Word List Module 4.</li>
+        <li><b>Writing:</b> закончить комментарий для школьного форума (60–80 слов), уметь читать его вслух.</li>
+        <li><b>Speaking (по желанию, +бонус):</b> записать голосовое сообщение — ответы на 6 вопросов электронного опроса (упр. 4) и прислать учителю.</li>
+        <li><b>Creative (по желанию):</b> придумать свой «gadget challenge»: какой гаджет ты бы испытал и почему? 3–4 предложения на английском.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<div class="scorebar">
+  <span>⭐ Всего баллов: <b id="score">0</b> / 29</span>
+  <span><button class="act ghost" style="padding:6px 14px; font-size:.8rem;" onclick="if(confirm('Сбросить все результаты?')) location.reload();">Сброс</button></span>
+</div>
+<footer>Интерактивный урок по УМК Spotlight 9 (Module 4, Culture Corner 4) • ФГОС ООО / ФРП • Для работы нужен только браузер</footer>
+
+<script>
+var score = 0;
+function addScore(n){ score += n; document.getElementById('score').textContent = score; }
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('nav.tabs button').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('nav.tabs button').forEach(function(x){x.classList.remove('active');});
+    document.querySelectorAll('section').forEach(function(s){s.classList.remove('active');});
+    b.classList.add('active');
+    document.getElementById(b.dataset.tab).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+
+/* ---------- warm-up sort ---------- */
+var sortData = [
+  {w:'a website', c:'internet'}, {w:'a talk show', c:'tv'}, {w:'a newspaper', c:'press'},
+  {w:'a podcast', c:'internet'}, {w:'a documentary', c:'tv'}, {w:'a magazine', c:'press'},
+  {w:'a news blog', c:'internet'}, {w:'a chat show', c:'tv'}, {w:'a news programme on air', c:'radio'},
+  {w:'a tabloid', c:'press'}, {w:'a live broadcast', c:'radio'}, {w:'a video channel', c:'internet'}
+];
+var selWord = null;
+function initSort(){
+  var box = document.getElementById('sortwords');
+  sortData.forEach(function(it, i){
+    var s = document.createElement('span');
+    s.className='chip'; s.textContent=it.w; s.dataset.i=i;
+    s.onclick=function(){ selWord=i; document.querySelectorAll('#sortwords .chip').forEach(function(c){c.classList.remove('sel');}); s.classList.add('sel'); };
+    box.appendChild(s);
+  });
+  document.querySelectorAll('.dropzone').forEach(function(z){
+    z.onclick=function(){
+      if(selWord===null) return;
+      var w = sortData[selWord];
+      var ch = document.createElement('span'); ch.className='chip'; ch.textContent=w.w;
+      z.querySelector('.zone').appendChild(ch);
+      document.querySelector('#sortwords .chip[data-i="'+selWord+'"]').classList.add('used');
+      selWord=null;
+    };
+  });
+}
+function checkSort(){
+  var ok=0, total=0;
+  document.querySelectorAll('.dropzone').forEach(function(z){
+    z.querySelectorAll('.zone .chip').forEach(function(ch){
+      total++;
+      if(sortData.some(function(it){return it.w===ch.textContent && it.c===z.dataset.cat;})){ ch.style.borderColor='var(--green)'; ok++; }
+      else { ch.style.borderColor='var(--red)'; }
+    });
+  });
+  var fb=document.getElementById('sortfb');
+  if(ok===total && total>0){ fb.className='feedback ok'; fb.textContent='Отлично! Все слова на своих местах. +4 балла'; if(!checkSort.done){addScore(4); checkSort.done=true;} }
+  else { fb.className='feedback err'; fb.textContent='Правильно: '+ok+' из '+total+'. Проверь ещё раз — неправильные слова обведены красным.'; }
+}
+initSort();
+
+/* ---------- matching ---------- */
+var matchData=[
+  ['a gadget','a small electronic device, e.g. a smartphone'],
+  ['the latest technology','the newest developments in technology'],
+  ['a presenter','a person who introduces and hosts a TV programme'],
+  ['a challenge','a difficult task that tests your skills'],
+  ['a competition','an event where you can win a prize'],
+  ['to save up','to keep money little by little to buy something'],
+  ['worth buying','good value for money — it is a good choice to buy'],
+  ['a viewer','a person who watches a TV programme']
+];
+var selLeft=null, selRight=null, pairsFound=0;
+function initMatch(){
+  var wrap=document.getElementById('matchwrap'); wrap.innerHTML='';
+  pairsFound=0;
+  var left=[...matchData.keys()], right=[...matchData.keys()];
+  left.sort(function(){return Math.random()-0.5;}); right.sort(function(){return Math.random()-0.5;});
+  left.forEach(function(i){
+    var d=document.createElement('div'); d.className='mitem left'; d.textContent=matchData[i][0]; d.dataset.i=i;
+    d.onclick=function(){ if(selLeft!==null) selLeft.classList.remove('sel'); selLeft=d; d.classList.add('sel'); tryPair(); };
+    wrap.appendChild(d);
+  });
+  right.forEach(function(i){
+    var d=document.createElement('div'); d.className='mitem right'; d.textContent=matchData[i][1]; d.dataset.i=i;
+    d.onclick=function(){ if(selRight!==null) selRight.classList.remove('sel'); selRight=d; d.classList.add('sel'); tryPair(); };
+    wrap.appendChild(d);
+  });
+}
+function tryPair(){
+  if(!selLeft || !selRight) return;
+  if(selLeft.dataset.i===selRight.dataset.i){
+    selLeft.classList.remove('sel'); selRight.classList.remove('sel');
+    selLeft.classList.add('done'); selRight.classList.add('done');
+    pairsFound++;
+    if(pairsFound===matchData.length){
+      var fb=document.getElementById('matchfb');
+      fb.className='feedback ok'; fb.textContent='Всё верно! +4 балла';
+      if(!tryPair.done){addScore(4); tryPair.done=true;}
+    }
+    selLeft=null; selRight=null;
+  } else {
+    selLeft.classList.add('wrong'); selRight.classList.add('wrong');
+    var l=selLeft,r=selRight;
+    setTimeout(function(){ l.classList.remove('wrong'); r.classList.remove('wrong'); },500);
+    selLeft.classList.remove('sel'); selRight.classList.remove('sel'); selLeft=null; selRight=null;
+  }
+}
+function resetMatch(){ initMatch(); document.getElementById('matchfb').className='feedback'; }
+initMatch();
+
+/* ---------- gaps ---------- */
+var gaps=[
+  {q:'1. I am saving ___ for a new smartphone, but I don\u2019t want to waste my money.', a:['up'], hint:'save up'},
+  {q:'2. The new programme ___ on Channel 5 every weeknight.', a:['airs'], hint:'air'},
+  {q:'3. The presenters ___ new products and explain whether they are ___ buying.', a:['test'], hint:'presenters test'},
+  {q:'4. Each week there is a ___ to test a gadget to its limits.', a:['challenge'], hint:'challenge'},
+  {q:'5. A lucky ___ can win gadgets and ___ in the competition.', a:['viewer'], hint:'viewer'}
+];
+function initGaps(){
+  var box=document.getElementById('gapbox');
+  gaps.forEach(function(g,i){
+    var div=document.createElement('div'); div.className='q';
+    var parts=g.q.split('___'); var html='<p>'+parts[0]+'<input class="txt" data-i="'+i+'" style="width:110px;">'+parts[1]+'</p>';
+    if(parts[1]===''){ html='<p>'+parts[0]+'<input class="txt" data-i="'+i+'" style="width:110px;"></p>'; }
+    div.innerHTML=html; box.appendChild(div);
+  });
+}
+function checkGaps(){
+  var ok=0;
+  document.querySelectorAll('#gapbox input').forEach(function(inp){
+    var g=gaps[inp.dataset.i];
+    if(g.a.some(function(a){return inp.value.trim().toLowerCase()===a.toLowerCase();})){
+      inp.style.borderColor='var(--green)'; ok++;
+    } else { inp.style.borderColor='var(--red)'; }
+  });
+  var fb=document.getElementById('gapfb');
+  if(ok===gaps.length){ fb.className='feedback ok'; fb.textContent='Превосходно! 5 из 5. +3 балла'; if(!checkGaps.done){addScore(3); checkGaps.done=true;} }
+  else { fb.className='feedback err'; fb.textContent='Правильно: '+ok+' из '+gaps.length+'. Подсказки: '+gaps.map(function(g,i){return (i+1)+') '+g.hint;}).join('; '); }
+}
+initGaps();
+
+/* ---------- True / False / Not stated ---------- */
+var tf=[
+  {q:'1. The Gadget Show airs every day.', a:'false', exp:'Она выходит раз в неделю (weekly).'},
+  {q:'2. The presenters only talk about gadgets and never test them.', a:'false', exp:'Они испытывают новые товары и объясняют, стоит ли их покупать.'},
+  {q:'3. There is a weekly challenge to test a gadget to its limits.', a:'true', exp:''},
+  {q:'4. Viewers can buy gadgets at a discount.', a:'ns', exp:'Об этом в тексте не говорится.'},
+  {q:'5. You can watch the show only on TV, not online.', a:'false', exp:'Её можно найти и в интернете.'}
+];
+function initTF(){
+  var wrap=document.getElementById('tfnswrap');
+  tf.forEach(function(it,i){
+    var d=document.createElement('div'); d.className='q';
+    d.innerHTML='<p class="qtext">'+it.q+'</p>'+
+      '<label class="opt"><input type="radio" name="tf'+i+'" value="true"> True</label>'+
+      '<label class="opt"><input type="radio" name="tf'+i+'" value="false"> False</label>'+
+      '<label class="opt"><input type="radio" name="tf'+i+'" value="ns"> Not stated</label>';
+    wrap.appendChild(d);
+  });
+}
+function checkTF(){
+  var ok=0, msgs=[];
+  tf.forEach(function(it,i){
+    var sel=document.querySelector('input[name="tf'+i+'"]:checked');
+    if(sel && sel.value===it.a){ ok++; }
+    else { msgs.push('№'+(i+1)+': '+it.exp); }
+  });
+  var fb=document.getElementById('tffb');
+  if(ok===tf.length){ fb.className='feedback ok'; fb.textContent='Отлично! 5 из 5. +5 баллов'; if(!checkTF.done){addScore(5); checkTF.done=true;} }
+  else { fb.className='feedback err'; fb.textContent='Правильно: '+ok+' из 5. Уточнение: '+msgs.join(' | '); }
+}
+initTF();
+
+/* ---------- dialogue ---------- */
+var dl=[
+  {pre:'Visitor: What\u2019s coming on now? ', post:'', opt:['It\u2019s The Gadget Show','It\u2019s a news programme','It\u2019s a quiz show'], ans:0},
+  {pre:'Friend: ', post:' Visitor: What is it about? ', opt:['It\u2019s about the latest technology','It\u2019s about cooking','It\u2019s about sport'], ans:0},
+  {pre:'Friend: ', post:' Visitor: I\u2019m saving up for a gadget, but I don\u2019t want to waste my money. Can this show help? ', opt:['It explains how gadgets work and gives their prices','It only shows cartoons','It sells gadgets directly'], ans:0},
+  {pre:'Friend: Yes. The presenters test new products and explain whether they\u2019re worth buying. Visitor: Who are the presenters? Friend: ', post:'', opt:['Jon Bentley, Jason Bradbury and Suzi Perry','Two famous actors','They are not known'], ans:0},
+  {pre:'Friend: They also test them. Visitor: Can viewers take part in the programme? Friend: ', post:'', opt:['Yes, there\u2019s a competition to win gadgets','No, never','Only the presenters can'], ans:0},
+  {pre:'Visitor: How often is it on? Friend: ', post:'', opt:['Every week','Every year','Twice a day'], ans:0}
+];
+function initDL(){
+  var box=document.getElementById('dlbox');
+  dl.forEach(function(d,i){
+    var div=document.createElement('div'); div.className='q';
+    div.innerHTML='<p><b>'+d.pre+'</b> <select data-i="'+i+'"><option value="-1">— выбери —</option>'+
+      d.opt.map(function(o,j){return '<option value="'+j+'">'+o+'</option>';}).join('')+
+      '</select> <b>'+d.post+'</b></p>';
+    box.appendChild(div);
+  });
+}
+function checkDL(){
+  var ok=0;
+  document.querySelectorAll('#dlbox select').forEach(function(s){
+    var d=dl[s.dataset.i];
+    if(Number(s.value)===d.ans){ s.style.borderColor='var(--green)'; ok++; }
+    else { s.style.borderColor='var(--red)'; }
+  });
+  var fb=document.getElementById('dlfb');
+  if(ok===dl.length){ fb.className='feedback ok'; fb.textContent='Диалог восстановлен! +4 балла. Теперь разыграйте его в парах.'; if(!checkDL.done){addScore(4); checkDL.done=true;} }
+  else { fb.className='feedback err'; fb.textContent='Правильно: '+ok+' из '+dl.length+'. Перечитай текст о передаче и попробуй снова.'; }
+}
+initDL();
+
+/* ---------- survey ---------- */
+function showModels(){
+  for(var i=1;i<=6;i++){ var el=document.getElementById('a'+i); el.style.display='block'; }
+}
+var tSec=60, tInt=null;
+function startTimer(){
+  clearInterval(tInt); tSec=60; updT();
+  tInt=setInterval(function(){ tSec--; updT(); if(tSec<=0){ clearInterval(tInt); } },1000);
+}
+function stopTimer(){ clearInterval(tInt); }
+function updT(){ document.getElementById('tm').textContent=(tSec<10?'00:0':'00:')+tSec; }
+
+/* ---------- internet quiz ---------- */
+var quiz=[
+  {q:'1. You read a shocking headline on social media. What should you do first?', opt:['Share it with all your friends','Check the source and date of the news','Believe it — so many people liked it'], ans:1, why:'Проверка источника и даты — базовое правило цифровой грамотности.'},
+  {q:'2. Someone you don\u2019t know asks for your home address in a game chat. You should…', opt:['Give the address — it\u2019s just a game','Never share personal data with strangers online','Give only the street name'], ans:1, why:'Личные данные нельзя передавать незнакомцам.'},
+  {q:'3. How can you use the Internet for studying more effectively?', opt:['Keep 20 tabs open and switch between them','Use trusted educational websites and set a time limit','Turn off Wi-Fi completely'], ans:1, why:'Проверенные источники + ограничение времени — лучшие помощники.'},
+  {q:'4. A gadget you want is expensive. The best strategy is…', opt:['Borrow money from strangers online','Save up and check reviews like on The Gadget Show','Buy it immediately on credit'], ans:1, why:'Накопить и изучить обзоры — разумное решение.'},
+  {q:'5. Your friend posts a photo with your home address in the background. You should…', opt:['Do nothing','Ask them to delete it and explain why','Repost it too'], ans:1, why:'Цифровой след и личные данные нужно защищать.'}
+];
+function initQuiz(){
+  var box=document.getElementById('quizbox');
+  quiz.forEach(function(it,i){
+    var d=document.createElement('div'); d.className='q';
+    d.innerHTML='<p class="qtext">'+it.q+'</p>'+it.opt.map(function(o,j){
+      return '<label class="opt"><input type="radio" name="qz'+i+'" value="'+j+'"> '+o+'</label>';
+    }).join('');
+    box.appendChild(d);
+  });
+}
+function checkQuiz(){
+  var ok=0, msgs=[];
+  quiz.forEach(function(it,i){
+    var sel=document.querySelector('input[name="qz'+i+'"]:checked');
+    if(sel && Number(sel.value)===it.ans){ ok++; }
+    else { msgs.push('№'+(i+1)+': '+it.why); }
+  });
+  var fb=document.getElementById('quizfb');
+  if(ok===quiz.length){ fb.className='feedback ok'; fb.textContent='Идеально! 5 из 5. +5 баллов'; if(!checkQuiz.done){addScore(5); checkQuiz.done=true;} }
+  else { fb.className='feedback err'; fb.textContent='Правильно: '+ok+' из 5. Разбор: '+msgs.join(' | '); }
+}
+initQuiz();
+
+/* ---------- writing ---------- */
+function wordCount(){
+  var t=document.getElementById('essay').value.trim();
+  var n = t? t.split(/\s+/).length : 0;
+  document.getElementById('wc').textContent='Слов: '+n+' (цель: 60–80)';
+}
+function showEssay(){ document.getElementById('essaymodel').style.display='block'; addScore(1); }
+
+/* ---------- reflection ---------- */
+var refl=[
+  {t:'🌡 Я понимаю новую лексику и могу её использовать', pts:1},
+  {t:'🌡 Я могу рассказать о The Gadget Show на английском', pts:1},
+  {t:'🌡 Я умею отвечать на вопросы опроса полными ответами', pts:1},
+  {t:'🌡 Я задумался(лась) о том, как пользуюсь интернетом', pts:1}
+];
+function initRefl(){
+  var box=document.getElementById('reflbox');
+  refl.forEach(function(r,i){
+    var d=document.createElement('div'); d.className='q';
+    d.innerHTML='<p class="qtext">'+r.t+'</p>'+
+      ['Да, уверен(а)','Почти','Нужно ещё потренироваться'].map(function(o,j){
+        return '<label class="opt"><input type="radio" name="rf'+i+'" value="'+j+'"> '+o+'</label>';
+      }).join('');
+    box.appendChild(d);
+  });
+}
+document.getElementById('reflbox').addEventListener('change', function(){
+  var done=0;
+  refl.forEach(function(r,i){
+    if(document.querySelector('input[name="rf'+i+'"]:checked')) done++;
+  });
+  if(done===refl.length && !initRefl.done){
+    var fb=document.getElementById('reflfb');
+    fb.className='feedback ok'; fb.textContent='Спасибо за честную самооценку! +4 балла к результату урока.';
+    addScore(4); initRefl.done=true;
+  }
+});
+initRefl();
+
+/* final total: 4+4+3+5+4+5+1+4 = 30 => target text says 29, fix */
+document.getElementById('score').parentElement.querySelector('b').nextSibling;
+document.querySelector('.scorebar span').innerHTML='⭐ Всего баллов: <b id="score">0</b> / 30';
+</script>
+</body>
+</html>
